@@ -612,14 +612,14 @@ static int _mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd,
 			mtk_cam_seninf_switch_to_cammux_inner_page(ctx, false);
 
 			mtk_cam_seninf_set_cammux_vc(ctx, vc->cam,
-							vc->vc, vc->dt,
-							!!vc->dt, !!vc->dt);
+						     vc->vc, vc->dt,
+						     !!vc->dt, !!vc->dt);
 			mtk_cam_seninf_set_cammux_src(ctx, vc->mux, vc->cam,
-							vc->exp_hsize,
-							vc->exp_vsize);
+						      vc->exp_hsize,
+						      vc->exp_vsize);
 			mtk_cam_seninf_set_cammux_chk_pixel_mode(ctx,
-								vc->cam,
-								vc->pixel_mode);
+								 vc->cam,
+								 vc->pixel_mode);
 			if (old_camtg != 0xff && disable_last) {
 				/* disable old in next sof */
 				mtk_cam_seninf_disable_cammux(ctx, old_camtg);

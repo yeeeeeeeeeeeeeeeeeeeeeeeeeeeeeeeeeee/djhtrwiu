@@ -2222,7 +2222,7 @@ mtk_cam_seninf_clear_matched_cam_mux_irq(struct seninf_ctx *ctx,
 		dev_info(ctx->dev, "unsupport cam_mux(%u)", cam_mux_idx);
 		return;
 	}
-	if (cam_mux_idx >= SENINF_VC_MAXCNT) {
+	if (vc_idx >= SENINF_VC_MAXCNT) {
 		dev_info(ctx->dev, "unsupport vc_idx(%u)", vc_idx);
 		return;
 	}
@@ -2255,7 +2255,7 @@ static inline void mtk_cam_seninf_check_matched_cam_mux(struct seninf_ctx *ctx,
 		dev_info(ctx->dev, "unsupport cam_mux(%u)", cam_mux_idx);
 		return;
 	}
-	if (cam_mux_idx >= SENINF_VC_MAXCNT) {
+	if (vc_idx >= SENINF_VC_MAXCNT) {
 		dev_info(ctx->dev, "unsupport vc_idx(%u)", vc_idx);
 		return;
 	}

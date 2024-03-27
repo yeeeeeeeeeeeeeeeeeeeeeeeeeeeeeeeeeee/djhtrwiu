@@ -557,10 +557,6 @@ static int mtk_raw_set_res_ctrl(struct device *dev, struct v4l2_ctrl *ctrl,
 	case V4L2_CID_MTK_CAM_SYNC_ID:
 		pipeline->sync_id = *ctrl->p_new.p_s64;
 		break;
-	case V4L2_CID_MTK_CAM_MSTREAM_EXPOSURE:
-		pipeline->mstream_exposure = *(struct mtk_cam_mstream_exposure *)ctrl->p_new.p;
-		pipeline->mstream_exposure.valid = 1;
-		break;
 	default:
 		dev_info(dev,
 			 "%s:pipe(%d):ctrl(id:0x%x,val:%d) not handled\n",
@@ -623,7 +619,6 @@ static int mtk_raw_try_ctrl(struct v4l2_ctrl *ctrl)
 		ret = 0; /* no support */
 		break;
 	/* skip control value checks */
-	case V4L2_CID_MTK_CAM_MSTREAM_EXPOSURE:
 	case V4L2_CID_MTK_CAM_FEATURE:
 	case V4L2_CID_MTK_CAM_CAMSYS_HW_MODE:
 		ret = 0;
@@ -956,17 +951,6 @@ static struct v4l2_ctrl_config cfg_res_update = {
 	.def = 0,
 };
 
-static const struct v4l2_ctrl_config mstream_exposure = {
-	.ops = &cam_ctrl_ops,
-	.id = V4L2_CID_MTK_CAM_MSTREAM_EXPOSURE,
-	.name = "mstream exposure",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xFFFFFFFF,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_cam_mstream_exposure)},
-};
-
 static const struct v4l2_ctrl_config cfg_pde_info = {
 	.ops = &cam_pde_ctrl_ops,
 	.id = V4L2_CID_MTK_CAM_PDE_INFO,
@@ -999,15 +983,7 @@ void trigger_rawi(struct mtk_raw_device *dev, struct mtk_cam_ctx *ctx,
 
 	u32 cmd = 0;
 
-	if (mtk_cam_is_mstream_m2m(ctx)) {
-		if (hw_scene == MTKCAM_IPI_HW_PATH_OFFLINE_M2M)
-			cmd = TRIGGER_RAWI_R2;
-		else if (hw_scene == MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER)
-			cmd = TRIGGER_RAWI_R6;
-		pr_info("mstream %s, cmd:%d\n", __func__, cmd);
-	} else {
-		cmd = TRIGGER_RAWI_R2;
-	}
+	cmd = TRIGGER_RAWI_R2;
 
 	writel_relaxed(cmd, dev->base + REG_CTL_RAWI_TRIG);
 	wmb(); /* make sure committed */
@@ -1487,52 +1463,6 @@ static int get_fps_ratio(struct mtk_raw_device *dev)
 		return 1;
 }
 
-int mtk_cam_get_subsample_ratio(int raw_feature)
-{
-	switch (raw_feature & MTK_CAM_FEATURE_SUBSAMPLE_MASK) {
-	case HIGHFPS_2_SUBSAMPLE:
-		return 1;
-	case HIGHFPS_4_SUBSAMPLE:
-		return 3;
-	case HIGHFPS_8_SUBSAMPLE:
-		return 7;
-	case HIGHFPS_16_SUBSAMPLE:
-		return 15;
-	case HIGHFPS_32_SUBSAMPLE:
-		return 31;
-	default:
-		return 0;
-	}
-}
-
-static void subsample_set_sensor_time(struct mtk_raw_device *dev)
-{
-	dev->sub_sensor_ctrl_en = true;
-	dev->set_sensor_idx =
-		mtk_cam_get_subsample_ratio(dev->pipeline->feature_active) - 1;
-	dev->cur_vsync_idx = -1;
-}
-
-void subsample_enable(struct mtk_raw_device *dev)
-{
-	u32 val;
-	u32 sub_ratio = mtk_cam_get_subsample_ratio(dev->pipeline->feature_active);
-
-	subsample_set_sensor_time(dev);
-
-	val = readl_relaxed(dev->base + REG_CQ_EN);
-	writel_relaxed(val | SCQ_SUBSAMPLE_EN, dev->base + REG_CQ_EN);
-	writel_relaxed(SW_DONE_SAMPLE_EN | sub_ratio,
-		       dev->base + REG_CTL_SW_PASS1_DONE);
-	writel_relaxed(SW_DONE_SAMPLE_EN | sub_ratio,
-		       dev->base_inner + REG_CTL_SW_PASS1_DONE);
-	wmb(); /* make sure committed */
-	dev_dbg(dev->dev, "%s - REG_CQ_EN:0x%x ,REG_CTL_SW_PASS1_DONE:0x%8x\n",
-		__func__,
-		readl_relaxed(dev->base + REG_CQ_EN),
-		readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
-}
-
 void initialize(struct mtk_raw_device *dev, int is_sub)
 {
 #if USINGSCQ
@@ -1552,7 +1482,6 @@ void initialize(struct mtk_raw_device *dev, int is_sub)
 	dev->is_sub = is_sub;
 	dev->sof_count = 0;
 	dev->vsync_count = 0;
-	dev->sub_sensor_ctrl_en = false;
 	atomic_set(&dev->vf_en, 0);
 	reset_msgfifo(dev);
 
@@ -1667,12 +1596,10 @@ void stream_on(struct mtk_raw_device *dev, int on)
 	u32 val;
 	u32 chk_val;
 	u32 cfg_val;
-	struct mtk_raw_pipeline *pipe;
 	u32 fps_ratio = 1;
 	struct mtk_cam_ctx *ctx;
 
 	dev_info(dev->dev, "raw %d %s %d\n", dev->id, __func__, on);
-	pipe = dev->pipeline;
 	ctx = mtk_cam_find_ctx(dev->cam, &dev->pipeline->subdev.entity);
 	if (!ctx) {
 		dev_info(dev->dev, "%s: cannot find ctx\n", __func__);
@@ -2032,11 +1959,6 @@ static void raw_handle_error(struct mtk_raw_device *raw_dev,
 	}
 }
 
-static bool is_sub_sample_sensor_timing(struct mtk_raw_device *dev)
-{
-	return dev->cur_vsync_idx >= dev->set_sensor_idx;
-}
-
 static inline unsigned int mtk_raw_get_err_status(unsigned int irq_status)
 {
 	return irq_status & INT_ST_MASK_CAM_ERR;
@@ -2103,7 +2025,6 @@ static irqreturn_t mtk_irq_raw(int irq, void *data)
 	if (irq_status & SOF_INT_ST) {
 		irq_info.irq_type |= 1 << CAMSYS_IRQ_FRAME_START;
 
-		raw_dev->cur_vsync_idx = 0;
 		raw_dev->sof_count++;
 		irq_info.write_cnt = ((fbc_fho_ctl2 & WCNT_BIT_MASK) >> 8) - 1;
 		irq_info.fbc_cnt = (fbc_fho_ctl2 & CNT_BIT_MASK) >> 16;
@@ -2111,15 +2032,6 @@ static irqreturn_t mtk_irq_raw(int irq, void *data)
 	/* Vsync interrupt */
 	if (irq_status & VS_INT_ST)
 		raw_dev->vsync_count++;
-
-	if (raw_dev->sub_sensor_ctrl_en && irq_status & TG_VS_INT_ORG_ST &&
-	    raw_dev->cur_vsync_idx >= 0) {
-		if (is_sub_sample_sensor_timing(raw_dev)) {
-			raw_dev->cur_vsync_idx = -1;
-			irq_info.irq_type |= 1 << CAMSYS_IRQ_SUBSAMPLE_SENSOR_SET;
-		}
-		++raw_dev->cur_vsync_idx;
-	}
 
 	if (irq_info.irq_type && !raw_dev->is_sub) {
 		if (push_msgfifo(raw_dev, &irq_info) == 0)
@@ -4984,7 +4896,6 @@ static void mtk_raw_pipeline_ctrl_setup(struct mtk_raw_pipeline *pipe)
 	if (ctrl)
 		ctrl->flags |= V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
 
-	v4l2_ctrl_new_custom(ctrl_hdlr, &mstream_exposure, NULL);
 	pipe->res_config.hwn_limit_max = hwn_limit.def;
 	pipe->res_config.frz_limit = frz_limit.def;
 	pipe->res_config.bin_limit = bin_limit.def;

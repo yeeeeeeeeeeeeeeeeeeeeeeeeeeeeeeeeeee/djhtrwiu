@@ -1274,9 +1274,6 @@ static const struct v4l2_ctrl_ops seninf_ctrl_ops = {
 static int seninf_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
 	struct seninf_ctx *ctx = sd_to_ctx(sd);
-	struct seninf_core *core;
-
-	core = dev_get_drvdata(ctx->dev->parent);
 
 	mutex_lock(&ctx->mutex);
 	ctx->open_refcnt++;
@@ -1372,9 +1369,9 @@ err_free_handler:
 	return ret;
 }
 
-int seninf_parse_endpoint(struct device *dev,
-			  struct v4l2_fwnode_endpoint *vep,
-			  struct v4l2_async_subdev *asd)
+static int seninf_parse_endpoint(struct device *dev,
+				 struct v4l2_fwnode_endpoint *vep,
+				 struct v4l2_async_subdev *asd)
 {
 	struct sensor_async_subdev *s_asd =
 		container_of(asd, struct sensor_async_subdev, asd);

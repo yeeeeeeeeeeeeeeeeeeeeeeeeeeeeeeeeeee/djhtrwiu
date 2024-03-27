@@ -32,7 +32,6 @@ enum mtkcam_pipe_subdev {
 	MTKCAM_SUBDEV_MAX = MTKCAM_SUBDEV_RAW_END,
 };
 
-#define MTKCAM_MSTREAM_MAX 2
 #define MTKCAM_SUBDEV_RAW_MASK (BIT(MTKCAM_SUBDEV_RAW_0) | \
 				BIT(MTKCAM_SUBDEV_RAW_1) | \
 				BIT(MTKCAM_SUBDEV_RAW_2))
@@ -135,10 +134,6 @@ enum mtkcam_ipi_raw_path_control {
 enum mtkcam_ipi_sw_feature_control {
 	MTKCAM_IPI_SW_FEATURE_NORMAL		= 0,
 	/* TG direct link */
-	MTKCAM_IPI_SW_FEATURE_VHDR_STAGGER	= 1,
-	/* Stagger: multi or single exposure */
-	MTKCAM_IPI_SW_FEATURE_VHDR_MSTREAM	= 2,
-	/* Mstream: multi or single exposure */
 };
 
 enum mtkcam_ipi_hw_path_control {
@@ -146,12 +141,6 @@ enum mtkcam_ipi_hw_path_control {
 	/* TG direct link */
 	MTKCAM_IPI_HW_PATH_ON_THE_FLY_M2M		= 1,
 	/* On device tuning */
-	MTKCAM_IPI_HW_PATH_ON_THE_FLY_MSTREAM_SE_NE	= 2,
-	/* Mstream */
-	MTKCAM_IPI_HW_PATH_ON_THE_FLY_MSTREAM_NE_SE	= 3,
-	/* Mstream */
-	MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER		= 5,
-	/* offline stagger */
 	MTKCAM_IPI_HW_PATH_OFFLINE_M2M			= 7,
 	/* SW trigger rawi */
 };

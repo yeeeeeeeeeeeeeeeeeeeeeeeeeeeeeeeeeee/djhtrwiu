@@ -22,12 +22,6 @@ struct mtk_cam_shutter_gain {
 	__u32 gain;
 };
 
-/* multiple exposure for m-stream(2 exposures) */
-struct mtk_cam_mstream_exposure {
-	struct mtk_cam_shutter_gain exposure[2];
-	unsigned int valid;
-};
-
 #define V4L2_MBUS_FRAMEFMT_PAD_ENABLE  BIT(1)
 
 #define MEDIA_BUS_FMT_MTISP_SBGGR10_1X10		0x8001

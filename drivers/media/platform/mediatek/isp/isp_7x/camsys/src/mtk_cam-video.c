@@ -93,7 +93,6 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 		if (sizes[0] < size || *num_planes != 1)
 			return -EINVAL;
 	} else {
-		/* TBC: subsampling configuration */
 		if (is_raw_subdev(node->uid.pipe_id)) {
 			raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
 			if (raw_pipeline && node->desc.id == MTK_RAW_MAIN_STREAM_OUT) {
@@ -1464,8 +1463,6 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	const struct v4l2_format *dev_fmt;
 	struct v4l2_format try_fmt;
 	s32 i;
-	u32 bytesperline, sizeimage;
-	u32 is_hdr = 0, is_hdr_m2m = 0;
 
 	dev_dbg(cam->dev,
 		"%s:pipe(%d):%s:feature(0x%x)\n",
@@ -1493,68 +1490,12 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	try_fmt.fmt.pix_mp.width = ALIGN(try_fmt.fmt.pix_mp.width, IMG_PIX_ALIGN);
 	try_fmt.fmt.pix_mp.num_planes = 1;
 
-	if (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
-		if (raw_feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK)
-			is_hdr_m2m = 1;
-		else
-			is_hdr = 1;
-	}
-
-	/* support 1/2/3 plane */
-	/* Note: vhdr m2m main stream is implicitly multiple plane */
-	/* but not nego through try format */
-	if ((node->desc.id == MTK_RAW_MAIN_STREAM_OUT && is_hdr) ||
-	    (node->desc.id == MTK_RAW_RAWI_2_IN && is_hdr_m2m)) {
-		switch (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
-		case MSTREAM_NE_SE:
-		case MSTREAM_SE_NE:
-			try_fmt.fmt.pix_mp.num_planes = 2;
-			break;
-		default:
-			try_fmt.fmt.pix_mp.num_planes = 1;
-		}
-	}
-
 	for (i = 0 ; i < try_fmt.fmt.pix_mp.num_planes ; i++)
 		try_fmt.fmt.pix_mp.plane_fmt[i].bytesperline =
 				f->fmt.pix_mp.plane_fmt[i].bytesperline;
 
 	/* bytesperline & sizeimage calculation */
 	cal_image_pix_mp(node->desc.id, &try_fmt.fmt.pix_mp, 0);
-
-	/* subsample */
-	if (node->desc.id >= MTK_RAW_MAIN_STREAM_OUT &&
-	    node->desc.id < MTK_RAW_RZH1N2TO_1_OUT &&
-	    (mtk_cam_feature_is_subsample(raw_feature))) {
-		switch (raw_feature) {
-		case HIGHFPS_2_SUBSAMPLE:
-			try_fmt.fmt.pix_mp.num_planes = 2;
-			break;
-		case HIGHFPS_4_SUBSAMPLE:
-			try_fmt.fmt.pix_mp.num_planes = 4;
-			break;
-		case HIGHFPS_8_SUBSAMPLE:
-			try_fmt.fmt.pix_mp.num_planes = 8;
-			break;
-		case HIGHFPS_16_SUBSAMPLE:
-			try_fmt.fmt.pix_mp.num_planes =
-				MAX_SUBSAMPLE_PLANE_NUM;
-			break;
-		default:
-			try_fmt.fmt.pix_mp.num_planes = 1;
-		}
-		bytesperline = try_fmt.fmt.pix_mp.plane_fmt[0].bytesperline;
-		sizeimage = try_fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
-		for (i = 0 ; i < try_fmt.fmt.pix_mp.num_planes ; i++) {
-			try_fmt.fmt.pix_mp.plane_fmt[i].bytesperline =
-				bytesperline;
-			try_fmt.fmt.pix_mp.plane_fmt[i].sizeimage =
-				sizeimage;
-		}
-		dev_info(cam->dev, "%s id:%d raw_feature:0x%x stride:%d size:%d\n",
-			 __func__, node->desc.id, raw_feature,
-			 bytesperline, sizeimage);
-	}
 
 	/* Constant format fields */
 	try_fmt.fmt.pix_mp.colorspace = V4L2_COLORSPACE_SRGB;

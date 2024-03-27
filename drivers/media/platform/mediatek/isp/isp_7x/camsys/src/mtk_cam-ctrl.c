@@ -77,10 +77,6 @@ static bool mtk_cam_request_drained(struct mtk_camsys_sensor_ctrl *sensor_ctrl)
 		atomic_read(&sensor_ctrl->sensor_request_seq_no) + 1;
 	int res = 0;
 
-	if (mtk_cam_is_subsample(ctx))
-		sensor_seq_no_next =
-			atomic_read(&ctx->sensor_ctrl.isp_enq_seq_no) + 1;
-
 	if (sensor_seq_no_next <= atomic_read(&ctx->enqueued_frame_seq_no))
 		res = 1;
 	/* Send V4L2_EVENT_REQUEST_DRAINED event */
@@ -262,329 +258,6 @@ static void mtk_cam_m2m_sensor_skip(struct mtk_cam_request_stream_data *data)
 	mtk_cam_complete_sensor_hdl(data);
 }
 
-static int
-mtk_cam_set_sensor_mstream_exposure(struct mtk_cam_ctx *ctx,
-				    struct mtk_cam_request_stream_data *req_stream_data)
-{
-	struct mtk_cam_device *cam = ctx->cam;
-	int is_mstream_last_exposure = 0;
-	struct mtk_cam_request *req = mtk_cam_s_data_get_req(req_stream_data);
-	struct mtk_cam_request_stream_data *last_req_stream_data;
-
-	last_req_stream_data = mtk_cam_req_get_s_data(req, ctx->stream_id, 0);
-	if (req_stream_data->frame_seq_no == last_req_stream_data->frame_seq_no)
-		is_mstream_last_exposure = 1;
-
-	if (!ctx->sensor) {
-		dev_info(cam->dev, "%s: ctx(%d): no sensor found\n",
-			 __func__, ctx->stream_id);
-	} else {
-		struct v4l2_ctrl *ae_shutter_ctrl;
-		struct v4l2_ctrl *ae_gain_ctrl;
-		int shutter, gain;
-
-		/*
-		 * if frame_seq_no == 2 or is_mstream,
-		 * middleware may call mtk_cam_set_sensor_mstream_mode(ctx, 1)
-		 */
-
-		ae_shutter_ctrl = v4l2_ctrl_find(ctx->sensor->ctrl_handler,
-						 V4L2_CID_EXPOSURE);
-		if (!ae_shutter_ctrl) {
-			dev_info(ctx->cam->dev,
-				 "no mstream ae shutter ctrl id in %s\n",
-				 ctx->sensor->name);
-			return is_mstream_last_exposure;
-		}
-
-		ae_gain_ctrl = v4l2_ctrl_find(ctx->sensor->ctrl_handler,
-					      V4L2_CID_ANALOGUE_GAIN);
-		if (!ae_gain_ctrl) {
-			dev_info(ctx->cam->dev,
-				 "no mstream ae gain ctrl id in %s\n",
-				 ctx->sensor->name);
-			return is_mstream_last_exposure;
-		}
-
-		shutter = req_stream_data->mtk_cam_exposure.shutter;
-		gain = req_stream_data->mtk_cam_exposure.gain;
-
-		dev_dbg(ctx->cam->dev,
-			"%s exposure:%d gain:%d\n", __func__, shutter, gain);
-
-		/*
-		 * The gain value is computed through hal3A and
-		 * transformed by halSensor. A gain value of 0 is expected.
-		 */
-		if (shutter > 0) {
-			v4l2_ctrl_s_ctrl_compound(ae_shutter_ctrl, V4L2_CTRL_TYPE_INTEGER,
-						  &shutter);
-			v4l2_ctrl_s_ctrl_compound(ae_gain_ctrl, V4L2_CTRL_TYPE_INTEGER,
-						  &gain);
-			dev_dbg(ctx->cam->dev, "mstream sensor ae ctrl done\n");
-		}
-	}
-
-	return is_mstream_last_exposure;
-}
-
-static bool mtk_cam_submit_kwork(struct kthread_worker *worker,
-				 struct mtk_cam_sensor_work *sensor_work,
-				 kthread_work_func_t func)
-{
-	if (!worker) {
-		pr_info("%s: not queue work since kthread_worker is null\n",
-			__func__);
-
-		return false;
-	}
-
-	if (atomic_read(&sensor_work->is_queued)) {
-		pr_info("%s: not queue work since sensor_work is already queued\n",
-			__func__);
-
-		return false;
-	}
-
-	kthread_init_work(&sensor_work->work, func);
-	atomic_set(&sensor_work->is_queued, 1);
-	return kthread_queue_work(worker, &sensor_work->work);
-}
-
-static void mtk_cam_exp_switch_sensor(struct mtk_cam_request_stream_data *data)
-{
-	struct mtk_cam_request *req = mtk_cam_s_data_get_req(data);
-	struct mtk_cam_ctx *ctx = mtk_cam_s_data_get_ctx(data);
-	struct mtk_cam_device *cam = ctx->cam;
-	unsigned int time_after_sof = 0;
-
-	dev_dbg(cam->dev, "%s:%s:ctx(%d):sensor try set start\n",
-		__func__, req->req.debug_str, ctx->stream_id);
-
-	if (mtk_cam_req_frame_sync_start(req))
-		dev_dbg(cam->dev, "%s:%s:ctx(%d): sensor ctrl with frame sync - start\n",
-			__func__, req->req.debug_str, ctx->stream_id);
-	/* request setup */
-	if (data->flags & MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_EN) {
-		v4l2_ctrl_request_setup(&req->req, data->sensor->ctrl_handler);
-		time_after_sof = ktime_get_boottime_ns() / 1000000 -
-					ctx->sensor_ctrl.sof_time;
-		dev_dbg(cam->dev, "[SOF+%dms] Sensor request:%d[ctx:%d] setup\n",
-			time_after_sof, data->frame_seq_no,
-			ctx->stream_id);
-	}
-
-	state_transition(&data->state,
-			 E_STATE_READY, E_STATE_SENSOR);
-	if (mtk_cam_req_frame_sync_end(req))
-		dev_dbg(cam->dev, "%s:ctx(%d): sensor ctrl with frame sync - stop\n",
-			__func__, ctx->stream_id);
-
-	dev_info(cam->dev, "%s:%s:ctx(%d)req(%d):sensor done at SOF+%dms\n",
-		 __func__, req->req.debug_str, ctx->stream_id,
-		 data->frame_seq_no, time_after_sof);
-
-	mtk_cam_complete_sensor_hdl(data);
-}
-
-static void mtk_cam_exp_switch_sensor_worker(struct kthread_work *work)
-{
-	struct mtk_cam_request_stream_data *data =
-		mtk_cam_sensor_work_to_s_data(work);
-	struct mtk_cam_request *req = mtk_cam_s_data_get_req(data);
-	struct mtk_cam_ctx *ctx = mtk_cam_s_data_get_ctx(data);
-	struct mtk_cam_device *cam = ctx->cam;
-	unsigned int time_after_sof = 0;
-
-	req = mtk_cam_s_data_get_req(data);
-	dev_dbg(cam->dev, "%s:%s:ctx(%d):sensor try set start\n",
-		__func__, req->req.debug_str, ctx->stream_id);
-
-	if (mtk_cam_req_frame_sync_start(req))
-		dev_dbg(cam->dev,
-			"%s:%s:ctx(%d): sensor ctrl with frame sync - start\n",
-			__func__, req->req.debug_str, ctx->stream_id);
-	/* request setup */
-	if (data->flags & MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_EN) {
-		v4l2_ctrl_request_setup(&req->req, data->sensor->ctrl_handler);
-		time_after_sof = ktime_get_boottime_ns() / 1000000 -
-			ctx->sensor_ctrl.sof_time;
-		dev_dbg(cam->dev, "[SOF+%dms] Sensor request:%d[ctx:%d] setup\n",
-			time_after_sof, data->frame_seq_no, ctx->stream_id);
-	}
-
-	state_transition(&data->state, E_STATE_READY, E_STATE_SENSOR);
-	if (mtk_cam_req_frame_sync_end(req))
-		dev_dbg(cam->dev,
-			"%s:ctx(%d): sensor ctrl with frame sync - stop\n",
-			__func__, ctx->stream_id);
-
-	dev_info(cam->dev, "%s:%s:ctx(%d)req(%d):sensor done at SOF+%dms\n",
-		 __func__, req->req.debug_str, ctx->stream_id,
-		 data->frame_seq_no, time_after_sof);
-	mtk_cam_complete_sensor_hdl(data);
-}
-
-static int mtk_camsys_exp_switch_cam_mux(struct mtk_raw_device *raw_dev,
-					 struct mtk_cam_ctx *ctx,
-					 struct mtk_cam_request_stream_data *data)
-{
-	struct mtk_cam_seninf_mux_param param;
-	struct mtk_cam_seninf_mux_setting settings[3];
-	int type = data->feature.switch_feature_type;
-	int config_exposure_num = 3;
-
-	/*
-	 * To identify the "max" exposure_num, we use
-	 * feature_active, not data->feature.raw_feature
-	 * since the latter one stores the exposure_num information,
-	 * not the max one.
-	 */
-	if (data->feature.switch_done == 1)
-		return 0;
-
-	if (type != EXPOSURE_CHANGE_NONE && config_exposure_num == 3) {
-		param.settings = &settings[0];
-		param.num = 3;
-		mtk_cam_seninf_streaming_mux_change(&param);
-		data->feature.switch_done = 1;
-		dev_info(ctx->cam->dev,
-			 "[%s] switch Req:%d, type:%d, cam_mux[0][1][2]:[%d/%d/%d][%d/%d/%d][%d/%d/%d]\n",
-			 __func__, data->frame_seq_no, type,
-			 settings[0].source, settings[0].camtg, settings[0].enable,
-			 settings[1].source, settings[1].camtg, settings[1].enable,
-			 settings[2].source, settings[2].camtg, settings[2].enable);
-	} else if (type != EXPOSURE_CHANGE_NONE && config_exposure_num == 2) {
-		param.settings = &settings[0];
-		param.num = 2;
-		mtk_cam_seninf_streaming_mux_change(&param);
-		data->feature.switch_done = 1;
-		dev_info(ctx->cam->dev,
-			 "[%s] switch Req:%d, type:%d, cam_mux[0][1]:[%d/%d/%d][%d/%d/%d] ts:%llu\n",
-			 __func__, data->frame_seq_no, type,
-			 settings[0].source, settings[0].camtg, settings[0].enable,
-			 settings[1].source, settings[1].camtg, settings[1].enable,
-			 ktime_get_boottime_ns() / 1000);
-	}
-
-	return 0;
-}
-
-static int mtk_cam_exp_sensor_switch(struct mtk_cam_ctx *ctx,
-				     struct mtk_cam_request_stream_data *data)
-{
-	struct mtk_cam_device *cam = ctx->cam;
-	struct mtk_raw_device *raw_dev = get_main_raw_dev(ctx->cam, ctx->pipe);
-	int time_after_sof;
-	int type = data->feature.switch_feature_type;
-
-	if ((type == EXPOSURE_CHANGE_2_to_1 ||
-	     type == EXPOSURE_CHANGE_3_to_1)) {
-		mtk_cam_submit_kwork(ctx->sensor_ctrl.sensorsetting_wq,
-				     &data->sensor_work,
-				     mtk_cam_exp_switch_sensor_worker);
-	} else if (type == EXPOSURE_CHANGE_1_to_2 ||
-		   type == EXPOSURE_CHANGE_1_to_3) {
-		mtk_cam_exp_switch_sensor(data);
-		mtk_camsys_exp_switch_cam_mux(raw_dev, ctx, data);
-	}
-	time_after_sof = ktime_get_boottime_ns() / 1000000 -
-		ctx->sensor_ctrl.sof_time;
-	dev_dbg(cam->dev,
-		"[%s] [SOF+%dms]] ctx:%d, req:%d\n",
-		__func__, time_after_sof, ctx->stream_id, data->frame_seq_no);
-
-	return 0;
-}
-
-static void mtk_cam_subspl_req_prepare(struct mtk_camsys_sensor_ctrl *sensor_ctrl)
-{
-	struct mtk_cam_ctx *ctx = sensor_ctrl->ctx;
-	struct mtk_cam_device *cam = ctx->cam;
-	struct mtk_cam_request_stream_data *data;
-	int sensor_seq_no_next =
-		atomic_read(&ctx->sensor_ctrl.isp_enq_seq_no) + 1;
-
-	data = mtk_cam_get_req_s_data(ctx, ctx->stream_id, sensor_seq_no_next);
-	if (data) {
-		if (data->state.estate == E_STATE_READY) {
-			dev_dbg(cam->dev, "[%s] sensor_no:%d stream_no:%d\n",
-				__func__, sensor_seq_no_next,
-				data->frame_seq_no);
-
-			/* EnQ this request's state element to state_list (STATE:READY) */
-			spin_lock(&sensor_ctrl->camsys_state_lock);
-			list_add_tail(&data->state.state_element,
-				      &sensor_ctrl->camsys_state_list);
-			state_transition(&data->state,
-					 E_STATE_READY, E_STATE_SUBSPL_READY);
-			spin_unlock(&sensor_ctrl->camsys_state_lock);
-		}
-	}
-}
-
-static inline bool is_sensor_switch(struct mtk_cam_request_stream_data *s_data)
-{
-	if (s_data->feature.switch_feature_type &&
-	    !mtk_cam_feature_change_is_mstream(s_data->feature.switch_feature_type))
-		return true;
-
-	if (s_data->flags & MTK_CAM_REQ_S_DATA_FLAG_SENSOR_MODE_UPDATE_T1) {
-		state_transition(&s_data->state, E_STATE_READY, E_STATE_SENSOR);
-		return true;
-	}
-
-	return false;
-}
-
-static void mtk_cam_set_sensor_subspl(struct mtk_cam_request_stream_data *data,
-				      struct mtk_camsys_sensor_ctrl *sensor_ctrl)
-{
-	struct mtk_cam_ctx *ctx = mtk_cam_s_data_get_ctx(data);
-	struct mtk_cam_device *cam = ctx->cam;
-	struct mtk_cam_request *req = mtk_cam_s_data_get_req(data);
-	struct mtk_raw_device *raw_dev = NULL;
-	unsigned int time_after_sof = 0;
-
-	dev_dbg(cam->dev, "%s:%s:ctx(%d) req(%d):sensor try set start\n",
-		__func__, req->req.debug_str,
-		ctx->stream_id, data->frame_seq_no);
-	atomic_set(&sensor_ctrl->sensor_request_seq_no,
-		   data->frame_seq_no);
-
-	/*
-	 * request setup
-	 * 1st frame sensor setting in mstream is treated like
-	 * normal frame and is set with other settings like max fps.
-	 * 2nd is special, only expsure is set.
-	 */
-	if (data->flags & MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_EN) {
-		v4l2_ctrl_request_setup(&req->req,
-					data->sensor->ctrl_handler);
-		time_after_sof = ktime_get_boottime_ns() / 1000000 -
-			ctx->sensor_ctrl.sof_time;
-		dev_dbg(cam->dev,
-			"[SOF+%dms] Sensor request:%d[ctx:%d] setup\n",
-			time_after_sof, data->frame_seq_no,
-			ctx->stream_id);
-	}
-	state_transition(&data->state, E_STATE_SUBSPL_OUTER,
-			 E_STATE_SUBSPL_SENSOR);
-
-	if (ctx->used_raw_num) {
-		raw_dev = get_main_raw_dev(ctx->cam, ctx->pipe);
-		if (atomic_read(&raw_dev->vf_en) == 0 &&
-		    ctx->sensor_ctrl.initial_cq_done == 1 &&
-		    data->frame_seq_no == 1)
-			mtk_cam_stream_on(raw_dev, ctx);
-	}
-
-	dev_dbg(cam->dev, "%s:%s:ctx(%d)req(%d):sensor done at SOF+%dms\n",
-		__func__, req->req.debug_str, ctx->stream_id,
-		data->frame_seq_no, time_after_sof);
-	mtk_cam_complete_sensor_hdl(data);
-}
-
 void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 			     struct mtk_camsys_sensor_ctrl *sensor_ctrl)
 {
@@ -593,7 +266,6 @@ void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 	struct mtk_cam_request *req;
 	struct mtk_raw_device *raw_dev = NULL;
 	unsigned int time_after_sof = 0;
-	int is_mstream_last_exposure = 0;
 
 	/* EnQ this request's state element to state_list (STATE:READY) */
 	spin_lock(&sensor_ctrl->camsys_state_lock);
@@ -601,14 +273,6 @@ void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 		      &sensor_ctrl->camsys_state_list);
 	atomic_set(&sensor_ctrl->sensor_request_seq_no, s_data->frame_seq_no);
 	spin_unlock(&sensor_ctrl->camsys_state_lock);
-
-	if (is_sensor_switch(s_data)) {
-		dev_info(sensor_ctrl->ctx->cam->dev,
-			 "[TimerIRQ] switch type:%d request:%d - pass sensor\n",
-			 s_data->feature.switch_feature_type,
-			 s_data->frame_seq_no);
-		return;
-	}
 
 	if (mtk_cam_is_m2m(sensor_ctrl->ctx)) {
 		mtk_cam_m2m_sensor_skip(s_data);
@@ -626,17 +290,13 @@ void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 		dev_dbg(cam->dev, "%s:%s:ctx(%d): sensor ctrl with frame sync - start\n",
 			__func__, req->req.debug_str, ctx->stream_id);
 
-	if (mtk_cam_is_mstream(ctx))
-		is_mstream_last_exposure =
-			mtk_cam_set_sensor_mstream_exposure(ctx, s_data);
-
 	/*
 	 * request setup
-	 * 1st frame sensor setting in mstream is treated like normal frame and is set with
-	 * other settings like max fps.
+	 * 1st frame sensor setting is treated like normal frame
+	 * and is set with other settings like max fps.
 	 * 2nd is special, only expsure is set.
 	 */
-	if (!mtk_cam_is_m2m(ctx) && !is_mstream_last_exposure) {
+	if (!mtk_cam_is_m2m(ctx)) {
 		if (s_data->flags & MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_EN) {
 			v4l2_ctrl_request_setup(&req->req,
 						s_data->sensor->ctrl_handler);
@@ -649,12 +309,8 @@ void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 		}
 	}
 
-	if (mtk_cam_is_subsample(ctx))
-		state_transition(&s_data->state,
-				 E_STATE_SUBSPL_OUTER, E_STATE_SUBSPL_SENSOR);
-	else
-		state_transition(&s_data->state,
-				 E_STATE_READY, E_STATE_SENSOR);
+	state_transition(&s_data->state,
+			 E_STATE_READY, E_STATE_SENSOR);
 
 	if (ctx->used_raw_num && mtk_cam_req_frame_sync_end(req))
 		dev_dbg(cam->dev, "%s:ctx(%d): sensor ctrl with frame sync - stop\n",
@@ -668,41 +324,11 @@ void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 			mtk_cam_stream_on(raw_dev, ctx);
 	}
 
-	/*
-	 * if MSTREAM_EXPOSURE_CHANGE and EXPOSURE_CHANGE_2_to_1,
-	 * middleware may call mtk_cam_set_sensor_mstream_mode(ctx, 0)
-	 */
-
 	dev_dbg(cam->dev, "%s:%s:ctx(%d)req(%d):sensor done at SOF+%dms\n",
 		__func__, req->req.debug_str, ctx->stream_id,
 		s_data->frame_seq_no, time_after_sof);
 
 	mtk_cam_complete_sensor_hdl(s_data);
-}
-
-static void mtk_cam_try_set_sensor_subspl(struct mtk_cam_ctx *ctx)
-{
-	struct mtk_cam_request_stream_data *req_stream_data;
-	struct mtk_camsys_sensor_ctrl *sensor_ctrl = &ctx->sensor_ctrl;
-	int sensor_seq_no_next =
-		atomic_read(&sensor_ctrl->sensor_request_seq_no) + 1;
-
-	dev_dbg(ctx->cam->dev, "[%s:check] sensor_no:%d isp_no:%d\n", __func__,
-		sensor_seq_no_next, atomic_read(&sensor_ctrl->isp_request_seq_no));
-	req_stream_data = mtk_cam_get_req_s_data(ctx,
-						 ctx->stream_id,
-						 sensor_seq_no_next);
-
-	if (req_stream_data && sensor_seq_no_next > 1) {
-		if (req_stream_data->state.estate == E_STATE_SUBSPL_OUTER) {
-			dev_dbg(ctx->cam->dev, "[%s:setup] sensor_no:%d stream_no:%d\n", __func__,
-				sensor_seq_no_next, req_stream_data->frame_seq_no);
-			mtk_cam_set_sensor_subspl(req_stream_data, &ctx->sensor_ctrl);
-		} else if (req_stream_data->state.estate == E_STATE_SUBSPL_SCQ) {
-			dev_dbg(ctx->cam->dev, "[%s:setup:SCQ] sensor_no:%d stream_no:%d\n",
-				__func__, sensor_seq_no_next, req_stream_data->frame_seq_no);
-		}
-	}
 }
 
 static void mtk_cam_try_set_sensor(struct mtk_cam_ctx *ctx)
@@ -811,10 +437,7 @@ static void mtk_cam_sensor_worker_in_sensorctrl(struct kthread_work *work)
 	struct mtk_cam_ctx *ctx;
 
 	ctx = sensor_ctrl->ctx;
-	if (mtk_cam_is_subsample(ctx))
-		mtk_cam_try_set_sensor_subspl(ctx);
-	else
-		mtk_cam_try_set_sensor(ctx);
+	mtk_cam_try_set_sensor(ctx);
 }
 
 bool mtk_cam_submit_kwork_in_sensorctrl(struct kthread_worker *worker,
@@ -862,13 +485,6 @@ static enum hrtimer_restart sensor_deadline_timer_handler(struct hrtimer *t)
 	if (ctx->used_raw_num) {
 		/* handle V4L2_EVENT_REQUEST_DRAINED event */
 		drained_res = mtk_cam_request_drained(sensor_ctrl);
-	}
-	if (mtk_cam_is_subsample(ctx)) {
-		dev_dbg(cam->dev,
-			"[TimerIRQ [SOF+%dms]] ctx:%d, isp_enq_seq_no:%d\n",
-			time_after_sof, ctx->stream_id,
-			atomic_read(&sensor_ctrl->isp_enq_seq_no));
-		return HRTIMER_NORESTART;
 	}
 	dev_dbg(cam->dev,
 		"[TimerIRQ [SOF+%dms]] ctx:%d, sensor_req_seq_no:%d\n",
@@ -930,120 +546,6 @@ mtk_cam_set_timestamp(struct mtk_cam_request_stream_data *stream_data,
 	stream_data->timestamp_mono = time_mono;
 }
 
-static int mtk_camsys_raw_subspl_state_handle(struct mtk_raw_device *raw_dev,
-					      struct mtk_camsys_sensor_ctrl *sensor_ctrl,
-					      struct mtk_camsys_ctrl_state **current_state,
-					      struct mtk_camsys_irq_info *irq_info)
-{
-	struct mtk_cam_ctx *ctx = sensor_ctrl->ctx;
-	struct mtk_camsys_ctrl_state *state_temp, *state_outer = NULL;
-	struct mtk_camsys_ctrl_state *state_ready = NULL;
-	struct mtk_camsys_ctrl_state *state_rec[STATE_NUM_AT_SOF];
-	struct mtk_cam_request *req;
-	struct mtk_cam_request_stream_data *req_stream_data;
-	int frame_idx_inner = irq_info->frame_idx_inner;
-	int stateidx;
-	int que_cnt = 0;
-	u64 time_boot = ktime_get_boottime_ns();
-	u64 time_mono = ktime_get_ns();
-	/* add apply sub sample state list*/
-	mtk_cam_subspl_req_prepare(sensor_ctrl);
-	/* List state-queue status*/
-	spin_lock(&sensor_ctrl->camsys_state_lock);
-	list_for_each_entry(state_temp, &sensor_ctrl->camsys_state_list,
-			    state_element) {
-		req = mtk_cam_ctrl_state_get_req(state_temp);
-		req_stream_data = mtk_cam_req_get_s_data(req, ctx->stream_id, 0);
-		stateidx = atomic_read(&sensor_ctrl->isp_enq_seq_no) + 1 -
-				       req_stream_data->frame_seq_no;
-		if (stateidx < STATE_NUM_AT_SOF && stateidx > -1) {
-			state_rec[stateidx] = state_temp;
-			/* Find outer state element */
-			if (state_temp->estate == E_STATE_SUBSPL_SENSOR ||
-			    state_temp->estate == E_STATE_SUBSPL_OUTER) {
-				state_outer = state_temp;
-				mtk_cam_set_timestamp(req_stream_data,
-						      time_boot, time_mono);
-			}
-			if (state_temp->estate == E_STATE_SUBSPL_READY ||
-			    state_temp->estate == E_STATE_SUBSPL_SCQ_DELAY)
-				state_ready = state_temp;
-
-			dev_dbg(raw_dev->dev,
-				"[SOF-subsample] STATE_CHECK [N-%d] Req:%d / State:0x%x\n",
-				stateidx, req_stream_data->frame_seq_no,
-				state_rec[stateidx]->estate);
-		}
-		/* counter for state queue*/
-		que_cnt++;
-	}
-	spin_unlock(&sensor_ctrl->camsys_state_lock);
-	/* HW imcomplete case */
-	if (que_cnt >= STATE_NUM_AT_SOF)
-		dev_dbg(raw_dev->dev, "[SOF-subsample] HW_DELAY state\n");
-	/* Trigger high resolution timer to try sensor setting */
-	sensor_ctrl->sof_time = ktime_get_boottime_ns() / 1000000;
-	/*check if no dbload happended*/
-	if (state_ready && sensor_ctrl->sensorsetting_wq) {
-		req_stream_data = mtk_cam_ctrl_state_to_req_s_data(state_ready);
-		if (atomic_read(&sensor_ctrl->initial_drop_frame_cnt) == 0 &&
-		    irq_info->frame_idx > frame_idx_inner) {
-			dev_info(raw_dev->dev,
-				 "[SOF-noDBLOAD] HW delay outer_no:%d, inner_idx:%d <= processing_idx:%d,ts:%llu\n",
-				 req_stream_data->frame_seq_no, frame_idx_inner,
-				 atomic_read(&sensor_ctrl->isp_request_seq_no),
-				 irq_info->ts_ns / 1000);
-			return STATE_RESULT_PASS_CQ_HW_DELAY;
-		}
-	}
-	mtk_cam_sof_timer_setup(ctx);
-	/* Transit outer state to inner state */
-	if (state_outer && sensor_ctrl->sensorsetting_wq) {
-		req = mtk_cam_ctrl_state_get_req(state_outer);
-		req_stream_data = mtk_cam_req_get_s_data(req, ctx->stream_id, 0);
-		if (req_stream_data->frame_seq_no == frame_idx_inner) {
-			if (frame_idx_inner > atomic_read(&sensor_ctrl->isp_request_seq_no)) {
-				if (state_outer->estate == E_STATE_SUBSPL_OUTER) {
-					mtk_cam_submit_kwork_in_sensorctrl
-					(sensor_ctrl->sensorsetting_wq, sensor_ctrl);
-					dev_dbg(raw_dev->dev, "sensor delay to SOF\n");
-				}
-				state_transition(state_outer, E_STATE_SUBSPL_SENSOR,
-						 E_STATE_SUBSPL_INNER);
-				atomic_set(&sensor_ctrl->isp_request_seq_no, frame_idx_inner);
-				dev_dbg(raw_dev->dev,
-					"[SOF-subsample] frame_seq_no:%d, SENSOR/OUTER->INNER state:0x%x\n",
-					req_stream_data->frame_seq_no, state_outer->estate);
-			}
-		}
-	}
-	/* Initial request case */
-	if (atomic_read(&sensor_ctrl->sensor_request_seq_no) <
-		INITIAL_DROP_FRAME_CNT) {
-		atomic_set(&sensor_ctrl->isp_request_seq_no, frame_idx_inner);
-		dev_dbg(raw_dev->dev, "[SOF-subsample] INIT STATE cnt:%d\n", que_cnt);
-		if (que_cnt > 0 && state_ready)
-			state_transition(state_ready, E_STATE_SUBSPL_READY,
-					 E_STATE_SUBSPL_SCQ);
-		return STATE_RESULT_PASS_CQ_INIT;
-	}
-	if (que_cnt > 0 && state_ready) {
-		/* CQ triggering judgment*/
-		if (state_ready->estate == E_STATE_SUBSPL_READY) {
-			*current_state = state_ready;
-			return STATE_RESULT_TRIGGER_CQ;
-		}
-		/* last SCQ triggering delay judgment*/
-		if (state_ready->estate == E_STATE_SUBSPL_SCQ_DELAY) {
-			dev_dbg(raw_dev->dev, "[SOF-subsample] SCQ_DELAY state:0x%x\n",
-				state_ready->estate);
-			return STATE_RESULT_PASS_CQ_SCQ_DELAY;
-		}
-	}
-
-	return STATE_RESULT_PASS_CQ_SW_DELAY;
-}
-
 static int mtk_camsys_raw_state_handle(struct mtk_raw_device *raw_dev,
 				       struct mtk_camsys_sensor_ctrl *sensor_ctrl,
 				       struct mtk_camsys_ctrl_state **current_state,
@@ -1061,7 +563,6 @@ static int mtk_camsys_raw_state_handle(struct mtk_raw_device *raw_dev,
 	u64 time_boot = ktime_get_boottime_ns();
 	u64 time_mono = ktime_get_ns();
 	int working_req_found = 0;
-	int switch_type;
 
 	/* List state-queue status*/
 	spin_lock(&sensor_ctrl->camsys_state_lock);
@@ -1200,31 +701,6 @@ static int mtk_camsys_raw_state_handle(struct mtk_raw_device *raw_dev,
 		}
 	}
 	if (que_cnt > 0) {
-		/*handle exposure switch at frame start*/
-		if (working_req_found && state_rec[0]) {
-			req_stream_data = mtk_cam_ctrl_state_to_req_s_data(state_rec[0]);
-			switch_type = req_stream_data->feature.switch_feature_type;
-			if (switch_type &&
-			    req_stream_data->feature.switch_done == 0 &&
-			    !mtk_cam_feature_change_is_mstream(switch_type)) {
-				int res = 0;
-
-				/* trigger sensor switch and cam mux switch when*/
-				if (req_stream_data->feature.switch_prev_frame_done) {
-					mtk_cam_exp_sensor_switch(ctx, req_stream_data);
-					state_transition(state_rec[0], E_STATE_READY,
-							 E_STATE_SENSOR);
-					*current_state = state_rec[0];
-					res = STATE_RESULT_TRIGGER_CQ;
-				} else {
-					dev_info(raw_dev->dev, "[switch] prev not done :%llu\n",
-						 irq_info->ts_ns / 1000);
-					res = STATE_RESULT_PASS_CQ_SW_DELAY;
-				}
-
-				return res;
-			}
-		}
 		if (working_req_found && state_rec[0]) {
 			if (state_rec[0]->estate == E_STATE_READY) {
 				dev_info(raw_dev->dev, "[SOF] sensor delay ts:%llu\n",
@@ -1257,112 +733,6 @@ static int mtk_camsys_raw_state_handle(struct mtk_raw_device *raw_dev,
 	return STATE_RESULT_PASS_CQ_SW_DELAY;
 }
 
-static bool
-mtk_cam_raw_prepare_mstream_frame_done(struct mtk_cam_ctx *ctx,
-				       struct mtk_cam_request_stream_data *req_stream_data)
-{
-	unsigned int frame_undone;
-	struct mtk_cam_device *cam;
-	struct mtk_cam_request_stream_data *s_data;
-	struct mtk_cam_request *state_req;
-	struct mtk_camsys_ctrl_state *state_entry;
-
-	cam = ctx->cam;
-	state_req = mtk_cam_s_data_get_req(req_stream_data);
-	state_entry = &req_stream_data->state;
-	s_data = mtk_cam_req_get_s_data(state_req, ctx->stream_id, 0);
-	if (mtk_cam_feature_is_mstream(s_data->feature.raw_feature) ||
-	    mtk_cam_feature_is_mstream_m2m(s_data->feature.raw_feature)) {
-		if (req_stream_data->frame_seq_no == s_data->frame_seq_no)
-			frame_undone = 0;
-		else
-			frame_undone = 1;
-
-		dev_dbg(cam->dev,
-			"[mstream][SWD] req:%d/state:%d/time:%lld/sync_id:%lld/frame_undone:%d\n",
-			req_stream_data->frame_seq_no, state_entry->estate,
-			req_stream_data->timestamp, state_req->sync_id,
-			frame_undone);
-
-		if (frame_undone)
-			return false;
-	} else {
-		dev_dbg(cam->dev, "[mstream][SWD] req:%d/state:%d/time:%lld/sync_id:%lld\n",
-			req_stream_data->frame_seq_no, state_entry->estate,
-			req_stream_data->timestamp,
-			state_req->sync_id);
-	}
-
-	return true;
-}
-
-static void mtk_cam_mstream_frame_sync(struct mtk_raw_device *raw_dev,
-				       struct mtk_cam_ctx *ctx,
-				       unsigned int dequeued_frame_seq_no)
-{
-	struct mtk_cam_request *req;
-
-	req = mtk_cam_get_req(ctx, dequeued_frame_seq_no);
-	if (req) {
-		struct mtk_cam_request_stream_data *s_data =
-			mtk_cam_req_get_s_data(req, ctx->stream_id, 0);
-
-		if (mtk_cam_feature_is_mstream(s_data->feature.raw_feature) ||
-		    mtk_cam_feature_is_mstream_m2m(s_data->feature.raw_feature)) {
-			/* report on first exp */
-			s_data = mtk_cam_req_get_s_data(req, ctx->stream_id, 1);
-			if (dequeued_frame_seq_no == s_data->frame_seq_no) {
-				dev_dbg(raw_dev->dev,
-					"%s mstream [SOF] with-req frame:%d sof:%d enque_req_cnt:%d\n",
-					__func__, dequeued_frame_seq_no,
-					req->p_data[ctx->stream_id].req_seq,
-					ctx->enqueued_request_cnt);
-				ctx->next_sof_mask_frame_seq_no =
-					dequeued_frame_seq_no + 1;
-				ctx->working_request_seq =
-					req->p_data[ctx->stream_id].req_seq;
-				mtk_cam_event_frame_sync(ctx->pipe,
-							 req->p_data[ctx->stream_id].req_seq);
-			} else if (dequeued_frame_seq_no ==
-				ctx->next_sof_mask_frame_seq_no) {
-				dev_dbg(raw_dev->dev, "mstream [SOF-mask] with-req frame:%d working_seq:%d, sof_cnt:%lld\n",
-					dequeued_frame_seq_no, ctx->working_request_seq,
-					raw_dev->sof_count);
-				ctx->next_sof_mask_frame_seq_no = 1;
-			} else {
-				dev_dbg(raw_dev->dev, "mstream [SOF] with-req frame:%d\n",
-					ctx->working_request_seq);
-				mtk_cam_event_frame_sync(ctx->pipe,
-							 ctx->working_request_seq);
-			}
-		} else {
-			/* mstream 1exp case */
-			dev_dbg(raw_dev->dev,
-				"%s mstream 1-exp [SOF] with-req frame:%d sof:%d enque_req_cnt:%d\n",
-				__func__, dequeued_frame_seq_no,
-				req->p_data[ctx->stream_id].req_seq,
-				ctx->enqueued_request_cnt);
-			ctx->working_request_seq =
-				req->p_data[ctx->stream_id].req_seq;
-			mtk_cam_event_frame_sync(ctx->pipe,
-						 req->p_data[ctx->stream_id].req_seq);
-		}
-	} else if (dequeued_frame_seq_no ==
-			ctx->next_sof_mask_frame_seq_no) {
-		/* when frame request is already remove sof_done case */
-		dev_dbg(raw_dev->dev, "mstream [SOF-mask] req-gone frame:%d sof:%d sof_cnt:%lld\n",
-			ctx->next_sof_mask_frame_seq_no, ctx->working_request_seq,
-			raw_dev->sof_count);
-		ctx->next_sof_mask_frame_seq_no = 1;
-	} else {
-		/* except: keep report current working request sequence */
-		dev_dbg(raw_dev->dev, "mstream [SOF] req-gone frame:%d\n",
-			ctx->working_request_seq);
-		mtk_cam_event_frame_sync(ctx->pipe,
-					 ctx->working_request_seq);
-	}
-}
-
 static void mtk_cam_handle_m2m_frame_done(struct mtk_cam_ctx *ctx,
 					  unsigned int dequeued_frame_seq_no,
 					  unsigned int pipe_id)
@@ -1391,12 +761,7 @@ static void mtk_cam_handle_m2m_frame_done(struct mtk_cam_ctx *ctx,
 	spin_unlock(&ctx->streaming_lock);
 
 	raw_dev = get_main_raw_dev(ctx->cam, ctx->pipe);
-
-	/* Send V4L2_EVENT_FRAME_SYNC event */
-	if (mtk_cam_is_mstream_m2m(ctx) || ctx->next_sof_mask_frame_seq_no != 0)
-		mtk_cam_mstream_frame_sync(raw_dev, ctx, dequeued_frame_seq_no);
-	else
-		mtk_cam_event_frame_sync(ctx->pipe, dequeued_frame_seq_no);
+	mtk_cam_event_frame_sync(ctx->pipe, dequeued_frame_seq_no);
 
 	/* No SOF in M2M, so we update ctx's dequeued_frame_seq_no here */
 	ctx->dequeued_frame_seq_no = dequeued_frame_seq_no;
@@ -1438,17 +803,9 @@ static void mtk_cam_handle_m2m_frame_done(struct mtk_cam_ctx *ctx,
 
 	req_stream_data = mtk_cam_get_req_s_data(ctx, ctx->stream_id,
 						 dequeued_frame_seq_no);
-	if (mtk_cam_is_mstream_m2m(ctx)) {
-		if (mtk_cam_raw_prepare_mstream_frame_done(ctx, req_stream_data)) {
-			dequeue_cnt = mtk_cam_dequeue_req_frame(ctx,
-								dequeued_frame_seq_no,
-								ctx->stream_id);
-		}
-	} else {
-		dequeue_cnt = mtk_cam_dequeue_req_frame(ctx,
-							dequeued_frame_seq_no,
-							ctx->stream_id);
-	}
+	dequeue_cnt = mtk_cam_dequeue_req_frame(ctx,
+						dequeued_frame_seq_no,
+						ctx->stream_id);
 	complete(&ctx->m2m_complete);
 
 	/* apply next composed buffer */
@@ -1523,22 +880,6 @@ static void mtk_cam_handle_m2m_frame_done(struct mtk_cam_ctx *ctx,
 	}
 }
 
-static bool hdr_apply_cq_at_first_sof(struct mtk_raw_device *raw_dev,
-				      struct mtk_camsys_ctrl_state *cur_state,
-				      int state_ret)
-{
-	struct mtk_cam_request_stream_data *s_data;
-
-	/*hd last sof trigger setting enable*/
-	if (!cur_state)
-		return true;
-	s_data = mtk_cam_ctrl_state_to_req_s_data(cur_state);
-	if (!s_data)
-		return true;
-
-	return true;
-}
-
 static void mtk_camsys_raw_frame_start(struct mtk_raw_device *raw_dev,
 				       struct mtk_cam_ctx *ctx,
 				       struct mtk_camsys_irq_info *irq_info)
@@ -1557,12 +898,7 @@ static void mtk_camsys_raw_frame_start(struct mtk_raw_device *raw_dev,
 	/* inner register dequeue number */
 	ctx->dequeued_frame_seq_no = dequeued_frame_seq_no;
 	/* Send V4L2_EVENT_FRAME_SYNC event */
-	if (mtk_cam_is_mstream(ctx) || ctx->next_sof_mask_frame_seq_no != 0) {
-		mtk_cam_mstream_frame_sync(raw_dev, ctx, dequeued_frame_seq_no);
-	} else {
-		/* normal */
-		mtk_cam_event_frame_sync(ctx->pipe, dequeued_frame_seq_no);
-	}
+	mtk_cam_event_frame_sync(ctx->pipe, dequeued_frame_seq_no);
 
 	/* Find request of this dequeued frame */
 	req_stream_data = mtk_cam_get_req_s_data(ctx, ctx->stream_id, dequeued_frame_seq_no);
@@ -1570,22 +906,15 @@ static void mtk_camsys_raw_frame_start(struct mtk_raw_device *raw_dev,
 	/* Detect no frame done and trigger camsys dump for debugging */
 	mtk_cam_debug_detect_dequeue_failed(req_stream_data, 30, irq_info, raw_dev);
 	if (ctx->sensor) {
-		if (mtk_cam_is_subsample(ctx))
-			state_handle_ret =
-			mtk_camsys_raw_subspl_state_handle(raw_dev, sensor_ctrl,
-							   &current_state, irq_info);
-		else
-			state_handle_ret =
-			mtk_camsys_raw_state_handle(raw_dev, sensor_ctrl,
-						    &current_state, irq_info);
+		state_handle_ret =
+		mtk_camsys_raw_state_handle(raw_dev, sensor_ctrl,
+					    &current_state, irq_info);
 		if (state_handle_ret != STATE_RESULT_TRIGGER_CQ) {
 			dev_dbg(raw_dev->dev, "[SOF] CQ drop s:%d deq:%d\n",
 				state_handle_ret, dequeued_frame_seq_no);
 
 			return;
 		}
-		if (!hdr_apply_cq_at_first_sof(raw_dev, current_state, state_handle_ret))
-			return;
 	}
 	/* Update CQ base address if needed */
 	if (ctx->composed_frame_seq_no <= dequeued_frame_seq_no) {
@@ -1626,12 +955,8 @@ static void mtk_camsys_raw_frame_start(struct mtk_raw_device *raw_dev,
 		req_stream_data = mtk_cam_ctrl_state_to_req_s_data(current_state);
 		/* Transit state from Sensor -> CQ */
 		if (ctx->sensor) {
-			if (mtk_cam_is_subsample(ctx))
-				state_transition(current_state,
-						 E_STATE_SUBSPL_READY, E_STATE_SUBSPL_SCQ);
-			else
-				state_transition(current_state,
-						 E_STATE_SENSOR, E_STATE_CQ);
+			state_transition(current_state,
+					 E_STATE_SENSOR, E_STATE_CQ);
 
 			dev_dbg(raw_dev->dev,
 				"SOF[ctx:%d-#%d], CQ-%d is update, composed:%d, cq_addr:0x%llx, time:%lld, monotime:%lld\n",
@@ -1691,7 +1016,6 @@ static void mtk_camsys_raw_cq_done(struct mtk_raw_device *raw_dev,
 	struct mtk_camsys_sensor_ctrl *sensor_ctrl = &ctx->sensor_ctrl;
 	struct mtk_camsys_ctrl_state *state_entry;
 	struct mtk_cam_request_stream_data *req_stream_data;
-	int type;
 
 	/* initial CQ done */
 	if (raw_dev->sof_count == 0) {
@@ -1711,23 +1035,7 @@ static void mtk_camsys_raw_cq_done(struct mtk_raw_device *raw_dev,
 	list_for_each_entry(state_entry, &sensor_ctrl->camsys_state_list,
 			    state_element) {
 		req_stream_data = mtk_cam_ctrl_state_to_req_s_data(state_entry);
-		if (mtk_cam_is_subsample(ctx)) {
-			if (raw_dev->sof_count == 0)
-				state_transition(state_entry, E_STATE_SUBSPL_READY,
-						 E_STATE_SUBSPL_OUTER);
-			if (state_entry->estate >= E_STATE_SUBSPL_SCQ &&
-			    state_entry->estate < E_STATE_SUBSPL_INNER) {
-				state_transition(state_entry, E_STATE_SUBSPL_SCQ,
-						 E_STATE_SUBSPL_OUTER);
-				state_transition(state_entry, E_STATE_SUBSPL_SCQ_DELAY,
-						 E_STATE_SUBSPL_OUTER);
-				atomic_set(&sensor_ctrl->isp_enq_seq_no,
-					   req_stream_data->frame_seq_no);
-				dev_dbg(raw_dev->dev,
-					"[CQD-subsample] req:%d, CQ->OUTER state:0x%x\n",
-					req_stream_data->frame_seq_no, state_entry->estate);
-			}
-		} else if (req_stream_data->frame_seq_no == frame_seq_no_outer) {
+		if (req_stream_data->frame_seq_no == frame_seq_no_outer) {
 			if (frame_seq_no_outer > atomic_read(&sensor_ctrl->isp_request_seq_no)) {
 				/*
 				 * outer number is 1 more from last SOF's
@@ -1742,24 +1050,6 @@ static void mtk_camsys_raw_cq_done(struct mtk_raw_device *raw_dev,
 				state_transition(state_entry, E_STATE_SENINF,
 						 E_STATE_OUTER);
 
-				type = req_stream_data->feature.switch_feature_type;
-				if (type != 0 && (!mtk_cam_is_mstream(ctx) &&
-						  !mtk_cam_feature_change_is_mstream(type))) {
-					// check if need to tg db
-					req_stream_data->feature.switch_curr_setting_done = 1;
-					if (!mtk_cam_get_req_s_data
-					    (ctx, ctx->stream_id,
-					    req_stream_data->frame_seq_no - 1)) {
-						req_stream_data->feature.switch_prev_frame_done = 1;
-						dev_info(raw_dev->dev,
-							 "[CQD-switch] req:%d, prev frame is done\n",
-							 req_stream_data->frame_seq_no);
-					}
-
-					dev_dbg(raw_dev->dev,
-						"[CQD-switch] req:%d type:%d\n",
-						req_stream_data->frame_seq_no, type);
-				}
 				dev_dbg(raw_dev->dev,
 					"[CQD] req:%d, CQ->OUTER state:%d\n",
 					req_stream_data->frame_seq_no, state_entry->estate);
@@ -1782,8 +1072,7 @@ static void mtk_camsys_raw_m2m_trigger(struct mtk_raw_device *raw_dev,
 	if (!mtk_cam_is_m2m(ctx))
 		return;
 
-	if (!mtk_cam_is_mstream_m2m(ctx))
-		trigger_rawi(raw_dev, ctx, -1);
+	trigger_rawi(raw_dev, ctx, -1);
 
 	spin_lock(&sensor_ctrl->camsys_state_lock);
 	triggered = false;
@@ -1804,17 +1093,6 @@ static void mtk_camsys_raw_m2m_trigger(struct mtk_raw_device *raw_dev,
 				s_data_idx, s_data_num,
 				req_stream_data->frame_seq_no);
 			if (req_stream_data->frame_seq_no == frame_seq_no_outer) {
-				if (mtk_cam_is_mstream_m2m(ctx)) {
-					if (s_data_idx == 0) {
-						toggle_db(raw_dev);
-						trigger_rawi(raw_dev, ctx,
-							     MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER);
-					} else if (s_data_idx == 1) {
-						toggle_db(raw_dev);
-						trigger_rawi(raw_dev, ctx,
-							     MTKCAM_IPI_HW_PATH_OFFLINE_M2M);
-					}
-				}
 				/**
 				 * outer number is 1 more from last SOF's
 				 * inner number
@@ -1866,43 +1144,21 @@ mtk_camsys_raw_prepare_frame_done(struct mtk_raw_device *raw_dev,
 		state_req = mtk_cam_ctrl_state_get_req(state_entry);
 		s_data = mtk_cam_ctrl_state_to_req_s_data(state_entry);
 		if (s_data->frame_seq_no == dequeued_frame_seq_no) {
-			if (mtk_cam_is_subsample(ctx)) {
+			state_transition(state_entry,
+					 E_STATE_INNER_HW_DELAY,
+					 E_STATE_DONE_MISMATCH);
+			state_transition(state_entry, E_STATE_INNER,
+					 E_STATE_DONE_NORMAL);
+			if (atomic_read(&camsys_sensor_ctrl->isp_request_seq_no) == 0)
 				state_transition(state_entry,
-						 E_STATE_SUBSPL_INNER,
-						 E_STATE_SUBSPL_DONE_NORMAL);
-
-				dev_dbg(cam->dev, "[SWD-subspl] req:%d/state:0x%x/time:%lld\n",
-					s_data->frame_seq_no, state_entry->estate,
-					s_data->timestamp);
-			} else {
-				state_transition(state_entry,
-						 E_STATE_INNER_HW_DELAY,
-						 E_STATE_DONE_MISMATCH);
-				state_transition(state_entry, E_STATE_INNER,
-						 E_STATE_DONE_NORMAL);
-
-				if (atomic_read(&camsys_sensor_ctrl->isp_request_seq_no) == 0)
-					state_transition(state_entry,
-							 E_STATE_CQ,
-							 E_STATE_OUTER);
-
-				/* mstream 2 and 1 exposure */
-				if (mtk_cam_feature_is_mstream(s_data->feature.raw_feature) ||
-				    mtk_cam_feature_is_mstream_m2m(s_data->feature.raw_feature) ||
-				    ctx->next_sof_mask_frame_seq_no != 0) {
-					if (!mtk_cam_raw_prepare_mstream_frame_done(ctx, s_data)) {
-						spin_unlock(&camsys_sensor_ctrl->camsys_state_lock);
-						return false;
-					}
-				} else {
-					dev_dbg(cam->dev,
-						"[SWD] req:%d/state:%d/time:%lld/sync_id:%lld\n",
-						s_data->frame_seq_no,
-						state_entry->estate,
-						s_data->timestamp,
-						state_req->sync_id);
-				}
-			}
+						 E_STATE_CQ,
+						 E_STATE_OUTER);
+			dev_dbg(cam->dev,
+				"[SWD] req:%d/state:%d/time:%lld/sync_id:%lld\n",
+				s_data->frame_seq_no,
+				state_entry->estate,
+				s_data->timestamp,
+				state_req->sync_id);
 		}
 	}
 	spin_unlock(&camsys_sensor_ctrl->camsys_state_lock);
@@ -1951,7 +1207,7 @@ static void mtk_cam_handle_frame_done(struct mtk_cam_ctx *ctx,
 void mtk_cam_meta1_done_work(struct work_struct *work)
 {
 	struct mtk_cam_req_work *meta1_done_work = (struct mtk_cam_req_work *)work;
-	struct mtk_cam_request_stream_data *s_data, *s_data_ctx, *s_data_mstream;
+	struct mtk_cam_request_stream_data *s_data, *s_data_ctx;
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_request *req;
 	struct mtk_cam_buffer *buf;
@@ -1980,18 +1236,6 @@ void mtk_cam_meta1_done_work(struct work_struct *work)
 			 "%s:ctx(%d): can't get s_data\n",
 			 __func__, ctx->stream_id);
 		return;
-	}
-
-	if (mtk_cam_is_mstream(ctx)) {
-		s_data_mstream = mtk_cam_req_get_s_data(req, ctx->stream_id, 1);
-
-		unreliable |= (s_data->flags &
-			MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_DELAYED);
-
-		if (s_data_mstream) {
-			unreliable |= (s_data_mstream->flags &
-				MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_DELAYED);
-		}
 	}
 
 	/* Copy the meta1 output content to user buffer */
@@ -2176,17 +1420,6 @@ void mtk_camsys_state_delete(struct mtk_cam_ctx *ctx,
 				list_del(&state_entry->state_element);
 				state_found = 1;
 			}
-
-			if (mtk_cam_feature_is_mstream(s_data->feature.raw_feature) ||
-			    mtk_cam_feature_is_mstream_m2m(s_data->feature.raw_feature)) {
-				s_data = mtk_cam_req_get_s_data(req,
-								ctx->stream_id, 1);
-				req_state = &s_data->state;
-				if (state_entry == req_state) {
-					list_del(&state_entry->state_element);
-					state_found = 1;
-				}
-			}
 		}
 		spin_unlock(&sensor_ctrl->camsys_state_lock);
 		if (state_found == 0)
@@ -2248,10 +1481,6 @@ static int mtk_camsys_event_handle_raw(struct mtk_cam_device *cam,
 				mtk_camsys_raw_cq_done(raw_dev, ctx, irq_info->frame_idx);
 		}
 	}
-	/* raw's subsample sensor setting */
-	if (irq_info->irq_type & 1 << CAMSYS_IRQ_SUBSAMPLE_SENSOR_SET)
-		mtk_cam_submit_kwork_in_sensorctrl(ctx->sensor_ctrl.sensorsetting_wq,
-						   &ctx->sensor_ctrl);
 
 	/* raw's DMA done, we only allow AFO done here */
 	if (irq_info->irq_type & 1 << CAMSYS_IRQ_AFO_DONE)
@@ -2309,21 +1538,6 @@ int mtk_camsys_isr_event(struct mtk_cam_device *cam,
 	return ret;
 }
 
-void mtk_cam_mstream_initial_sensor_setup(struct mtk_cam_request *initial_req,
-					  struct mtk_cam_ctx *ctx)
-{
-	struct mtk_camsys_sensor_ctrl *sensor_ctrl = &ctx->sensor_ctrl;
-	struct mtk_cam_request_stream_data *req_stream_data =
-		mtk_cam_req_get_s_data(initial_req, ctx->stream_id, 1);
-	sensor_ctrl->ctx = ctx;
-	req_stream_data->ctx = ctx;
-	mtk_cam_set_sensor_full(req_stream_data, &ctx->sensor_ctrl);
-	dev_info(ctx->cam->dev, "[mstream] Initial sensor timer setup, seq_no(%d)\n",
-		 req_stream_data->frame_seq_no);
-	if (mtk_cam_is_mstream_m2m(ctx))
-		mtk_cam_initial_sensor_setup(initial_req, ctx);
-}
-
 void mtk_cam_initial_sensor_setup(struct mtk_cam_request *initial_req,
 				  struct mtk_cam_ctx *ctx)
 {
@@ -2334,9 +1548,6 @@ void mtk_cam_initial_sensor_setup(struct mtk_cam_request *initial_req,
 	req_stream_data = mtk_cam_req_get_s_data(initial_req, ctx->stream_id, 0);
 	req_stream_data->ctx = ctx;
 	mtk_cam_set_sensor_full(req_stream_data, &ctx->sensor_ctrl);
-	if (mtk_cam_is_subsample(ctx))
-		state_transition(&req_stream_data->state,
-				 E_STATE_READY, E_STATE_SUBSPL_READY);
 	dev_info(ctx->cam->dev, "Directly setup sensor req:%d\n",
 		 req_stream_data->frame_seq_no);
 }
@@ -2412,45 +1623,32 @@ void mtk_cam_req_ctrl_setup(struct mtk_raw_pipeline *raw_pipe,
 	}
 }
 
-static int timer_reqdrained_chk(int fps_ratio, int sub_sample)
+static int timer_reqdrained_chk(int fps_ratio)
 {
 	int timer_ms = 0;
 
-	if (sub_sample > 0) {
-		if (fps_ratio > 1)
-			timer_ms = SENSOR_SET_DEADLINE_MS;
-		else
-			timer_ms = SENSOR_SET_DEADLINE_MS * fps_ratio;
-	} else {
-		if (fps_ratio > 1)
-			timer_ms = SENSOR_SET_DEADLINE_MS / fps_ratio;
-		else
-			timer_ms = SENSOR_SET_DEADLINE_MS;
-	}
+	if (fps_ratio > 1)
+		timer_ms = SENSOR_SET_DEADLINE_MS / fps_ratio;
+	else
+		timer_ms = SENSOR_SET_DEADLINE_MS;
 	/* earlier request drained event*/
-	if (sub_sample == 0 && fps_ratio > 1)
+	if (fps_ratio > 1)
 		timer_ms = SENSOR_SET_DEADLINE_MS_60FPS;
 
 	return timer_ms;
 }
 
-static int timer_setsensor(int fps_ratio, int sub_sample)
+static int timer_setsensor(int fps_ratio)
 {
 	int timer_ms = 0;
 
-	if (sub_sample > 0) {
-		if (fps_ratio > 1)
-			timer_ms = SENSOR_SET_RESERVED_MS;
-		else
-			timer_ms = SENSOR_SET_RESERVED_MS * fps_ratio;
-	} else {
-		if (fps_ratio > 1)
-			timer_ms = SENSOR_SET_RESERVED_MS / fps_ratio;
-		else
-			timer_ms = SENSOR_SET_RESERVED_MS;
-	}
+	if (fps_ratio > 1)
+		timer_ms = SENSOR_SET_RESERVED_MS / fps_ratio;
+	else
+		timer_ms = SENSOR_SET_RESERVED_MS;
+
 	/* faster sensor setting*/
-	if (sub_sample == 0 && fps_ratio > 1)
+	if (fps_ratio > 1)
 		timer_ms = SENSOR_SET_RESERVED_MS_60FPS;
 
 	return timer_ms;
@@ -2460,15 +1658,13 @@ int mtk_camsys_ctrl_start(struct mtk_cam_ctx *ctx)
 {
 	struct mtk_camsys_sensor_ctrl *camsys_sensor_ctrl = &ctx->sensor_ctrl;
 	struct v4l2_subdev_frame_interval fi;
-	int fps_factor = 1, sub_ratio = 0;
+	int fps_factor = 1;
 
 	if (ctx->used_raw_num) {
 		fi.pad = 0;
 		v4l2_subdev_call(ctx->sensor, video, g_frame_interval, &fi);
 		fps_factor = (fi.interval.numerator > 0) ?
 				(fi.interval.denominator / fi.interval.numerator / 30) : 1;
-		sub_ratio =
-			mtk_cam_get_subsample_ratio(ctx->pipe->res_config.raw_feature);
 	}
 
 	camsys_sensor_ctrl->ctx = ctx;
@@ -2488,9 +1684,9 @@ int mtk_camsys_ctrl_start(struct mtk_cam_ctx *ctx)
 	}
 
 	camsys_sensor_ctrl->timer_req_event =
-		timer_reqdrained_chk(fps_factor, sub_ratio);
+		timer_reqdrained_chk(fps_factor);
 	camsys_sensor_ctrl->timer_req_sensor =
-		timer_setsensor(fps_factor, sub_ratio);
+		timer_setsensor(fps_factor);
 	INIT_LIST_HEAD(&camsys_sensor_ctrl->camsys_state_list);
 	spin_lock_init(&camsys_sensor_ctrl->camsys_state_lock);
 	if (ctx->sensor) {
@@ -2513,21 +1709,19 @@ void mtk_camsys_ctrl_update(struct mtk_cam_ctx *ctx)
 {
 	struct mtk_camsys_sensor_ctrl *camsys_sensor_ctrl = &ctx->sensor_ctrl;
 	struct v4l2_subdev_frame_interval fi;
-	int fps_factor = 1, sub_ratio = 0;
+	int fps_factor = 1;
 
 	if (ctx->used_raw_num) {
 		fi.pad = 0;
 		v4l2_subdev_call(ctx->sensor, video, g_frame_interval, &fi);
 		fps_factor = (fi.interval.numerator > 0) ?
 				(fi.interval.denominator / fi.interval.numerator / 30) : 1;
-		sub_ratio =
-			mtk_cam_get_subsample_ratio(ctx->pipe->res_config.raw_feature);
 	}
 
 	camsys_sensor_ctrl->timer_req_event =
-		timer_reqdrained_chk(fps_factor, sub_ratio);
+		timer_reqdrained_chk(fps_factor);
 	camsys_sensor_ctrl->timer_req_sensor =
-		timer_setsensor(fps_factor, sub_ratio);
+		timer_setsensor(fps_factor);
 
 	dev_info(ctx->cam->dev, "[%s] ctx:%d/raw_dev:0x%x drained/sensor (%d)%d/%d\n",
 		 __func__, ctx->stream_id, ctx->used_raw_dev, fps_factor,

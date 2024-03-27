@@ -6,7 +6,7 @@
 
 struct mtk_cam_ctx;
 
-/**
+/*
  * mtk_cam_is_[feature] is used for raw_feature,
  * which must not change during streaming.
  */
@@ -42,40 +42,6 @@ bool mtk_cam_is_m2m(struct mtk_cam_ctx *ctx)
 		return mtk_cam_feature_is_m2m(ctx->pipe->feature_pending);
 }
 
-bool mtk_cam_is_mstream_m2m(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num)
-		return false;
-
-	return mtk_cam_feature_is_mstream_m2m(ctx->pipe->feature_pending);
-}
-
-bool mtk_cam_is_mstream(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num) {
-		pr_debug("not mstream because of used_raw_num=0 !!!\n");
-		return false;
-	}
-
-	return mtk_cam_feature_is_mstream(ctx->pipe->feature_pending);
-}
-
-bool mtk_cam_is_subsample(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num)
-		return false;
-
-	return mtk_cam_feature_is_subsample(ctx->pipe->feature_pending);
-}
-
-bool mtk_cam_is_2_exposure(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num)
-		return false;
-
-	return mtk_cam_feature_is_2_exposure(ctx->pipe->feature_pending);
-}
-
 int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
 			       int prev)
 {
@@ -84,16 +50,7 @@ int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
 
 	if (cur == prev)
 		return EXPOSURE_CHANGE_NONE;
-	if (cur & MTK_CAM_FEATURE_HDR_MASK || prev & MTK_CAM_FEATURE_HDR_MASK) {
-		if (mtk_cam_feature_is_mstream(cur) || mtk_cam_feature_is_mstream(prev)) {
-			if (prev == 0 && mtk_cam_feature_is_mstream(cur))
-				res = EXPOSURE_CHANGE_1_to_2 |
-						MSTREAM_EXPOSURE_CHANGE;
-			else if (cur == 0 && mtk_cam_feature_is_mstream(prev))
-				res = EXPOSURE_CHANGE_2_to_1 |
-						MSTREAM_EXPOSURE_CHANGE;
-		}
-	}
+
 	dev_dbg(raw_pipe->subdev.dev, "[%s] res:%d\n", __func__, res);
 
 	return res;

@@ -68,35 +68,14 @@ enum raw_module_id {
 #define MTK_CAM_FEATURE_SUBSAMPLE_MASK		0x000000F0
 #define MTK_CAM_FEATURE_OFFLINE_M2M_MASK	0x00000100
 #define MTK_CAM_FEATURE_PURE_OFFLINE_M2M_MASK	0x00000200
-#define MTK_CAM_FEATURE_HDR_MEMORY_SAVING_MASK	0x00002000
 
 enum raw_function_id {
-	/* hdr */
-	STAGGER_2_EXPOSURE_LE_SE	= (1 << 0),
-	STAGGER_2_EXPOSURE_SE_LE	= (2 << 0),
-	STAGGER_3_EXPOSURE_LE_NE_SE	= (3 << 0),
-	STAGGER_3_EXPOSURE_SE_NE_LE	= (4 << 0),
-	MSTREAM_NE_SE			= (5 << 0),
-	MSTREAM_SE_NE			= (6 << 0),
-	/* high fps (subsample) */
-	HIGHFPS_2_SUBSAMPLE		= (1 << 4),
-	HIGHFPS_4_SUBSAMPLE		= (2 << 4),
-	HIGHFPS_8_SUBSAMPLE		= (3 << 4),
-	HIGHFPS_16_SUBSAMPLE		= (4 << 4),
-	HIGHFPS_32_SUBSAMPLE		= (5 << 4),
+	/* bit [0~3] reserved for hdr */
+	/* bit [4~7] reserved for high fps */
+	/* bit [8~9] m2m */
 	OFFLINE_M2M			= (1 << 8),
 	PURE_OFFLINE_M2M		= (1 << 9),
-	HDR_MEMORY_SAVING		= (1 << 13),
 	RAW_FUNCTION_END		= 0xF0000000,
-};
-
-enum hdr_scenario_id {
-	STAGGER_ON_THE_FLY	= (1 << 0),
-	STAGGER_OFFLINE		= (1 << 1),
-	STAGGER_DCIF		= (1 << 2),
-	STAGGER_M2M		= (1 << 3),
-	MSTREAM			= (1 << 4),
-	MSTREAM_M2M		= (1 << 5),
 };
 
 enum hardware_mode_id {
@@ -231,8 +210,6 @@ struct mtk_raw_pipeline {
 	struct mtk_cam_resource_config try_res_config;
 	int sensor_mode_update;
 	s64 sync_id;
-	/* mstream */
-	struct mtk_cam_mstream_exposure mstream_exposure;
 	/* pde module */
 	struct mtk_raw_pde_config pde_config;
 	s64 hw_mode;
@@ -264,11 +241,6 @@ struct mtk_raw_device {
 
 	u64 sof_count;
 	u64 vsync_count;
-
-	/* for subsample, sensor-control */
-	bool sub_sensor_ctrl_en;
-	int set_sensor_idx;
-	int cur_vsync_idx;
 
 	atomic_t vf_en;
 	int overrun_debug_dump_cnt;
@@ -322,10 +294,6 @@ void mtk_raw_unregister_entities(struct mtk_raw *raw);
 int mtk_cam_raw_select(struct mtk_cam_ctx *ctx,
 		       struct mtkcam_ipi_input_param *cfg_in_param);
 
-int mtk_cam_get_subsample_ratio(int raw_feature);
-
-void subsample_enable(struct mtk_raw_device *dev);
-
 void toggle_db(struct mtk_raw_device *dev);
 
 void enable_tg_db(struct mtk_raw_device *dev, int en);
@@ -357,8 +325,6 @@ mtk_cam_get_link_enabled_raw(struct v4l2_subdev *seninf);
 bool
 mtk_raw_fmt_get_res(struct v4l2_subdev *sd, struct v4l2_subdev_format *fmt,
 		    struct mtk_cam_resource *res);
-
-unsigned int mtk_raw_get_hdr_scen_id(struct mtk_cam_ctx *ctx);
 
 struct v4l2_mbus_framefmt *
 mtk_raw_pipeline_get_fmt(struct mtk_raw_pipeline *pipe,

@@ -123,8 +123,6 @@ mtk_cam_req_work_get_s_data(struct mtk_cam_req_work *work)
 
 struct mtk_cam_req_feature {
 	int raw_feature;
-	int prev_feature;
-	int switch_feature_type;
 	bool switch_prev_frame_done;
 	bool switch_curr_setting_done;
 	bool switch_done;
@@ -142,7 +140,7 @@ struct mtk_cam_sensor_work {
  * @frame_params: The frame info. & address info. of enabled DMA nodes.
  * @frame_work: work queue entry for frame transmission to SCP.
  * @working_buf: command queue buffer associated to this request
- * @mtk_cam_exposure: exposure value of sensor of mstream
+ * @mtk_cam_exposure: exposure value of sensor
  * @deque_list_node: the entry node of s_data for deque
  * @cleanup_list_node: the entry node of s_data for cleanup
  *
@@ -345,11 +343,6 @@ struct mtk_cam_ctx {
 	atomic_t enqueued_frame_seq_no;
 	unsigned int composed_frame_seq_no;
 	unsigned int dequeued_frame_seq_no;
-
-	/* mstream */
-	unsigned int enqueued_request_cnt;
-	unsigned int next_sof_mask_frame_seq_no;
-	unsigned int working_request_seq;
 
 	spinlock_t streaming_lock; /* protect streaming */
 	spinlock_t first_cq_lock; /* protect is_first_cq_done */
@@ -725,8 +718,6 @@ int mtk_cam_link_validate(struct v4l2_subdev *sd,
 
 struct mtk_cam_request *mtk_cam_get_req(struct mtk_cam_ctx *ctx,
 					unsigned int frame_seq_no);
-void mtk_cam_req_update_seq(struct mtk_cam_ctx *ctx, struct mtk_cam_request *req,
-			    int seq);
 struct mtk_cam_request_stream_data*
 mtk_cam_get_req_s_data(struct mtk_cam_ctx *ctx,
 		       unsigned int pipe_id, unsigned int frame_seq_no);

@@ -69,13 +69,6 @@ enum MTK_CAMSYS_STATE_IDX {
 	E_STATE_OUTER_HW_DELAY,
 	E_STATE_INNER_HW_DELAY,
 	E_STATE_DONE_MISMATCH,
-	E_STATE_SUBSPL_READY = 0x10,
-	E_STATE_SUBSPL_SCQ,
-	E_STATE_SUBSPL_OUTER,
-	E_STATE_SUBSPL_SENSOR,
-	E_STATE_SUBSPL_INNER,
-	E_STATE_SUBSPL_DONE_NORMAL,
-	E_STATE_SUBSPL_SCQ_DELAY,
 	E_STATE_TS_READY = 0x20,
 	E_STATE_TS_SENSOR,
 	E_STATE_TS_SV,
@@ -123,14 +116,6 @@ struct mtk_camsys_sensor_ctrl {
 
 enum {
 	EXPOSURE_CHANGE_NONE = 0,
-	EXPOSURE_CHANGE_3_to_2,
-	EXPOSURE_CHANGE_3_to_1,
-	EXPOSURE_CHANGE_2_to_3,
-	EXPOSURE_CHANGE_2_to_1,
-	EXPOSURE_CHANGE_1_to_3,
-	EXPOSURE_CHANGE_1_to_2,
-
-	MSTREAM_EXPOSURE_CHANGE = (1 << 4),
 };
 
 void mtk_camsys_state_delete(struct mtk_cam_ctx *ctx,
@@ -146,8 +131,6 @@ bool mtk_cam_submit_kwork_in_sensorctrl(struct kthread_worker *worker,
 					struct mtk_camsys_sensor_ctrl *sensor_ctrl);
 void mtk_cam_initial_sensor_setup(struct mtk_cam_request *req,
 				  struct mtk_cam_ctx *ctx);
-void mtk_cam_mstream_initial_sensor_setup(struct mtk_cam_request *req,
-					  struct mtk_cam_ctx *ctx);
 void mtk_cam_req_ctrl_setup(struct mtk_raw_pipeline *raw_pipe,
 			    struct mtk_cam_request *req);
 int mtk_camsys_ctrl_start(struct mtk_cam_ctx *ctx); /* ctx_stream_on */
