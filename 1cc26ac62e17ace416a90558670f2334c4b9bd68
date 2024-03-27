@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0bc6e1_3a2e55fb",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-03-27T20:15:16Z",
+      "side": 1,
+      "message": "The reason that `start_dl_timer()` would return 0 is if the timer is too close or already passed. I don\u0027t understand the need to cancel the timer. This is the timer that we didn\u0027t start.",
+      "revId": "1cc26ac62e17ace416a90558670f2334c4b9bd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
