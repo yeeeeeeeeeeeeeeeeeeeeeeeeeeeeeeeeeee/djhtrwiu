@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129086bd_ac45a8d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-28T21:17:10Z",
+      "side": 1,
+      "message": "Assume this change is also needed upstream. Please help to follow up. But I think this change qualifies for `CHROMIUM` considering 8188 schedule.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e6faea_5bfff451",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-28T21:17:10Z",
+      "side": 1,
+      "message": "Sorry for the basic questions: can you explain more about ADSP, DTS, TF-A? Where can I find more info?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c72c07_fb9c2e5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-28T21:17:10Z",
+      "side": 1,
+      "message": "Thinking about how we can capture similar issue easily in the future. \n\nHow should the driver behave in this case? How can the driver get appropriate error message or crash or assert in this case?",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684ff9f5_f137ea97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-28T21:17:10Z",
+      "side": 1,
+      "message": "I checked these bugs, but thought they are not related. \nIs it just that below change landed all the fixes together?\n\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/5400884",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea8228d_6f1d2918",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-28T21:17:10Z",
+      "side": 1,
+      "message": "This seems very dangerous to me. This caused us extensive debugging. \n\nWhat happens if someone decide to increase the memory protection range?\nAnd that person forgets to update this setting again...\n\nShould we have some comment here about the assumption? Or can we make this value dependent on other assumptions like the memory protection range?",
+      "range": {
+        "startLine": 183,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 33
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
