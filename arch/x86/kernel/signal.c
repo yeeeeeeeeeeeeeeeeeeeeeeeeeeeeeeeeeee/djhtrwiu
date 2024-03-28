@@ -70,6 +70,28 @@ static inline int is_x32_frame(struct ksignal *ksig)
 #define MAX_FRAME_PADDING	(FRAME_ALIGNMENT - 1)
 
 /*
+ * check pkey for altstack.
+ * return:
+ * false: current thread doesn't have RW permission to the altstack.
+ * true: current thread has RW permission to the altstack.
+ */
+static bool check_pkey_altstack(void)
+{
+	struct task_struct *t= current;
+
+	/*
+	 * t->sas_ss_pkey is set during sigaltstack(2).
+	 * Check current thread has RW permission to the assigned PKEY.
+         */
+	if (t->sas_ss_pkey &&
+		(!__pkru_allows_write(read_pkru(), t->sas_ss_pkey)))
+			return false;
+
+	return true;
+}
+
+
+/*
  * Determine which stack to use..
  */
 void __user *
@@ -84,6 +106,8 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 	unsigned long math_size = 0;
 	unsigned long sp = regs->sp;
 	unsigned long buf_fx = 0;
+	bool disablePKE = false;
+	unsigned long res;
 
 	/* redzone */
 	if (!ia32_frame)
@@ -99,6 +123,28 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 		if (sas_ss_flags(sp) == 0) {
 			sp = current->sas_ss_sp + current->sas_ss_size;
 			entering_altstack = true;
+
+			disablePKE = !check_pkey_altstack();
+			/*
+			 * The altstack is protected by PKEY and current thread
+                         * doesn't have RW permission to it.
+                         * Disable the PKE, so
+			 * 1> current thread can write to altstack
+			 * 2> XSAVE can save PKRU to sigframe.
+			 * The PKE will be re-enabled before current function returns.
+			 *
+			 * Alternative solution:
+			 * we can set RW permission by modifying PKRU here, and
+			 * pass the thread's original PKRU into copy_fpstate_to_sigframe()
+			 * and xsave_to_user_sigframe(). Then right before XSAVE,
+			 * restore thread's original PKRU and disable PKE, so thread's
+			 * original PKRU can be saved to sigframe by XSAVE(), after XSAVE
+			 * enable PKE for the thread. The alternative solution have less
+			 * window of PKE disabled, however, more code (passing original PKRU
+			 * from here to xsave_to_user_sigframe.
+			 */
+			if (disablePKE)
+				cr4_clear_bits(X86_CR4_PKE);
 		}
 	} else if (ia32_frame &&
 		   !nested_altstack &&
@@ -134,15 +180,22 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 		if (show_unhandled_signals && printk_ratelimit())
 			pr_info("%s[%d] overflowed sigaltstack\n",
 				current->comm, task_pid_nr(current));
-
-		return (void __user *)-1L;
+		res = -1L;
+		goto out;
 	}
 
 	/* save i387 and extended state */
-	if (!copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size))
-		return (void __user *)-1L;
+	if (!copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size)) {
+		res = -1L;
+		goto out;
+	}
 
-	return (void __user *)sp;
+	res = sp;
+out:
+	if (disablePKE)
+		cr4_set_bits(X86_CR4_PKE);
+
+	return (void __user *) res;
 }
 
 /*
@@ -224,11 +277,30 @@ setup_rt_frame(struct ksignal *ksig, struct pt_regs *regs)
 	}
 }
 
+static void addAccessToAltStack(u32 old_pkru)
+{
+#ifdef CONFIG_PKEY_SIGSTACK
+	if (current->sas_ss_pkey) {
+		if (!__pkru_allows_write(old_pkru, current->sas_ss_pkey)) {
+			u32 new_pkru;
+			int pkey_shift;
+			pkey_shift = current->sas_ss_pkey * PKRU_BITS_PER_PKEY;
+			new_pkru = old_pkru;
+			//mask off both bit to give all access.
+			new_pkru &= ~((PKRU_AD_BIT|PKRU_WD_BIT) << pkey_shift);
+			write_pkru(new_pkru);
+		}
+	}
+#endif
+}
+
 static void
 handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 {
 	bool stepping, failed;
 	struct fpu *fpu = &current->thread.fpu;
+	u32 pkru = read_pkru();
+	u32 pkru_new;
 
 	if (v8086_mode(regs))
 		save_v86_state((struct kernel_vm86_regs *) regs, VM86_SIGNAL);
@@ -281,6 +353,11 @@ handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 		 * Ensure the signal handler starts with the new fpu state.
 		 */
 		fpu__clear_user_states(fpu);
+
+		pkru_new = read_pkru();
+		if (pkru_new != pkru)
+			write_pkru(pkru);
+		addAccessToAltStack(read_pkru());
 	}
 	signal_setup_done(failed, ksig, stepping);
 }
