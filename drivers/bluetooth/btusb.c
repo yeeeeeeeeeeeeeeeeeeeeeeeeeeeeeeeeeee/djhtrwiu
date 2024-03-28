@@ -626,6 +626,7 @@ struct qca_dump_info {
 #define BTUSB_USE_ALT3_FOR_WBS	15
 #define BTUSB_ALT6_CONTINUOUS_TX	16
 #define BTUSB_HW_SSR_ACTIVE	17
+#define BTUSB_BLE_ISO_RUNNING	18
 
 
 /* Per core spec 5, vol 4, part B, table 2.1,
@@ -650,6 +651,8 @@ struct btusb_data {
 	struct usb_interface *intf;
 	struct usb_interface *isoc;
 	struct usb_interface *diag;
+//chris
+	struct usb_interface *iso_channel;
 	unsigned isoc_ifnum;
 
 	unsigned long flags;
@@ -671,11 +674,14 @@ struct btusb_data {
 	struct usb_anchor isoc_anchor;
 	struct usb_anchor diag_anchor;
 	struct usb_anchor ctrl_anchor;
+//chris
+	struct usb_anchor ble_iso_anchor;
 	spinlock_t rxlock;
 
 	struct sk_buff *evt_skb;
 	struct sk_buff *acl_skb;
 	struct sk_buff *sco_skb;
+	struct sk_buff *iso_skb;
 
 	struct usb_endpoint_descriptor *intr_ep;
 	struct usb_endpoint_descriptor *bulk_tx_ep;
@@ -684,6 +690,12 @@ struct btusb_data {
 	struct usb_endpoint_descriptor *isoc_rx_ep;
 	struct usb_endpoint_descriptor *diag_tx_ep;
 	struct usb_endpoint_descriptor *diag_rx_ep;
+//Chris
+	/* ISO DATA OUT */
+	struct usb_endpoint_descriptor *le_iso_tx_ep;
+	/* ISO DATA IN */
+	struct usb_endpoint_descriptor *le_iso_rx_ep;
+
 
 	struct gpio_desc *reset_gpio;
 
@@ -955,11 +967,12 @@ static int btusb_rx_queue(struct btusb_data *data, struct sk_buff *skb,
 
 static int btusb_recv_acl(struct btusb_data *data, struct sk_buff *skb)
 {
-	if (!enable_interval)
-		return hci_recv_frame(data->hdev, skb);
+	//if (!enable_interval)
+	//	return hci_recv_frame(data->hdev, skb);
 
 	/* TODO: Calculate polling interval based on endpoint bInterval? */
-	return btusb_rx_queue(data, skb, &data->acl_q, msecs_to_jiffies(1));
+	//return btusb_rx_queue(data, skb, &data->acl_q, msecs_to_jiffies(1));
+	return data->recv_acl(data->hdev, skb);
 }
 
 static int btusb_recv_bulk(struct btusb_data *data, void *buffer, int count)
@@ -1511,6 +1524,152 @@ static int btusb_submit_diag_urb(struct hci_dev *hdev, gfp_t mem_flags)
 	return err;
 }
 
+static int btusb_recv_iso_mtk(struct btusb_data *data, void *buffer, int count)
+{
+	struct sk_buff *skb;
+	unsigned long flags;
+	int err = 0;
+
+	spin_lock_irqsave(&data->rxlock, flags);
+	skb = data->iso_skb;
+
+	while (count) {
+		int len;
+
+		if (!skb) {
+			skb = bt_skb_alloc(HCI_MAX_ISO_SIZE, GFP_ATOMIC);
+			if (!skb) {
+				err = -ENOMEM;
+				break;
+			}
+
+			hci_skb_pkt_type(skb) = HCI_ISODATA_PKT;
+			hci_skb_expect(skb) = HCI_ISO_HDR_SIZE;
+		}
+
+		len = min_t(uint, hci_skb_expect(skb), count);
+		skb_put_data(skb, buffer, len);
+
+		count -= len;
+		buffer += len;
+		hci_skb_expect(skb) -= len;
+
+		if (skb->len == HCI_ISO_HDR_SIZE) {
+			/* Complete event header */
+			hci_skb_expect(skb) = hci_event_hdr(skb)->plen;
+
+			if (skb_tailroom(skb) < hci_skb_expect(skb)) {
+				kfree_skb(skb);
+				skb = NULL;
+
+				err = -EILSEQ;
+				break;
+			}
+		}
+
+		if (!hci_skb_expect(skb)) {
+			/* Complete frame */
+			hci_recv_frame(data->hdev, skb);
+			skb = NULL;
+		}
+	}
+
+	data->iso_skb = skb;
+	spin_unlock_irqrestore(&data->rxlock, flags);
+
+	return err;
+}
+
+static void btusb_ble_iso_complete_mtk(struct urb *urb)
+{
+	struct hci_dev *hdev = urb->context;
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	int err;
+
+	BT_DBG("%s urb %p status %d count %d", hdev->name, urb, urb->status,
+	       urb->actual_length);
+
+	if (!test_bit(HCI_RUNNING, &hdev->flags))
+		return;
+
+	if (urb->status == 0) {
+		hdev->stat.byte_rx += urb->actual_length;
+
+		if (btusb_recv_iso_mtk(data, urb->transfer_buffer,
+				    urb->actual_length) < 0) {
+			bt_dev_err(hdev, "corrupted event packet");
+			hdev->stat.err_rx++;
+		}
+	} else if (urb->status == -ENOENT) {
+		/* Avoid suspend failed when usb_kill_urb */
+		return;
+	}
+
+	if (!test_bit(BTUSB_BLE_ISO_RUNNING, &data->flags))
+		return;
+
+	usb_anchor_urb(urb, &data->diag_anchor);
+	usb_mark_last_busy(data->udev);
+
+	err = usb_submit_urb(urb, GFP_ATOMIC);
+	if (err < 0) {
+		/* -EPERM: urb is being killed;
+		 * -ENODEV: device got disconnected
+		 */
+		if (err != -EPERM && err != -ENODEV)
+			bt_dev_err(hdev, "urb %p failed to resubmit (%d)",
+				   urb, -err);
+		usb_unanchor_urb(urb);
+	}
+}
+
+static int btusb_submit_iso_intr_urb_mtk(struct hci_dev *hdev, gfp_t mem_flags)
+{
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	struct urb *urb;
+	unsigned char *buf;
+	unsigned int pipe;
+	int err, size = HCI_MAX_ISO_SIZE;
+
+	BT_DBG("%s", hdev->name);
+
+	if (!data->le_iso_rx_ep)
+		return -ENODEV;
+
+	urb = usb_alloc_urb(0, mem_flags);
+	if (!urb)
+		return -ENOMEM;
+
+	buf = kmalloc(size, mem_flags);
+	if (!buf) {
+		usb_free_urb(urb);
+		return -ENOMEM;
+	}
+
+	pipe = usb_rcvintpipe(data->udev, data->le_iso_rx_ep->bEndpointAddress);
+
+	usb_fill_int_urb(urb, data->udev, pipe, buf, size,
+			 btusb_ble_iso_complete_mtk, hdev, data->le_iso_rx_ep->bInterval);
+
+	urb->transfer_flags |= URB_FREE_BUFFER;
+
+	usb_anchor_urb(urb, &data->ble_iso_anchor);
+
+	err = usb_submit_urb(urb, mem_flags);
+	if (err < 0) {
+		if (err != -EPERM && err != -ENODEV)
+			bt_dev_err(hdev, "urb %p submission failed (%d)",
+				   urb, -err);
+		if (err != -EPERM)
+			hci_cmd_sync_cancel(hdev, -err);
+		usb_unanchor_urb(urb);
+	}
+
+	usb_free_urb(urb);
+
+	return err;
+}
+
 static void btusb_tx_complete(struct urb *urb)
 {
 	struct sk_buff *skb = urb->context;
@@ -1608,6 +1767,20 @@ static int btusb_open(struct hci_dev *hdev)
 		goto failed;
 	}
 
+//chris
+	bt_dev_err(hdev, "temp skip rx");
+	if (IS_ENABLED(CONFIG_BT_HCIBTUSB_MTK) && data->iso_channel && 0) {
+	    if (data->le_iso_rx_ep) {
+			err = btusb_submit_iso_intr_urb_mtk(hdev, GFP_KERNEL);
+			if (err < 0) {
+				usb_kill_anchored_urbs(&data->ble_iso_anchor);
+				goto failed;
+			}
+			set_bit(BTUSB_BLE_ISO_RUNNING, &data->flags);
+		} else
+			bt_dev_err(hdev, "intr_iso_rx_ep missing");
+	}
+
 	set_bit(BTUSB_BULK_RUNNING, &data->flags);
 	btusb_submit_bulk_urb(hdev, GFP_KERNEL);
 
@@ -1654,6 +1827,7 @@ static int btusb_close(struct hci_dev *hdev)
 	clear_bit(BTUSB_BULK_RUNNING, &data->flags);
 	clear_bit(BTUSB_INTR_RUNNING, &data->flags);
 	clear_bit(BTUSB_DIAG_RUNNING, &data->flags);
+	clear_bit(BTUSB_BLE_ISO_RUNNING, &data->flags);
 
 	btusb_stop_traffic(data);
 	btusb_free_frags(data);
@@ -3015,6 +3189,12 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 
 		hci_set_msft_opcode(hdev, 0xFD30);
 		hci_set_aosp_capable(hdev);
+
+		err = btmtk_setup_iso(hdev);
+		if (err < 0) {
+			bt_dev_err(hdev, "iso data not support (%d)", err);
+		}
+
 		goto done;
 	default:
 		bt_dev_err(hdev, "Unsupported hardware variant (%08x)",
@@ -3161,6 +3341,123 @@ static int btusb_recv_acl_mtk(struct hci_dev *hdev, struct sk_buff *skb)
 	}
 
 	return hci_recv_frame(hdev, skb);
+}
+
+//chris
+static inline int __set_intr_interface_mtk(struct hci_dev *hdev)
+{
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	struct usb_interface *intf = data->iso_channel;
+	int i;
+
+	if (!data->iso_channel)
+		return -ENODEV;
+
+	data->le_iso_tx_ep = NULL;
+	data->le_iso_rx_ep = NULL;
+
+	for (i = 0; i < intf->cur_altsetting->desc.bNumEndpoints; i++) {
+		struct usb_endpoint_descriptor *ep_desc;
+
+		ep_desc = &intf->cur_altsetting->endpoint[i].desc;
+
+		if (!data->le_iso_tx_ep && usb_endpoint_is_int_out(ep_desc)) {
+			data->le_iso_tx_ep = ep_desc;
+			bt_dev_err(hdev, "intr_iso_tx_ep i = %d\t Endpoints 0x%02X",
+				i, ep_desc->bEndpointAddress);
+			continue;
+		}
+
+		if (!data->le_iso_rx_ep && usb_endpoint_is_int_in(ep_desc)) {
+			data->le_iso_rx_ep = ep_desc;
+			bt_dev_err(hdev, "intr_iso_rx_ep i = %d\t Endpoints 0x%02X",
+				i, ep_desc->bEndpointAddress);
+			continue;
+		}
+	}
+
+	if (!data->le_iso_tx_ep || !data->le_iso_rx_ep) {
+		bt_dev_err(hdev, "invalid interrupt descriptors");
+		return -ENODEV;
+	}
+
+	return 0;
+}
+
+static struct urb *alloc_intr_urb_mtk(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	struct urb *urb;
+	unsigned int pipe;
+
+	if (!data->le_iso_tx_ep)
+		return ERR_PTR(-ENODEV);
+
+	urb = usb_alloc_urb(0, GFP_KERNEL);
+	if (!urb)
+		return ERR_PTR(-ENOMEM);
+
+	pipe = usb_sndintpipe(data->udev, data->le_iso_tx_ep->bEndpointAddress);
+
+	usb_fill_int_urb(urb, data->udev, pipe,
+			  skb->data, skb->len, btusb_tx_complete, skb, data->le_iso_tx_ep->bInterval);
+
+	skb->dev = (void *)hdev;
+
+	return urb;
+}
+
+static int btusb_send_frame_mtk(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct urb *urb;
+	struct btusb_data *data = hci_get_drvdata(hdev);
+
+	BT_DBG("%s", hdev->name);
+aaaaa
+	switch (hci_skb_pkt_type(skb)) {
+	case HCI_COMMAND_PKT:
+		urb = alloc_ctrl_urb(hdev, skb);
+		if (IS_ERR(urb))
+			return PTR_ERR(urb);
+
+		hdev->stat.cmd_tx++;
+		return submit_or_queue_tx_urb(hdev, urb);
+
+	case HCI_ACLDATA_PKT:
+		urb = alloc_bulk_urb(hdev, skb);
+		if (IS_ERR(urb))
+			return PTR_ERR(urb);
+
+		hdev->stat.acl_tx++;
+		return submit_or_queue_tx_urb(hdev, urb);
+
+	case HCI_SCODATA_PKT:
+		if (hci_conn_num(hdev, SCO_LINK) < 1)
+			return -ENODEV;
+
+		urb = alloc_isoc_urb(hdev, skb);
+		if (IS_ERR(urb))
+			return PTR_ERR(urb);
+
+		hdev->stat.sco_tx++;
+		return submit_tx_urb(hdev, urb);
+	case HCI_ISODATA_PKT:
+		if (data->iso_channel) {
+			skb = btmtk_iso_padding(hdev, skb);
+			urb = alloc_intr_urb_mtk(hdev, skb);
+				if (IS_ERR(urb))
+					return PTR_ERR(urb);
+			bt_dev_err(hdev, "submit iso tx urb");
+		} else {
+			urb = alloc_bulk_urb(hdev, skb);
+		if (IS_ERR(urb))
+			return PTR_ERR(urb);
+		}
+
+		return submit_or_queue_tx_urb(hdev, urb);
+	}
+
+	return -EILSEQ;
 }
 
 #ifdef CONFIG_PM
@@ -4236,6 +4533,16 @@ static int btusb_probe(struct usb_interface *intf,
 		hdev->set_bdaddr = btmtk_set_bdaddr;
 		set_bit(HCI_QUIRK_NON_PERSISTENT_SETUP, &hdev->quirks);
 		data->recv_acl = btusb_recv_acl_mtk;
+		bt_dev_err(hdev, "set interface number 2 for iso");
+		data->iso_channel = usb_ifnum_to_if(data->udev, 2);
+		if (data->iso_channel) {
+			hdev->send = btusb_send_frame_mtk;
+			usb_set_interface(data->udev, 2, 1);
+			 __set_intr_interface_mtk(hdev);
+			err = usb_driver_claim_interface(&btusb_driver, data->iso_channel, data);
+			if (err < 0)
+				goto out_free_dev;
+		}
 	}
 
 	if (id->driver_info & BTUSB_SWAVE) {
@@ -4417,6 +4724,9 @@ static void btusb_disconnect(struct usb_interface *intf)
 	if (data->diag)
 		usb_set_intfdata(data->diag, NULL);
 
+	if (data->iso_channel)
+		usb_set_intfdata(data->iso_channel, NULL);
+
 	hci_unregister_dev(hdev);
 
 	if (intf == data->intf) {
@@ -4424,6 +4734,8 @@ static void btusb_disconnect(struct usb_interface *intf)
 			usb_driver_release_interface(&btusb_driver, data->isoc);
 		if (data->diag)
 			usb_driver_release_interface(&btusb_driver, data->diag);
+		if (data->iso_channel)
+			usb_driver_release_interface(&btusb_driver, data->iso_channel);
 	} else if (intf == data->isoc) {
 		if (data->diag)
 			usb_driver_release_interface(&btusb_driver, data->diag);
@@ -4432,6 +4744,8 @@ static void btusb_disconnect(struct usb_interface *intf)
 		usb_driver_release_interface(&btusb_driver, data->intf);
 		if (data->isoc)
 			usb_driver_release_interface(&btusb_driver, data->isoc);
+	} else if (intf == data->iso_channel) {
+		usb_driver_release_interface(&btusb_driver, data->intf);
 	}
 
 	if (data->oob_wake_irq)
