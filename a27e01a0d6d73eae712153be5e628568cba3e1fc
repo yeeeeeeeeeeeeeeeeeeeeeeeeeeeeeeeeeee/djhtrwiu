@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6218f2_a3255362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-03-28T01:43:52Z",
+      "side": 1,
+      "message": "@yueherngl@chromium.org @samjaco@google.com Hi all, R124 has been agreed to be merged, please give me a review+2. Thanks!",
+      "revId": "a27e01a0d6d73eae712153be5e628568cba3e1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
