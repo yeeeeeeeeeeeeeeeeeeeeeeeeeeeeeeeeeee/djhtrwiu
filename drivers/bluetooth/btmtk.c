@@ -334,6 +334,60 @@ int btmtk_set_bdaddr(struct hci_dev *hdev, const bdaddr_t *bdaddr)
 }
 EXPORT_SYMBOL_GPL(btmtk_set_bdaddr);
 
+int btmtk_setup_iso(struct hci_dev *hdev)
+{
+	struct sk_buff *skb;
+	long ret;
+	static const u8 iso_param[2] = { 0x46, 0x01 };
+
+	skb = __hci_cmd_sync(hdev, 0xfd98, sizeof(iso_param), iso_param,
+			HCI_INIT_TIMEOUT);
+	if (IS_ERR(skb)) {
+		ret = PTR_ERR(skb);
+		bt_dev_err(hdev, "Failed to apply iso setting (%ld)", ret);
+		return ret;
+	}
+	kfree_skb(skb);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(btmtk_setup_iso);
+
+struct sk_buff *btmtk_iso_padding(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct sk_buff *iso_skb;
+	int isoc_pkt_padding;
+	unsigned char *skb_tmp;
+
+	isoc_pkt_padding = MTK_ISO_THRESHOLD - skb->len;
+	bt_dev_err(hdev, "ISO DATA Length_1 = %d, padding length = %d, skb_tailroom = %d", skb->len, isoc_pkt_padding, skb_tailroom(skb));
+
+	if (skb_tailroom(skb) >= isoc_pkt_padding) {
+		skb_tmp = skb_put(skb, isoc_pkt_padding);
+		memset(skb_tmp, 0, isoc_pkt_padding);
+		return skb;
+	} else {
+		iso_skb = alloc_skb(HCI_MAX_ISO_SIZE + BT_SKB_RESERVE, GFP_ATOMIC);
+		if (!iso_skb) {
+			return -ENOMEM;
+		}
+		/* copy skb data into iso_skb */
+		skb_copy_bits(skb, 0, skb_put(iso_skb, skb->len), skb->len);
+		if (skb_tailroom(iso_skb) >= isoc_pkt_padding) {
+			skb_tmp = skb_put(iso_skb, isoc_pkt_padding);
+			if (!skb_tmp) {
+				kfree_skb(iso_skb);
+				kfree_skb(skb);
+				return -ENOMEM;
+			}
+			memset(skb_tmp, 0, isoc_pkt_padding);
+		}
+		bt_dev_err(hdev, "iso_skb length = %d", iso_skb->len);
+		return iso_skb;
+	}
+}
+EXPORT_SYMBOL_GPL(btmtk_iso_padding);
+
 void btmtk_reset_sync(struct hci_dev *hdev)
 {
 	struct btmediatek_data *reset_work = hci_get_priv(hdev);
