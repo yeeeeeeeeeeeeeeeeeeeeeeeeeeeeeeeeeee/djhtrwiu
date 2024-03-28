@@ -1838,6 +1838,25 @@ static int mt_resume(struct hid_device *hdev)
 }
 #endif
 
+<<<<<<< HEAD   (5d1e5d UPSTREAM: wifi: mt76: fix the issue of missing txpwr setting)
+=======
+static int mt_reset(struct hid_device *hdev)
+{
+	struct mt_device *td = hid_get_drvdata(hdev);
+
+	if (!td)
+		return 0;
+
+	mt_release_contacts(hdev);
+	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+
+	if (td->is_haptic_touchpad)
+		hid_haptic_reset(hdev, td->haptic);
+
+	return 0;
+}
+
+>>>>>>> CHANGE (fdc893 FIXUP: CHROMIUM: HID: haptic: implement HID haptic reset cal)
 static void mt_remove(struct hid_device *hdev)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
