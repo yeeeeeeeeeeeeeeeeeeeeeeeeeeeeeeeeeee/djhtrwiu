@@ -50,6 +50,24 @@
       "message": "Please update this to be a FROMGIT and have it match Jani\u0027s commit - 92714006eb4d10ddfaa0eca41c81e6b483e02f93, as indicated in his comment on [rev#6](https://patchwork.freedesktop.org/patch/583776/?series\u003d130780\u0026rev\u003d6) of your upstream patch.\n\nThank you.",
       "revId": "2c54d5e4fece4acdb57c1e65ec8836276e10179a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f816eb67_1a33a0b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322832
+      },
+      "writtenOn": "2024-03-29T03:23:54Z",
+      "side": 1,
+      "message": "New patch was added. Please check it.",
+      "parentUuid": "67419f50_573aa962",
+      "revId": "2c54d5e4fece4acdb57c1e65ec8836276e10179a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
