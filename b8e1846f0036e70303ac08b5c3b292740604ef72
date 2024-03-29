@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447b4d18_0948b598",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-29T17:13:10Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "b0216851_506678dd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e6faea_5bfff451",
@@ -143,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d550b1_e7c5f191",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-29T17:13:10Z",
+      "side": 1,
+      "message": "I see. That\u0027s why audio come into picture here. Just thinking how to effectively debug similar issues in the future. Any suggestions welcomed.",
+      "parentUuid": "00b4de55_2a47df24",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60c72c07_fb9c2e5d",
@@ -180,6 +228,30 @@
       "side": 1,
       "message": "We are internally inquiring whether there is a chance to print debug logs when protected memory is used mistakenly.",
       "parentUuid": "60c72c07_fb9c2e5d",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0480d1e_84ab3653",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-29T17:13:10Z",
+      "side": 1,
+      "message": "Thanks. That sounds like a good start.",
+      "parentUuid": "d3f9b872_cbe9e783",
       "range": {
         "startLine": 13,
         "startChar": 11,
@@ -261,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00aa9f6_8d417ebc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-29T17:13:10Z",
+      "side": 1,
+      "message": "Thank you for the context.",
+      "parentUuid": "9df38e9d_076da07d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ea8228d_6f1d2918",
@@ -322,6 +418,30 @@
       "side": 1,
       "message": "I also spoke to ChenYu yesterday, and he didn\u0027t think of an existing mechanism to validate that automatically in this case... OTOH we went through the ATF EMI MPU code to ensure other memory regions are also in sync with the definition in the kernel.\n\nAnyway I can add a comment to the overall reserved memory section to say you need to keep it in sync with what FW configures.\n\nTruly sorry for the massive amount of time you\u0027ve spent on this...",
       "parentUuid": "02073142_541a149c",
+      "range": {
+        "startLine": 183,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 33
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a095a20_d778e4f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-03-29T17:13:10Z",
+      "side": 1,
+      "message": "Thank you Jason and Fei!\n\n\u003e Anyway I can add a comment to the overall reserved memory section to say you need to keep it in sync with what FW configures.\n\nThat sounds a good start. \n\n\u003e Truly sorry for the massive amount of time you\u0027ve spent on this...\n\nNothing to be sorry about. :) We are all working together as a team and for the same goal to launch 8188 successfully!",
+      "parentUuid": "0f6ae0c5_aa2ae0e3",
       "range": {
         "startLine": 183,
         "startChar": 25,
