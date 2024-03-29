@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0216851_506678dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-29T06:20:52Z",
+      "side": 1,
+      "message": "Usually the dts files need tons of time to polish before it can be sent to upstream for review.\n\nAnd in practice, CrOS kernel allow downstream CHROMIUM changes to device trees and we tend to aggregate and send an organized DT patch as a whole after devices are shipped.\n\nSome if not all maintainers prefer a bulk-update over a list of \"minor\" (though substantial to us) changes since they have no hardware to verify anyway.",
+      "parentUuid": "7295af5a_aa4eb9dd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e6faea_5bfff451",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "The DSP memory protection can be found at https://crrev.com/c/4592755.",
       "parentUuid": "49e6faea_5bfff451",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b4de55_2a47df24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-29T06:20:52Z",
+      "side": 1,
+      "message": "ADSP: IIUC it\u0027s Audio Digital Signal Processing? Anyway, audio related \nDTS: Device Tree Source i.e. this file\nTF-A (or ATF): Arm Trusted Firmware\n\nMy understanding is that it\u0027s a bug about the reserving the wrong memory region for audio, and down the line it resulted in different symptoms in connectivity and video components (and maybe more), as in the firmware configuration it says some memory is reserved for audio, but kernel didn\u0027t know that and allocated it to other drivers per requests.",
+      "parentUuid": "dc88cb65_6b32c689",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -189,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df38e9d_076da07d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-29T06:20:52Z",
+      "side": 1,
+      "message": "I copied the bug IDs into the ToT release CL, and my intention is to leave a reference to all affected issues that:\n\"This ToT #276 update includes some CLs, which address all these issues from the image version in which this ToT update lands\"\n\nIIUC this is actually got caught when debugging another wifi issue - video is just one of the victims...",
+      "parentUuid": "23c59e38_e3df6aec",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ea8228d_6f1d2918",
@@ -226,6 +298,30 @@
       "side": 1,
       "message": "Since the MPU protection is configured in ATF and the kernel DTS is unaware of this, any code modifications can only be manually verified. However, as I mentioned above, we are inquiring internally if there is a way to enable debug prints for memory protection violations.",
       "parentUuid": "6ea8228d_6f1d2918",
+      "range": {
+        "startLine": 183,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 33
+      },
+      "revId": "b8e1846f0036e70303ac08b5c3b292740604ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6ae0c5_aa2ae0e3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-29T06:20:52Z",
+      "side": 1,
+      "message": "I also spoke to ChenYu yesterday, and he didn\u0027t think of an existing mechanism to validate that automatically in this case... OTOH we went through the ATF EMI MPU code to ensure other memory regions are also in sync with the definition in the kernel.\n\nAnyway I can add a comment to the overall reserved memory section to say you need to keep it in sync with what FW configures.\n\nTruly sorry for the massive amount of time you\u0027ve spent on this...",
+      "parentUuid": "02073142_541a149c",
       "range": {
         "startLine": 183,
         "startChar": 25,
