@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029c5ce5_3eb9b3e7",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:31Z",
+      "side": 1,
+      "message": "nit: lowercase",
+      "range": {
+        "startLine": 2525,
+        "startChar": 33,
+        "endLine": 2525,
+        "endChar": 37
+      },
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78d952f_9672e700",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2547,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:31Z",
+      "side": 1,
+      "message": "swap the order to align with the above",
+      "range": {
+        "startLine": 2547,
+        "startChar": 22,
+        "endLine": 2547,
+        "endChar": 71
+      },
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf07496_6f650ef4",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:31Z",
+      "side": 1,
+      "message": "Do you need to take `enc16bits` into account here?\n\nI see `(ts-\u003eic_data.rx_num * ts-\u003eic_data.tx_num * 3) / 2` so that makes me wonder",
+      "range": {
+        "startLine": 3003,
+        "startChar": 41,
+        "endLine": 3003,
+        "endChar": 86
+      },
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff78acfa_e68d3974",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:31Z",
+      "side": 1,
+      "message": "Just to make sure: `HIMAX_HEAT_MAP_INFO_SZ` intentionally excludes `HIMAX_HEAT_MAP_HEADER_SZ` right?",
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b835158_e4d6c1ab",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:31Z",
+      "side": 1,
+      "message": "This is unused in this code?",
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
