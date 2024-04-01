@@ -20,6 +20,7 @@ struct virtio_pmem_config {
 };
 
 #define VIRTIO_PMEM_REQ_TYPE_FLUSH      0
+#define VIRTIO_PMEM_REQ_TYPE_DISCARD    1
 
 struct virtio_pmem_resp {
 	/* Host return status corresponding to flush request */
@@ -29,6 +30,9 @@ struct virtio_pmem_resp {
 struct virtio_pmem_req {
 	/* command type */
 	__le32 type;
+	__le32 padding;
+	__le64 start;
+	__le64 size;
 };
 
 #endif

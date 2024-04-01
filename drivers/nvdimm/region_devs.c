@@ -1088,6 +1088,11 @@ static struct nd_region *nd_region_create(struct nvdimm_bus *nvdimm_bus,
 	else
 		nd_region->flush = NULL;
 
+	if (ndr_desc->discard)
+		nd_region->discard = ndr_desc->discard;
+	else
+		nd_region->discard = NULL;
+
 	device_initialize(dev);
 	lockdep_set_class(&dev->mutex, &nvdimm_region_key);
 	nd_device_register(dev);

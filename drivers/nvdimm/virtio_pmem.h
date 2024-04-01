@@ -52,4 +52,5 @@ struct virtio_pmem {
 
 void virtio_pmem_host_ack(struct virtqueue *vq);
 int async_pmem_flush(struct nd_region *nd_region, struct bio *bio);
+int async_pmem_discard(struct nd_region *nd_region, __u64 offset, __u64 size);
 #endif
