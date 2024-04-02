@@ -16,6 +16,24 @@
       "message": "This has to be merge along with the tast test change, so you need to Cq-Depend each other.",
       "revId": "976fae860f1a901fd5f0dd9364aa7f4b5ddf3f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ab2f1c_3c47a7a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-04-02T08:30:52Z",
+      "side": 1,
+      "message": "The test fails even we don\u0027t submit this.",
+      "parentUuid": "65693630_f41f0035",
+      "revId": "976fae860f1a901fd5f0dd9364aa7f4b5ddf3f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
