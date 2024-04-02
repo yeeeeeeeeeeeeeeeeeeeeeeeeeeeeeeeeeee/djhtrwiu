@@ -1520,18 +1520,6 @@ static int cam_smmu_unmap_buf(struct cam_dma_buff_info *mapping_info, int idx)
 	struct cam_context_bank_info *cb = &iommu_cb_set.cb_info[idx];
 	struct gen_pool *pool = NULL;
 
-	if ((!mapping_info->buf) || (!mapping_info->table) ||
-		(!mapping_info->attach)) {
-		CAM_ERR(CAM_SMMU,
-			"Error: Invalid params dev = %pK, table = %pK",
-			(void *)iommu_cb_set.cb_info[idx].dev,
-			(void *)mapping_info->table);
-		CAM_ERR(CAM_SMMU, "Error:dma_buf = %pK, attach = %pK",
-			(void *)mapping_info->buf,
-			(void *)mapping_info->attach);
-		return -EINVAL;
-	}
-
 	CAM_DBG(CAM_SMMU, "Removing SHARED buffer paddr = %pK, len = %zu",
 		(void *)mapping_info->paddr, mapping_info->len);
 
