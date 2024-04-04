@@ -33,6 +33,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8751618285198459649) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-bazel-lite-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "2c435f09c7bb60b5e29846c87d8d966d7c103d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11214ba1_1b93554d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-04-04T23:25:05Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8751600339755252945) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-bazel-lite-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "2c435f09c7bb60b5e29846c87d8d966d7c103d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
