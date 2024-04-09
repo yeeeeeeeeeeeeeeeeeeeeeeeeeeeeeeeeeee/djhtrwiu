@@ -122,6 +122,9 @@
 
 #include <trace/events/sock.h>
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/cros_net.h>
+#undef CREATE_TRACE_POINTS
 /* The inetsw table contains everything that inet_create needs to
  * build a new socket.
  */
@@ -412,6 +415,7 @@ out_rcu_unlock:
 int inet_release(struct socket *sock)
 {
 	struct sock *sk = sock->sk;
+	trace_cros_inet_release_enter(sock);
 
 	if (sk) {
 		long timeout;
@@ -778,6 +782,7 @@ int inet_accept(struct socket *sock, struct socket *newsock, int flags,
 	err = 0;
 	release_sock(sk2);
 do_err:
+	trace_cros_inet_accept_exit(sock, newsock, flags, kern, err);
 	return err;
 }
 EXPORT_SYMBOL(inet_accept);
