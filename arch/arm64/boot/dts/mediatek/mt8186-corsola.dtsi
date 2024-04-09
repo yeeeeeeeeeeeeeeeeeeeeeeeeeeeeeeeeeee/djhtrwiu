@@ -353,6 +353,19 @@
 			wakeup-source;
 		};
 	};
+
+	bt_wakeup: bt-wakeup {
+		compatible = "mediatek,mt7921s-wobt";
+		pinctrl-names = "default";
+		pinctrl-0 = <&bt_pins_wakeup>;
+
+		wobt {
+			label = "Wake on BT";
+			gpios = <&pio 6 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_WAKEUP>;
+			wakeup-source;
+		};
+	};
 };
 
 &adsp {
@@ -1491,6 +1504,13 @@
 		pins_bt_reset {
 			pinmux = <PINMUX_GPIO155__FUNC_GPIO155>;
 			output-high;
+		};
+	};
+
+	bt_pins_wakeup: bt-pins-wakeup {
+		pins_bt_wakeup {
+			pinmux = <PINMUX_GPIO6__FUNC_GPIO6>;
+			input-enable;
 		};
 	};
 };
