@@ -1344,6 +1344,7 @@ static int btmtksdio_probe(struct sdio_func *func,
 	struct btmtksdio_dev *bdev;
 	struct hci_dev *hdev;
 	int err;
+	struct device_node *node;
 
 	bdev = devm_kzalloc(&func->dev, sizeof(*bdev), GFP_KERNEL);
 	if (!bdev)
@@ -1381,14 +1382,16 @@ static int btmtksdio_probe(struct sdio_func *func,
 	hdev->wakeup   = btmtksdio_sdio_wakeup;
 	hdev->do_wakeup = btmtksdio_sdio_do_wakeup;
 	hdev->clear_wakeup = btmtksdio_disable_bt_wakeup;
-	/*
-	 * If SDIO controller supports wake on Bluetooth, sending a wakeon
-	 * command is not necessary.
+
+	/* Use GPIO wakeup if wobt node can be found,
+	 * otherwise use inband wakeup.
 	 */
-	if (device_can_wakeup(func->card->host->parent))
-		hdev->wakeup = btmtksdio_sdio_inband_wakeup;
-	else
+	node = of_find_compatible_node(NULL, NULL, "mediatek,mt7921s-bluetooth-wakeup");
+	if (node) {
 		hdev->wakeup = btmtksdio_sdio_wakeup;
+		of_node_put(node);
+	} else
+		hdev->wakeup = btmtksdio_sdio_inband_wakeup;
 	hdev->set_bdaddr = btmtk_set_bdaddr;
 
 	SET_HCIDEV_DEV(hdev, &func->dev);
