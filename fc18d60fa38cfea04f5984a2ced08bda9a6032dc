@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88139493_273f9ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-09T03:48:26Z",
+      "side": 1,
+      "message": "ps3: fix CL:4505852 warnings. move camsys controls to specific file(from CL:4505855, CL: 4505856, to CL:5368771). Add scp boot-up check and fix cop warnings.",
+      "revId": "fc18d60fa38cfea04f5984a2ced08bda9a6032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
