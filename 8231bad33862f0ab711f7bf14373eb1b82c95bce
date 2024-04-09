@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e3c959_63ff9187",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2024-04-09T20:32:23Z",
+      "side": 1,
+      "message": "I\u0027m a little confused about how to include variables from this file. I was specifically told to use this file. Would this need to be moved to the linux/ directory? Or is there some other approach I should take?",
+      "revId": "8231bad33862f0ab711f7bf14373eb1b82c95bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
