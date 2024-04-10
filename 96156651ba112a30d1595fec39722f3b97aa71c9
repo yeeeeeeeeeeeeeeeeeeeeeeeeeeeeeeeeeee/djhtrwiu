@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48296bc7_d62d32ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-10T03:05:18Z",
+      "side": 1,
+      "message": "ps13: modified CL:5410236. Fix issues in CL:5368771.",
+      "revId": "96156651ba112a30d1595fec39722f3b97aa71c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
