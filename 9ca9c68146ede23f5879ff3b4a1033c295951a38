@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95fd5a4_3aa022b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-04-10T02:39:34Z",
+      "side": 1,
+      "message": "ps12: update CL:5373999/42",
+      "revId": "9ca9c68146ede23f5879ff3b4a1033c295951a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
