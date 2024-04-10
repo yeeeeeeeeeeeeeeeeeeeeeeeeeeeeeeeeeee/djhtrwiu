@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099b2f45_f9012a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-10T02:07:43Z",
+      "side": 1,
+      "message": "ps11:\nModified the VB2 DELETE_BUF series to have the correct commit hash and bug number\nCL:5439816 12726d04 media: videobuf2: Rename offset parameter\nCL:5439817 8c45dab4 media: videobuf2: Rework offset \u0027cookie\u0027 encoding pattern\nCL:5439818 275e3c3a media: videobuf2: Use vb2_buffer instead of index\nCL:5439819 1f70eccb media: videobuf2: Access vb2_queue bufs array through helper functions\nCL:5439820 ea83f987 media: videobuf2: Remove duplicated index vs q-\u003enum_buffers check\nCL:5439821 9eb7902b media: videobuf2: Add helper to get queue number of buffers\nCL:5439822 d7ba9756 media: videobuf2: Use vb2_get_num_buffers() helper\nCL:5439823 b0659cbf media: videobuf2: Be more flexible on the number of queue stored buffers",
+      "revId": "715e8b928eb6a2e21aed9be3d2c2846af2a1f1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
