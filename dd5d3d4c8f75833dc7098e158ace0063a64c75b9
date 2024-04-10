@@ -16,6 +16,23 @@
       "message": "update CL:5069842, CL:5374000, CL:4613807, CL:5195136m CL:4603583, CL:5399998, CL:5170992, CL:5170991",
       "revId": "dd5d3d4c8f75833dc7098e158ace0063a64c75b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f37a0c9_632de92f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-10T09:05:44Z",
+      "side": 1,
+      "message": "Drop CL:5069841",
+      "revId": "dd5d3d4c8f75833dc7098e158ace0063a64c75b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
