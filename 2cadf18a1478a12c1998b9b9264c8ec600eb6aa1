@@ -16,6 +16,23 @@
       "message": "ps9: update CL:5373999/39",
       "revId": "2cadf18a1478a12c1998b9b9264c8ec600eb6aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20587b4f_09f91407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-10T01:55:09Z",
+      "side": 1,
+      "message": "ps10:\nAdded part of VB2 DELETE_BUF series from UPSTREAM.\nCL:5439816 12726d04 media: videobuf2: Rename offset parameter\nCL:5439817 8c45dab4 media: videobuf2: Rework offset \u0027cookie\u0027 encoding pattern\nCL:5439818 275e3c3a media: videobuf2: Use vb2_buffer instead of index\nCL:5439819 1f70eccb media: videobuf2: Access vb2_queue bufs array through helper functions\nCL:5439820 ea83f987 media: videobuf2: Remove duplicated index vs q-\u003enum_buffers check\nCL:5439821 9eb7902b media: videobuf2: Add helper to get queue number of buffers\nCL:5439822 d7ba9756 media: videobuf2: Use vb2_get_num_buffers() helper\nCL:5439823 b0659cbf media: videobuf2: Be more flexible on the number of queue stored buffers\n\nAdded VB2 plane optimization as FROMLIST\nCL:5439824 3e9ead46 media: videobuf2-core: release all planes first in __prepare_dmabuf()\nCL:5439825 207a94c6 media: videobuf2-core: reverse the iteration order in __vb2_buf_dmabuf_put\nCL:5439826 5b10cf87 media: videobuf2-core: attach once if multiple planes share the same dbuf\n\nModified IMGSYS driver\nCL:5318940 4a8d56fc",
+      "revId": "2cadf18a1478a12c1998b9b9264c8ec600eb6aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
