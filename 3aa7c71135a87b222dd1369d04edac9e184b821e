@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5cd48e0_247a0d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-04-11T07:46:47Z",
+      "side": 1,
+      "message": "ps20: update 5399998, need with 7167196",
+      "revId": "3aa7c71135a87b222dd1369d04edac9e184b821e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
