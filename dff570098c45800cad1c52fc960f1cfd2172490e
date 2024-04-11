@@ -34,6 +34,24 @@
       "parentUuid": "7c2fb358_7f803c2c",
       "revId": "dff570098c45800cad1c52fc960f1cfd2172490e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00dc9d65_799e9137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2024-04-11T03:10:01Z",
+      "side": 1,
+      "message": "I also use this series to validate patches sent to SOF github so you would see some CLs without proper tag. For those UPSTREAM CLs with verified clicked, they are ready to go.",
+      "parentUuid": "af3da7bc_b3a8461e",
+      "revId": "dff570098c45800cad1c52fc960f1cfd2172490e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
