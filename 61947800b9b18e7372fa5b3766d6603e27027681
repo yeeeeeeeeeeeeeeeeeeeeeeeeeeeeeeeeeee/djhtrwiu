@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1e8eb2_2ed45735",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-11T07:57:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "029c5ce5_3eb9b3e7",
+      "range": {
+        "startLine": 2525,
+        "startChar": 33,
+        "endLine": 2525,
+        "endChar": 37
+      },
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c78d952f_9672e700",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-01T12:50:31Z",
       "side": 1,
       "message": "swap the order to align with the above",
+      "range": {
+        "startLine": 2547,
+        "startChar": 22,
+        "endLine": 2547,
+        "endChar": 71
+      },
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "158e59ac_8681288b",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2547,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-11T07:57:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c78d952f_9672e700",
       "range": {
         "startLine": 2547,
         "startChar": 22,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3df5df59_07da4f24",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-11T07:57:40Z",
+      "side": 1,
+      "message": "This one is used to report decoded data to upper hid protocol, which is 16bits fixed. The enc16bits flag is used to decide whether data from IC is 12/16bits encoded, if data is 12bits encoded then it needs to decode to 16bits otherwise no need to be decode and report to upper layer directly.",
+      "parentUuid": "8bf07496_6f650ef4",
+      "range": {
+        "startLine": 3003,
+        "startChar": 41,
+        "endLine": 3003,
+        "endChar": 86
+      },
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff78acfa_e68d3974",
         "filename": "drivers/hid/hid-himax-83102j.h",
         "patchSetId": 10
@@ -83,6 +155,24 @@
       "writtenOn": "2024-04-01T12:50:31Z",
       "side": 1,
       "message": "Just to make sure: `HIMAX_HEAT_MAP_INFO_SZ` intentionally excludes `HIMAX_HEAT_MAP_HEADER_SZ` right?",
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b6e0b8_241596f3",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-11T07:57:40Z",
+      "side": 1,
+      "message": "Yes, because HEAT_MAP_INFO_SZ also use for other situation, not just interrupt buffer size.",
+      "parentUuid": "ff78acfa_e68d3974",
       "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +190,24 @@
       "writtenOn": "2024-04-01T12:50:31Z",
       "side": 1,
       "message": "This is unused in this code?",
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8416120_f811fea9",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-11T07:57:40Z",
+      "side": 1,
+      "message": "Yep, I\u0027ll move it to correct patch.....",
+      "parentUuid": "0b835158_e4d6c1ab",
       "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
