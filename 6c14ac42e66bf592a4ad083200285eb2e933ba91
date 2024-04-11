@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbd0b76_f84d1110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-11T03:06:01Z",
+      "side": 1,
+      "message": "ps15: Fix dts coding style in CL:4505852. Fix camsys CoP issues. Drop CL:5149356.",
+      "revId": "6c14ac42e66bf592a4ad083200285eb2e933ba91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
