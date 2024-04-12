@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc05e49_773a6916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-04-12T05:48:27Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8750902236082609041) is being automatically retried for the following reasons:\n- Some child builders are now retryable:jacuzzi-cq, guybrush-incremental-cq, cq-orchestrator\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "3891716d920c59f2fa62a14c36aeb1b92ceeb4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
