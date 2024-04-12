@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "becf7f06_c9dcf998",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-04-12T17:09:11Z",
+      "side": 1,
+      "message": "Looks like incorrect bug was used. Too late. :)",
+      "revId": "ee03595dd8535a8ac0e6ee265ffa8aae144b2e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
