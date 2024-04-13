@@ -914,6 +914,11 @@ ap_spi_fp: &spi10 {
 		vddrf-supply = <&pp1300_l2c>;
 		vddch0-supply = <&pp3300_l10c>;
 		max-speed = <3200000>;
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
+=======
+
+		qcom,local-bd-address-broken;
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 	};
 };
 

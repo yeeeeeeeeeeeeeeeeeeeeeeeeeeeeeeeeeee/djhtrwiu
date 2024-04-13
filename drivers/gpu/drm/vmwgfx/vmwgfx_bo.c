@@ -103,7 +103,11 @@ int vmw_bo_pin_in_placement(struct vmw_private *dev_priv,
 		goto err;
 
 	if (buf->base.pin_count > 0)
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 		ret = ttm_bo_mem_compat(placement, bo->resource,
+=======
+		ret = ttm_bo_mem_compat(placement, &bo->mem,
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 					&new_flags) == true ? 0 : -EINVAL;
 	else
 		ret = ttm_bo_validate(bo, placement, &ctx);
@@ -145,7 +149,11 @@ int vmw_bo_pin_in_vram_or_gmr(struct vmw_private *dev_priv,
 		goto err;
 
 	if (buf->base.pin_count > 0) {
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 		ret = ttm_bo_mem_compat(&vmw_vram_gmr_placement, bo->resource,
+=======
+		ret = ttm_bo_mem_compat(&vmw_vram_gmr_placement, &bo->mem,
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 					&new_flags) == true ? 0 : -EINVAL;
 		goto out_unreserve;
 	}
@@ -227,16 +235,26 @@ int vmw_bo_pin_in_start_of_vram(struct vmw_private *dev_priv,
 	 * In that case, evict it first because TTM isn't good at handling
 	 * that situation.
 	 */
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 	if (bo->resource->mem_type == TTM_PL_VRAM &&
 	    bo->resource->start < bo->resource->num_pages &&
 	    bo->resource->start > 0 &&
+=======
+	if (bo->mem.mem_type == TTM_PL_VRAM &&
+	    bo->mem.start < bo->num_pages &&
+	    bo->mem.start > 0 &&
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 	    buf->base.pin_count == 0) {
 		ctx.interruptible = false;
 		(void) ttm_bo_validate(bo, &vmw_sys_placement, &ctx);
 	}
 
 	if (buf->base.pin_count > 0)
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 		ret = ttm_bo_mem_compat(&placement, bo->resource,
+=======
+		ret = ttm_bo_mem_compat(&placement, &bo->mem,
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 					&new_flags) == true ? 0 : -EINVAL;
 	else
 		ret = ttm_bo_validate(bo, &placement, &ctx);
@@ -326,8 +344,13 @@ void vmw_bo_pin_reserved(struct vmw_buffer_object *vbo, bool pin)
 
 	pl.fpfn = 0;
 	pl.lpfn = 0;
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 	pl.mem_type = bo->resource->mem_type;
 	pl.flags = bo->resource->placement;
+=======
+	pl.mem_type = bo->mem.mem_type;
+	pl.flags = bo->mem.placement;
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 
 	memset(&placement, 0, sizeof(placement));
 	placement.num_placement = 1;
@@ -335,7 +358,11 @@ void vmw_bo_pin_reserved(struct vmw_buffer_object *vbo, bool pin)
 
 	ret = ttm_bo_validate(bo, &placement, &ctx);
 
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 	BUG_ON(ret != 0 || bo->resource->mem_type != old_mem_type);
+=======
+	BUG_ON(ret != 0 || bo->mem.mem_type != old_mem_type);
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 
 	if (pin)
 		ttm_bo_pin(bo);
@@ -474,6 +501,7 @@ int vmw_bo_create_kernel(struct vmw_private *dev_priv, unsigned long size,
 			 struct ttm_placement *placement,
 			 struct ttm_buffer_object **p_bo)
 {
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 	struct ttm_operation_ctx ctx = { false, false };
 	struct ttm_buffer_object *bo;
 	size_t acc_size;
@@ -510,6 +538,32 @@ int vmw_bo_create_kernel(struct vmw_private *dev_priv, unsigned long size,
 
 error_account:
 	ttm_mem_global_free(&ttm_mem_glob, acc_size);
+=======
+	unsigned npages = PAGE_ALIGN(size) >> PAGE_SHIFT;
+	struct ttm_operation_ctx ctx = { false, false };
+	struct ttm_buffer_object *bo;
+	size_t acc_size;
+	int ret;
+
+	bo = kzalloc(sizeof(*bo), GFP_KERNEL);
+	if (unlikely(!bo))
+		return -ENOMEM;
+
+	acc_size = ttm_round_pot(sizeof(*bo));
+	acc_size += ttm_round_pot(npages * sizeof(void *));
+	acc_size += ttm_round_pot(sizeof(struct ttm_tt));
+	ret = ttm_bo_init_reserved(&dev_priv->bdev, bo, size,
+				   ttm_bo_type_device, placement, 0,
+				   &ctx, acc_size, NULL, NULL, NULL);
+	if (unlikely(ret))
+		goto error_free;
+
+	ttm_bo_pin(bo);
+	ttm_bo_unreserve(bo);
+	*p_bo = bo;
+
+	return 0;
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 
 error_free:
 	kfree(bo);
@@ -537,7 +591,11 @@ int vmw_bo_init(struct vmw_private *dev_priv,
 		void (*bo_free)(struct ttm_buffer_object *bo))
 {
 	struct ttm_operation_ctx ctx = { interruptible, false };
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 	struct ttm_device *bdev = &dev_priv->bdev;
+=======
+	struct ttm_bo_device *bdev = &dev_priv->bdev;
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 	size_t acc_size;
 	int ret;
 	bool user = (bo_free == &vmw_user_bo_destroy);
@@ -550,6 +608,7 @@ int vmw_bo_init(struct vmw_private *dev_priv,
 	vmw_bo->base.priority = 3;
 	vmw_bo->res_tree = RB_ROOT;
 
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 	ret = ttm_mem_global_alloc(&ttm_mem_glob, acc_size, &ctx);
 	if (unlikely(ret))
 		return ret;
@@ -565,6 +624,13 @@ int vmw_bo_init(struct vmw_private *dev_priv,
 		ttm_mem_global_free(&ttm_mem_glob, acc_size);
 		return ret;
 	}
+=======
+	ret = ttm_bo_init_reserved(bdev, &vmw_bo->base, size,
+				   ttm_bo_type_device, placement,
+				   0, &ctx, acc_size, NULL, NULL, bo_free);
+	if (unlikely(ret))
+		return ret;
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 
 	if (pin)
 		ttm_bo_pin(&vmw_bo->base);

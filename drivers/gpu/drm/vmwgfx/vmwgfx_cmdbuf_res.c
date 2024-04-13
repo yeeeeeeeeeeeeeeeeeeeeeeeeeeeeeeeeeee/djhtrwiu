@@ -169,7 +169,12 @@ void vmw_cmdbuf_res_revert(struct list_head *list)
 		case VMW_CMDBUF_RES_DEL:
 			ret = drm_ht_insert_item(&entry->man->resources, &entry->hash);
 			BUG_ON(ret);
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 			list_move_tail(&entry->head, &entry->man->list);
+=======
+			list_del(&entry->head);
+			list_add_tail(&entry->head, &entry->man->list);
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 			entry->state = VMW_CMDBUF_RES_COMMITTED;
 			break;
 		default:

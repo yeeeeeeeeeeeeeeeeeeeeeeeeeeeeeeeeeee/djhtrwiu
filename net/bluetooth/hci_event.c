@@ -3158,6 +3158,7 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
 		if (test_bit(HCI_ENCRYPT, &hdev->flags))
 			set_bit(HCI_CONN_ENCRYPT, &conn->flags);
 
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 		/* Attempt to remain in the central role if preferred */
 		if ((conn->mode == HCI_ROLE_MASTER && (mask & HCI_LM_MASTER)) &&
 		    (conn->link_policy & HCI_LP_RSWITCH)) {
@@ -3169,6 +3170,31 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
 			cp.policy = conn->link_policy;
 			hci_send_cmd(hdev, HCI_OP_WRITE_LINK_POLICY,
 				     sizeof(cp), &cp);
+=======
+		/* "Link key request" completed ahead of "connect request" completes */
+		if (ev->encr_mode == 1 && !test_bit(HCI_CONN_ENCRYPT, &conn->flags) &&
+		    ev->link_type == ACL_LINK) {
+			struct link_key *key;
+			struct hci_cp_read_enc_key_size cp;
+
+			key = hci_find_link_key(hdev, &ev->bdaddr);
+			if (key) {
+				set_bit(HCI_CONN_ENCRYPT, &conn->flags);
+
+				if (!(hdev->commands[20] & 0x10)) {
+					conn->enc_key_size = HCI_LINK_KEY_SIZE;
+				} else {
+					cp.handle = cpu_to_le16(conn->handle);
+					if (hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE,
+							 sizeof(cp), &cp)) {
+						bt_dev_err(hdev, "sending read key size failed");
+						conn->enc_key_size = HCI_LINK_KEY_SIZE;
+					}
+				}
+
+				hci_encrypt_cfm(conn, ev->status);
+			}
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 		}
 
 		/* Get remote features */

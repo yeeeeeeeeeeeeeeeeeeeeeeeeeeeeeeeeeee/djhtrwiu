@@ -253,9 +253,12 @@ static int __engine_park(struct intel_wakeref *wf)
 	intel_engine_park_heartbeat(engine);
 	intel_breadcrumbs_park(engine->breadcrumbs);
 
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 	/* Must be reset upon idling, or we may miss the busy wakeup. */
 	GEM_BUG_ON(engine->sched_engine->queue_priority_hint != INT_MIN);
 
+=======
+>>>>>>> BRANCH (e2e4e7 Linux 5.10.215)
 	if (engine->park)
 		engine->park(engine);
 
