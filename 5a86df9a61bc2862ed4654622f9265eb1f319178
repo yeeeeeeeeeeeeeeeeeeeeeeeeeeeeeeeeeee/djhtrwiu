@@ -16,6 +16,24 @@
       "message": "It may make sense to split this up into two patches. One for the flag and one to handle the throttling issue.",
       "revId": "5a86df9a61bc2862ed4654622f9265eb1f319178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3c364d_4bbb29aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-04-13T01:44:03Z",
+      "side": 1,
+      "message": "Makes sense. I think Daniel might fold the fix into his patch series and probably have the flag as a separate patch. Will wait for his decision and split it.",
+      "parentUuid": "6e102b09_a585fec9",
+      "revId": "5a86df9a61bc2862ed4654622f9265eb1f319178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
