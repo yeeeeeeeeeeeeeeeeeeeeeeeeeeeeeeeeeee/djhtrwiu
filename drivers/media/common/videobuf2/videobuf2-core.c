@@ -1365,7 +1365,8 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 		}
 
 		/* Skip the plane if already verified */
-		if (dbuf == vb->planes[plane].dbuf)
+		if (dbuf == vb->planes[plane].dbuf &&
+		    vb->planes[plane].length == planes[plane].length)
 			continue;
 
 		dprintk(q, 3, "buffer for plane %d changed\n", plane);

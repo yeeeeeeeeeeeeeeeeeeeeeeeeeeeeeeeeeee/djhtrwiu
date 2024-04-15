@@ -292,8 +292,6 @@ void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
 
 		plane->sizeimage = plane->bytesperline *
 			mtk_imgsys_get_height(fmt->fmt.pix_mp.height, dfmt, i);
-		if (plane->sizeimage < uplane->sizeimage)
-			plane->sizeimage = uplane->sizeimage;
 	}
 }
 
