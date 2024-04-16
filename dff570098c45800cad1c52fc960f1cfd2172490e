@@ -70,6 +70,24 @@
       "parentUuid": "00dc9d65_799e9137",
       "revId": "dff570098c45800cad1c52fc960f1cfd2172490e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfb8b26_c8db8f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-04-16T04:03:23Z",
+      "side": 1,
+      "message": "I tried to merge the series with only the UPSTREAM ones. In the CQ it mentioned that some of the Kconfig needs to be turned on but I can\u0027t reproduce the same issue on my side. Still need more investigation if that change is needed.",
+      "parentUuid": "b33b9b04_2253f004",
+      "revId": "dff570098c45800cad1c52fc960f1cfd2172490e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
