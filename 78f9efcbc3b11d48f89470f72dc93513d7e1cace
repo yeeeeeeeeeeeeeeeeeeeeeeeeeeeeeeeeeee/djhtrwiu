@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c441a398_239539f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-17T03:15:58Z",
+      "side": 1,
+      "message": "ps46: Fix camsys CoP and issues in CL:5368771",
+      "revId": "78f9efcbc3b11d48f89470f72dc93513d7e1cace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
