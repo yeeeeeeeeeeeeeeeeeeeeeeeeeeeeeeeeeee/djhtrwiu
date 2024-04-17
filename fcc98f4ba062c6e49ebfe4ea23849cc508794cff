@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68d693a_a1cc7e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 48
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-17T06:07:20Z",
+      "side": 1,
+      "message": "update `BUG\u003d` and `UPSTREAM\u003d` for secured vcodec series",
+      "revId": "fcc98f4ba062c6e49ebfe4ea23849cc508794cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
