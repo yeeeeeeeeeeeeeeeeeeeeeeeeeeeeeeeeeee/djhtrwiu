@@ -16,6 +16,23 @@
       "message": "update CL:5069840",
       "revId": "d89ecb7e5bfadbf6f07afb366d1c1aa4f5960013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f3dbe5_30d0ca0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-17T01:32:59Z",
+      "side": 1,
+      "message": "Drop 4505855 . Moved the define into camsys driver.",
+      "revId": "d89ecb7e5bfadbf6f07afb366d1c1aa4f5960013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
