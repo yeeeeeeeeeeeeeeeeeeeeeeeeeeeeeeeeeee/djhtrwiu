@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56da48ad_760ee9a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-04-17T08:42:30Z",
+      "side": 1,
+      "message": "ps50: update CL:5318940/123, drop CL:5374001",
+      "revId": "cd83fa68a3ef36cbd8428d78ddad35bdb9360b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
