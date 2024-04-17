@@ -10,7 +10,9 @@
 
 /* bit-flags */
 #define SS_AUTODISARM	(1U << 31)	/* disable sas during sighandling */
+#define SS_PKEYALTSTACK (1U << 30)	/* support PKEY protected altstack */
+
 /* mask for all SS_xxx flags */
-#define SS_FLAG_BITS	SS_AUTODISARM
+#define SS_FLAG_BITS	(SS_AUTODISARM | SS_PKEYALTSTACK)
 
 #endif /* _UAPI_LINUX_SIGNAL_H */

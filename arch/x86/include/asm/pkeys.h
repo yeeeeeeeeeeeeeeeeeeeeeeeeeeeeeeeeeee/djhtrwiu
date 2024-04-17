@@ -123,4 +123,9 @@ static inline int vma_pkey(struct vm_area_struct *vma)
 	return (vma->vm_flags & vma_pkey_mask) >> VM_PKEY_SHIFT;
 }
 
+static inline bool arch_pkey_altstack_enabled(void)
+{
+	return true;
+}
+
 #endif /*_ASM_X86_PKEYS_H */

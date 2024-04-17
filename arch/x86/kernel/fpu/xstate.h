@@ -254,7 +254,7 @@ static inline u64 xfeatures_need_sigframe_write(void)
  * The caller has to zero buf::header before calling this because XSAVE*
  * does not touch the reserved fields in the header.
  */
-static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
+static inline int xsave_to_user_sigframe(struct xregs_state __user *buf, u32 pkru_orig)
 {
 	/*
 	 * Include the features which are not xsaved/rstored by the kernel
@@ -266,6 +266,7 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	u32 lmask;
 	u32 hmask;
 	int err;
+	u32 pkru_curr = read_pkru();
 
 	/* Optimize away writing unnecessary xfeatures: */
 	if (fpu_state_size_dynamic())
@@ -275,9 +276,44 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	hmask = mask >> 32;
 	xfd_validate_state(fpstate, mask, false);
 
-	stac();
-	XSTATE_OP(XSAVE, buf, lmask, hmask, err);
-	clac();
+	if (pkru_orig != pkru_curr) {
+		/*
+		 * Do we need to call preempt_disable() here ?
+		 * the log below shows: "before disable p=0, irq=0", on chromeOS.
+		 */
+		//printk("before disable p=%d, irq=%d, pid=%d\n", preemptible(), irqs_disabled(), current->pid);
+		preempt_disable();
+		//printk("disabled p=%d, irq=%d, pid=%d\n", preemptible(), irqs_disabled(), current->pid);
+
+		/*
+		 * This is needed because the thread's original
+		 * PKRU doesn't have write access to the buf, i.e.
+		 * SigAltStack is used to set an altstack
+		 * that is tagged with PKEY_SIGSTACK.
+		 * We temperoary disable the PKE for current thread,
+		 * so XSAVE can write the pkur_orig to signal frame.
+		 */
+		write_pkru(pkru_orig);
+		cr4_clear_bits(X86_CR4_PKE);
+
+		stac();
+		XSTATE_OP(XSAVE, buf, lmask, hmask, err);
+		clac();
+
+		/*
+		 * reenable PKE for current thread.
+		 */
+		cr4_set_bits(X86_CR4_PKE);
+		write_pkru(pkru_curr);
+
+		//printk("before enable p=%d, irq=%d, pid=%d\n", preemptible(), irqs_disabled(), current->pid);
+		preempt_enable();
+		//printk("enabled p=%d, irq=%d, pid=%d\n", preemptible(), irqs_disabled(), current->pid);
+	} else {
+		stac();
+		XSTATE_OP(XSAVE, buf, lmask, hmask, err);
+		clac();
+	}
 
 	return err;
 }
