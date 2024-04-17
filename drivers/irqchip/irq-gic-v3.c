@@ -76,6 +76,8 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
 #define GIC_LINE_NR	min(GICD_TYPER_SPIS(gic_data.rdists.gicd_typer), 1020U)
 #define GIC_ESPI_NR	GICD_TYPER_ESPIS(gic_data.rdists.gicd_typer)
 
+void __iomem *dump_base;
+
 /*
  * There are 16 SGIs, though we only actually use 8 in Linux. The other 8 SGIs
  * are potentially stolen by the secure side. Some code, especially code dealing
@@ -2151,6 +2153,48 @@ out_put_node:
 	of_node_put(parts_node);
 }
 
+void dump_gic_info(void)
+{
+	int i;
+	pr_err("Dump Meta Info:");
+	for(i = 0; i < (0x100 / 4); i++) {
+		if (i % 8 == 0)
+			pr_err("%x\n", 0xc000000 + i * 4);
+		pr_err("%x ", readl_relaxed(dump_base + i * 4));
+	}
+	pr_err("Dump Enable Info:");
+	for(; i < (0x180 / 4); i++) {
+		if (i % 8 == 0)
+			pr_err("%x\n", 0xc000000 + i * 4);
+		pr_err("%x ", readl_relaxed(dump_base + i * 4));
+	}
+	pr_err("Dump Pending Info:");
+	for(i = (0x200/4); i < (0x280 / 4); i++) {
+		if (i % 8 == 0)
+			pr_err("%x\n", 0xc000000 + i * 4);
+		pr_err("%x ", readl_relaxed(dump_base + i * 4));
+	}
+	pr_err("Dump Active Info:");
+	for(i = (0x300/4); i < (0x380 / 4); i++) {
+		if (i % 8 == 0)
+			pr_err("%x\n", 0xc000000 + i * 4);
+		pr_err("%x ", readl_relaxed(dump_base + i * 4));
+	}
+	pr_err("Dump Priority Info:");
+	for(i = (0x400/4); i < (0x800/ 4); i++) {
+		if (i % 8 == 0)
+			pr_err("%x\n", 0xc000000 + i * 4);
+		pr_err("%x ", readl_relaxed(dump_base + i * 4));
+	}
+		pr_err("Dump Group Info:");
+	for(i = (0x1000/4); i < (0x1080/ 4); i++) {
+		if (i % 8 == 0)
+			pr_err("%x\n", 0xc000000 + i * 4);
+		pr_err("%x ", readl_relaxed(dump_base + i * 4));
+	}
+}
+EXPORT_SYMBOL(dump_gic_info);
+
 static void __init gic_of_setup_kvm_info(struct device_node *node)
 {
 	int ret;
@@ -2259,6 +2303,7 @@ static int __init gic_of_init(struct device_node *node, struct device_node *pare
 
 	if (static_branch_likely(&supports_deactivate_key))
 		gic_of_setup_kvm_info(node);
+	dump_base = of_iomap(node, 0);
 	return 0;
 
 out_unmap_rdist:
