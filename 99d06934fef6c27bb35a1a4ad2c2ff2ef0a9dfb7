@@ -34,6 +34,24 @@
       "parentUuid": "cd3b3edb_811402fe",
       "revId": "99d06934fef6c27bb35a1a4ad2c2ff2ef0a9dfb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fedaaa_d065bbe9",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5806,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-04-19T16:04:07Z",
+      "side": 1,
+      "message": "Another thing I noticed is `dl_server_update_idle_time()` doesn\u0027t do anything useful in our 5.15 branch ;-). v6 has a changed implementation which does account for the idle time, but our version in 5.15 doesn\u0027t do anything. It calls `dl_scalled_delta_exec()` but doesn\u0027t use the return value.",
+      "parentUuid": "a9f60d27_ed894726",
+      "revId": "99d06934fef6c27bb35a1a4ad2c2ff2ef0a9dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
