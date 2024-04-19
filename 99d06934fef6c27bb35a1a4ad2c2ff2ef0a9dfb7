@@ -88,6 +88,24 @@
       "parentUuid": "9b95892e_794f3391",
       "revId": "99d06934fef6c27bb35a1a4ad2c2ff2ef0a9dfb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb356e0_746db055",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5806,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-04-19T16:15:58Z",
+      "side": 1,
+      "message": "Makes sense. I think we need to get the next that is going to run to do the update_idle_time and thats available only when we pick that task when returning from idle. I was looking at the code and Anthony calls `dl_server_update_idle_time()` in `put_prev_task_idle()`. It looks a bit off to me because that task passed in put_prev_task would be the idle task right? Will check with him in my reply and understand the idle time accounting stuff.\n\nFor now, the idle time accounting in our version doesn\u0027t do anything unfortunately. So I agree with you that we can keep the code as it is.",
+      "parentUuid": "9b95892e_794f3391",
+      "revId": "99d06934fef6c27bb35a1a4ad2c2ff2ef0a9dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
