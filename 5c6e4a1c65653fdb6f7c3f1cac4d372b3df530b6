@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc6af50_1cc1cce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 54
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-19T07:26:47Z",
+      "side": 1,
+      "message": "rebase ToT onto 9e7768584e UPSTREAM: drm/i915/dp: Enable DP tunnel BW allocation mode",
+      "revId": "5c6e4a1c65653fdb6f7c3f1cac4d372b3df530b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
