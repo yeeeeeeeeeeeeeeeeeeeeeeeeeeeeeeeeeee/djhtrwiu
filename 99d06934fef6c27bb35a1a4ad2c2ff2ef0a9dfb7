@@ -16,6 +16,24 @@
       "message": "Does this code also need to be added here?\n```\n\t\t/* Account for idle runtime */\n\t\tif (!rq-\u003enr_running)\n\t\t\tdl_server_update_idle_time(rq, rq-\u003ecurr);\n```\n\nSay CPU is idle, and a task became unthrottled. That task unthrottle will not go through `enqueue_task_fair()` right?",
       "revId": "99d06934fef6c27bb35a1a4ad2c2ff2ef0a9dfb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f60d27_ed894726",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5806,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-04-19T15:04:40Z",
+      "side": 1,
+      "message": "Thanks for catching this, I think you are absolutely right. We would need to account for the idle time if the rq was idle. But we wouldn\u0027t know about the runnable task unless we do a pick task.I wonder if its best to move the `dl_server_update_idl_time()` to `__pick_next_task()` where we will be able to definitely say if the rq is coming out of idle and what is the next task to run. Since this case is only applicable when we rq is coming out of idle, unthrottle/enqueue will be immediately follwed by a `__schedule()` I guess. What do you think?",
+      "parentUuid": "cd3b3edb_811402fe",
+      "revId": "99d06934fef6c27bb35a1a4ad2c2ff2ef0a9dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
