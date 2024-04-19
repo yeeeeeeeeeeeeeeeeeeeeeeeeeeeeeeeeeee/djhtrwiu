@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26113e94_bba0b9e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 53
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-19T04:23:10Z",
+      "side": 1,
+      "message": "modified CL:5318940 pass v4l2-compliance",
+      "revId": "619db785a337e21218e6eee7661f1b9f4292c86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
