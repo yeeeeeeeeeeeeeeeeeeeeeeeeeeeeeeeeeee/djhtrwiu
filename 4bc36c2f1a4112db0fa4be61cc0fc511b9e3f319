@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fc69f9_cae14d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 55
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-19T07:34:29Z",
+      "side": 1,
+      "message": "Remove CL:4150842m CL:5215191, CL:5215192, CL:5215193 (Please copy these patches into factory branch.).",
+      "revId": "4bc36c2f1a4112db0fa4be61cc0fc511b9e3f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
