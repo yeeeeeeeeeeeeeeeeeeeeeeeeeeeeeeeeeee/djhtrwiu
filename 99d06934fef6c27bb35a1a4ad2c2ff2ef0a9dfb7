@@ -52,6 +52,24 @@
       "parentUuid": "a9f60d27_ed894726",
       "revId": "99d06934fef6c27bb35a1a4ad2c2ff2ef0a9dfb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b95892e_794f3391",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5806,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-04-19T16:04:22Z",
+      "side": 1,
+      "message": "yeah that could work. Or maybe move it to the idle class or the idle loop? it may be best to reply to the upstream patch on the list to Daniel and get his input since he wrote that idle update patch I think. Maybe the current patch you have is Ok as is, because throttling shouldn’t be a common case?",
+      "parentUuid": "a9f60d27_ed894726",
+      "revId": "99d06934fef6c27bb35a1a4ad2c2ff2ef0a9dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
