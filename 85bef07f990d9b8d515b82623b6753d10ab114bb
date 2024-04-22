@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7dcb07_0f470956",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-04-22T06:51:53Z",
+      "side": 1,
+      "message": "Do not try to make the driver compatible with several OS.\nFor Linux, we should use the existing framework for accessing i2c registers. See for instance sx9500.c in the same directory: `regmap_range` are defined for acessing the i2c RO or RW (or not at all).\nThen `regmap_update_bits`, `regmap_write`, `regmap_read` or other functions in the same library are used. It removed the need for mutexes.",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44c2a4d_f8e3d74d",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-04-22T06:51:53Z",
+      "side": 1,
+      "message": "why do we read in a loop without timeout? Do we expect the device to still be in reset?",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb444a5_0b185669",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-04-22T06:51:53Z",
+      "side": 1,
+      "message": "remove EVKEY sections.",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fb5cdb_9399428f",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-04-22T06:51:53Z",
+      "side": 1,
+      "message": "How is this needed? The device tree or ACPI tables will tell which i2c address is used for the device.",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36d4df3_c25d4b70",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-04-22T06:51:53Z",
+      "side": 1,
+      "message": "should not be needed anymore.",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b391c6_db7de567",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-04-22T06:51:53Z",
+      "side": 1,
+      "message": "prefer DEFINE_SIMPLE_DEV_PM_OPS is it applies.",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

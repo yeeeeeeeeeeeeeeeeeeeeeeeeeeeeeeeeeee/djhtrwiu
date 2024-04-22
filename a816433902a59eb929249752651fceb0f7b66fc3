@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31211267_90d37e71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-04-22T06:51:53Z",
+      "side": 1,
+      "message": "I did not get too far, but I would recommend to simplify the driver by using the existing helper/framework the Linux kernel provides.",
+      "revId": "a816433902a59eb929249752651fceb0f7b66fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
