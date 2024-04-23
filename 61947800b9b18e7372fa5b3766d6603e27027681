@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b03e3b_0e690cde",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-23T07:17:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e887653a_09b225f1",
+      "range": {
+        "startLine": 3003,
+        "startChar": 41,
+        "endLine": 3003,
+        "endChar": 86
+      },
+      "revId": "61947800b9b18e7372fa5b3766d6603e27027681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff78acfa_e68d3974",
