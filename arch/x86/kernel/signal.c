@@ -28,6 +28,7 @@
 #include <linux/entry-common.h>
 #include <linux/syscalls.h>
 #include <linux/rseq.h>
+#include <linux/pkeys.h>
 
 #include <asm/processor.h>
 #include <asm/ucontext.h>
@@ -69,6 +70,28 @@ static inline int is_x32_frame(struct ksignal *ksig)
 
 #define MAX_FRAME_PADDING	(FRAME_ALIGNMENT - 1)
 
+static inline bool pkey_altstack_enabled(void)
+{
+	if (arch_pkey_altstack_enabled() &&
+			current->sas_ss_flags & SS_PKEYALTSTACK)
+		return true;
+
+	return false;
+}
+
+static void addpkeyAccessToAltStack(void)
+{
+	/*
+	 * reset PKRU to 0 and allow access to all PKEYS.
+	 * this is the simpliest code wise.
+	 *
+	 * Another option is to give write access to a specific PKEY
+	 * that is set during sigaltstack.
+	 */
+	if (pkey_altstack_enabled())
+		write_pkru(0);
+}
+
 /*
  * Determine which stack to use..
  */
@@ -84,6 +107,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 	unsigned long math_size = 0;
 	unsigned long sp = regs->sp;
 	unsigned long buf_fx = 0;
+	u32 pkru = read_pkru();
 
 	/* redzone */
 	if (!ia32_frame)
@@ -97,6 +121,16 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 		 * programs that don't use SS_AUTODISARM get compatible.
 		 */
 		if (sas_ss_flags(sp) == 0) {
+			/*
+			 * Change PKRU to 0 when SS_PKEYALTSTACK is set.
+			 * Gives current thread write access to the pkey protected
+			 * altstack, to compose the sigframe.
+			 * Note: kernel will reset PKRU to default, before
+			 * calling user signaling handling, (in fpu__clear_user_states),
+			 * the first thing user signaling handling code does is
+			 * to change PKRU and give write access to the altstack.
+			 */
+			addpkeyAccessToAltStack();
 			sp = current->sas_ss_sp + current->sas_ss_size;
 			entering_altstack = true;
 		}
@@ -139,7 +173,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 	}
 
 	/* save i387 and extended state */
-	if (!copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size))
+	if (!copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size, pkru))
 		return (void __user *)-1L;
 
 	return (void __user *)sp;

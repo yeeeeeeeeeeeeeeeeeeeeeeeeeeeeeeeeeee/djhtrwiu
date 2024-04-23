@@ -46,6 +46,11 @@ static inline bool arch_pkeys_enabled(void)
 	return false;
 }
 
+static inline bool arch_pkey_altstack_enabled(void)
+{
+	return false;
+}
+
 #endif /* ! CONFIG_ARCH_HAS_PKEYS */
 
 #endif /* _LINUX_PKEYS_H */
