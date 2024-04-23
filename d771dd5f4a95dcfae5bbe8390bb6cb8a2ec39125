@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1bb60a_80ad3c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-23T06:16:29Z",
+      "side": 1,
+      "message": "update CL:5465237, CL:5465432",
+      "revId": "d771dd5f4a95dcfae5bbe8390bb6cb8a2ec39125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
