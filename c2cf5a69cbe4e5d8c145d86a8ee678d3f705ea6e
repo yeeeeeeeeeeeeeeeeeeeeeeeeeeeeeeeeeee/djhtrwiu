@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a31f221_1e5f6416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-23T02:42:37Z",
+      "side": 1,
+      "message": "Replaced sensor driver CL:4520288 with FROMLIST CLs: CL:5465237 CL:5465432 CL:5465192\n\nReplaced sensor driver dt-bindings CL:4978267 with FROMLIST CLs CL:5465236 CL:5465190 CL:5465191\n\nUpdated sensor config CL:4520240",
+      "revId": "c2cf5a69cbe4e5d8c145d86a8ee678d3f705ea6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
