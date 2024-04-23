@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78625cc8_16b42775",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2024-04-23T00:13:11Z",
+      "side": 1,
+      "message": "should this be \"core87-39\"?",
+      "revId": "68c41af090e976160c1f5b7b19fa572d986bbace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
