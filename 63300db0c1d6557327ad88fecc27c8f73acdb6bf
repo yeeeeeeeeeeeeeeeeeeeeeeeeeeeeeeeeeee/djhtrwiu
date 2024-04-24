@@ -16,6 +16,23 @@
       "message": "rebase ToT onto 689b54f8e6 UPSTREAM: drm/amdgpu: validate the parameters of bo mapping operations more clearly",
       "revId": "63300db0c1d6557327ad88fecc27c8f73acdb6bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edf27c1_3ce21738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 72
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-24T06:07:23Z",
+      "side": 1,
+      "message": "remove CL:4768548, add CL:5473344, update CL:5480967",
+      "revId": "63300db0c1d6557327ad88fecc27c8f73acdb6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
