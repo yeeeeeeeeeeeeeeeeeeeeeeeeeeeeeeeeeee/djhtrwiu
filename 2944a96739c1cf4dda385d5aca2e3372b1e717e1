@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68817705_4bc5b7bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-04-24T04:30:28Z",
+      "side": 1,
+      "message": "FYI this is the skeleton of trying to register trips and sustainable power with the FROMLIST multi-sensor thermal zone series. Currently the driver fails to register the device because the driver doesn\u0027t implement `.get_trip_type()` and `.get_trip_temp()`: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.1/drivers/thermal/thermal_core.c;l\u003d1267;drc\u003d7b66bf4055d059c182441ee906572bfa161e9cbf\n\nI\u0027m not sure if this approach would be better than adding a new virtual sensor driver though. We\u0027ll need some CHROMIUM patches to get it work anyway.",
+      "revId": "2944a96739c1cf4dda385d5aca2e3372b1e717e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
