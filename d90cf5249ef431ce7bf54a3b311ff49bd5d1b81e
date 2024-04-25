@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3c5e48_497ff598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 80
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-25T08:53:25Z",
+      "side": 1,
+      "message": "Add CL:5486909, CL:5486910, CL:5486911. Update CL:4517040",
+      "revId": "d90cf5249ef431ce7bf54a3b311ff49bd5d1b81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
