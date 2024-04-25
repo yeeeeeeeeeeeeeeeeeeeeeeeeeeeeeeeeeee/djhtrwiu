@@ -16,6 +16,23 @@
       "message": "rebase ToT onto 4ed9b721f1 CHROMIUM: config: replace ACPI_CHROMEOS by CHROMEOS_ACPI",
       "revId": "4c5183a3e90daba1f6884297a94c62af3ab2818a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ff0412_9e687b56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 77
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-25T05:54:52Z",
+      "side": 1,
+      "message": "update CL:5362458",
+      "revId": "4c5183a3e90daba1f6884297a94c62af3ab2818a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
