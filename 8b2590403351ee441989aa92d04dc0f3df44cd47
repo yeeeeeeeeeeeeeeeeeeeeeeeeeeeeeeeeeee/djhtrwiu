@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e33002_66dfc76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 75
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-04-25T04:01:22Z",
+      "side": 1,
+      "message": "update CL:4545933, merge CL:4567964/134 to CL 4545933/139",
+      "revId": "8b2590403351ee441989aa92d04dc0f3df44cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
