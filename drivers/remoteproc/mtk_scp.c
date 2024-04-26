@@ -16,6 +16,7 @@
 #include <linux/remoteproc.h>
 #include <linux/remoteproc/mtk_scp.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
+#include <linux/dma-heap.h>
 
 #include "mtk_common.h"
 #include "remoteproc_internal.h"
@@ -1045,6 +1046,80 @@ static void scp_unmap_memory_region(struct mtk_scp *scp)
 	of_reserved_mem_device_release(scp->dev);
 }
 
+static int scp_add_cma_region(struct mtk_scp *scp)
+{
+	struct device_node *node = scp->dev->of_node;
+	struct device_node *mem_region;
+	const char *name;
+	int n_phandles, i, ret;
+
+	n_phandles = of_count_phandle_with_args(node,
+                                                "memory-region",
+                                                NULL);
+
+	/* traverse to find cma memory region (optional) */
+	for (i = 1; i < n_phandles; i++) {
+		mem_region = of_parse_phandle(node, "memory-region", i);
+		if (!mem_region)
+			break;
+
+		ret = of_property_read_string(mem_region, "name", &name);
+		if (ret) {
+			of_node_put(mem_region);
+			continue;
+		}
+
+		if (strstr(name, "cma")) {
+			ret = of_reserved_mem_device_init_by_idx(scp->dev, node, i);
+			if (ret) {
+				dev_err(scp->dev,
+					"failed to assign memory-region: %s\n", name);
+				of_node_put(mem_region);
+				return -ENOMEM;
+			}
+
+			ret = dma_heap_add_cma(scp->dev);
+			if (ret) {
+				dev_err(scp->dev, "Failed to add reserved cma");
+				of_node_put(mem_region);
+				return ret;
+			}
+		}
+		of_node_put(mem_region);
+	}
+
+	return 0;
+}
+
+static void scp_release_cma_region(struct mtk_scp *scp)
+{
+	struct device_node *node = scp->dev->of_node;
+	struct device_node *mem_region;
+	const char *name;
+	int n_phandles, i, ret;
+
+	n_phandles = of_count_phandle_with_args(node,
+                                                "memory-region",
+                                                NULL);
+
+	for (i = 1; i < n_phandles; i++) {
+		mem_region = of_parse_phandle(node, "memory-region", i);
+		if (!mem_region)
+			break;
+
+		ret = of_property_read_string(mem_region, "name", &name);
+		if (ret) {
+			of_node_put(mem_region);
+			continue;
+		}
+
+		if (strstr(name, "cma"))
+			of_reserved_mem_device_release(scp->dev);
+
+		of_node_put(mem_region);
+	}
+}
+
 static int scp_register_ipi(struct platform_device *pdev, u32 id,
 			    ipi_handler_t handler, void *priv)
 {
@@ -1141,6 +1216,10 @@ static struct mtk_scp *scp_rproc_init(struct platform_device *pdev,
 	if (ret)
 		return ERR_PTR(ret);
 
+	ret = scp_add_cma_region(scp);
+	if (ret)
+		return ERR_PTR(ret);
+
 	mutex_init(&scp->send_lock);
 	for (i = 0; i < SCP_IPI_MAX; i++)
 		mutex_init(&scp->ipi_desc[i].lock);
@@ -1182,6 +1261,7 @@ remove_subdev:
 	scp->share_buf = NULL;
 release_dev_mem:
 	scp_unmap_memory_region(scp);
+	scp_release_cma_region(scp);
 	for (i = 0; i < SCP_IPI_MAX; i++)
 		mutex_destroy(&scp->ipi_desc[i].lock);
 	mutex_destroy(&scp->send_lock);
@@ -1198,6 +1278,7 @@ static void scp_free(struct mtk_scp *scp)
 	kfree(scp->share_buf);
 	scp->share_buf = NULL;
 	scp_unmap_memory_region(scp);
+	scp_release_cma_region(scp);
 	for (i = 0; i < SCP_IPI_MAX; i++)
 		mutex_destroy(&scp->ipi_desc[i].lock);
 	mutex_destroy(&scp->send_lock);
