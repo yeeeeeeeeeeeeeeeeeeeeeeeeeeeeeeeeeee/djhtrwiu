@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0e8b6f_5874866b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 84
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-26T02:23:44Z",
+      "side": 1,
+      "message": "ps84: fix camsys cop and update commit message",
+      "revId": "ac6ecf91ed4c1b3b29070010f97ca44d2c078dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
