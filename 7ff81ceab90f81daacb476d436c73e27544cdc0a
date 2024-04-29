@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143f83e1_ce7d80da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-29T11:40:30Z",
+      "side": 1,
+      "message": "rebase ToT onto e3f42f1a8d CHROMIUM: config: mediatek: enable ciri camera sensor drivers, update CL:5452815",
+      "revId": "7ff81ceab90f81daacb476d436c73e27544cdc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
