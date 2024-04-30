@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9680f04_df97013d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 100
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-04-30T03:46:58Z",
+      "side": 1,
+      "message": "ps100: update commit message of CL:5481672, CL:5377372",
+      "revId": "d22d27e4c3dbf90ae312fcb6725b666d5756b7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
