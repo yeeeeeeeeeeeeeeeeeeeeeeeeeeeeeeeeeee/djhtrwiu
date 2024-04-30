@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2e2e41_dad9a527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 106
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-04-30T08:43:37Z",
+      "side": 1,
+      "message": "ps106: revise msg, no change 4878397",
+      "revId": "09899312ac0c910655a123daa1cb3217a312bd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
