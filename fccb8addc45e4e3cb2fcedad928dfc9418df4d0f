@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "506c6c50_27f6400f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 101
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-04-30T04:14:53Z",
+      "side": 1,
+      "message": "ps101: update commit message for CL:5481672, CL:5377372 and change CL:5318940/167 to CL:5500320",
+      "revId": "fccb8addc45e4e3cb2fcedad928dfc9418df4d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
