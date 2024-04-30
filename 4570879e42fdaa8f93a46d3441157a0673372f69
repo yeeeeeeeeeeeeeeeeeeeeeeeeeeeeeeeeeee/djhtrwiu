@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd5b057_03faec82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 103
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-30T07:10:54Z",
+      "side": 1,
+      "message": "update CL:4248841, remove CL:5374000, add CL:5500979",
+      "revId": "4570879e42fdaa8f93a46d3441157a0673372f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
