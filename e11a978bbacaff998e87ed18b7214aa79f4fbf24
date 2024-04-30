@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9250f7_33ad8896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 99
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-30T03:27:19Z",
+      "side": 1,
+      "message": "ps99: Fix commit message of camsys related patches",
+      "revId": "e11a978bbacaff998e87ed18b7214aa79f4fbf24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
