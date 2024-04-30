@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "110871b1_48e15dc3",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-04-30T09:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7dcb07_0f470956",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f44c2a4d_f8e3d74d",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ad450b_37f5782e",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-04-30T09:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb444a5_0b185669",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97fb5cdb_9399428f",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-04-22T06:51:53Z",
       "side": 1,
       "message": "How is this needed? The device tree or ACPI tables will tell which i2c address is used for the device.",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f755589c_c4f4a666",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-04-30T09:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97fb5cdb_9399428f",
       "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d456678_044ec8f8",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-04-30T09:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f36d4df3_c25d4b70",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97b391c6_db7de567",
@@ -99,6 +171,24 @@
       "writtenOn": "2024-04-22T06:51:53Z",
       "side": 1,
       "message": "prefer DEFINE_SIMPLE_DEV_PM_OPS is it applies.",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a951273f_768b633c",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-04-30T09:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b391c6_db7de567",
       "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
