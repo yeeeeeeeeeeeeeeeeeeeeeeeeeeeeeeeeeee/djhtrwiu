@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e593505_855464ac",
+        "filename": "drivers/iio/proximity/hx9031as-iio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-04-30T09:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f44c2a4d_f8e3d74d",
+      "revId": "85bef07f990d9b8d515b82623b6753d10ab114bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cb444a5_0b185669",
