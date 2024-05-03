@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541f3a1e_ef0f2c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 107
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-05-03T08:04:14Z",
+      "side": 1,
+      "message": "ps107: updated CL:5368771/137, CL:5487496/24, CL:5500320/5, CL:5481672/30",
+      "revId": "47802cc77c15327046709ce802524dad8e2adda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
