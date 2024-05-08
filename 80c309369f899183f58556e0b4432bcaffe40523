@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3a8763_3499adf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 115
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-05-08T05:58:01Z",
+      "side": 1,
+      "message": "rebase ToT onto 22491d1fc1 CHROMIUM: borealis: Enable CONFIG_EROFS_FS.",
+      "revId": "80c309369f899183f58556e0b4432bcaffe40523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
