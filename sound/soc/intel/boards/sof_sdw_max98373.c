@@ -11,7 +11,6 @@
 #include <sound/soc-acpi.h>
 #include <sound/soc-dapm.h>
 #include "sof_sdw_common.h"
-#include "sof_maxim_common.h"
 
 static const struct snd_soc_dapm_widget mx8373_widgets[] = {
 	SND_SOC_DAPM_SPK("Left Spk", NULL),
@@ -21,6 +20,11 @@ static const struct snd_soc_dapm_widget mx8373_widgets[] = {
 static const struct snd_kcontrol_new mx8373_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Left Spk"),
 	SOC_DAPM_PIN_SWITCH("Right Spk"),
+};
+
+static const struct snd_soc_dapm_route max_98373_dapm_routes[] = {
+	{ "Left Spk", NULL, "Left BE_OUT" },
+	{ "Right Spk", NULL, "Right BE_OUT" },
 };
 
 static int spk_init(struct snd_soc_pcm_runtime *rtd)
