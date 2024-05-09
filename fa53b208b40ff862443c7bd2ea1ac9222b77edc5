@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66e28f8_515ed313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 121
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-05-09T04:14:23Z",
+      "side": 1,
+      "message": "ps121: modify commit message of cma patches(CL:5528674, CL:5038916).",
+      "revId": "fa53b208b40ff862443c7bd2ea1ac9222b77edc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
