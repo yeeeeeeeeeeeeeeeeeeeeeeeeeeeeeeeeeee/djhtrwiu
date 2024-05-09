@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddafc9ea_b313ec66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 124
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-05-09T11:54:56Z",
+      "side": 1,
+      "message": "ps124: replace CL:5038916 by CL:5529356 due to \"Owner\" is empty",
+      "revId": "3fe8fee1cbabbf821f6b5d4c6b2d88ac60bffef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
