@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea159988_545526f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 118
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-05-09T02:41:11Z",
+      "side": 1,
+      "message": "ps118: Move create cma process to scp driver(CL:5528674). Fix camsys CQ build failed(CL:5368771).",
+      "revId": "cda6c9deea2a01a5fa6f0041246b98d9918cdac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
