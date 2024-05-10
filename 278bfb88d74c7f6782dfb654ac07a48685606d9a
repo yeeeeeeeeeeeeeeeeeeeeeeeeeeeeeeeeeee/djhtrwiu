@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94ad523_3e10ee36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 125
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-05-10T05:36:47Z",
+      "side": 1,
+      "message": "rebase ToT onto cd87d14c5c UPSTREAM: ASoC: Intel: bxt_da7219_max98357a: Fix kernel ops due to COMP_DUMMY change",
+      "revId": "278bfb88d74c7f6782dfb654ac07a48685606d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
