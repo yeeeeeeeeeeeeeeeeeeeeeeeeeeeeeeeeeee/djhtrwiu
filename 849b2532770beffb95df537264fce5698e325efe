@@ -884,6 +884,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b3d51c_2f9e3440",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-10T05:57:51Z",
+      "side": 1,
+      "message": "lol, acked",
+      "parentUuid": "8cc21a4c_f90a8d01",
+      "range": {
+        "startLine": 1490,
+        "startChar": 9,
+        "endLine": 1490,
+        "endChar": 21
+      },
+      "revId": "849b2532770beffb95df537264fce5698e325efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e504fc3_452c252f",
@@ -1179,6 +1203,24 @@
       "side": 1,
       "message": "Which is not necessary. If load fw failed, process will retry with HW reset(inside sense_off) and which reset this HW CRC register.",
       "parentUuid": "e009cb88_fb788257",
+      "revId": "849b2532770beffb95df537264fce5698e325efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e093b879_202cfd5a",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-10T05:57:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5a710b22_4fba7b33",
       "revId": "849b2532770beffb95df537264fce5698e325efe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
