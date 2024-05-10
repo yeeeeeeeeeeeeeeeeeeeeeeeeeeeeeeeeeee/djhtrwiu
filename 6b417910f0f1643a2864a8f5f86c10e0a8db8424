@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2705b16a_8d0f5114",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 126
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-05-10T05:56:57Z",
+      "side": 1,
+      "message": "update CL:4584395, CL:4625829, CL:5306057, CL:5268741. remove CL:4615591, CL:5436055",
+      "revId": "6b417910f0f1643a2864a8f5f86c10e0a8db8424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
