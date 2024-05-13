@@ -16,6 +16,23 @@
       "message": "Feel free to reassign if I selected an inappropriate owner to review!",
       "revId": "c1a0a1eaed179e2be1d45ffefd2d58550ce85a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9bcee7f_4fb1ce7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492097
+      },
+      "writtenOn": "2024-05-13T20:04:49Z",
+      "side": 1,
+      "message": "friendly ping",
+      "revId": "c1a0a1eaed179e2be1d45ffefd2d58550ce85a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
