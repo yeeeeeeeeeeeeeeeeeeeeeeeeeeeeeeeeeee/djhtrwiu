@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99f8f42_7d33836c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-05-14T22:54:05Z",
+      "side": 1,
+      "message": "Seems you didn\u0027t cherry-pick in the UI",
+      "revId": "6d21d6bd2f5cdf4f6808f9e95e71383120a2f578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
