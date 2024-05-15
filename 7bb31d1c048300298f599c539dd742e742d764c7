@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642db904_9611d2c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 127
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-15T06:30:24Z",
+      "side": 1,
+      "message": "rebase ToT onto\n`846f6cb8ac9b UPSTREAM: md: fix resync softlockup when bitmap size is less than array size`\n\nDrop TEST-ONLY patches\n\nRename to SVP ToT (not general Geralt ToT anymore)",
+      "revId": "7bb31d1c048300298f599c539dd742e742d764c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
