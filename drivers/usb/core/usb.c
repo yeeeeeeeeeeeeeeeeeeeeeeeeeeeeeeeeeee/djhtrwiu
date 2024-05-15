@@ -889,8 +889,10 @@ int usb_lock_device_for_reset(struct usb_device *udev,
 
 	if (udev->state == USB_STATE_NOTATTACHED)
 		return -ENODEV;
-	if (udev->state == USB_STATE_SUSPENDED)
+	if (udev->state == USB_STATE_SUSPENDED) {
+		pr_info("DOUG: %s %d (suspended)\n", __func__, __LINE__);
 		return -EHOSTUNREACH;
+	}
 	if (iface && (iface->condition == USB_INTERFACE_UNBINDING ||
 			iface->condition == USB_INTERFACE_UNBOUND))
 		return -EINTR;
@@ -899,8 +901,10 @@ int usb_lock_device_for_reset(struct usb_device *udev,
 
 		/* If we can't acquire the lock after waiting one second,
 		 * we're probably deadlocked */
-		if (time_after(jiffies, jiffies_expire))
+		if (time_after(jiffies, jiffies_expire)) {
+			pr_info("DOUG: %s %d (jiffies expire)\n", __func__, __LINE__);
 			return -EBUSY;
+		}
 
 		msleep(15);
 		if (udev->state == USB_STATE_NOTATTACHED)

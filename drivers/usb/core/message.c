@@ -1896,8 +1896,11 @@ static void __usb_queue_reset_device(struct work_struct *ws)
 		container_of(ws, struct usb_interface, reset_ws);
 	struct usb_device *udev = interface_to_usbdev(iface);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
 	rc = usb_lock_device_for_reset(udev, iface);
 	if (rc >= 0) {
+		pr_info("DOUG: %s %d\n", __func__, __LINE__);
 		usb_reset_device(udev);
 		usb_unlock_device(udev);
 	}
