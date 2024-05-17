@@ -79,19 +79,30 @@ static int mtk_pinconf_get(struct pinctrl_dev *pctldev,
 {
 	struct mtk_pinctrl *hw = pinctrl_dev_get_drvdata(pctldev);
 	u32 param = pinconf_to_config_param(*config);
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 	int pullup, err, reg, ret = 1;
+=======
+	int pullup, reg, err = -ENOTSUPP, ret = 1;
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 	const struct mtk_pin_desc *desc;
 
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 	if (pin >= hw->soc->npins) {
 		err = -EINVAL;
 		goto out;
 	}
+=======
+	if (pin >= hw->soc->npins)
+		return -EINVAL;
+
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 	desc = (const struct mtk_pin_desc *)&hw->soc->pins[pin];
 
 	switch (param) {
 	case PIN_CONFIG_BIAS_DISABLE:
 	case PIN_CONFIG_BIAS_PULL_UP:
 	case PIN_CONFIG_BIAS_PULL_DOWN:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->bias_get_combo) {
 			err = hw->soc->bias_get_combo(hw, desc, &pullup, &ret);
 			if (err)
@@ -115,6 +126,66 @@ static int mtk_pinconf_get(struct pinctrl_dev *pctldev,
 		} else {
 			err = -ENOTSUPP;
 		}
+=======
+		if (!hw->soc->bias_get_combo)
+			break;
+		err = hw->soc->bias_get_combo(hw, desc, &pullup, &ret);
+		if (err)
+			break;
+		if (ret == MTK_PUPD_SET_R1R0_00)
+			ret = MTK_DISABLE;
+		if (param == PIN_CONFIG_BIAS_DISABLE) {
+			if (ret != MTK_DISABLE)
+				err = -EINVAL;
+		} else if (param == PIN_CONFIG_BIAS_PULL_UP) {
+			if (!pullup || ret == MTK_DISABLE)
+				err = -EINVAL;
+		} else if (param == PIN_CONFIG_BIAS_PULL_DOWN) {
+			if (pullup || ret == MTK_DISABLE)
+				err = -EINVAL;
+		}
+		break;
+	case PIN_CONFIG_SLEW_RATE:
+		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_SR, &ret);
+		break;
+	case PIN_CONFIG_INPUT_ENABLE:
+		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_IES, &ret);
+		if (!ret)
+			err = -EINVAL;
+		break;
+	case PIN_CONFIG_OUTPUT:
+		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_DIR, &ret);
+		if (err)
+			break;
+
+		if (!ret) {
+			err = -EINVAL;
+			break;
+		}
+
+		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_DO, &ret);
+		break;
+	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
+		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_DIR, &ret);
+		if (err)
+			break;
+		/* return error when in output mode
+		 * because schmitt trigger only work in input mode
+		 */
+		if (ret) {
+			err = -EINVAL;
+			break;
+		}
+
+		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_SMT, &ret);
+		if (!ret)
+			err = -EINVAL;
+		break;
+	case PIN_CONFIG_DRIVE_STRENGTH:
+		if (!hw->soc->drive_get)
+			break;
+		err = hw->soc->drive_get(hw, desc, &ret);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case PIN_CONFIG_SLEW_RATE:
 		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_SR, &ret);
@@ -164,23 +235,42 @@ static int mtk_pinconf_get(struct pinctrl_dev *pctldev,
 		break;
 	case MTK_PIN_CONFIG_PU_ADV:
 	case MTK_PIN_CONFIG_PD_ADV:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->adv_pull_get) {
 			pullup = param == MTK_PIN_CONFIG_PU_ADV;
 			err = hw->soc->adv_pull_get(hw, desc, pullup, &ret);
 		} else
 			err = -ENOTSUPP;
+=======
+		if (!hw->soc->adv_pull_get)
+			break;
+		pullup = param == MTK_PIN_CONFIG_PU_ADV;
+		err = hw->soc->adv_pull_get(hw, desc, pullup, &ret);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case MTK_PIN_CONFIG_DRV_ADV:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->adv_drive_get)
 			err = hw->soc->adv_drive_get(hw, desc, &ret);
 		else
 			err = -ENOTSUPP;
+=======
+		if (!hw->soc->adv_drive_get)
+			break;
+		err = hw->soc->adv_drive_get(hw, desc, &ret);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 	default:
 		err = -ENOTSUPP;
+=======
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 	}
 
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 out:
+=======
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 	if (!err)
 		*config = pinconf_to_config_packed(param, ret);
 
@@ -192,29 +282,48 @@ static int mtk_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
 {
 	struct mtk_pinctrl *hw = pinctrl_dev_get_drvdata(pctldev);
 	const struct mtk_pin_desc *desc;
-	int err = 0;
+	int err = -ENOTSUPP;
 	u32 reg;
 
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 	if (pin >= hw->soc->npins) {
 		err = -EINVAL;
 		goto err;
 	}
+=======
+	if (pin >= hw->soc->npins)
+		return -EINVAL;
+
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 	desc = (const struct mtk_pin_desc *)&hw->soc->pins[pin];
 
 	switch ((u32)param) {
 	case PIN_CONFIG_BIAS_DISABLE:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->bias_set_combo)
 			err = hw->soc->bias_set_combo(hw, desc, 0, MTK_DISABLE);
 		else
 			err = -ENOTSUPP;
+=======
+		if (!hw->soc->bias_set_combo)
+			break;
+		err = hw->soc->bias_set_combo(hw, desc, 0, MTK_DISABLE);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case PIN_CONFIG_BIAS_PULL_UP:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->bias_set_combo)
 			err = hw->soc->bias_set_combo(hw, desc, 1, arg);
 		else
 			err = -ENOTSUPP;
+=======
+		if (!hw->soc->bias_set_combo)
+			break;
+		err = hw->soc->bias_set_combo(hw, desc, 1, arg);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case PIN_CONFIG_BIAS_PULL_DOWN:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->bias_set_combo)
 			err = hw->soc->bias_set_combo(hw, desc, 0, arg);
 		else
@@ -231,28 +340,47 @@ static int mtk_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
 
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DIR,
 				       MTK_OUTPUT);
+=======
+		if (!hw->soc->bias_set_combo)
+			break;
+		err = hw->soc->bias_set_combo(hw, desc, 0, arg);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case PIN_CONFIG_INPUT_ENABLE:
 		/* regard all non-zero value as enable */
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_IES, !!arg);
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (err)
 			goto err;
 
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DIR,
 				       MTK_INPUT);
+=======
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case PIN_CONFIG_SLEW_RATE:
 		/* regard all non-zero value as enable */
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_SR, !!arg);
 		break;
 	case PIN_CONFIG_OUTPUT:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
+=======
+		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DIR,
+				       MTK_OUTPUT);
+		if (err)
+			break;
+
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DO,
 				       arg);
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (err)
 			goto err;
 
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DIR,
 				       MTK_OUTPUT);
+=======
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case PIN_CONFIG_INPUT_SCHMITT:
 	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
@@ -261,15 +389,21 @@ static int mtk_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
 		 */
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DIR, !arg);
 		if (err)
-			goto err;
+			break;
 
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_SMT, !!arg);
 		break;
 	case PIN_CONFIG_DRIVE_STRENGTH:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->drive_set)
 			err = hw->soc->drive_set(hw, desc, arg);
 		else
 			err = -ENOTSUPP;
+=======
+		if (!hw->soc->drive_set)
+			break;
+		err = hw->soc->drive_set(hw, desc, arg);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case MTK_PIN_CONFIG_TDSEL:
 	case MTK_PIN_CONFIG_RDSEL:
@@ -279,6 +413,7 @@ static int mtk_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
 		break;
 	case MTK_PIN_CONFIG_PU_ADV:
 	case MTK_PIN_CONFIG_PD_ADV:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->adv_pull_set) {
 			bool pullup;
 
@@ -287,18 +422,28 @@ static int mtk_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
 						    arg);
 		} else
 			err = -ENOTSUPP;
+=======
+		if (!hw->soc->adv_pull_set)
+			break;
+		err = hw->soc->adv_pull_set(hw, desc,
+					    (param == MTK_PIN_CONFIG_PU_ADV),
+					    arg);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
 	case MTK_PIN_CONFIG_DRV_ADV:
+<<<<<<< HEAD   (88207d UPSTREAM: ASoC: mediatek: mt8192: fix register configuration)
 		if (hw->soc->adv_drive_set)
 			err = hw->soc->adv_drive_set(hw, desc, arg);
 		else
 			err = -ENOTSUPP;
+=======
+		if (!hw->soc->adv_drive_set)
+			break;
+		err = hw->soc->adv_drive_set(hw, desc, arg);
+>>>>>>> BRANCH (24d2be Linux 5.4.276)
 		break;
-	default:
-		err = -ENOTSUPP;
 	}
 
-err:
 	return err;
 }
 
