@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e826967_b2f7568f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-05-17T21:13:29Z",
+      "side": 1,
+      "message": "If you picked them would it make this into pure UPSTREAM? Given that this is the closest kernel version to the original source it may make sense to do that work so this doesn\u0027t continue to diverge from upstream. It was more OK with kernels 5.15 and earlier to have backports because we\u0027ll probably drop those soon, but for 6.1 we should put in the work to have clean picks.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "15c4135d8a2eb8a39824ff0e9829adb0791c67f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e55ab7_5b485c02",
+        "filename": "arch/arm64/kvm/arm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-05-17T21:13:29Z",
+      "side": 1,
+      "message": "We shouldn\u0027t remove these other case statements?\n```suggestion\n\tcase KVM_CAP_COUNTER_OFFSET:\n\tcase KVM_CAP_GET_CUR_CPUFREQ:\n\tcase KVM_CAP_UTIL_HINT:\n\tcase KVM_CAP_GET_CPUFREQ_TBL:\n```",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 29
+      },
+      "revId": "15c4135d8a2eb8a39824ff0e9829adb0791c67f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
