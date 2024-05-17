@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1965321b_df3655d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 130
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-05-17T09:47:32Z",
+      "side": 1,
+      "message": "ps130 revise CL:5173266",
+      "revId": "40ff7fbf01a92f2ca71ec83e0d6c14c3cd3bc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
