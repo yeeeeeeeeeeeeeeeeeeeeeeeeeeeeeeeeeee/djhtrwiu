@@ -16,6 +16,24 @@
       "message": "I\u0027m a little confused about how to include variables from this file. I was specifically told to use this file. Would this need to be moved to the linux/ directory? Or is there some other approach I should take?",
       "revId": "8231bad33862f0ab711f7bf14373eb1b82c95bce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132d6ca3_2e0fbe79",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-05-20T21:28:13Z",
+      "side": 1,
+      "message": "I don\u0027t know about this case in specific, but for the kernel in general, if there is a \"local\" header file, it\u0027s not meant to be used outside of that driver. That is by intention, since it\u0027s likely not part of the API that driver wants to expose to the rest of the kernel source.\n\nDepending on what you are trying to access, you\u0027d have to either:\n\n- move the variable to the public thunderbolt header file (i.e the one in the `include` directory), or\n- create externally acessible functions to access and modify that variable / resource in a safe way.\n\nThe latter of the above is the generally the preferred option.\n\nHTH",
+      "parentUuid": "78e3c959_63ff9187",
+      "revId": "8231bad33862f0ab711f7bf14373eb1b82c95bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
