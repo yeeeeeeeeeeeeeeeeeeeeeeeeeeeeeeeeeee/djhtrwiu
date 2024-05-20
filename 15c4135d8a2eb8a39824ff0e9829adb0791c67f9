@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "001f3ed8_7b3f0a2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-05-20T07:06:48Z",
+      "side": 1,
+      "message": "I spoke a bit too soon. That one BACKPORT is a \"Fixes:\" change (commit 9404673293b) for another one in the stack, but backporting it would bringing a bunch more other changes.\nIf it\u0027s ok with you, I won\u0027t include that CL (since we don\u0027t use the physical offset counter anyway).",
+      "parentUuid": "75472f3d_29787f29",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "15c4135d8a2eb8a39824ff0e9829adb0791c67f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32e55ab7_5b485c02",
