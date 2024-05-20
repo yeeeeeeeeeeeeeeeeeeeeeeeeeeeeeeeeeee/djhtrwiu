@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75472f3d_29787f29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-05-20T06:35:46Z",
+      "side": 1,
+      "message": "This CL will always be a BACKPORT due to context conflicts.\nI\u0027ll add the CNTPCT offset changes. One of them is a BACKPORT, but the rest should be clean cherry-picks.",
+      "parentUuid": "0e826967_b2f7568f",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "15c4135d8a2eb8a39824ff0e9829adb0791c67f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32e55ab7_5b485c02",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-17T21:13:29Z",
       "side": 1,
       "message": "We shouldn\u0027t remove these other case statements?\n```suggestion\n\tcase KVM_CAP_COUNTER_OFFSET:\n\tcase KVM_CAP_GET_CUR_CPUFREQ:\n\tcase KVM_CAP_UTIL_HINT:\n\tcase KVM_CAP_GET_CPUFREQ_TBL:\n```",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 29
+      },
+      "revId": "15c4135d8a2eb8a39824ff0e9829adb0791c67f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3976c7b9_9106cf4b",
+        "filename": "arch/arm64/kvm/arm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-05-20T06:35:46Z",
+      "side": 1,
+      "message": "Fixed. Thanks for spotting this.",
+      "parentUuid": "32e55ab7_5b485c02",
       "range": {
         "startLine": 232,
         "startChar": 0,
