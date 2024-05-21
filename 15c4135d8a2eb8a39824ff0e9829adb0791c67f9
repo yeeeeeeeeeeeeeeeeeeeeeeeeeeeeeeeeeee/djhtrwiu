@@ -192,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbdd630_31dff0f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-05-21T01:09:57Z",
+      "side": 1,
+      "message": "I will go back to the previous way then.",
+      "parentUuid": "e86a1ef3_6ffc1da6",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "15c4135d8a2eb8a39824ff0e9829adb0791c67f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32e55ab7_5b485c02",
