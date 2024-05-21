@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "915df0f2_0a5bc19c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2024-05-21T08:07:46Z",
+      "side": 1,
+      "message": "I also verified this patch on my local device. LGTM!",
+      "revId": "de1e5ff26780e16a0f0a6198d7a699eb5f0dedb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
