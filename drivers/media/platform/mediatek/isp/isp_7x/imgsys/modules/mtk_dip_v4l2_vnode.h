@@ -173,6 +173,16 @@ static const struct mtk_imgsys_dev_format dip_img2o_fmts[] = {
 		.align = 16,
 		.scan_align = 1,
 	},
+	{
+		.fmt = &mtk_imgsys_format_2p010p,
+		.align = 1,
+		.scan_align = 1,
+	},
+	{
+		.fmt = &mtk_imgsys_format_y8,
+		.align = 1,
+		.scan_align = 1,
+	},
 };
 
 static const struct mtk_imgsys_dev_format dip_img3o_fmts[] = {
