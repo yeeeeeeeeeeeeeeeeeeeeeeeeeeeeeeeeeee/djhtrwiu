@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d0a990_78174e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 133
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-05-24T08:04:20Z",
+      "side": 1,
+      "message": "TOT ps133 modify CMDQ + DRM series for SVP.\nNeed to cherry-pick the OPTEE CL:6867579",
+      "revId": "531ea0ac127f2969b81b3d84a5c1a1416e631e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
