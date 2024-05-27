@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5e8dc3_0a6e1df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 136
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-05-27T08:51:34Z",
+      "side": 1,
+      "message": "ps136: CL:5569281 replace CL:5317133, remove CL:5569329, CL:5547281, CL:5445661",
+      "revId": "00a917a3337df20f88cc2db0a8858aab0632e4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
