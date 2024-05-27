@@ -19,6 +19,25 @@
 	clock-frequency = <400000>;
 	status = "okay";
 
+    aw88261_34：aw88261@34 {
+		compatible = "awinic,aw88261";
+		reg = <0x34>;
+		#sound-dai-cells = <0>;
+		sound-name-prefix = "Rear Right";
+		reset-gpios = <&pio 118 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&max98390_pins_default>;
+		status = "okay";
+    };
+
+    aw88261_35：aw88261@35 {
+		compatible = "awinic,aw88261";
+		reg = <0x35>;
+		#sound-dai-cells = <0>;
+		sound-name-prefix = "Rear Left";
+		status = "okay";
+    };
+
 	es8326: es8326@19 {
 		#sound-dai-cells = <0>;
 		compatible = "everest,es8326";
@@ -33,7 +52,7 @@
 
 &sound {
 	compatible = "mediatek,mt8188-es8326";
-	model = "mt8188_m98390_8326";
+	model = "mt8188_aw88261_8326";
 
 	audio-routing =
 		"ETDM1_OUT", "ETDM_SPK_PIN",
@@ -61,6 +80,16 @@
 		mediatek,clk-provider = "cpu";
 		codec {
 			sound-dai = <&es8326>;
+		};
+	};
+
+	dai-link-2 {
+		link-name = "ETDM1_OUT_BE";
+		dai-format = "i2s";
+		mediatek,clk-provider = "cpu";
+		codec {
+			sound-dai = <&aw88261_34>,
+				    <&aw88261_35>;
 		};
 	};
 };
