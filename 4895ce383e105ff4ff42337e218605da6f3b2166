@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57228ca7_4cf12c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 135
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-05-27T02:10:12Z",
+      "side": 1,
+      "message": "TOT135:\nRevert TOT 134 to TOT 133 because the modification of CL:5445661,5547281 in TOT134 will caused boot fail.",
+      "revId": "4895ce383e105ff4ff42337e218605da6f3b2166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
