@@ -45,6 +45,8 @@
 #define MAX98390_DEV2_NAME     "max98390.0-003a" /* front right */
 #define MAX98390_DEV3_NAME     "max98390.0-003b" /* front left */
 
+
+//#define TAS2563_CODEC_DAI     "tas2781_codec"
 /*
  * Nau88l25
  */

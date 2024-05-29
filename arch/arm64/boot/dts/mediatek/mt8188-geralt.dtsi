@@ -194,7 +194,8 @@
 
 		afe_dma_mem_reserved: snd_dma_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x60F00000 0 0x100000>;
+			//reg = <0 0x60F00000 0 0x100000>;
+			reg = <0 0x60000000 0 0x1000000>;
 			no-map;
 		};
 
@@ -1165,6 +1166,7 @@
 			};
 	};
 
+
 	mmc1_pins_default: mmc1-pins-default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO163__FUNC_B1_MSDC1_CMD>,
@@ -1344,10 +1346,10 @@
 &sound {
 	compatible = "mediatek,mt8188-nau8825";
 	model = "mt8188_m98390_8825";
-	mediatek,adsp = <&adsp>;
-	mediatek,dai-link = "DL10_FE", "ETDM1_IN_BE", "ETDM2_IN_BE",
-			"ETDM1_OUT_BE", "ETDM2_OUT_BE", "DPTX_BE", "UL_SRC_BE",
-			"AFE_SOF_DL2", "AFE_SOF_DL3", "AFE_SOF_UL4", "AFE_SOF_UL5";
+	//mediatek,adsp = <&adsp>;
+	//mediatek,dai-link = "DL10_FE", "ETDM1_IN_BE", "ETDM2_IN_BE",
+	//		"ETDM1_OUT_BE", "ETDM2_OUT_BE", "DPTX_BE", "UL_SRC_BE",
+	//		"AFE_SOF_DL2", "AFE_SOF_DL3", "AFE_SOF_UL4", "AFE_SOF_UL5";
 	pinctrl-names = "aud_etdm_hp_on",
 			"aud_etdm_hp_off",
 			"aud_etdm_spk_on",
