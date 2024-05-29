@@ -1165,6 +1165,7 @@
 			};
 	};
 
+
 	mmc1_pins_default: mmc1-pins-default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO163__FUNC_B1_MSDC1_CMD>,
