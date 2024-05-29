@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a6c057_b499ac2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 139
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-05-29T00:10:00Z",
+      "side": 1,
+      "message": "ps139: add CL:5568557",
+      "revId": "612b3f71cd243bba58b91cd0c4631b35f29b60f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
