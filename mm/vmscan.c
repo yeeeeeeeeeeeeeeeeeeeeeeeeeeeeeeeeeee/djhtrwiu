@@ -4625,6 +4625,8 @@ static int scan_pages(struct lruvec *lruvec, struct scan_control *sc,
 
 	gen = lru_gen_from_seq(lrugen->min_seq[type]);
 
+	printk("MGLRU_DEBUG: scan_pages gen: %d", gen);
+
 	for (zone = sc->reclaim_idx; zone >= 0; zone--) {
 		LIST_HEAD(moved);
 		int skipped = 0;
@@ -4712,9 +4714,9 @@ static int get_type_to_scan(struct lruvec *lruvec, int swappiness, int *tier_idx
 	 * with the first tier of the other type to determine the last tier (of
 	 * the selected type) to evict.
 	 */
-	read_ctrl_pos(lruvec, LRU_GEN_ANON, 0, gain[LRU_GEN_ANON], &sp);
-	read_ctrl_pos(lruvec, LRU_GEN_FILE, 0, gain[LRU_GEN_FILE], &pv);
-	type = positive_ctrl_err(&sp, &pv);
+	read_ctrl_pos(lruvec, LRU_GEN_ANON, 0, gain[LRU_GEN_ANON], &pv);
+	read_ctrl_pos(lruvec, LRU_GEN_FILE, 0, gain[LRU_GEN_FILE], &sp);
+	type = !positive_ctrl_err(&sp, &pv);
 
 	printk("MGLRU_DEBUG: get_type_to_scan: type: %d, limited refault: %d, pv->refaulted: %d, pv->total: %d, pv->gain: %d, sp->refaulted: %d, sp->total: %d, sp->gain: %d", type, pv.refaulted < MIN_LRU_BATCH, pv.refaulted, pv.total, pv.gain, sp.refaulted, sp.total, sp.gain);
 
@@ -4735,7 +4737,7 @@ static int isolate_pages(struct lruvec *lruvec, struct scan_control *sc, int swa
 {
 	int i;
 	int type;
-	int scanned;
+	int scanned = 0;
 	int tier = -1;
 	DEFINE_MIN_SEQ(lruvec);
 
@@ -4760,16 +4762,19 @@ static int isolate_pages(struct lruvec *lruvec, struct scan_control *sc, int swa
 		if (tier < 0)
 			tier = get_tier_idx(lruvec, type);
 
+		printk("MGLRU_DEBUG: do scan_pages: type: %d, tier: %d", type, tier);
+
 		scanned = scan_pages(lruvec, sc, type, tier, list);
 		if (scanned)
 			break;
+		break;
 
 		printk("MGLRU_DEBUG: scan_pages flip: type: %d", type);
 		type = !type;
 		tier = -1;
 	}
 
-	printk("MGLRU_DEBUG: end scan_pages");
+	printk("MGLRU_DEBUG: end scan_pages: %d", scanned);
 
 	*type_scanned = type;
 
