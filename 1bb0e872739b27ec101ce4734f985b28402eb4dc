@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac3f006_30c4b9ab",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 103
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-31T07:25:08Z",
+      "side": 1,
+      "message": "`data \u003d (struct cmdq_sec_data *)sec_task-\u003etask.pkt-\u003esec_data;` is missing comparing to upstream code?",
+      "revId": "1bb0e872739b27ec101ce4734f985b28402eb4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
