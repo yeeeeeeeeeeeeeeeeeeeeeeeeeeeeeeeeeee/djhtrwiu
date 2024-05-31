@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b13cce_4780a65b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 140
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-05-31T02:25:01Z",
+      "side": 1,
+      "message": "Add CONFIG_DMABUF_HEAPS for CL:5173266",
+      "revId": "0d7bb8aad342b5420742e0c5bf69a9c91b19004f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
