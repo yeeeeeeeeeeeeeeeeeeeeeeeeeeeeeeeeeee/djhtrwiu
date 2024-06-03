@@ -4321,6 +4321,9 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
 /* to protect the working set of the last N jiffies */
 static unsigned long lru_gen_min_ttl __read_mostly;
 
+/* to protect the file working set of the last N jiffies */
+static unsigned long lru_gen_min_file_ttl __read_mostly;
+
 static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
 {
 	struct mem_cgroup *memcg;
@@ -4510,7 +4513,7 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
  *                          the eviction
  ******************************************************************************/
 
-static bool sort_page(struct lruvec *lruvec, struct page *page, int tier_idx)
+static bool sort_page(struct lruvec *lruvec, struct page *page, int tier_idx, bool retain_page)
 {
 	bool success;
 	int gen = page_lru_gen(page);
@@ -4546,6 +4549,16 @@ static bool sort_page(struct lruvec *lruvec, struct page *page, int tier_idx)
 	if (gen != lru_gen_from_seq(lrugen->min_seq[type])) {
 		list_move(&page->lru, &lrugen->pages[gen][type][zone]);
 		return true;
+	}
+
+	if (retain_page) {
+		// Newest gen or just next gen?
+		DEFINE_MAX_SEQ(lruvec);
+
+		gen = lru_gen_from_seq(max_seq);
+
+		page_update_gen(page, gen);
+		list_move(&page->lru, &lrugen->pages[gen][type][zone]);
 	}
 
 	/* protected */
@@ -4615,6 +4628,7 @@ static int scan_pages(struct lruvec *lruvec, struct scan_control *sc,
 	int scanned = 0;
 	int isolated = 0;
 	int remaining = MAX_LRU_BATCH;
+	bool retain_pages = false;
 	struct lru_gen_page *lrugen = &lruvec->lrugen;
 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
 
@@ -4624,6 +4638,16 @@ static int scan_pages(struct lruvec *lruvec, struct scan_control *sc,
 		return 0;
 
 	gen = lru_gen_from_seq(lrugen->min_seq[type]);
+	if (type == LRU_GEN_FILE) {
+		unsigned long min_file_ttl = READ_ONCE(lru_gen_min_file_ttl);
+
+		if (min_file_ttl) {
+			unsigned long birth = READ_ONCE(lruvec->lrugen.timestamps[gen]);
+
+			retain_pages = !time_is_after_jiffies(birth + min_file_ttl);
+			// TODO mem_cgroup_below_min
+		}
+	}
 
 	for (zone = sc->reclaim_idx; zone >= 0; zone--) {
 		LIST_HEAD(moved);
@@ -4641,7 +4665,7 @@ static int scan_pages(struct lruvec *lruvec, struct scan_control *sc,
 
 			scanned += delta;
 
-			if (sort_page(lruvec, page, tier))
+			if (sort_page(lruvec, page, tier, retain_pages))
 				sorted += delta;
 			else if (isolate_page(lruvec, page, sc)) {
 				list_add(&page->lru, list);
@@ -5425,6 +5449,28 @@ static struct kobj_attribute lru_gen_min_ttl_attr = __ATTR(
 	min_ttl_ms, 0644, show_min_ttl, store_min_ttl
 );
 
+static ssize_t show_min_file_ttl(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
+{
+	return sprintf(buf, "%u\n", jiffies_to_msecs(READ_ONCE(lru_gen_min_file_ttl)));
+}
+
+static ssize_t store_min_file_ttl(struct kobject *kobj, struct kobj_attribute *attr,
+			     const char *buf, size_t len)
+{
+	unsigned int msecs;
+
+	if (kstrtouint(buf, 0, &msecs))
+		return -EINVAL;
+
+	WRITE_ONCE(lru_gen_min_file_ttl, msecs_to_jiffies(msecs));
+
+	return len;
+}
+
+static struct kobj_attribute lru_gen_min_file_ttl_attr = __ATTR(
+	min_file_ttl_ms, 0644, show_min_file_ttl, store_min_file_ttl
+);
+
 static ssize_t show_enabled(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
 {
 	unsigned int caps = 0;
@@ -5629,6 +5675,7 @@ static struct kobj_attribute lru_gen_admin_attr = __ATTR(
 
 static struct attribute *lru_gen_attrs[] = {
 	&lru_gen_min_ttl_attr.attr,
+	&lru_gen_min_file_ttl_attr.attr,
 	&lru_gen_enabled_attr.attr,
 	&lru_gen_admin_attr.attr,
 	NULL
