@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5eec9b_3b0bbee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-05T04:45:59Z",
+      "side": 1,
+      "message": "This was reverted upstream, so please remove from the forklift.",
+      "revId": "fd994555240350bfb0b7972d24acb74c33b070e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
