@@ -16,6 +16,24 @@
       "message": "This was reverted upstream, so please remove from the forklift.",
       "revId": "fd994555240350bfb0b7972d24acb74c33b070e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c992ed1_11050627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-05T07:47:15Z",
+      "side": 1,
+      "message": "Thanks a lot Drew, removed that patch in my next rev",
+      "parentUuid": "6b5eec9b_3b0bbee3",
+      "revId": "fd994555240350bfb0b7972d24acb74c33b070e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
