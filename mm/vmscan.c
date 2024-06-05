@@ -4582,6 +4582,19 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
 /* to protect the working set of the last N jiffies */
 static unsigned long lru_gen_min_ttl __read_mostly;
 
+static int __init lru_gen_min_ttl_ms_param(char *str)
+{
+	unsigned int msecs;
+
+	if (kstrtouint(str, 0, &msecs))
+		return 0;
+
+	WRITE_ONCE(lru_gen_min_ttl, msecs_to_jiffies(msecs));
+
+	return 1;
+}
+__setup("lru_gen_min_ttl_ms=", lru_gen_min_ttl_ms_param);
+
 static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
 {
 	struct mem_cgroup *memcg;
