@@ -96,7 +96,7 @@ struct mt6358_priv {
 
 	int wov_enabled;
 
-	unsigned int dmic_one_wire_mode;
+	int dmic_one_wire_mode;
 };
 
 int mt6358_set_mtkaif_protocol(struct snd_soc_component *cmpnt,
@@ -573,6 +573,7 @@ static int mt6358_put_wov(struct snd_kcontrol *kcontrol,
 }
 
 static int mt6358_dmic_mode_get(struct snd_kcontrol *kcontrol,
+<<<<<<< HEAD   (fef0ac CHROMIUM: arm64: dts: mt8186: Update SKU settings for Veluza)
 			  struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
@@ -590,6 +591,28 @@ static int mt6358_dmic_mode_set(struct snd_kcontrol *kcontrol,
 	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
 	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
 	int enabled = ucontrol->value.integer.value[0];
+=======
+				struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
+
+	ucontrol->value.integer.value[0] = priv->dmic_one_wire_mode;
+	dev_dbg(priv->dev, "%s() dmic_mode = %d", __func__, priv->dmic_one_wire_mode);
+
+	return 0;
+}
+
+static int mt6358_dmic_mode_set(struct snd_kcontrol *kcontrol,
+				struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
+	int enabled = ucontrol->value.integer.value[0];
+
+	if (enabled < 0 || enabled > 1)
+		return -EINVAL;
+>>>>>>> CHANGE (768270 FROMGIT: ASoC: mediatek: mt6358: Add "Dmic Mode Switch" kcon)
 
 	if (priv->dmic_one_wire_mode != enabled) {
 		priv->dmic_one_wire_mode = enabled;
