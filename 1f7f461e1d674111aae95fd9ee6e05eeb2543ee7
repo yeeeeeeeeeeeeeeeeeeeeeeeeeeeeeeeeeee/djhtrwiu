@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc59664a_6d9dccc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343053
+      },
+      "writtenOn": "2024-06-13T10:28:26Z",
+      "side": 1,
+      "message": "Verified on kernel 6.6 with a volteer Chromebook. PTAL,",
+      "revId": "1f7f461e1d674111aae95fd9ee6e05eeb2543ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
