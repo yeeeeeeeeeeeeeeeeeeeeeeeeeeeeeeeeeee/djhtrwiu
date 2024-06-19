@@ -12,9 +12,11 @@
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_usbpd_notify.h>
 #include <linux/platform_device.h>
+#include <linux/usb.h>
 #include <linux/usb/pd_vdo.h>
 #include <linux/usb/typec_dp.h>
 #include <linux/usb/typec_tbt.h>
+#include <linux/workqueue.h>
 
 #include "cros_ec_typec.h"
 #include "cros_typec_vdm.h"
@@ -23,6 +25,7 @@
 
 #define DP_PORT_VDO	(DP_CONF_SET_PIN_ASSIGN(BIT(DP_PIN_ASSIGN_C) | BIT(DP_PIN_ASSIGN_D)) | \
 				DP_CAP_DFP_D | DP_CAP_RECEPTACLE)
+#define NOTIFICATION_TIMEOUT_MS 5000
 
 static int cros_typec_parse_port_props(struct typec_capability *cap,
 				       struct fwnode_handle *fwnode,
@@ -119,12 +122,94 @@ mux_err:
 	return ret;
 }
 
+static void cros_typec_update_conn_status(const struct cros_typec_port *cros_port)
+{
+	struct ec_params_usb_port_conns req;
+	int ret;
+
+	req.port = cros_port->port_num;
+	req.usb2_present = cros_port->usb2_count > 0;
+	req.usb3_present = cros_port->usb3_count > 0;
+
+	ret = cros_ec_cmd(cros_port->typec_data->ec, 0,
+			  EC_CMD_USB_PORT_CONNECTIONS, &req, sizeof(req),
+			  NULL, 0);
+	if (ret < 0)
+		dev_err(cros_port->typec_data->dev,
+			"Error %d while sending EC_CMD_USB_PORT_CONNECTIONS", ret);
+}
+
+static void cros_typec_usb2_notification(struct work_struct *work)
+{
+	struct delayed_work *dwork = to_delayed_work(work);
+	const struct cros_typec_port *cros_port =
+		container_of(dwork, struct cros_typec_port, usb2_notification);
+
+	cros_typec_update_conn_status(cros_port);
+}
+
+static void cros_typec_partner_attach_callback(struct typec_partner *partner, struct device *dev)
+{
+	struct usb_device *udev = to_usb_device(dev);
+	int speed = udev->speed;
+	struct typec_port *port = typec_get_port(partner);
+	struct cros_typec_port *cros_port = typec_get_drvdata(port);
+	int usb2_count = cros_port->usb2_count;
+	int usb3_count = cros_port->usb3_count;
+
+	if (speed < USB_SPEED_SUPER) {
+		cros_port->usb2_count++;
+		/* Wait for possible USB3 enumeration before notifying EC,
+		 *	as not to turn off the retimer during USB3 enumeration
+		 */
+		if (!usb2_count && !usb3_count)
+			schedule_delayed_work(&cros_port->usb2_notification,
+				msecs_to_jiffies(NOTIFICATION_TIMEOUT_MS));
+		else if (!usb2_count)
+			cros_typec_update_conn_status(cros_port);
+	} else {
+		cros_port->usb3_count++;
+		if (!usb3_count) {
+			cancel_delayed_work_sync(&cros_port->usb2_notification);
+			cros_typec_update_conn_status(cros_port);
+		}
+	}
+}
+
+static void cros_typec_partner_deattach_callback(struct typec_partner *partner, struct device *dev)
+{
+	struct usb_device *udev = to_usb_device(dev);
+	int speed = udev->speed;
+	struct typec_port *port = typec_get_port(partner);
+	struct cros_typec_port *cros_port = typec_get_drvdata(port);
+	int usb2_count = cros_port->usb2_count;
+	int usb3_count = cros_port->usb3_count;
+
+	if (speed < USB_SPEED_SUPER) {
+		cros_port->usb2_count--;
+		if (usb2_count == 1) {
+			/* Send notification, as USB3 and USB2 could be detached sequentially */
+			cancel_delayed_work_sync(&cros_port->usb2_notification);
+			cros_typec_update_conn_status(cros_port);
+		}
+	} else {
+		cros_port->usb3_count--;
+		if (usb2_count && usb3_count == 1)
+			schedule_delayed_work(&cros_port->usb2_notification,
+				msecs_to_jiffies(NOTIFICATION_TIMEOUT_MS));
+		else if (usb3_count == 1)
+			cros_typec_update_conn_status(cros_port);
+	}
+}
+
 static int cros_typec_add_partner(struct cros_typec_data *typec, int port_num,
 				  bool pd_en)
 {
 	struct cros_typec_port *port = typec->ports[port_num];
 	struct typec_partner_desc p_desc = {
 		.usb_pd = pd_en,
+		.attach = cros_typec_partner_attach_callback,
+		.deattach = cros_typec_partner_deattach_callback
 	};
 	int ret = 0;
 
@@ -349,6 +434,9 @@ static int cros_typec_init_ports(struct cros_typec_data *typec)
 
 		cros_port->port_num = port_num;
 		cros_port->typec_data = typec;
+		cros_port->usb2_count = 0;
+		cros_port->usb3_count = 0;
+		INIT_DELAYED_WORK(&cros_port->usb2_notification, cros_typec_usb2_notification);
 		typec->ports[port_num] = cros_port;
 		cap = &cros_port->caps;
 
@@ -356,6 +444,7 @@ static int cros_typec_init_ports(struct cros_typec_data *typec)
 		if (ret < 0)
 			goto unregister_ports;
 
+		cap->driver_data = (void *) cros_port;
 		cros_port->port = typec_register_port(dev, cap);
 		if (IS_ERR(cros_port->port)) {
 			dev_err(dev, "Failed to register port %d\n", port_num);

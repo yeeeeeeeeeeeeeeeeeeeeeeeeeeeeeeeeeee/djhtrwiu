@@ -2547,7 +2547,7 @@ struct ec_params_motion_sense {
 		 */
 		struct __ec_todo_unpacked {
 			/* Data to set or EC_MOTION_SENSE_NO_VALUE to read.
-			 * kb_wake_angle: angle to wakup AP.
+			 * kb_wake_angle: angle to wake up AP.
 			 */
 			int16_t data;
 		} kb_wake_angle;
@@ -5384,6 +5384,15 @@ struct ec_response_pd_chip_info_v1 {
 		uint64_t min_req_fw_version_number;
 	};
 } __ec_align2;
+
+/* Notify EC about usb devices connected to the port*/
+#define EC_CMD_USB_PORT_CONNECTIONS 0x0127
+
+struct ec_params_usb_port_conns {
+	uint8_t port; /* USB-C port number */
+	uint8_t usb2_present; /* Indicates USB2 device presence */
+	uint8_t usb3_present; /* Indicates USB3 device presence */
+} __ec_align1;
 
 /* Run RW signature verification and get status */
 #define EC_CMD_RWSIG_CHECK_STATUS	0x011C

@@ -59,6 +59,12 @@ struct cros_typec_port {
 	struct typec_mux *mux;
 	struct typec_retimer *retimer;
 	struct usb_role_switch *role_sw;
+	/* Counters of devices attached. */
+	uint8_t usb2_count;
+	uint8_t usb3_count;
+
+	/* For sending notification about usb-2 only connection. */
+	struct delayed_work usb2_notification;
 
 	/* Variables keeping track of switch state. */
 	struct typec_mux_state state;
