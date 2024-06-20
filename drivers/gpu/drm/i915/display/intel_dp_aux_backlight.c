@@ -35,6 +35,7 @@
  */
 
 #include "i915_drv.h"
+#include "intel_quirks.h"
 #include "intel_backlight.h"
 #include "intel_display_types.h"
 #include "intel_dp.h"
@@ -261,7 +262,23 @@ intel_dp_aux_hdr_enable_backlight(const struct intel_crtc_state *crtc_state,
 
 		ctrl &= ~INTEL_EDP_HDR_TCON_BRIGHTNESS_AUX_ENABLE;
 	}
+	/*Required custom setting for Xol Display*/
+	if (intel_has_quirk(i915, QUIRK_OLED_PANEL_POWER_SAVING_FEATURE)){
+		drm_info(&i915->drm, "Update ELP to 7%%\n");
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x04B1, 0x02);
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x04DB, 0x01);
 
+		drm_info(&i915->drm, "Update ACL 15%%, Smooth Dimming On\n");
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x04B6, 0x05);
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x04DB, 0x01);
+
+		drm_info(&i915->drm, "DIA: On\n");
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x045C, 0x06);
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x0454, 0x01);
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x0453, 0xC9);
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x045A, 0x02);
+		drm_dp_dpcd_writeb(&intel_dp->aux, 0x045B, 0x40);
+	}
 	if (ctrl != old_ctrl &&
 	    drm_dp_dpcd_writeb(&intel_dp->aux, INTEL_EDP_HDR_GETSET_CTRL_PARAMS, ctrl) != 1)
 		drm_err(&i915->drm, "[CONNECTOR:%d:%s] Failed to configure DPCD brightness controls\n",

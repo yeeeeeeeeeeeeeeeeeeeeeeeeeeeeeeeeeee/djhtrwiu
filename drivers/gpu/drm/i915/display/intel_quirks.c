@@ -65,6 +65,11 @@ static void quirk_no_pps_backlight_power_hook(struct drm_i915_private *i915)
 	drm_info(&i915->drm, "Applying no pps backlight power quirk\n");
 }
 
+static void quirk_oled_panel_power_saving_feature(struct drm_i915_private *i915)
+{
+	intel_set_quirk(i915, QUIRK_OLED_PANEL_POWER_SAVING_FEATURE);
+	drm_info(&i915->drm, "Applying oled panel power-saving feature");
+}
 struct intel_quirk {
 	int device;
 	int subsystem_vendor;
@@ -87,6 +92,12 @@ static int intel_dmi_reverse_brightness(const struct dmi_system_id *id)
 static int intel_dmi_no_pps_backlight(const struct dmi_system_id *id)
 {
 	DRM_INFO("No pps backlight support on %s\n", id->ident);
+	return 1;
+}
+
+static int intel_dmi_oled_panel_power_saving_feature(const struct dmi_system_id *id)
+{
+	DRM_INFO("Need to enable extra oled panel power saving feature on %s\n", id->ident);
 	return 1;
 }
 
@@ -136,6 +147,19 @@ static const struct intel_dmi_quirk intel_dmi_quirks[] = {
 		},
 		.hook = quirk_no_pps_backlight_power_hook,
 	},
+	{	
+		.dmi_id_list = &(const struct dmi_system_id[]){
+			{
+				.callback = intel_dmi_oled_panel_power_saving_feature,
+				.ident = "Google Xol",
+				.matches = {DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "Google"),
+					    DMI_EXACT_MATCH(DMI_BOARD_NAME, "Xol"),
+				},
+			},
+			{ }
+		},
+		.hook = quirk_oled_panel_power_saving_feature,
+	},	
 };
 
 static struct intel_quirk intel_quirks[] = {
