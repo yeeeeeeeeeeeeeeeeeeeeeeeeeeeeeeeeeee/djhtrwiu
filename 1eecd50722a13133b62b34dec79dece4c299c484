@@ -16,6 +16,24 @@
       "message": "Hilda, would you please rebase and fix the conflict? thank you.",
       "revId": "1eecd50722a13133b62b34dec79dece4c299c484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2bbd2d_0d04d3b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2024-06-20T12:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f30c4bb_0b59b1ce",
+      "revId": "1eecd50722a13133b62b34dec79dece4c299c484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
