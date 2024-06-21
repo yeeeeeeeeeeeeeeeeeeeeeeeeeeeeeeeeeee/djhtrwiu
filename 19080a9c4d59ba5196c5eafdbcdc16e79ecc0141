@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd29a97_55ebe76f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2024-06-21T09:13:55Z",
+      "side": 1,
+      "message": "Please review. \n\nThis MR is atomic cursor implementation for chromeos-kernel-upstream\nIt can be easily ported to v5.15 kernel, where it was also tested. My plan is to upstream that to Linux kernel, and then backport that to \n5.15 or to chromeos-upstream after upstreaming to vanila kernel if you prefer it that way.",
+      "revId": "19080a9c4d59ba5196c5eafdbcdc16e79ecc0141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
