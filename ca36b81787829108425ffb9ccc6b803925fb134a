@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27194ba1_3e34147e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2024-06-24T15:50:25Z",
+      "side": 1,
+      "message": "Do we need to order this patch so it comes before the FROMGIT patches?",
+      "revId": "ca36b81787829108425ffb9ccc6b803925fb134a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
