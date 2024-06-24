@@ -16,6 +16,24 @@
       "message": "Do we need to order this patch so it comes before the FROMGIT patches?",
       "revId": "ca36b81787829108425ffb9ccc6b803925fb134a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c197e8a8_858c9aca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2024-06-24T16:27:44Z",
+      "side": 1,
+      "message": "I think that is a good idea, to make bisection easier. I\u0027ve updated it to be first. Thanks!",
+      "parentUuid": "27194ba1_3e34147e",
+      "revId": "ca36b81787829108425ffb9ccc6b803925fb134a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
