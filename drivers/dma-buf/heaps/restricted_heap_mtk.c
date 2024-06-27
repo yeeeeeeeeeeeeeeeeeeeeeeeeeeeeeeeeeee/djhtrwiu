@@ -70,20 +70,39 @@ enum mtk_secure_buffer_tee_cmd {
 	 *
 	 * [in]  value[0].a: The secure handle of this buffer, It's value[3].a of
 	 *                   MTK_TZCMD_SECMEM_ZALLOC.
-	 * [out] value[1].a: The array of sg items (struct mtk_tee_scatterlist).
+	 * [inout] [in]	value[1].mem.buffer: sg_shm
+	 * 		value[1].mem.size: size of sg_shm
+	 * 	   [out] value[1].a: The array of sg items (struct mtk_tee_scatterlist).
+	 * 
 	 */
 	MTK_TZCMD_SECMEM_RETRIEVE_SG	= 0x10002,
+
+	/*
+	 * Get secure region number.
+	 *
+	 * [out]  value[0].a: The total region number of secure CMA.
+	 */
+	MTK_TZCMD_SECMEM_GET_REGION_NUM	= 0x10003,
+};
+
+struct mtk_cma_memory_info {
+	u32				cma_block_size; /* size per block */
+	u32				cma_block_count; /* number of blocks */
+	phys_addr_t			cma_mem_start; /* physical address of cma memory */
+	phys_addr_t			cma_mem_size; /* size of cma memory */
 };
 
 struct mtk_restricted_heap_data {
-	struct tee_context	*tee_ctx;
-	u32			tee_session;
+	struct tee_context		*tee_ctx;
+	u32				tee_session;
 
-	const enum mtk_secure_mem_type mem_type;
+	const enum mtk_secure_mem_type	mem_type;
 
-	struct page		*cma_page;
-	unsigned long		cma_used_size;
-	struct mutex		lock; /* lock for cma_used_size */
+	struct page			*cma_page;
+	unsigned long			cma_used_size;
+	unsigned long			cma_restricted_size; /* size of restricted blocks */
+	struct mutex			lock; /* lock for cma_used_size */
+	struct mtk_cma_memory_info	*cma_mem_info;
 };
 
 static int mtk_tee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
@@ -145,6 +164,41 @@ static int mtk_tee_service_call(struct tee_context *tee_ctx, u32 session,
 	return ret;
 }
 
+static int mtk_tee_alloc_memory(struct restricted_heap *heap, struct restricted_buffer *buf,
+				u64 restricted_addr, u32 sg_num)
+{
+	struct tee_param params[TEE_PARAM_NUM] = {0};
+	int ret = 0;
+
+	/* Alloc the secure buffer in TEE */
+	params[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
+	params[0].u.value.a = buf->size;
+	params[0].u.value.b = PAGE_SIZE;
+	params[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
+	params[1].u.value.a = data->mem_type;
+	params[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
+
+try_again:
+	if (heap->cma && data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA) {
+		params[2].u.value.a = page_to_phys(data->cma_page);
+		params[2].u.value.b = data->cma_mem_info->cma_block_size;
+	}
+	params[3].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
+	ret = mtk_tee_service_call(data->tee_ctx, data->tee_session,
+				   MTK_TZCMD_SECMEM_ZALLOC, params);
+	if (ret == -ENOMEM) {
+		ret = mtk_restricted_memory_cma_allocate(heap, buf);
+		if (ret)
+			return ret;
+		if (heap->cma && data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA)
+			goto try_again;
+	}
+	restricted_addr = params[3].u.value.a;
+	sg_num = params[2].u.value.a;
+
+	return ret;
+}
+
 static int mtk_tee_restrict_memory(struct restricted_heap *heap, struct restricted_buffer *buf)
 {
 	struct mtk_restricted_heap_data *data = heap->priv_data;
@@ -159,25 +213,9 @@ static int mtk_tee_restrict_memory(struct restricted_heap *heap, struct restrict
 	int ret;
 
 	/* Alloc the secure buffer and get the sg-list number from TEE */
-	params[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
-	params[0].u.value.a = buf->size;
-	params[0].u.value.b = PAGE_SIZE;
-	params[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
-	params[1].u.value.a = data->mem_type;
-	params[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
-	if (heap->cma && data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA) {
-		params[2].u.value.a = heap->cma_paddr;
-		params[2].u.value.b = heap->cma_size;
-	}
-	params[3].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
-	ret = mtk_tee_service_call(data->tee_ctx, data->tee_session,
-				   MTK_TZCMD_SECMEM_ZALLOC, params);
+	ret = mtk_tee_alloc_memory(heap, buf, r_addr, sg_num);
 	if (ret)
-		return -ENOMEM;
-
-	r_addr = params[3].u.value.a;
-
-	sg_num = params[2].u.value.a;
+		return ret;
 
 	/* If there is only one time, It means the buffer is continous,Get the PA directly. */
 	if (sg_num == 1) {
@@ -276,23 +314,41 @@ static int mtk_restricted_memory_cma_allocate(struct restricted_heap *heap,
 					      struct restricted_buffer *buf)
 {
 	struct mtk_restricted_heap_data *data = heap->priv_data;
+	struct tee_param params[TEE_PARAM_NUM] = {0};
 	int ret = 0;
+
+	/* get secure region number from TEE */
+	if (!data->cma_mem_info->cma_block_count) {
+		params[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
+		ret = mtk_tee_service_call(data->tee_ctx, data->tee_session,
+					MTK_TZCMD_SECMEM_GET_REGION_NUM, params);
+		if (ret)
+			return -ENOMEM;
+		data->cma_mem_info->cma_block_count  = params[0].u.value.a;
+		data->cma_mem_info->cma_block_size = data->cma_mem_info->cma_mem_size /
+						     data->cma_mem_info->cma_block_count;
+	}
+
 	/*
-	 * Allocate CMA only when allocating buffer for the first time, and just
-	 * increase cma_used_size at the other time, Actually the memory
-	 * allocating is within the TEE.
+	 * The reserved memory will be devied into several blocks in TEE.
+	 * Allocate a block from CMA when allocating buffer return OOM in TEE.
+	 * The variable "cma_restricted_size" and "cma_used_size" will be
+	 * increased. Actually the memory allocating is within the TEE.
 	 */
+	if ((buf->size + data->cma_used_size) > heap->cma_size) {
+		pr_err("%s: failed used 0x%lx total_size 0x%lx needed 0x%lx\n",
+			__func__, data->cma_used_size, heap->cma_size, buf->size);
+		return -ENOMEM;
+	}
 	mutex_lock(&data->lock);
-	if (!data->cma_used_size) {
-		data->cma_page = cma_alloc(heap->cma, heap->cma_size >> PAGE_SHIFT,
+	if ((buf->size + data->cma_used_size) > data->cma_restricted_size) {
+		data->cma_page = cma_alloc(heap->cma, data->cma_mem_info->cma_block_size >> PAGE_SHIFT,
 					   get_order(PAGE_SIZE), false);
 		if (!data->cma_page) {
 			ret = -ENOMEM;
 			goto out_unlock;
 		}
-	} else if (data->cma_used_size + buf->size > heap->cma_size) {
-		ret = -EINVAL;
-		goto out_unlock;
+		data->cma_restricted_size += data->cma_mem_info->cma_block_size;
 	}
 	data->cma_used_size += buf->size;
 
@@ -390,6 +446,7 @@ static int __init mtk_restricted_cma_init(struct reserved_mem *rmem)
 {
 	struct restricted_heap *rstrd_heap = mtk_restricted_heaps, *rstrd_heap_cma = NULL;
 	struct mtk_restricted_heap_data *data;
+	struct mtk_cma_memory_info *cma_mem_info;
 	struct cma *cma;
 	int ret, i;
 
@@ -410,9 +467,16 @@ static int __init mtk_restricted_cma_init(struct reserved_mem *rmem)
 		return ret;
 	}
 
+	cma_mem_info = kzalloc(sizeof(*cma_mem_info), GFP_KERNEL);
+	if (!cma_mem_info)
+		return -ENOMEM;
+
 	rstrd_heap_cma->cma = cma;
 	rstrd_heap_cma->cma_paddr = rmem->base;
 	rstrd_heap_cma->cma_size = rmem->size;
+	data->cma_mem_info = cma_mem_info;
+	data->cma_mem_info->cma_mem_start = rmem->base;
+	data->cma_mem_info->cma_mem_size = rmem->size;
 	return 0;
 }
 
