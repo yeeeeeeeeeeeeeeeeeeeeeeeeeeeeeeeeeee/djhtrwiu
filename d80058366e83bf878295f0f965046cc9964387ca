@@ -44,6 +44,24 @@
       ],
       "revId": "d80058366e83bf878295f0f965046cc9964387ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43848580_ad983a4f",
+        "filename": "arch/x86/include/asm/perf_event_p4.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-07-10T12:43:53Z",
+      "side": 0,
+      "message": "The different condition is caused by crrev/c/3832282. It\u0027s FROMLIST, but it never got merged into mainline.\n\nThis patch simply renames the variable, so I think this is fine. wdyt?",
+      "parentUuid": "47aa4c4b_c8c3de9f",
+      "revId": "d80058366e83bf878295f0f965046cc9964387ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
