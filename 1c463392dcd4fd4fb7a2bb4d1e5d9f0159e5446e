@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ed6c43_ec5ac1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-12T21:44:57Z",
+      "side": 1,
+      "message": "Patch 1 already merged.",
+      "revId": "1c463392dcd4fd4fb7a2bb4d1e5d9f0159e5446e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
