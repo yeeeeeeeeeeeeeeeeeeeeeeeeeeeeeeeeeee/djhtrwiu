@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3867730_cdb25ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-07-12T07:02:41Z",
+      "side": 1,
+      "message": "Correct mismerge in drivers/clk/mediatek/clk-mtk.c",
+      "revId": "58b1c52107db9cfc43743f3319a2d4c0d0832324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
