@@ -34,6 +34,24 @@
       "parentUuid": "8a3ace6c_1a077945",
       "revId": "92ca64ceb728c2a26f3de11ba7312c56ebc8417e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad9627d_a3052149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-07-12T03:22:12Z",
+      "side": 1,
+      "message": "tast run video.PlatformInterop.vp8_180_sw_to_v4l2sl pass",
+      "parentUuid": "0ab13438_17774dae",
+      "revId": "92ca64ceb728c2a26f3de11ba7312c56ebc8417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
