@@ -52,6 +52,24 @@
       "parentUuid": "0ab13438_17774dae",
       "revId": "92ca64ceb728c2a26f3de11ba7312c56ebc8417e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e086370_c96e0b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-07-12T12:46:23Z",
+      "side": 1,
+      "message": "This test will affect all codecs. So it would be better to mention tests for other codecs too.",
+      "parentUuid": "4ad9627d_a3052149",
+      "revId": "92ca64ceb728c2a26f3de11ba7312c56ebc8417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
