@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88060158_2806a01e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-12T21:33:25Z",
+      "side": 1,
+      "message": "8th patch: crrev/c/5382947,\n9th patch: crrev/c/5382948",
+      "revId": "bb53547a56c354e93287e0de6dd2163d369a1e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
