@@ -88,6 +88,24 @@
       "parentUuid": "0e086370_c96e0b7a",
       "revId": "92ca64ceb728c2a26f3de11ba7312c56ebc8417e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ca3173_19efa375",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-07-15T16:06:58Z",
+      "side": 1,
+      "message": "Thanks Kiwi. As you might recall, we have below recommendation which includes av1, vp9, hevc. Feel free to submit this change after testing. I already +2\u0027ed this change. Let me know if I need to submit if you can\u0027t submit yourself.\n\nhttps://docs.google.com/spreadsheets/d/1y8rvMiH1CPkEeeqnawuHh3mRAtecal6H7I1sT8M9At0",
+      "parentUuid": "e0ecab6a_be5fe1bc",
+      "revId": "92ca64ceb728c2a26f3de11ba7312c56ebc8417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
