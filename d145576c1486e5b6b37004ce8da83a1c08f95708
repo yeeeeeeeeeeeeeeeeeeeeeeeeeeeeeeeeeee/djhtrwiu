@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954aa8f1_9197406b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340962
+      },
+      "writtenOn": "2024-07-17T17:32:43Z",
+      "side": 1,
+      "message": "Should we back-port it to 6.1 as well?",
+      "revId": "d145576c1486e5b6b37004ce8da83a1c08f95708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
