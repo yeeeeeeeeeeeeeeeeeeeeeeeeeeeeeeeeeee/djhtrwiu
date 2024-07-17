@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d19bf0_f0a4869d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2024-07-17T08:07:54Z",
+      "side": 1,
+      "message": "PTAL, thanks! There seems to be only one change since the last merge: http://aosp/q/project:kernel/common+branch:android12-5.10+status:merged",
+      "revId": "0fa4b26d1f717f790f1d8dff699bfad4eda066cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
