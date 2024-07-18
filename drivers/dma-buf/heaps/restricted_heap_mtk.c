@@ -9,6 +9,7 @@
 #include <linux/dma-buf.h>
 #include <linux/err.h>
 #include <linux/module.h>
+#include <linux/of_fdt.h>
 #include <linux/of_reserved_mem.h>
 #include <linux/slab.h>
 #include <linux/tee_drv.h>
@@ -84,6 +85,7 @@ struct mtk_restricted_heap_data {
 	struct page		*cma_page;
 	unsigned long		cma_used_size;
 	struct mutex		lock; /* lock for cma_used_size */
+	bool 			isCarveoutMem; /* true if it is carveout memory */
 };
 
 static int mtk_tee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
@@ -165,7 +167,7 @@ static int mtk_tee_restrict_memory(struct restricted_heap *heap, struct restrict
 	params[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
 	params[1].u.value.a = data->mem_type;
 	params[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
-	if (heap->cma && data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA) {
+	if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA) {
 		params[2].u.value.a = heap->cma_paddr;
 		params[2].u.value.b = heap->cma_size;
 	}
@@ -283,7 +285,7 @@ static int mtk_restricted_memory_cma_allocate(struct restricted_heap *heap,
 	 * allocating is within the TEE.
 	 */
 	mutex_lock(&data->lock);
-	if (!data->cma_used_size) {
+	if (!data->isCarveoutMem && !data->cma_used_size) {
 		data->cma_page = cma_alloc(heap->cma, heap->cma_size >> PAGE_SHIFT,
 					   get_order(PAGE_SIZE), false);
 		if (!data->cma_page) {
@@ -308,7 +310,7 @@ static void mtk_restricted_memory_cma_free(struct restricted_heap *heap,
 
 	mutex_lock(&data->lock);
 	data->cma_used_size -= buf->size;
-	if (!data->cma_used_size)
+	if (!data->isCarveoutMem && !data->cma_used_size)
 		cma_release(heap->cma, data->cma_page,
 			    heap->cma_size >> PAGE_SHIFT);
 	mutex_unlock(&data->lock);
@@ -357,6 +359,7 @@ static const struct restricted_heap_ops mtk_restricted_heap_ops = {
 
 static struct mtk_restricted_heap_data mtk_restricted_heap_data = {
 	.mem_type		= MTK_SECURE_MEMORY_TYPE_CM_TZ,
+	.isCarveoutMem		= false,
 };
 
 static const struct restricted_heap_ops mtk_restricted_heap_ops_cma = {
@@ -371,6 +374,7 @@ static const struct restricted_heap_ops mtk_restricted_heap_ops_cma = {
 
 static struct mtk_restricted_heap_data mtk_restricted_heap_data_cma = {
 	.mem_type		= MTK_SECURE_MEMORY_TYPE_CM_CMA,
+	.isCarveoutMem		= false,
 };
 
 static struct restricted_heap mtk_restricted_heaps[] = {
@@ -390,27 +394,31 @@ static int __init mtk_restricted_cma_init(struct reserved_mem *rmem)
 {
 	struct restricted_heap *rstrd_heap = mtk_restricted_heaps, *rstrd_heap_cma = NULL;
 	struct mtk_restricted_heap_data *data;
-	struct cma *cma;
+	unsigned long node = rmem->fdt_node;
+	struct cma *cma = NULL;
 	int ret, i;
+
+	if (of_get_flat_dt_prop(node, "reusable", NULL)) {
+		ret = cma_init_reserved_mem(rmem->base, rmem->size, 0, rmem->name, &cma);
+		if (ret || !cma) {
+			pr_err("%s: %s set up CMA fail. ret %d.\n", __func__, rmem->name, ret);
+			return ret;
+		}
+	}
 
 	for (i = 0; i < ARRAY_SIZE(mtk_restricted_heaps); i++, rstrd_heap++) {
 		data = rstrd_heap->priv_data;
 		if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA) {
 			rstrd_heap_cma = rstrd_heap;
+			rstrd_heap_cma->cma = cma;
+			if (!cma)
+				data->isCarveoutMem = true;
 			break;
 		}
 	}
 	if (!rstrd_heap_cma)
 		return -EINVAL;
 
-	ret = cma_init_reserved_mem(rmem->base, rmem->size, 0, rmem->name,
-				    &cma);
-	if (ret) {
-		pr_err("%s: %s set up CMA fail. ret %d.\n", __func__, rmem->name, ret);
-		return ret;
-	}
-
-	rstrd_heap_cma->cma = cma;
 	rstrd_heap_cma->cma_paddr = rmem->base;
 	rstrd_heap_cma->cma_size = rmem->size;
 	return 0;
@@ -427,7 +435,8 @@ static int mtk_restricted_heap_initialize(void)
 
 	for (i = 0; i < ARRAY_SIZE(mtk_restricted_heaps); i++, rstrd_heap++) {
 		data = rstrd_heap->priv_data;
-		if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA && !rstrd_heap->cma)
+		if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA && !rstrd_heap->cma
+		    && !data->isCarveoutMem)
 			continue;
 		if (!restricted_heap_add(rstrd_heap))
 			mutex_init(&data->lock);
