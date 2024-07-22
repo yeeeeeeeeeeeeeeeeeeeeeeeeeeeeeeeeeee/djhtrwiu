@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9978bf8_38fcc0d4",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 3421674
+      },
+      "writtenOn": "2024-07-22T04:55:05Z",
+      "side": 1,
+      "message": "remove this.\n\nappicable for similar occurences.",
+      "revId": "c6a5e198a64957384fae3f18ebfecfc29cefa46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
