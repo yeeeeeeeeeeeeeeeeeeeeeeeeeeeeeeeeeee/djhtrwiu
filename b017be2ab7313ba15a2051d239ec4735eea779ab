@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015cdcb0_2e71d4cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-23T07:03:01Z",
+      "side": 1,
+      "message": "Please backport commit \n```\n4d53cf814795 drm/panel-edp: drm/panel-edp: Add several generic edp panels\n```\nfor the first change and\n```\nc7bcc1056cff drm/panel-edp: Add INX N116BCA-EA2\n43113fd4c5f5 drm/panel-edp: Fix delays for INX N116BCA-EA2 (HW: C1)\n```\nfor the second change.",
+      "revId": "b017be2ab7313ba15a2051d239ec4735eea779ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
