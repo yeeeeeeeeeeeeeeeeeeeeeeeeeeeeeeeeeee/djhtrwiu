@@ -1315,6 +1315,7 @@ static void hda_generic_machine_select(struct snd_sof_dev *sdev,
 	struct snd_soc_acpi_mach_params *mach_params;
 	struct snd_soc_acpi_mach *hda_mach;
 	struct snd_sof_pdata *pdata = sdev->pdata;
+	const struct sof_intel_dsp_desc *chip = get_chip_info(sdev->pdata);
 	const char *tplg_filename;
 	int codec_num = 0;
 	int i;
@@ -1362,6 +1363,27 @@ static void hda_generic_machine_select(struct snd_sof_dev *sdev,
 					return;
 
 				hda_mach->sof_tplg_filename = tplg_filename;
+			}
+
+			if (tplg_fixup &&
+			    sdev->pdata->ipc_type == SOF_INTEL_IPC4) {
+				if (chip->hw_ip_version == SOF_INTEL_CAVS_2_5) {
+					tplg_filename = devm_kasprintf(sdev->dev, GFP_KERNEL,
+								       "%s-cavs25",
+								       hda_mach->sof_tplg_filename);
+					if (!tplg_filename)
+						return;
+
+					hda_mach->sof_tplg_filename = tplg_filename;
+				} else if (chip->hw_ip_version >= SOF_INTEL_ACE_1_0) {
+					tplg_filename = devm_kasprintf(sdev->dev, GFP_KERNEL,
+								       "%s-ace1",
+								       hda_mach->sof_tplg_filename);
+					if (!tplg_filename)
+						return;
+
+					hda_mach->sof_tplg_filename = tplg_filename;
+				}
 			}
 
 			if (codec_num == 2 ||
