@@ -33,6 +33,254 @@
       "message": "pinged kernel chat asking if there were any objections with seeking +2 from within ent sec and whether platforms should be looped in for these type of changes.\n\nNo feedback.\n\nIn the past Guenter suggested that I just ask Aashay for +2 (Couldn\u0027t at the time, Aashay was on baby bonding leave.).\n\nSo here we are.",
       "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac209eb8_cc74961d",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-07-30T22:10:55Z",
+      "side": 1,
+      "message": "iiuc think the max allowable length for name is 256 and root + name is 4096. is that correct? trying to understand how likely we\u0027ll overflow.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9f2789_70e855b4",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-07-30T22:10:55Z",
+      "side": 1,
+      "message": "nit: do we need to memset all of this or could we set just [0] here and then [name_len] later?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9124d4d3_36c34048",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-07-30T22:10:55Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be 127 to leave room for the final \u0027\\0\u0027 in case of overflow?",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "857b7259_4f4fabcf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d dname-\u003elen \u003e 127 ? 127 : dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tname_len \u003d dname-\u003elen \u003e 127 ? 127 : dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d dname-\u003elen \u003e 127 ? 127 : dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tname_len \u003d dname-\u003elen \u003e 127 ? 127 : dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d dname-\u003elen \u003e 127 ? 127 : dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d old_dname-\u003elen \u003e 127 ? 127 : old_dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d new_dname-\u003elen \u003e 127 ? 127 : new_dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d old_dname-\u003elen \u003e 127 ? 127 : old_dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d new_dname-\u003elen \u003e 127 ? 127 : new_dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d old_dname-\u003elen \u003e 127 ? 127 : old_dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d target_dname-\u003elen \u003e 127 ? 127 : target_dname-\u003elen;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d root_dname-\u003elen \u003e 127 ? 127 : root_dname-\u003elen;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75e83d5_e9777519",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-07-30T22:10:55Z",
+      "side": 1,
+      "message": "is this sizeof(*dentry-\u003ed_sb-\u003es_id)?",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a22ad9b8_0a99aabd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmemmove(__entry-\u003eid, dentry-\u003ed_sb-\u003es_id, sizeof(*dentry-\u003ed_sb-\u003es_id));\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmemmove(__entry-\u003eid, dentry-\u003ed_sb-\u003es_id, sizeof(*dentry-\u003ed_sb-\u003es_id));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
