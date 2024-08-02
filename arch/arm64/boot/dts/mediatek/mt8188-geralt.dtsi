@@ -88,7 +88,7 @@
 
 		mtk-svp-heap {
 			compatible = "mediatek,secure_heap";
-			memory-region = <&secure_cma_reserved>;
+			memory-region = <&restricted_region>;
 		};
 	};
 
@@ -216,10 +216,10 @@
 			reusable;
 		};
 
-		secure_cma_reserved: secure-cma-region {
+		restricted_region: secure_region {
 			compatible = "mediatek,dynamic-restricted-region";
-			reg = <0 0x7F000000 0 0x400000>;
-			reusable;
+			reg = <0 0x7F000000 0 0x1BC00000>;
+			no-map;
 		};
 	};
 

@@ -20,11 +20,21 @@ allOf:
 properties:
   compatible:
     const: mediatek,dynamic-restricted-region
+  reg:
+    description: Memory region base address and size
+  reusable:
+    type: boolean
+    description: MediaTek dynamic chunk memory carved out from CMA
+  no-map:
+    type: boolean
+    description: MediaTek static carveout memory.
 
 required:
   - compatible
   - reg
-  - reusable
+  - oneOf:
+    - required: [reusable]
+    - required: [no-map]
 
 unevaluatedProperties: false
 
@@ -39,5 +49,11 @@ examples:
             compatible = "mediatek,dynamic-restricted-region";
             reg = <0x80000000 0x18000000>;
             reusable;
+        };
+
+        reserved-memory@A0000000 {
+            compatible = "mediatek,dynamic-restricted-region";
+            reg = <0xA0000000 0x18000000>;
+            no-map;
         };
     };
