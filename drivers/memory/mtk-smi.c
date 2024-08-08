@@ -18,6 +18,8 @@
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
+#include <linux/reset.h>
+#include <linux/reset-controller.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <soc/mediatek/smi.h>
 #include <dt-bindings/memory/mt2701-larb-port.h>
@@ -117,21 +119,6 @@ enum mtk_smi_type {
 	MTK_SMI_GEN2_SUB_COMM,	/* gen2 smi sub common */
 };
 
-/* In order to avoid the conflict between mtk_smi_larb_clamp() request and the
- * suspend (with protect-on) and resume (with protect-off) process of SMI larb,
- * mtk_smi_protect_status is used to record the current protection status of
- * each larb.
- * The clamp request will be rejected when larb is suspending/suspended. And to
- * avoid the completed protect operation being submitted repeatedly.
- */
-enum mtk_smi_protect_status {
-	SMI_PROT_STA_REFUSE_TO_CHANGE	= 0, /* suspend or changing (default) */
-	SMI_PROT_STA_PROT_ON,		/* resume and protected */
-	SMI_PROT_STA_PROT_OFF,		/* resume and un-protected */
-};
-
-static spinlock_t smi_prot_lock;
-
 /* larbs: Require apb/smi clocks while gals is optional. */
 static const char * const mtk_smi_larb_clks[] = {"apb", "smi", "gals"};
 #define MTK_SMI_LARB_REQ_CLK_NR		2
@@ -156,11 +143,11 @@ struct mtk_smi_common_plat {
 };
 
 struct mtk_smi_larb_gen {
-	int port_in_larb[MTK_LARB_NR_MAX + 1];
-	int				(*config_port)(struct device *dev);
-	unsigned int			larb_direct_to_common_mask;
-	unsigned int			flags_general;
-	const u8			(*ostd)[SMI_LARB_PORT_NR_MAX];
+	int			port_in_larb[MTK_LARB_NR_MAX + 1];
+	int			(*config_port)(struct device *dev);
+	unsigned int		larb_direct_to_common_mask;
+	unsigned int		flags_general;
+	const u8		(*ostd)[SMI_LARB_PORT_NR_MAX];
 };
 
 struct mtk_smi {
@@ -176,7 +163,6 @@ struct mtk_smi {
 	const struct mtk_smi_common_plat *plat;
 };
 
-struct mtk_smi_genpd;
 struct mtk_smi_larb { /* larb: local arbiter */
 	struct device 			*dev;
 	struct mtk_smi			smi;
@@ -188,75 +174,9 @@ struct mtk_smi_larb { /* larb: local arbiter */
 	unsigned char			*bank;
 	struct regmap			*sub_comm_syscon[LARB_MAX_SUB_COMMON];
 	int				sub_comm_inport[LARB_MAX_SUB_COMMON];
-	enum mtk_smi_protect_status	prot_status;	/* -> smi_prot_lock */
-	struct mtk_smi_genpd		*smi_pd;
-};
-
-struct mtk_smi_genpd {
-	struct regmap			*power_reset_base;
-	u32				power_reset_offset;
-	void __iomem			*power_reset_reg;
-	u32				power_reset_value;
 	struct notifier_block		nb;
-	struct mtk_smi_larb		*parent;
+	struct reset_control		*rst_con;
 };
-
-#define SMI_LARB_RESET_NUMBER_MT8188		(10)
-static const u32 mtk_smi_larb_power_reset_offet_mt8188[SMI_LARB_RESET_NUMBER_MT8188] = {
-	[MT8188_SMI_RST_LARB10]		= 0xC, /* larb10 */
-	[MT8188_SMI_RST_LARB11A]	= 0xC, /* larb11a */
-	[MT8188_SMI_RST_LARB11C]	= 0xC, /* larb11c */
-	[MT8188_SMI_RST_LARB12]		= 0xC, /* larb12 */
-	[MT8188_SMI_RST_LARB11B]	= 0xC, /* larb11b */
-	[MT8188_SMI_RST_LARB15]		= 0xC, /* larb15 */
-	[MT8188_SMI_RST_LARB16B]	= 0xA0, /* larb16b */
-	[MT8188_SMI_RST_LARB17B]	= 0xA0, /* larb17b */
-	[MT8188_SMI_RST_LARB16A]	= 0xA0, /* larb16a */
-	[MT8188_SMI_RST_LARB17A]	= 0xA0, /* larb17a */
-};
-
-static const u32 mtk_smi_larb_power_reset_value_mt8188[SMI_LARB_RESET_NUMBER_MT8188] = {
-	[MT8188_SMI_RST_LARB10]		= BIT(0), /* larb10 */
-	[MT8188_SMI_RST_LARB11A]	= BIT(0), /* larb11a */
-	[MT8188_SMI_RST_LARB11C]	= BIT(0), /* larb11c */
-	[MT8188_SMI_RST_LARB12]		= BIT(8), /* larb12 */
-	[MT8188_SMI_RST_LARB11B]	= BIT(0), /* larb11b */
-	[MT8188_SMI_RST_LARB15]		= BIT(0), /* larb15 */
-	[MT8188_SMI_RST_LARB16B]	= BIT(4), /* larb16b */
-	[MT8188_SMI_RST_LARB17B]	= BIT(4), /* larb17b */
-	[MT8188_SMI_RST_LARB16A]	= BIT(4), /* larb16a */
-	[MT8188_SMI_RST_LARB17A]	= BIT(4), /* larb17a */
-};
-
-static int mtk_larb_power_reset(struct mtk_smi_larb *larb)
-{
-	struct mtk_smi_genpd* smi_genpd;
-	u32 offset, value;
-	int ret;
-
-	if (!larb || !larb->smi_pd || IS_ERR(larb->smi_pd->power_reset_base)) {
-		dev_err(larb->dev, "[%s] Invalid power reset base\n", __func__);
-		return -EINVAL;
-	}
-
-	smi_genpd = larb->smi_pd;
-	offset = smi_genpd->power_reset_offset;
-	value = smi_genpd->power_reset_value;
-
-	ret = regmap_set_bits(smi_genpd->power_reset_base, offset, value);
-	if (ret) {
-		dev_err(larb->dev, "[%s] Failed to shut down larb %d\n", __func__, ret);
-		return ret;
-	}
-
-	ret = regmap_clear_bits(smi_genpd->power_reset_base, offset, value);
-	if (ret) {
-		dev_err(larb->dev, "[%s] Failed to reopen larb %d\n", __func__, ret);
-		return ret;
-	}
-
-	return 0;
-}
 
 static int
 mtk_smi_larb_bind(struct device *dev, struct device *master, void *data)
@@ -570,7 +490,7 @@ static void mtk_smi_larb_sleep_ctrl_disable(struct mtk_smi_larb *larb)
 	writel_relaxed(0, larb->base + SMI_LARB_SLP_CON);
 }
 
-static void mtk_smi_larb_clamp_protect(struct device *dev, bool set_clamp)
+static void mtk_smi_larb_clamp_protect_enable(struct device *dev)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 	unsigned int tmp = 0, i;
@@ -582,20 +502,33 @@ static void mtk_smi_larb_clamp_protect(struct device *dev, bool set_clamp)
 		if (!larb->sub_comm_syscon[i])
 			break;
 
-		if (set_clamp) {
-			regmap_write(larb->sub_comm_syscon[i],
-				     SMI_COMMON_CLAMP_EN_SET,
-				     SMI_COMMON_CLAMP_MASK(
-				     larb->sub_comm_inport[i]));
-		} else {
-			regmap_write(larb->sub_comm_syscon[i],
-				     SMI_COMMON_CLAMP_EN_CLR,
-				     SMI_COMMON_CLAMP_MASK(
-				     larb->sub_comm_inport[i]));
-		}
+		regmap_write(larb->sub_comm_syscon[i], SMI_COMMON_CLAMP_EN_SET,
+			     SMI_COMMON_CLAMP_MASK(larb->sub_comm_inport[i]));
 
 		regmap_read(larb->sub_comm_syscon[i], SMI_COMMON_CLAMP_EN, &tmp);
-		if (((tmp & BIT(larb->sub_comm_inport[i])) ? true : false) != set_clamp)
+		if (((tmp & BIT(larb->sub_comm_inport[i])) ? true : false) != true)
+			dev_warn(dev, "%s failed, inport %d status 0x%x\n",
+				 __func__, larb->sub_comm_inport[i], tmp);
+	}
+}
+
+static void mtk_smi_larb_clamp_protect_disble(struct device *dev)
+{
+	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
+	unsigned int tmp = 0, i;
+
+	if (!larb)
+		return;
+
+	for (i = 0; i < LARB_MAX_SUB_COMMON; i++) {
+		if (!larb->sub_comm_syscon[i])
+			break;
+
+		regmap_write(larb->sub_comm_syscon[i], SMI_COMMON_CLAMP_EN_CLR,
+			     SMI_COMMON_CLAMP_MASK(larb->sub_comm_inport[i]));
+
+		regmap_read(larb->sub_comm_syscon[i], SMI_COMMON_CLAMP_EN, &tmp);
+		if (((tmp & BIT(larb->sub_comm_inport[i])) ? true : false) != false)
 			dev_warn(dev, "%s failed, inport %d status 0x%x\n",
 				 __func__, larb->sub_comm_inport[i], tmp);
 	}
@@ -604,17 +537,17 @@ static void mtk_smi_larb_clamp_protect(struct device *dev, bool set_clamp)
 static int mtk_smi_genpd_callback(struct notifier_block *nb,
 			unsigned long flags, void *data)
 {
-	struct mtk_smi_genpd *smi_pd = container_of(nb, struct mtk_smi_genpd, nb);
-	struct mtk_smi_larb *larb = smi_pd->parent;
+	struct mtk_smi_larb *larb = container_of(nb, struct mtk_smi_larb, nb);
 	struct device *dev = larb->dev;
 
 	if (flags == GENPD_NOTIFY_PRE_ON || flags == GENPD_NOTIFY_PRE_OFF) {
 		/* disable related SMI sub-common port */
-		 mtk_smi_larb_clamp_protect(dev, true);
-	}else if (flags == GENPD_NOTIFY_ON) {
+		mtk_smi_larb_clamp_protect_enable(dev);
+	} else if (flags == GENPD_NOTIFY_ON) {
 		/* enable related SMI sub-common port */
-		mtk_larb_power_reset(larb);
-		mtk_smi_larb_clamp_protect(dev, false);
+		reset_control_assert(larb->rst_con);
+		reset_control_deassert(larb->rst_con);
+		mtk_smi_larb_clamp_protect_disble(dev);
 	}
 
 	return NOTIFY_OK;
@@ -676,45 +609,30 @@ static int mtk_smi_dts_clk_init(struct device *dev, struct mtk_smi *smi,
 	return ret;
 }
 
-static int mtk_smi_get_power_setting(struct mtk_smi_larb *larb)
+static int mtk_smi_parse_reset_info(struct mtk_smi_larb *larb)
 {
+	const struct mtk_smi_larb_gen *larb_gen;
 	struct device_node *reset_node;
-	struct mtk_smi_genpd *smi_pd;
 	struct device *dev;
-	u32 reset_tmp;
 	int ret;
 
 	if (!larb)
 		return -EINVAL;
 	dev = larb->dev;
+	larb_gen = larb->larb_gen;
 
-	/* only larb with "mediatek,smi-reset" need to get power setting */
-	reset_node = of_parse_phandle(dev->of_node, "mediatek,smi-reset", 0);
+	/* only larb with "resets" need to get reset setting */
+	reset_node = of_parse_phandle(dev->of_node, "resets", 0);
 	if (!reset_node)
 		return 0;
 
-	smi_pd = devm_kzalloc(dev, sizeof(*smi_pd), GFP_KERNEL);
-	if (!smi_pd)
-		return -ENOMEM;
-	larb->smi_pd = smi_pd;
-	smi_pd->parent = larb;
+	larb->rst_con = devm_reset_control_get(dev, "larb_rst");
+	if (IS_ERR(larb->rst_con))
+		return dev_err_probe(dev, PTR_ERR(larb->rst_con),
+				     "cannot get larb reset controller\n");
 
-	smi_pd->power_reset_base = device_node_to_regmap(reset_node);
-	of_node_put(reset_node);
-	if (IS_ERR_OR_NULL(smi_pd->power_reset_base)) {
-		dev_err(dev, "Failed to regmap power reset base\n");
-		return -EINVAL;
-	}
-
-	if (of_property_read_u32_index(dev->of_node, "mediatek,smi-reset", 1, &reset_tmp)) {
-		dev_err(dev, "Failed to get power reset offset\n");
-		return -EINVAL;
-	}
-	smi_pd->power_reset_offset = mtk_smi_larb_power_reset_offet_mt8188[reset_tmp];
-	smi_pd->power_reset_value = mtk_smi_larb_power_reset_value_mt8188[reset_tmp];
-
-	smi_pd->nb.notifier_call = mtk_smi_genpd_callback;
-	ret = dev_pm_genpd_add_notifier(dev, &larb->smi_pd->nb);
+	larb->nb.notifier_call = mtk_smi_genpd_callback;
+	ret = dev_pm_genpd_add_notifier(dev, &larb->nb);
 	if (ret) {
 		dev_err(dev, "Failed to add genpd callback %d\n", ret);
 		return -EINVAL;
@@ -769,14 +687,12 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 		}
 	}
 
-	larb->prot_status = SMI_PROT_STA_REFUSE_TO_CHANGE;
-
 	platform_set_drvdata(pdev, larb);
 	ret = component_add(dev, &mtk_smi_larb_component_ops);
 	if (ret)
 		goto err_pm_disable;
 
-	ret = mtk_smi_get_power_setting(larb);
+	ret = mtk_smi_parse_reset_info(larb);
 	if (ret) {
 		dev_err(dev, "Failed to get power setting for larb\n");
 		goto err_pm_disable;
@@ -805,7 +721,6 @@ static int __maybe_unused mtk_smi_larb_resume(struct device *dev)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 	const struct mtk_smi_larb_gen *larb_gen = larb->larb_gen;
-	unsigned long flags;
 	int ret;
 
 	ret = clk_bulk_prepare_enable(larb->smi.clk_num, larb->smi.clks);
@@ -820,35 +735,15 @@ static int __maybe_unused mtk_smi_larb_resume(struct device *dev)
 	if (ret)
 		return ret;
 
-	spin_lock_irqsave(&smi_prot_lock, flags);
-	larb->prot_status = SMI_PROT_STA_PROT_OFF;
-	spin_unlock_irqrestore(&smi_prot_lock, flags);
-
 	return 0;
 }
 
 static int __maybe_unused mtk_smi_larb_suspend(struct device *dev)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
-	enum mtk_smi_protect_status prot_status;
-	unsigned long flags;
 	int ret;
 
-	spin_lock_irqsave(&smi_prot_lock, flags);
-	if (larb->prot_status == SMI_PROT_STA_REFUSE_TO_CHANGE) {
-		spin_unlock_irqrestore(&smi_prot_lock, flags);
-		dev_info(dev, "the protection status is changing...\n");
-		return -EAGAIN;
-	}
-	prot_status = larb->prot_status;
-	larb->prot_status = SMI_PROT_STA_REFUSE_TO_CHANGE;
-	spin_unlock_irqrestore(&smi_prot_lock, flags);
-
-	/* No need to repeat trigger protect when user has enabled protect
-	 * via mtk_smi_larb_clamp().
-	 */
-	if (prot_status == SMI_PROT_STA_PROT_OFF &&
-	    MTK_SMI_CAPS(larb->larb_gen->flags_general, MTK_SMI_FLAG_SLEEP_CTL)) {
+	if (MTK_SMI_CAPS(larb->larb_gen->flags_general, MTK_SMI_FLAG_SLEEP_CTL)) {
 		ret = mtk_smi_larb_sleep_ctrl_enable(larb);
 		if (ret)
 			return ret;
@@ -863,51 +758,32 @@ static int __maybe_unused mtk_smi_larb_suspend(struct device *dev)
  * protected by clamp temporarily.
  * This solution is required by ISP7.
  */
-void mtk_smi_larb_clamp(struct device *larbdev, bool on)
+void mtk_smi_larb_clamp_enable(struct device *larbdev)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(larbdev);
-	const struct mtk_smi_larb_gen *larb_gen;
-	unsigned long flags;
 
 	if (!larb)
 		return;
 
-	spin_lock_irqsave(&smi_prot_lock, flags);
-	if (larb->prot_status == SMI_PROT_STA_REFUSE_TO_CHANGE) {
-		dev_err(larbdev, "refuse to change protection\n");
-		goto clamp_out;
-	}
+	/* set protection */
+	mtk_smi_larb_sleep_ctrl_enable(larb);
+	mtk_smi_larb_clamp_protect_enable(larbdev);
 
-	if ((on && (larb->prot_status == SMI_PROT_STA_PROT_ON)) ||
-	    (!on && (larb->prot_status == SMI_PROT_STA_PROT_OFF))) {
-		dev_warn(larbdev, "ignore duplicate protection(%s)\n",
-			 (on) ? "on" : "off");
-		goto clamp_out;
-	}
+	dev_dbg(larbdev, "is protected\n");
+}
 
-	larb->prot_status = SMI_PROT_STA_REFUSE_TO_CHANGE;
-	spin_unlock_irqrestore(&smi_prot_lock, flags);
+void mtk_smi_larb_clamp_disble(struct device *larbdev)
+{
+	struct mtk_smi_larb *larb = dev_get_drvdata(larbdev);
 
-	larb_gen = larb->larb_gen;
-	if (on) {
-		/* set protection */
-		mtk_smi_larb_sleep_ctrl_enable(larb);
-		mtk_smi_larb_clamp_protect(larbdev, true);
+	if (!larb)
+		return;
 
-	} else {
-		/* release protection */
-		mtk_smi_larb_clamp_protect(larbdev, false);
-		mtk_smi_larb_sleep_ctrl_disable(larb);
-	}
+	/* release protection */
+	mtk_smi_larb_clamp_protect_disble(larbdev);
+	mtk_smi_larb_sleep_ctrl_disable(larb);
 
-	dev_dbg(larbdev, "is %sprotected\n", (on) ? "" : "un-");
-
-	spin_lock_irqsave(&smi_prot_lock, flags);
-	larb->prot_status = (on) ? SMI_PROT_STA_PROT_ON :
-			    SMI_PROT_STA_PROT_OFF;
-
-clamp_out:
-	spin_unlock_irqrestore(&smi_prot_lock, flags);
+	dev_dbg(larbdev, "is unprotected\n");
 }
 
 static const struct dev_pm_ops smi_larb_pm_ops = {
@@ -1158,8 +1034,6 @@ static struct platform_driver * const smidrivers[] = {
 
 static int __init mtk_smi_init(void)
 {
-	spin_lock_init(&smi_prot_lock);
-
 	return platform_register_drivers(smidrivers, ARRAY_SIZE(smidrivers));
 }
 module_init(mtk_smi_init);

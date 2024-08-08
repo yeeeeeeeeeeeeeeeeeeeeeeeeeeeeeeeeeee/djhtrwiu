@@ -28,6 +28,7 @@ struct mtk_smi_larb_iommu {
 
 #endif
 
-void mtk_smi_larb_clamp(struct device *larbdev, bool on);
+void mtk_smi_larb_clamp_enable(struct device *larbdev);
+void mtk_smi_larb_clamp_disble(struct device *larbdev);
 
 #endif

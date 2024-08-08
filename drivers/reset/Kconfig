@@ -320,6 +320,11 @@ config RESET_ZYNQ
 	help
 	  This enables the reset controller driver for Xilinx Zynq SoCs.
 
+config RESET_MTK_SMI
+	bool "Mediatek SMI Reset Driver"
+	help
+	  This enables the reset controller driver for Mediatek SMI.
+
 source "drivers/reset/sti/Kconfig"
 source "drivers/reset/hisilicon/Kconfig"
 source "drivers/reset/tegra/Kconfig"
