@@ -40,9 +40,12 @@ static bool can_modify_vma(struct vm_area_struct *vma)
 
 static bool is_madv_discard(int behavior)
 {
-	return	behavior &
-		(MADV_FREE | MADV_DONTNEED | MADV_DONTNEED_LOCKED |
-		 MADV_REMOVE | MADV_DONTFORK | MADV_WIPEONFORK);
+	return	((behavior == MADV_FREE) |
+			(behavior == MADV_DONTNEED) |
+			(behavior == MADV_DONTNEED_LOCKED) |
+			(behavior == MADV_REMOVE) |
+			(behavior == MADV_DONTFORK) |
+			(behavior == MADV_WIPEONFORK));
 }
 
 static bool is_ro_anon(struct vm_area_struct *vma)
