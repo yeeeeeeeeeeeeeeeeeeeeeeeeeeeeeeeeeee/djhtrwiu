@@ -546,7 +546,11 @@ list_set_cancel_gc(struct ip_set *set)
 	struct list_set *map = set->data;
 
 	if (SET_WITH_TIMEOUT(set))
+<<<<<<< HEAD   (341e77 Revert "BACKPORT: FROMLIST: clk: Remove cached cores in pare)
 		timer_shutdown_sync(&map->gc);
+=======
+		del_timer_sync(&map->gc);
+>>>>>>> BRANCH (36790e Linux 6.1.104)
 
 	/* Flush list to drop references to other ipsets */
 	list_set_flush(set);
