@@ -9,8 +9,11 @@
 #include <linux/acpi.h>
 #include <linux/arm-smccc.h>
 #include <linux/cpuidle.h>
+<<<<<<< HEAD   (5981ea BACKPORT: FROMLIST: drm/msm: fix the highest_bank_bit for sc)
 #include <linux/debugfs.h>
 #include <linux/delay.h>
+=======
+>>>>>>> CHANGE (5c9d8d Revert "CHROMIUM: firmware/psci: Delay in psci_system_suspen)
 #include <linux/errno.h>
 #include <linux/linkage.h>
 #include <linux/of.h>
@@ -498,6 +501,7 @@ int psci_cpu_suspend_enter(u32 state)
 
 static int psci_system_suspend(unsigned long unused)
 {
+<<<<<<< HEAD   (5981ea BACKPORT: FROMLIST: drm/msm: fix the highest_bank_bit for sc)
 	int err;
 	phys_addr_t pa_cpu_resume = __pa_symbol(cpu_resume);
 	/*
@@ -508,6 +512,9 @@ static int psci_system_suspend(unsigned long unused)
 	 * the SPM_PWR_STATUS[_2ND] registers inside the CPU_SUSPEND handler.
 	 */
 	mdelay(1);
+=======
+	phys_addr_t pa_cpu_resume = __pa_symbol(function_nocfi(cpu_resume));
+>>>>>>> CHANGE (5c9d8d Revert "CHROMIUM: firmware/psci: Delay in psci_system_suspen)
 
 	err = invoke_psci_fn(PSCI_FN_NATIVE(1_0, SYSTEM_SUSPEND),
 			      pa_cpu_resume, 0, 0);
