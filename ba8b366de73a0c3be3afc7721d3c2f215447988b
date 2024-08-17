@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2ba29c1_e9b92d82",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-17T00:36:20Z",
+      "side": 1,
+      "message": "yes but I just artificially restrict the string sizes.\nYou can think of all of this code as debug code that won\u0027t run unless you enable the tracepoints via `echo 1 \u003e /sys/kernel/debug/tracing/events/cros_file/....`\n\nThe important bit of this patch is that these functions are defined and then inserted in the relevant files, this gives a place for the bpf to using a `tracepoint` hook to attach to.",
+      "parentUuid": "ac209eb8_cc74961d",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a9f2789_70e855b4",
         "filename": "include/trace/events/cros_file.h",
         "patchSetId": 8
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-30T22:10:55Z",
       "side": 1,
       "message": "nit: do we need to memset all of this or could we set just [0] here and then [name_len] later?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5f7c4e_3560e591",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-17T00:36:20Z",
+      "side": 1,
+      "message": "yeah, went ahead and did this.",
+      "parentUuid": "6a9f2789_70e855b4",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -234,6 +282,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9836449f_9a680bbd",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-17T00:36:20Z",
+      "side": 1,
+      "message": "thanks, good catch..\nI just took the time and cleaned things up and used a bunch of sizeof instead of sprinkling magic numbers everywhere.",
+      "parentUuid": "9124d4d3_36c34048",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a75e83d5_e9777519",
         "filename": "include/trace/events/cros_file.h",
         "patchSetId": 8
@@ -279,6 +351,30 @@
           ]
         }
       ],
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2604505f_4b7b7228",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-17T00:36:20Z",
+      "side": 1,
+      "message": "yes, I stripped magic numbers out and replaced with sizeof.",
+      "parentUuid": "a75e83d5_e9777519",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 46
+      },
       "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
