@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad60570_fee76ab7",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-17T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2ba29c1_e9b92d82",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a9f2789_70e855b4",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "yeah, went ahead and did this.",
       "parentUuid": "6a9f2789_70e855b4",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6707e4_e4246309",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-17T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a5f7c4e_3560e591",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -304,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "618d9b0c_218a2c41",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-17T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9836449f_9a680bbd",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a75e83d5_e9777519",
@@ -369,6 +441,30 @@
       "side": 1,
       "message": "yes, I stripped magic numbers out and replaced with sizeof.",
       "parentUuid": "a75e83d5_e9777519",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a94cba3_8f534fb2",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-17T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2604505f_4b7b7228",
       "range": {
         "startLine": 40,
         "startChar": 44,
