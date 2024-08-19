@@ -1635,8 +1635,12 @@ static int vdec_close(struct file *file)
 {
 	struct venus_inst *inst = to_inst(file);
 
+<<<<<<< HEAD   (745de9 BACKPORT: FROMLIST: filemap: add trace events for get_pages,)
 	vdec_pm_get(inst);
 
+=======
+	cancel_work_sync(&inst->delayed_process_work);
+>>>>>>> BRANCH (5bb3c8 Linux 5.4.282)
 	v4l2_m2m_ctx_release(inst->m2m_ctx);
 	v4l2_m2m_release(inst->m2m_dev);
 	vdec_ctrl_deinit(inst);

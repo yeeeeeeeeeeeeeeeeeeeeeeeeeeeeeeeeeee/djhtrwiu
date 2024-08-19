@@ -1413,6 +1413,12 @@ static int __maybe_unused elan_suspend(struct device *dev)
 		}
 	}
 
+<<<<<<< HEAD   (745de9 BACKPORT: FROMLIST: filemap: add trace events for get_pages,)
+=======
+err:
+	if (ret)
+		enable_irq(client->irq);
+>>>>>>> BRANCH (5bb3c8 Linux 5.4.282)
 	mutex_unlock(&data->sysfs_mutex);
 	return ret;
 }
