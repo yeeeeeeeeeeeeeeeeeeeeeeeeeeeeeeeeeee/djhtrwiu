@@ -1,0 +1,426 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc3e58d_717a8555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "please make sure to build and test the new patchset manually",
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137e7bf7_790ebeb4",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "`linux/inlude` should already be in the search path so you can drop that prefix",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "334519f0_28b9b639",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/minmax.h\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587f3a6c_d1c4a47c",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "nit: these `max_*` can all be static const",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6041402_66f6aab5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatic const int max_root_size \u003d sizeof(__entry-\u003eroot) - 1; // account for null terminator\n\t\tstatic const int max_name_size \u003d sizeof(__entry-\u003ename) - 1;\n\t\tstatic const int max_id_size \u003d sizeof(__entry-\u003eid) - 1;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatic const int max_root_size \u003d sizeof(__entry-\u003eroot) - 1; // account for null terminator\n\t\tstatic const int max_name_size \u003d sizeof(__entry-\u003ename) - 1;\n\t\tstatic const int max_id_size \u003d sizeof(__entry-\u003eid) - 1;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatic const int max_name_size \u003d sizeof(__entry-\u003ename) - 1;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatic const int max_old_name_size \u003d sizeof(__entry-\u003eold_name)-1;\n\t\tstatic const int max_new_name_size \u003d sizeof(__entry-\u003enew_name)-1;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatic const int max_old_name_size \u003d sizeof(__entry-\u003eold_name)-1;\n\t\tstatic const int max_new_name_size \u003d sizeof(__entry-\u003enew_name)-1;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatic const int max_old_dname_size \u003d sizeof(__entry-\u003eold_dentry)-1;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatic const int max_dev_name_size \u003d sizeof(__entry-\u003edev_name) - 1;\n\t\tstatic const int max_target_name_size \u003d sizeof(__entry-\u003etarget_name)-1;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatic const int max_root_dir_size \u003d sizeof(__entry-\u003eroot_dir)-1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5682e537_7bcbf856",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "also set `__entry-\u003eid[0] \u003d \u0027\\0\u0027`. Uninitialized `id` is printk\u0027d below if `!(dentry-\u003ed_sb \u0026\u0026 ... )`",
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21dd1cff_87a0c343",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "does this build successfully?\n\n`name_len \u003d min(max_name_size, dname-\u003elen)`",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2bf7f368_0684783f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\t\tname_len \u003d min(max_name_size, dname-\u003elen);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3144ef9b_4d2c1733",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "struct qstr *root_dname \u003d \u0026(mnt-\u003emnt_root-\u003ed_name)",
+      "fixSuggestions": [
+        {
+          "fixId": "448c1d0c_1573ae4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "\t\tstruct qstr *root_dname \u003d \u0026(mnt-\u003emnt_root-\u003ed_name);\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c7f14d_c56313e3",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "nit: no need to check for NULL?",
+      "range": {
+        "startLine": 242,
+        "startChar": 17,
+        "endLine": 242,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a14b9999_fb24c2cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (!root_dname)\n\t\t\treturn;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090def54_222e29b5",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "name_len is unused",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3cfae98_9d79540d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe746aa_625746c2",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "nit: is there a reason why some names here use strncpy but most names above use memmove? is that deliberate?",
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23a70ab_710aac41",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "]",
+      "range": {
+        "startLine": 246,
+        "startChar": 20,
+        "endLine": 246,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "980592ea_87e6414a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "\t\t__entry-\u003eroot_dir[max_root_dir_size] \u003d \u0027\\0\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7bc2004f2aa8dc6660dd1891678a3bb13b98bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d858f4ee_1c3caa85",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-19T20:14:27Z",
+      "side": 1,
+      "message": "thanks for the clarification!",
+      "parentUuid": "0ad60570_fee76ab7",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "ba8b366de73a0c3be3afc7721d3c2f215447988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a9f2789_70e855b4",
