@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d986928b_b90cbf38",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-20T16:52:34Z",
+      "side": 1,
+      "message": "this can be declared and initialized inside the if-block below",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d725bae_54ea3f12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tstruct qstr *root_name \u003d \u0026(dentry-\u003ed_sb-\u003es_root-\u003ed_name);\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tstruct qstr *root_name \u003d \u0026(dentry-\u003ed_sb-\u003es_root-\u003ed_name);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a38ddaa7c192f1bfac26774eb09cc36b06835266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caeaa189_0012ab53",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-20T16:52:34Z",
+      "side": 1,
+      "message": "Use /* */ comment style for consistency. Also capitalize first word.",
+      "fixSuggestions": [
+        {
+          "fixId": "b399bde4_b71c743d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\t\t/* Account for null terminator */\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\t\t/* Account for null terminator */\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "\t\t/* Max size without null terminator. */\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "\t\t/* Max size without null terminator. */\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "\t\t/* Max size of string without null terminator. */\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "\t\t/* String length without null terminator. */\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "\t\t/* Max size of string without null terminator. */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a38ddaa7c192f1bfac26774eb09cc36b06835266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f49b13_4ca99f98",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2024-08-20T16:52:34Z",
+      "side": 1,
+      "message": "nit: this being unsigned now unnecessarily mixes signedness with the signed `name_len` in the `min()` call below. Hopefully `dname-\u003elen` is `size_t` and everything can just be `size_t` instead?",
+      "range": {
+        "startLine": 31,
+        "startChar": 15,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "a38ddaa7c192f1bfac26774eb09cc36b06835266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
