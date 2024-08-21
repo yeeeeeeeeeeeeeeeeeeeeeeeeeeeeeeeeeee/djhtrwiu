@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ad8310_7769879c",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-21T00:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d986928b_b90cbf38",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "a38ddaa7c192f1bfac26774eb09cc36b06835266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caeaa189_0012ab53",
@@ -167,6 +191,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50343228_35649122",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-21T00:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caeaa189_0012ab53",
+      "revId": "a38ddaa7c192f1bfac26774eb09cc36b06835266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f49b13_4ca99f98",
@@ -180,6 +222,30 @@
       "writtenOn": "2024-08-20T16:52:34Z",
       "side": 1,
       "message": "nit: this being unsigned now unnecessarily mixes signedness with the signed `name_len` in the `min()` call below. Hopefully `dname-\u003elen` is `size_t` and everything can just be `size_t` instead?",
+      "range": {
+        "startLine": 31,
+        "startChar": 15,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "a38ddaa7c192f1bfac26774eb09cc36b06835266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5597738e_eb55d589",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-21T00:07:20Z",
+      "side": 1,
+      "message": "fixed the signedness by making name_len an unsigned int as well, qstr-\u003elen is a u32.",
+      "parentUuid": "19f49b13_4ca99f98",
       "range": {
         "startLine": 31,
         "startChar": 15,
