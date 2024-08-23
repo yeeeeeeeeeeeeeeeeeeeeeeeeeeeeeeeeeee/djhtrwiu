@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee672eed_96c1ccbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:59:21Z",
+      "side": 1,
+      "message": "Add `BUG\u003d` to link to the bugs, and `TEST\u003d` for how you tested this change e.g. suspend \u0026 resume? can see preview and take picture with camera?\n\nCheck git log for references.",
+      "revId": "d4f4eb1ffad547e6a4644c86263cf370f22feb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065bfa5d_f9226888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:59:21Z",
+      "side": 1,
+      "message": "Don\u0027t change the file to executable.\nRun `git update-index --chmod\u003d-x arch/arm64/boot/dts/mediatek/mt8188-ciri-camera-v4l2.dtsi`",
+      "revId": "d4f4eb1ffad547e6a4644c86263cf370f22feb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9303fffd_8882d851",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri-camera-v4l2.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:59:21Z",
+      "side": 1,
+      "message": "Don\u0027t",
+      "revId": "d4f4eb1ffad547e6a4644c86263cf370f22feb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
