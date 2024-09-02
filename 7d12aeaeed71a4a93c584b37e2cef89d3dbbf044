@@ -16,6 +16,24 @@
       "message": "please also link b/361926855 and b/359140853",
       "revId": "7d12aeaeed71a4a93c584b37e2cef89d3dbbf044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca3c895_cdaccdb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2024-09-02T03:21:29Z",
+      "side": 1,
+      "message": "I got some comment from Vineeth.\nhttps://b.corp.google.com/issues/359140853#comment10\nI would like to hear Vineeth\u0027s opinion about reverting this CL.",
+      "parentUuid": "fed96105_b64d756c",
+      "revId": "7d12aeaeed71a4a93c584b37e2cef89d3dbbf044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
