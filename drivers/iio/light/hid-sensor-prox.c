@@ -13,16 +13,32 @@
 #include <linux/iio/buffer.h>
 #include "../common/hid-sensors/hid-sensor-trigger.h"
 
-#define CHANNEL_SCAN_INDEX_PRESENCE 0
+enum {
+	CHANNEL_SCAN_INDEX_PRESENCE,
+	CHANNEL_SCAN_INDEX_ATTENTION,
+	CHANNEL_SCAN_INDEX_PROXIMITY,
+	CHANNEL_SCAN_INDEX_MAX
+};
+
+/* The order of usage ids must match scan index starting from CHANNEL_SCAN_INDEX_PRESENCE */
+static const u32 prox_usage_ids[] = {
+	HID_USAGE_SENSOR_HUMAN_PRESENCE,
+	HID_USAGE_SENSOR_HUMAN_ATTENTION,
+	HID_USAGE_SENSOR_HUMAN_PROXIMITY,
+};
 
 struct prox_state {
 	struct hid_sensor_hub_callbacks callbacks;
 	struct hid_sensor_common common_attributes;
-	struct hid_sensor_hub_attribute_info prox_attr;
-	u32 human_presence;
+	struct hid_sensor_hub_attribute_info prox_attr[CHANNEL_SCAN_INDEX_MAX];
+	struct iio_chan_spec channels[CHANNEL_SCAN_INDEX_MAX];
+	/* TODO: allocate continuous memory based on the sensor type */
+	u32 human_presence[CHANNEL_SCAN_INDEX_MAX];
 	int scale_pre_decml;
 	int scale_post_decml;
 	int scale_precision;
+	unsigned long scan_mask[2];
+	int num_channels;
 };
 
 static const u32 prox_sensitivity_addresses[] = {
@@ -40,6 +56,28 @@ static const struct iio_chan_spec prox_channels[] = {
 		BIT(IIO_CHAN_INFO_SAMP_FREQ) |
 		BIT(IIO_CHAN_INFO_HYSTERESIS),
 		.scan_index = CHANNEL_SCAN_INDEX_PRESENCE,
+	},
+	{
+		.type = IIO_PROXIMITY,
+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
+		.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_OFFSET) |
+		BIT(IIO_CHAN_INFO_SCALE) |
+		BIT(IIO_CHAN_INFO_SAMP_FREQ) |
+		BIT(IIO_CHAN_INFO_HYSTERESIS),
+		.scan_index = CHANNEL_SCAN_INDEX_ATTENTION,
+		.indexed = true,
+		.channel = 2,
+	},
+	{
+		.type = IIO_PROXIMITY,
+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
+		.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_OFFSET) |
+		BIT(IIO_CHAN_INFO_SCALE) |
+		BIT(IIO_CHAN_INFO_SAMP_FREQ) |
+		BIT(IIO_CHAN_INFO_HYSTERESIS),
+		.scan_index = CHANNEL_SCAN_INDEX_PROXIMITY,
+		.indexed = true,
+		.channel = 1,
 	}
 };
 
@@ -67,33 +105,32 @@ static int prox_read_raw(struct iio_dev *indio_dev,
 	int ret_type;
 	s32 min;
 
+	hsdev = prox_state->common_attributes.hsdev;
 	*val = 0;
 	*val2 = 0;
 	switch (mask) {
 	case IIO_CHAN_INFO_RAW:
 		switch (chan->scan_index) {
 		case  CHANNEL_SCAN_INDEX_PRESENCE:
-			report_id = prox_state->prox_attr.report_id;
-			min = prox_state->prox_attr.logical_minimum;
 			address = HID_USAGE_SENSOR_HUMAN_PRESENCE;
-			hsdev = prox_state->common_attributes.hsdev;
+			break;
+		case  CHANNEL_SCAN_INDEX_PROXIMITY:
+			address = HID_USAGE_SENSOR_HUMAN_PROXIMITY;
+			break;
+		case  CHANNEL_SCAN_INDEX_ATTENTION:
+			address = HID_USAGE_SENSOR_HUMAN_ATTENTION;
 			break;
 		default:
-			report_id = -1;
-			break;
-		}
-		if (report_id >= 0) {
-			hid_sensor_power_state(&prox_state->common_attributes,
-						true);
-			*val = sensor_hub_input_attr_get_raw_value(
-				hsdev, hsdev->usage, address, report_id,
-				SENSOR_HUB_SYNC, min < 0);
-			hid_sensor_power_state(&prox_state->common_attributes,
-						false);
-		} else {
 			*val = 0;
 			return -EINVAL;
 		}
+		report_id = prox_state->prox_attr[chan->scan_index].report_id;
+		min = prox_state->prox_attr[chan->scan_index].logical_minimum;
+		hid_sensor_power_state(&prox_state->common_attributes, true);
+		*val = sensor_hub_input_attr_get_raw_value(
+				hsdev, hsdev->usage, address, report_id,
+				SENSOR_HUB_SYNC, min < 0);
+		hid_sensor_power_state(&prox_state->common_attributes, false);
 		ret_type = IIO_VAL_INT;
 		break;
 	case IIO_CHAN_INFO_SCALE:
@@ -103,7 +140,7 @@ static int prox_read_raw(struct iio_dev *indio_dev,
 		break;
 	case IIO_CHAN_INFO_OFFSET:
 		*val = hid_sensor_convert_exponent(
-				prox_state->prox_attr.unit_expo);
+			prox_state->prox_attr[chan->scan_index].unit_expo);
 		ret_type = IIO_VAL_INT;
 		break;
 	case IIO_CHAN_INFO_SAMP_FREQ:
@@ -154,6 +191,10 @@ static const struct iio_info prox_info = {
 };
 
 /* Function to push data to buffer */
+/*
+ * `len` is not used. Instead, `indio_dev->scan_bytes` determines the number of
+ * bytes being pushed from `data`. The data needs to be continuous memory.
+ */
 static void hid_sensor_push_data(struct iio_dev *indio_dev, const void *data,
 					int len)
 {
@@ -186,48 +227,70 @@ static int prox_capture_sample(struct hid_sensor_hub_device *hsdev,
 {
 	struct iio_dev *indio_dev = platform_get_drvdata(priv);
 	struct prox_state *prox_state = iio_priv(indio_dev);
-	int ret = -EINVAL;
+	int chan;
 
 	switch (usage_id) {
 	case HID_USAGE_SENSOR_HUMAN_PRESENCE:
-		switch (raw_len) {
-		case 1:
-			prox_state->human_presence = *(u8 *)raw_data;
-			return 0;
-		case 4:
-			prox_state->human_presence = *(u32 *)raw_data;
-			return 0;
-		default:
-			break;
-		}
+		chan = CHANNEL_SCAN_INDEX_PRESENCE;
 		break;
+	case HID_USAGE_SENSOR_HUMAN_PROXIMITY:
+		chan = CHANNEL_SCAN_INDEX_PROXIMITY;
+		break;
+	case HID_USAGE_SENSOR_HUMAN_ATTENTION:
+		chan = CHANNEL_SCAN_INDEX_ATTENTION;
+		break;
+	default:
+		return -EINVAL;
 	}
 
-	return ret;
+	switch (raw_len) {
+	case 1:
+		prox_state->human_presence[chan] = *(u8 *)raw_data;
+		break;
+	case 4:
+		prox_state->human_presence[chan] = *(u32 *)raw_data;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
 }
 
 /* Parse report which is specific to an usage id*/
 static int prox_parse_report(struct platform_device *pdev,
 				struct hid_sensor_hub_device *hsdev,
-				struct iio_chan_spec *channels,
 				unsigned usage_id,
 				struct prox_state *st)
 {
+	struct iio_chan_spec *channels = st->channels;
+	int index = 0;
 	int ret;
+	int i;
 
-	ret = sensor_hub_input_get_attribute_info(hsdev, HID_INPUT_REPORT,
-			usage_id,
-			HID_USAGE_SENSOR_HUMAN_PRESENCE,
-			&st->prox_attr);
-	if (ret < 0)
+	for (i = 0;i < CHANNEL_SCAN_INDEX_MAX; i++) {
+		ret = sensor_hub_input_get_attribute_info(hsdev,
+							  HID_INPUT_REPORT,
+							  usage_id,
+							  prox_usage_ids[i],
+							  &st->prox_attr[i]);
+		if (ret < 0)
+			continue;
+		channels[index] = prox_channels[i];
+		st->scan_mask[0] |= BIT(i);
+		prox_adjust_channel_bit_mask(channels, index,
+					     st->prox_attr[i].size);
+		dev_dbg(&pdev->dev, "prox %x:%x\n", st->prox_attr[i].index,
+			st->prox_attr[i].report_id);
+		index++;
+	}
+
+	if (!index)
 		return ret;
-	prox_adjust_channel_bit_mask(channels, CHANNEL_SCAN_INDEX_PRESENCE,
-					st->prox_attr.size);
 
-	dev_dbg(&pdev->dev, "prox %x:%x\n", st->prox_attr.index,
-			st->prox_attr.report_id);
+	st->num_channels = index;
 
-	return ret;
+	return 0;
 }
 
 /* Function to initialize the processing for usage id */
@@ -258,22 +321,15 @@ static int hid_prox_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	indio_dev->channels = devm_kmemdup(&pdev->dev, prox_channels,
-					   sizeof(prox_channels), GFP_KERNEL);
-	if (!indio_dev->channels) {
-		dev_err(&pdev->dev, "failed to duplicate channels\n");
-		return -ENOMEM;
-	}
-
-	ret = prox_parse_report(pdev, hsdev,
-				(struct iio_chan_spec *)indio_dev->channels,
-				hsdev->usage, prox_state);
+	ret = prox_parse_report(pdev, hsdev, hsdev->usage, prox_state);
 	if (ret) {
 		dev_err(&pdev->dev, "failed to setup attributes\n");
 		return ret;
 	}
 
-	indio_dev->num_channels = ARRAY_SIZE(prox_channels);
+	indio_dev->num_channels = prox_state->num_channels;
+	indio_dev->channels = prox_state->channels;
+	indio_dev->available_scan_masks = prox_state->scan_mask;
 	indio_dev->info = &prox_info;
 	indio_dev->name = name;
 	indio_dev->modes = INDIO_DIRECT_MODE;
