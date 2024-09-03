@@ -1,13 +1,11 @@
 config INTERCONNECT_MTK
 	bool "Mediatek Network-on-Chip interconnect drivers"
-	depends on ARCH_MEDIATEK
 	help
 	  Support for Mediatek's Network-on-Chip interconnect hardware.
 
 config INTERCONNECT_MTK_EMI
 	tristate "Mediatek EMI interconnect driver"
 	depends on INTERCONNECT_MTK
-	depends on (MTK_DVFSRC && OF)
 	help
 	  This is a driver for the Mediatek Network-on-Chip on DVFSRC-based
 	  platforms.
@@ -24,9 +22,7 @@ config INTERCONNECT_MTK_MMQOS_COMMON
 
 config MTK_MMQOS_VCP
 	tristate "MediaTek MMQOS VCP Support"
-	depends on ARCH_MEDIATEK || COMPILE_TEST
 	depends on INTERCONNECT_MTK
-	depends on DEVICE_MODULES_MTK_SMI
 	help
 	  Say yes here to add support for the MediaTek Multimedia QoS (MMQOS)
 	  for Video Control Processor (VCP). The MMQOS is used to set bw
@@ -41,6 +37,17 @@ config INTERCONNECT_MTK_MMQOS_MT8196
 	select INTERCONNECT_MTK_MMQOS_COMMON
 	help
 	  Support MT8196 for multimedia QoS in Mediatek's SoCs.
+	  The Mediatek MMQoS(Multimedia Quality of Service) Interconnect
+	  driver will collect BW requests from MM users, such as display,
+	  camera, mdp and video codec, and configure SMI settings dynamically
+	  according to the aggregated BW.
+
+config INTERCONNECT_MTK_MMQOS_MT6991
+	tristate "Mediatek MT6991 MMQoS interconnect driver"
+	depends on INTERCONNECT_MTK
+	select INTERCONNECT_MTK_MMQOS_COMMON
+	help
+	  Support MT6991 for multimedia QoS in Mediatek's SoCs.
 	  The Mediatek MMQoS(Multimedia Quality of Service) Interconnect
 	  driver will collect BW requests from MM users, such as display,
 	  camera, mdp and video codec, and configure SMI settings dynamically
