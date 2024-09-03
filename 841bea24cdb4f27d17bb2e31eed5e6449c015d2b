@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31c38fa_788754a6",
+        "filename": "drivers/net/wireless/marvell/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4419,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-09-03T14:58:33Z",
+      "side": 0,
+      "message": "Keep this `CHROMIUM: mwifiex: vendor command support for set tx power mode` change from HEAD 5221822f67.",
+      "revId": "841bea24cdb4f27d17bb2e31eed5e6449c015d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

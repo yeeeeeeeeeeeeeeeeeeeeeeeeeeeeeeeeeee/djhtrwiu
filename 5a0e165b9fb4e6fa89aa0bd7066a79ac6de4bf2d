@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d16dfe9_93a9c611",
+        "filename": "fs/overlayfs/file.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-09-03T14:58:33Z",
+      "side": 1,
+      "message": "Merge `ANDROID: inode_owner_or_capable called during execv` change with upstream change `ovl: do not fail because of O_NOATIME`",
+      "revId": "5a0e165b9fb4e6fa89aa0bd7066a79ac6de4bf2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
