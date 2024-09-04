@@ -225,6 +225,15 @@ SYSCALL_DEFINE1(brk, unsigned long, brk)
 
 	/* Always allow shrinking brk. */
 	if (brk <= mm->brk) {
+#ifdef CONFIG_64BIT
+		if (brk == mm->brk) {
+			pr_info("brk: same length pid=%d\n",current->pid);
+
+		} else {
+			pr_info("brk-shrink: %lx => %lx (- %lx) pid=%d\n",mm->brk, brk, mm->brk - brk, current->pid);
+		}
+#endif
+
 		/* Search one past newbrk */
 		vma_iter_init(&vmi, mm, newbrk);
 		brkvma = vma_find(&vmi, oldbrk);
@@ -2653,8 +2662,10 @@ int do_vmi_munmap(struct vma_iterator *vmi, struct mm_struct *mm,
 	 * Prevent unmapping a sealed VMA.
 	 * can_modify_mm assumes we have acquired the lock on MM.
 	 */
-	if (unlikely(!can_modify_mm(mm, start, end)))
+	if (unlikely(!can_modify_mm(mm, start, end))) {
+		pr_info("munmap:attempt to unmap sealed memory %lx->%lx pid=%d", start, end, current->pid);
 		return -EPERM;
+	}
 
 	 /* arch_unmap() might do unmaps itself.  */
 	arch_unmap(mm, start, end);
@@ -3085,8 +3096,10 @@ int do_vma_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
 	 * Prevent unmapping a sealed VMA.
 	 * can_modify_mm assumes we have acquired the lock on MM.
 	 */
-	if (unlikely(!can_modify_mm(mm, start, end)))
+	if (unlikely(!can_modify_mm(mm, start, end)) && !(start <= mm->brk && end >= mm->start_brk)) {
+		pr_info("munmap:attempt to unmap sealed memory %lx->%lx pid=%d", start, end, current->pid);
 		return -EPERM;
+	}
 
 	arch_unmap(mm, start, end);
 	return do_vmi_align_munmap(vmi, vma, mm, start, end, uf, unlock);
@@ -3115,6 +3128,11 @@ static int do_brk_flags(struct vma_iterator *vmi, struct vm_area_struct *vma,
 	 * Note: This happens *after* clearing old mappings in some code paths.
 	 */
 	flags |= VM_DATA_DEFAULT_FLAGS | VM_ACCOUNT | mm->def_flags;
+
+#ifdef CONFIG_64BIT
+	flags |= VM_SEALED;
+#endif
+
 	if (!may_expand_vm(mm, flags, len >> PAGE_SHIFT))
 		return -ENOMEM;
 

@@ -572,6 +572,15 @@ static const struct mm_walk_ops prot_none_walk_ops = {
 	.walk_lock		= PGWALK_WRLOCK,
 };
 
+bool ispkeychangeonly(unsigned long oldflags, unsigned long newflags)
+{
+#ifdef CONFIG_ARCH_HAS_PKEYS
+	return (oldflags & ~ARCH_VM_PKEY_FLAGS) == (newflags & ~ARCH_VM_PKEY_FLAGS);
+#else
+	return false;
+#endif
+}
+
 int
 mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
 	       struct vm_area_struct *vma, struct vm_area_struct **pprev,
@@ -588,6 +597,18 @@ mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
 	if (newflags == oldflags) {
 		*pprev = vma;
 		return 0;
+	}
+
+	/*
+	 * checking if memory is sealed.
+	 * can_modify_mm assumes we have acquired the lock on MM.
+	 */
+	if (!can_modify_vma(vma)) {
+		bool isheap = vma_is_initial_heap(vma);
+		if (!ispkeychangeonly(vma->vm_flags, newflags)) {
+			pr_info("mprotect_on_sealed memory:%lx->%lx isheap=%d vma_flags=(%lx =>%lx) pid=%d comm=%s", vma->vm_start, vma->vm_end, isheap, vma->vm_flags, newflags, current->pid, current->comm);
+			return -EPERM;
+		}
 	}
 
 	/*
@@ -754,15 +775,6 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 		}
 	}
 
-	/*
-	 * checking if memory is sealed.
-	 * can_modify_mm assumes we have acquired the lock on MM.
-	 */
-	if (unlikely(!can_modify_mm(current->mm, start, end))) {
-		error = -EPERM;
-		goto out;
-	}
-
 	prev = vma_prev(&vmi);
 	if (start > vma->vm_start)
 		prev = vma;
@@ -827,8 +839,10 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 		}
 
 		error = mprotect_fixup(&vmi, &tlb, vma, &prev, nstart, tmp, newflags);
-		if (error)
+		if (error) {
+			pr_info("mprotect_fixup failed, error=%d prot=%lu, pkey=%d, pid=%d", error, prot, pkey, current->pid);
 			break;
+		}
 
 		tmp = vma_iter_end(&vmi);
 		nstart = tmp;
