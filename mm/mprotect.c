@@ -39,6 +39,7 @@
 #include <asm/tlb.h>
 
 #include "internal.h"
+#include <linux/realpath.h>
 
 bool can_change_pte_writable(struct vm_area_struct *vma, unsigned long addr,
 			     pte_t pte)
@@ -572,6 +573,16 @@ static const struct mm_walk_ops prot_none_walk_ops = {
 	.walk_lock		= PGWALK_WRLOCK,
 };
 
+bool ispkeychangeonly(unsigned long oldflags, unsigned long newflags)
+{
+	unsigned long pkey_mask = VM_PKEY_BIT0 | VM_PKEY_BIT1 |
+		VM_PKEY_BIT2 | VM_PKEY_BIT3;
+	pr_info("old:%lx %lx", oldflags,oldflags & ~pkey_mask);
+	pr_info("new:%lx %lx", newflags,newflags & ~pkey_mask);
+
+	return (oldflags & ~pkey_mask) == (newflags & ~pkey_mask);
+}
+
 int
 mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
 	       struct vm_area_struct *vma, struct vm_area_struct **pprev,
@@ -588,6 +599,19 @@ mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
 	if (newflags == oldflags) {
 		*pprev = vma;
 		return 0;
+	}
+
+
+	/*
+	 * checking if memory is sealed.
+	 * can_modify_mm assumes we have acquired the lock on MM.
+	 */
+	if (!can_modify_vma(vma)) {
+		bool isheap = vma_is_initial_heap(vma);
+		if (!ispkeychangeonly(vma->vm_flags, newflags)) {
+			pr_info("mprotect_on_sealed memory:%lx->%lx isheap=%d vma_flags=(%lx %s=>%lx %s) pid=%d comm=%s", vma->vm_start, vma->vm_end, isheap, vma->vm_flags, vm_flags_str(vma->vm_flags), newflags, vm_flags_str(newflags), current->pid, current->comm);
+			return -EPERM;
+		}
 	}
 
 	/*
@@ -754,15 +778,6 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 		}
 	}
 
-	/*
-	 * checking if memory is sealed.
-	 * can_modify_mm assumes we have acquired the lock on MM.
-	 */
-	if (unlikely(!can_modify_mm(current->mm, start, end))) {
-		error = -EPERM;
-		goto out;
-	}
-
 	prev = vma_prev(&vmi);
 	if (start > vma->vm_start)
 		prev = vma;
@@ -827,8 +842,10 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 		}
 
 		error = mprotect_fixup(&vmi, &tlb, vma, &prev, nstart, tmp, newflags);
-		if (error)
+		if (error) {
+			pr_info("mprotect_fixup failed, error=%d prot=%lu, pkey=%d, pid=%d", error, prot, pkey, current->pid);
 			break;
+		}
 
 		tmp = vma_iter_end(&vmi);
 		nstart = tmp;
