@@ -1105,8 +1105,13 @@ static int kfd_ioctl_alloc_memory_of_gpu(struct file *filep,
 			err = -EINVAL;
 			goto err_unlock;
 		}
+<<<<<<< HEAD   (4f3c51 Reland "CHROMIUM: Add a config to tie generation age togethe)
 		offset = dev->adev->rmmio_remap.bus_addr;
 		if (!offset) {
+=======
+		offset = amdgpu_amdkfd_get_mmio_remap_phys_addr(dev->kgd);
+		if (!offset || (PAGE_SIZE > 4096)) {
+>>>>>>> BRANCH (14e468 Linux 5.15.166)
 			err = -ENOMEM;
 			goto err_unlock;
 		}
@@ -2881,7 +2886,14 @@ static int kfd_mmio_mmap(struct kfd_dev *dev, struct kfd_process *process,
 	if (vma->vm_end - vma->vm_start != PAGE_SIZE)
 		return -EINVAL;
 
+<<<<<<< HEAD   (4f3c51 Reland "CHROMIUM: Add a config to tie generation age togethe)
 	address = dev->adev->rmmio_remap.bus_addr;
+=======
+	if (PAGE_SIZE > 4096)
+		return -EINVAL;
+
+	address = amdgpu_amdkfd_get_mmio_remap_phys_addr(dev->kgd);
+>>>>>>> BRANCH (14e468 Linux 5.15.166)
 
 	vma->vm_flags |= VM_IO | VM_DONTCOPY | VM_DONTEXPAND | VM_NORESERVE |
 				VM_DONTDUMP | VM_PFNMAP;
