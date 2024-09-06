@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ea13ad_55e49fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2024-09-06T02:55:04Z",
+      "side": 1,
+      "message": "Add RTL_ROM_LMP_8852A for RTL8852B",
+      "revId": "7d7655c380082c5579524f28fac6e2f36727c699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
