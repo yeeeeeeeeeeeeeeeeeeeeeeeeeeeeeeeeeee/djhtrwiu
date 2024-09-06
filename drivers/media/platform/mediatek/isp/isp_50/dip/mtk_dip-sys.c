@@ -110,6 +110,12 @@ int mtk_dip_hw_working_buf_pool_init(struct mtk_dip_dev *dip_dev)
 		buf->frameparam.vaddr =
 			buf->buffer.vaddr + DIP_FRAMEPARAM_OFFSET;
 
+		/* Frame parameters: 72 ~ 76 KB */
+                buf->mdp_work.scp_daddr =
+                        buf->buffer.scp_daddr + DIP_MDP_WORK_OFFSET;
+                buf->mdp_work.vaddr =
+                        buf->buffer.vaddr + DIP_MDP_WORK_OFFSET;
+
 		list_add_tail(&buf->list_entry,
 			      &dip_dev->dip_freebufferlist.list);
 		dip_dev->dip_freebufferlist.cnt++;
@@ -388,7 +394,8 @@ static void dip_composer_workfunc(struct work_struct *work)
 	}
 
 	mtk_dip_wbuf_to_ipi_img_sw_addr(&req->img_fparam.frameparam.self_data,
-					&buf->frameparam);
+					&buf->mdp_work);
+	memset(buf->mdp_work.vaddr, 0, DIP_MDP_WORK_SZ);
 	memcpy(buf->frameparam.vaddr, &req->img_fparam.frameparam,
 	       sizeof(req->img_fparam.frameparam));
 	ipi_param.usage = IMG_IPI_FRAME;
