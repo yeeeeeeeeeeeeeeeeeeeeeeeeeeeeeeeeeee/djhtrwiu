@@ -16,6 +16,24 @@
       "message": "FWIW I intend to land this after pvclock on ARM reaches Dev population and have a decent assurance that it\u0027s stable.",
       "revId": "6d16a022e5fa2d8dcfb3261d6c7991e7cc3efcf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5756c1_b81cca2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551167
+      },
+      "writtenOn": "2024-09-11T03:55:49Z",
+      "side": 1,
+      "message": "Actually looks like the next release will be branchpoint so let\u0027s just have it in.",
+      "parentUuid": "727afc67_be9dff9c",
+      "revId": "6d16a022e5fa2d8dcfb3261d6c7991e7cc3efcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
