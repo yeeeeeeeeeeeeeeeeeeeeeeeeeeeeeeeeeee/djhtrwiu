@@ -5,6 +5,7 @@
  * Copyright 2024 Google LLC.
  */
 
+#include <linux/acpi.h>
 #include <linux/container_of.h>
 #include <linux/dev_printk.h>
 #include <linux/mod_devicetable.h>
@@ -174,7 +175,6 @@ static void cros_ucsi_destroy(struct cros_ucsi_data *udata)
 static int cros_ucsi_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct cros_ec_dev *ec_data = dev_get_drvdata(dev->parent);
 	struct cros_ucsi_data *udata;
 	int ret;
 
@@ -184,7 +184,7 @@ static int cros_ucsi_probe(struct platform_device *pdev)
 
 	udata->dev = dev;
 
-	udata->ec = ec_data->ec_dev;
+	udata->ec = dev_get_drvdata(pdev->dev.parent);
 	if (!udata->ec) {
 		dev_err(dev, "couldn't find parent EC device");
 		return -ENODEV;
@@ -258,10 +258,22 @@ static const struct platform_device_id cros_ucsi_id[] = {
 };
 MODULE_DEVICE_TABLE(platform, cros_ucsi_id);
 
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id cros_ec_ucsi_acpi_device_ids[] = {
+	{ "GOOG0021", 0 },
+	{ }
+};
+MODULE_DEVICE_TABLE(acpi, cros_ec_ucsi_acpi_device_ids);
+#endif /* CONFIG_ACPI */
+
+
 static struct platform_driver cros_ucsi_driver = {
 	.driver = {
 		.name = KBUILD_MODNAME,
 		.pm = &cros_ucsi_pm_ops,
+#ifdef CONFIG_ACPI
+		.acpi_match_table = cros_ec_ucsi_acpi_device_ids,
+#endif
 	},
 	.id_table = cros_ucsi_id,
 	.probe = cros_ucsi_probe,
