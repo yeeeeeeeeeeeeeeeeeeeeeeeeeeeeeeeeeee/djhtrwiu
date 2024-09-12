@@ -233,4 +233,6 @@ static inline struct ath10k_sdio *ath10k_sdio_priv(struct ath10k *ar)
 	return (struct ath10k_sdio *)ar->drv_priv;
 }
 
+void ath10k_sdio_check_workqueue(struct ath10k *ar);
+
 #endif

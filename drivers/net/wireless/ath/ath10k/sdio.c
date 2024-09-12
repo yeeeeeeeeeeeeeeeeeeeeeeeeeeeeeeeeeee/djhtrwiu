@@ -129,8 +129,10 @@ static int ath10k_sdio_func0_cmd52_rd_byte(struct mmc_card *card,
 	return ret;
 }
 
-static void ath10k_sdio_check_workqueue(struct ath10k_sdio *ar_sdio)
+void ath10k_sdio_check_workqueue(struct ath10k *ar)
 {
+	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
+
         pr_err("%s, %d, check sdio work queue",__func__, __LINE__);
         if (ar_sdio) {
                 pr_err("%s, %d, ar_sdio memory access OK",__func__, __LINE__);
@@ -144,6 +146,7 @@ static void ath10k_sdio_check_workqueue(struct ath10k_sdio *ar_sdio)
                 pr_err("%s, %d, ar_sdio is NULL !!!",__func__, __LINE__);
 
 }
+EXPORT_SYMBOL(ath10k_sdio_check_workqueue);
 
 static int ath10k_sdio_config(struct ath10k *ar)
 {
@@ -1466,7 +1469,6 @@ static void ath10k_sdio_sleep_timer_handler(struct timer_list *t)
 
 	ar_sdio->mbox_state = SDIO_MBOX_REQUEST_TO_SLEEP_STATE;
 	pr_err("%s, %d, wr_async_work",__func__, __LINE__);
-	ath10k_sdio_check_workqueue(ar_sdio);
 	queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);
 }
 
@@ -1689,7 +1691,7 @@ static int ath10k_sdio_hif_tx_sg(struct ath10k *ar, u8 pipe_id,
 	}
 
 	pr_err("%s, %d, wr_async_work",__func__, __LINE__);
-	ath10k_sdio_check_workqueue(ar_sdio);
+	ath10k_sdio_check_workqueue(ar);
 	queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);
 
 	return 0;
@@ -1960,7 +1962,8 @@ static void ath10k_sdio_irq_disable(struct ath10k *ar)
 		goto out;
 
 	pr_err("%s, %d, wr_async_work",__func__, __LINE__);
-	ath10k_sdio_check_workqueue(ar_sdio);
+	ath10k_sdio_check_workqueue(ar);
+	dump_stack();
 	queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);
 
 	/* Wait for the completion of the IRQ disable request.
@@ -2552,6 +2555,7 @@ static int ath10k_sdio_probe(struct sdio_func *func,
 	 */
 	hw_rev = ATH10K_HW_QCA6174;
 
+	pr_err("%s, %d",__func__, __LINE__);
 	ar = ath10k_core_create(sizeof(*ar_sdio), &func->dev, ATH10K_BUS_SDIO,
 				hw_rev, &ath10k_sdio_hif_ops);
 	if (!ar) {
@@ -2613,14 +2617,14 @@ static int ath10k_sdio_probe(struct sdio_func *func,
 
 	INIT_WORK(&ar_sdio->wr_async_work, ath10k_sdio_write_async_work);
 	pr_err("%s, %d, before create_singlethread_workqueue",__func__, __LINE__);
-	ath10k_sdio_check_workqueue(ar_sdio);
+	ath10k_sdio_check_workqueue(ar);
 	ar_sdio->workqueue = create_singlethread_workqueue("ath10k_sdio_wq");
 	if (!ar_sdio->workqueue) {
 		ret = -ENOMEM;
 		pr_err("%s, %d, shouldn't be here!!!",__func__, __LINE__);
 		goto err_core_destroy;
 	} else {
-		ath10k_sdio_check_workqueue(ar_sdio);
+		ath10k_sdio_check_workqueue(ar);
 	}
 
 	for (i = 0; i < ATH10K_SDIO_BUS_REQUEST_MAX_NUM; i++)
@@ -2663,7 +2667,7 @@ static int ath10k_sdio_probe(struct sdio_func *func,
 
 err_free_wq:
 	pr_err("%s, %d, Suspected areas-err_free_wq",__func__, __LINE__);
-	ath10k_sdio_check_workqueue(ar_sdio);
+	ath10k_sdio_check_workqueue(ar);
 	destroy_workqueue(ar_sdio->workqueue);
 err_core_destroy:
 	ath10k_core_destroy(ar);
@@ -2680,13 +2684,19 @@ static void ath10k_sdio_remove(struct sdio_func *func)
 		   "sdio removed func %d vendor 0x%x device 0x%x\n",
 		   func->num, func->vendor, func->device);
 
+	pr_err("%s, %d, ath10k_core_unregister",__func__, __LINE__);
 	ath10k_core_unregister(ar);
+	ath10k_sdio_check_workqueue(ar);
 
+	pr_err("%s, %d, netif_napi_del",__func__, __LINE__);
 	netif_napi_del(&ar->napi);
+	ath10k_sdio_check_workqueue(ar);
 
+	pr_err("%s, %d, ath10k_core_destroy",__func__, __LINE__);
 	ath10k_core_destroy(ar);
 
-	ath10k_sdio_check_workqueue(ar_sdio);
+	ath10k_sdio_check_workqueue(ar);
+	pr_err("%s, %d, destroy_workqueue",__func__, __LINE__);
 
 	destroy_workqueue(ar_sdio->workqueue);
 
