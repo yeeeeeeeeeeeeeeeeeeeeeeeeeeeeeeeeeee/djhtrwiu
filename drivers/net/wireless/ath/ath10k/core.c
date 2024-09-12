@@ -25,6 +25,7 @@
 #include "testmode.h"
 #include "wmi-ops.h"
 #include "coredump.h"
+#include "sdio.h"
 
 unsigned int ath10k_debug_mask;
 EXPORT_SYMBOL(ath10k_debug_mask);
@@ -3029,6 +3030,7 @@ void ath10k_core_stop(struct ath10k *ar)
 	    ar->state != ATH10K_STATE_UTF)
 		ath10k_wait_for_suspend(ar, WMI_PDEV_SUSPEND_AND_DISABLE_INTR);
 
+	pr_err("%s, %d, ath10k_hif_stop",__func__, __LINE__);
 	ath10k_hif_stop(ar);
 	ath10k_htt_tx_stop(&ar->htt);
 	ath10k_htt_rx_free(&ar->htt);
@@ -3272,6 +3274,7 @@ EXPORT_SYMBOL(ath10k_core_register);
 
 void ath10k_core_unregister(struct ath10k *ar)
 {
+
 	cancel_work_sync(&ar->register_work);
 
 	if (!test_bit(ATH10K_FLAG_CORE_REGISTERED, &ar->dev_flags))
@@ -3288,7 +3291,9 @@ void ath10k_core_unregister(struct ath10k *ar)
 	 * Otherwise we will fail to submit commands to FW and mac80211 will be
 	 * unhappy about callback failures.
 	 */
+	pr_err("%s, %d, ath10k_mac_unregister",__func__, __LINE__);
 	ath10k_mac_unregister(ar);
+	pr_err("%s, %d, ath10k_mac_unregister-out",__func__, __LINE__);
 
 	ath10k_testmode_destroy(ar);
 
@@ -3441,17 +3446,34 @@ EXPORT_SYMBOL(ath10k_core_create);
 
 void ath10k_core_destroy(struct ath10k *ar)
 {
+	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
+
 	destroy_workqueue(ar->workqueue);
 
 	destroy_workqueue(ar->workqueue_aux);
 
 	destroy_workqueue(ar->workqueue_tx_complete);
 
+	pr_err("%s, %d, ath10k_debug_destroy",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar);
 	ath10k_debug_destroy(ar);
+
+	pr_err("%s, %d, ath10k_coredump_destroy",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar);
 	ath10k_coredump_destroy(ar);
+
+	pr_err("%s, %d, ath10k_htt_tx_destroy",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar);
 	ath10k_htt_tx_destroy(&ar->htt);
+
+	pr_err("%s, %d, ath10k_wmi_free_host_mem",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar);
 	ath10k_wmi_free_host_mem(ar);
+
+	pr_err("%s, %d, ath10k_mac_destroy",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar);
 	ath10k_mac_destroy(ar);
+
 }
 EXPORT_SYMBOL(ath10k_core_destroy);
 

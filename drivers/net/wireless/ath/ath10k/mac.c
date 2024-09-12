@@ -24,6 +24,7 @@
 #include "wmi-tlv.h"
 #include "wmi-ops.h"
 #include "wow.h"
+#include "sdio.h"
 
 /*********/
 /* Rates */
@@ -4602,8 +4603,14 @@ void ath10k_halt(struct ath10k *ar)
 	ath10k_scan_finish(ar);
 	ath10k_peer_cleanup_all(ar);
 	ath10k_stop_radar_confirmation(ar);
+	pr_err("%s, %d",__func__, __LINE__);
 	ath10k_core_stop(ar);
+	pr_err("%s, %d, ath10k_core_stop- out",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar);
 	ath10k_hif_power_down(ar);
+
+	pr_err("%s, %d, ath10k_hif_power_down- out",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar);
 
 	spin_lock_bh(&ar->data_lock);
 	list_for_each_entry(arvif, &ar->arvifs, list)
