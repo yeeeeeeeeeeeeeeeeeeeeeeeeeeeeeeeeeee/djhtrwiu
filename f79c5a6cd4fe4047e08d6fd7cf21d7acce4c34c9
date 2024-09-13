@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b152e108_4d220643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-09-13T15:34:38Z",
+      "side": 1,
+      "message": "Are there any Ti50 devices running kernel v5.15?",
+      "revId": "f79c5a6cd4fe4047e08d6fd7cf21d7acce4c34c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
