@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d283298_171daf2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2024-09-20T06:52:21Z",
+      "side": 1,
+      "message": "\u003e !! NOTE: This patch has been referenced in the Fixes: tag of another commit.\n!! [...]\n!!  cec60af1972d8 wifi: rtw89: coex: fix configuration for shared antenna for 8922A\n\nUnmerged path",
+      "revId": "fb8ea550983bf1e595bd424e9ee065279f86045c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
