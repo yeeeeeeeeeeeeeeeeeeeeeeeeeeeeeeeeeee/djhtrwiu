@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3adaa084_89e46334",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-20T03:56:51Z",
+      "side": 1,
+      "message": "Missing `UPSTREAM-TASK`. Also, should we upstream this patch as well?",
+      "revId": "ba7fecebc2e05cf993c44be5bd1a2b0b5f48c40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
