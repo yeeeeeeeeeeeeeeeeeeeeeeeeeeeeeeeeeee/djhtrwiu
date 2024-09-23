@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788deb56_8ccea84d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-09-23T00:32:53Z",
+      "side": 1,
+      "message": "Please ensure the FW/OS compatible for factory in the future.",
+      "revId": "4111bc7d038b9a61dc1bcf72422c27508721b156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
