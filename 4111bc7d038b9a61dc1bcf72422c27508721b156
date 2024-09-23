@@ -16,6 +16,24 @@
       "message": "Please ensure the FW/OS compatible for factory in the future.",
       "revId": "4111bc7d038b9a61dc1bcf72422c27508721b156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45483431_9f8d7bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2024-09-23T04:48:46Z",
+      "side": 1,
+      "message": "Got it! Thank you for your reminder.",
+      "parentUuid": "788deb56_8ccea84d",
+      "revId": "4111bc7d038b9a61dc1bcf72422c27508721b156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
