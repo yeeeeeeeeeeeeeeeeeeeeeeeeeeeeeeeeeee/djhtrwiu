@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f837d55a_40acaf19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-09-27T15:15:35Z",
+      "side": 1,
+      "message": "Looks like we got all the patches posted together:\n\n* [v12,23/23] drm/mediatek: Support MT8188 VDOSYS1 in display driver - in this series\n* [v12,22/23] drm/mediatek: Fix underrun in VDO1 when switches off the layer - got from stable\n* [v12,21/23] drm/mediatek: Remove the redundant driver data for DPI - got from stable\n* [v12,20/23] drm/mediatek: Return error if MDP RDMA failed to enable the clock - got from stable\n* [v12,19/23] drm/mediatek: Add Padding to OVL adaptor - in this series\n* [v12,18/23] drm/mediatek: Support MT8188 Padding in display driver - earlier UPSTREAM pick\n* [v12,17/23] drm/mediatek: Refine device table of OVL adaptor - earlier UPSTREAM pick\n* [v12,16/23] drm/mediatek: Sort OVL adaptor components - earlier UPSTREAM pick\n* [v12,15/23] drm/mediatek: Start/Stop components with function pointers - earlier UPSTREAM pick\n* [v12,14/23] drm/mediatek: Power on/off devices with function pointers - earlier UPSTREAM pick\n* [v12,13/23] drm/mediatek: Manage component\u0027s clock with function pointers - earlier UPSTREAM pick\n* [v12,12/23] drm/mediatek: Add component ID to component match structure - earlier UPSTREAM pick\n* [v12,11/23] drm/mediatek: Rename OVL_ADAPTOR_TYPE_RDMA - earlier UPSTREAM pick\n* [v12,10/23] soc: mediatek: Add MT8188 VDOSYS reset bit map - in this series\n* [v12,09/23] soc: mediatek: Support reset bit mapping in mmsys driver - in this series\n* [v12,08/23] soc: mediatek: Support MT8188 VDOSYS1 Padding in mtk-mmsys - in this series\n* [v12,07/23] soc: mediatek: Support MT8188 VDOSYS1 in mtk-mmsys - in this series\n* [v12,06/23] dt-bindings: reset: mt8188: Add VDOSYS reset control bits - in this series\n* [v12,05/23] dt-bindings: arm: mediatek: Add compatible for MT8188 - in this series\n* [v12,04/23] dt-bindings: display: mediatek: padding: Add MT8188 - in this series\n* [v12,03/23] dt-bindings: display: mediatek: merge: Add compatible for MT8188 - in this series\n* [v12,02/23] dt-bindings: display: mediatek: mdp-rdma: Add compatible for MT8188 - in this series\n* [v12,01/23] dt-bindings: display: mediatek: ethdr: Add compatible for MT8188 - in this series",
+      "revId": "326cf0971fb3a3119b9e54b6bf727abbd5db15da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
