@@ -516,6 +516,8 @@ static int mtk_apu_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, ret, "failed to allocate config regmap field: %d\n", ret);
 	}
 
+	mtk_apu_init_mdw_dev(dev);
+
 	spin_lock_init(&apu->reg_lock);
 
 	if (!data->flags.fast_on_off) {
@@ -625,6 +627,8 @@ void mtk_apu_rproc_exit(void)
 }
 
 MODULE_IMPORT_NS(MTK_APU_PWR);
+MODULE_IMPORT_NS(MTK_APU_MDW);
+MODULE_IMPORT_NS(MTK_APU_MVPU);
 
 MODULE_SOFTDEP("pre: mtk-apu-mailbox");
 
