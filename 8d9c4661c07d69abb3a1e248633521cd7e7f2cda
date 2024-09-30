@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c434665f_393aa290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2024-09-30T02:03:00Z",
+      "side": 1,
+      "message": "Sorry for the delay, I missed the email and completely missed the patch in my gerrit list.\n\nLGTM as long as we are absolutely sure we won\u0027t have ARC container R or P on any device running 6.6",
+      "revId": "8d9c4661c07d69abb3a1e248633521cd7e7f2cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
