@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116c7c03_dd1c764d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2024-09-30T04:37:31Z",
+      "side": 1,
+      "message": "Same question as the 5.15 patch",
+      "revId": "5a0436ae9c5a3e94f33a4c523e138b09f7d5465a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
