@@ -642,7 +642,7 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
 		return 1;
 
 	/* Encrypted directories must not contain unencrypted files */
-	if (!IS_ENCRYPTED(child))
+	if (!IS_ENCRYPTED(child) || __IS_FLG(child, S_BLKCRYPTO_PASSTHROUGH))
 		return 0;
 
 	/*

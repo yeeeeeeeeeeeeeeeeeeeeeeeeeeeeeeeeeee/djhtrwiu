@@ -2114,6 +2114,7 @@ struct super_operations {
 #define S_CASEFOLD	(1 << 15) /* Casefolded file */
 #define S_VERITY	(1 << 16) /* Verity file (using fs/verity/) */
 #define S_KERNEL_FILE	(1 << 17) /* File is in use by the kernel (eg. fs/cachefiles) */
+#define S_BLKCRYPTO_PASSTHROUGH	(1 << 18) /* File is not encrypted (using block/blk-crypto) */
 
 /*
  * Note that nosuid etc flags are inode-specific: setting some file-system
