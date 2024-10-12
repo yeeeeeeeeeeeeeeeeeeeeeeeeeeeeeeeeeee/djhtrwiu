@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this is needed.",
       "revId": "e52bab34d022b27d518d0a5b494400f73acb9289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc04d30_4c9fd3f2",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-10-12T16:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2aabbf4_444ed5d3",
+      "revId": "e52bab34d022b27d518d0a5b494400f73acb9289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
