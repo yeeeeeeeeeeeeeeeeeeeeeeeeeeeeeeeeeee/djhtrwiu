@@ -2127,6 +2127,10 @@ static int scheduler_init(struct rtw89_dev *rtwdev, u8 mac_idx)
 	reg = rtw89_mac_reg_by_idx(rtwdev, R_AX_CCA_CFG_0, mac_idx);
 	rtw89_write32_clr(rtwdev, reg, B_AX_BTCCA_EN);
 
+        /* debug patch */
+        rtw89_write32_clr(rtwdev, reg, B_AX_CTN_CHK_EDCCA);
+        printk("Disable EDCCA %x %x\n", reg, rtw89_read32(rtwdev, reg));
+
 	reg = rtw89_mac_reg_by_idx(rtwdev, R_AX_PREBKF_CFG_0, mac_idx);
 	if (rtwdev->chip->chip_id == RTL8852C) {
 		val = rtw89_read32_mask(rtwdev, R_AX_SEC_ENG_CTRL,
