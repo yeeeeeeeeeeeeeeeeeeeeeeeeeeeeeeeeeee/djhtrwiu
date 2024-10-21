@@ -315,6 +315,10 @@ static void __vb2_plane_dmabuf_put(struct vb2_buffer *vb, struct vb2_plane *p)
 	p->mem_priv = NULL;
 	p->dbuf = NULL;
 	p->dbuf_mapped = 0;
+	p->bytesused = 0;
+	p->length = 0;
+	p->m.fd = 0;
+	p->data_offset = 0;
 }
 
 /*
@@ -1400,8 +1404,13 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 		}
 	}
 
+<<<<<<< HEAD   (8cb80e UPSTREAM: iio: magnetometer: ak8975: Fix 'Unexpected device')
 	if (reacquired) {
 		__vb2_buf_dmabuf_put(vb);
+=======
+		/* Release previously acquired memory if present */
+		__vb2_plane_dmabuf_put(vb, &vb->planes[plane]);
+>>>>>>> BRANCH (54d90d Linux 6.1.113)
 
 		for (plane = 0; plane < vb->num_planes; ++plane) {
 			for (i = 0; i < plane; ++i) {

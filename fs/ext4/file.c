@@ -368,8 +368,22 @@ static ssize_t ext4_handle_inode_extension(struct inode *inode, loff_t offset,
 		ext4_orphan_del(handle, inode);
 	ext4_journal_stop(handle);
 
+<<<<<<< HEAD   (8cb80e UPSTREAM: iio: magnetometer: ak8975: Fix 'Unexpected device')
 	if (truncate) {
 truncate:
+=======
+	return count;
+}
+
+/*
+ * Clean up the inode after DIO or DAX extending write has completed and the
+ * inode size has been updated using ext4_handle_inode_extension().
+ */
+static void ext4_inode_extension_cleanup(struct inode *inode, bool need_trunc)
+{
+	lockdep_assert_held_write(&inode->i_rwsem);
+	if (need_trunc) {
+>>>>>>> BRANCH (54d90d Linux 6.1.113)
 		ext4_truncate_failed_write(inode);
 		/*
 		 * If the truncate operation failed early, then the inode may
@@ -589,9 +603,22 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
 			   NULL, 0);
 	if (ret == -ENOTBLK)
 		ret = 0;
+<<<<<<< HEAD   (8cb80e UPSTREAM: iio: magnetometer: ak8975: Fix 'Unexpected device')
 
 	if (extend)
 		ret = ext4_handle_inode_extension(inode, offset, ret, count);
+=======
+	if (extend) {
+		/*
+		 * We always perform extending DIO write synchronously so by
+		 * now the IO is completed and ext4_handle_inode_extension()
+		 * was called. Cleanup the inode in case of error or race with
+		 * writeback of delalloc blocks.
+		 */
+		WARN_ON_ONCE(ret == -EIOCBQUEUED);
+		ext4_inode_extension_cleanup(inode, ret < 0);
+	}
+>>>>>>> BRANCH (54d90d Linux 6.1.113)
 
 out:
 	if (ilock_shared)
@@ -672,8 +699,15 @@ ext4_dax_write_iter(struct kiocb *iocb, struct iov_iter *from)
 
 	ret = dax_iomap_rw(iocb, from, &ext4_iomap_ops);
 
+<<<<<<< HEAD   (8cb80e UPSTREAM: iio: magnetometer: ak8975: Fix 'Unexpected device')
 	if (extend)
 		ret = ext4_handle_inode_extension(inode, offset, ret, count);
+=======
+	if (extend) {
+		ret = ext4_handle_inode_extension(inode, offset, ret);
+		ext4_inode_extension_cleanup(inode, ret < (ssize_t)count);
+	}
+>>>>>>> BRANCH (54d90d Linux 6.1.113)
 out:
 	inode_unlock(inode);
 	if (ret > 0)
