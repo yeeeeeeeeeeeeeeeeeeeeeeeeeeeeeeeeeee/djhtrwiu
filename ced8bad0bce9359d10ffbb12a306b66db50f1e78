@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b936a1a_7244d7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-10-21T07:54:09Z",
+      "side": 1,
+      "message": "Ricardo, \n\nCould you help also land the patches on chromeos 5.4/5.15/6.1?",
+      "revId": "ced8bad0bce9359d10ffbb12a306b66db50f1e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
