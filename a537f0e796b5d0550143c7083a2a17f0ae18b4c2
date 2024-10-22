@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c35c3a9_5559187b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-10-22T09:33:58Z",
+      "side": 1,
+      "message": "FTR the FROMLIST version was picked up by the maintainer an hour after CQ merged this CL.",
+      "revId": "a537f0e796b5d0550143c7083a2a17f0ae18b4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
