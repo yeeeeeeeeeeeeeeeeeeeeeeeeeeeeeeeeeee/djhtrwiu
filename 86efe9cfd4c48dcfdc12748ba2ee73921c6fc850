@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4e6257_cc76ba60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-10-22T04:15:16Z",
+      "side": 1,
+      "message": "Should this be merged into the previous CL?",
+      "revId": "86efe9cfd4c48dcfdc12748ba2ee73921c6fc850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
