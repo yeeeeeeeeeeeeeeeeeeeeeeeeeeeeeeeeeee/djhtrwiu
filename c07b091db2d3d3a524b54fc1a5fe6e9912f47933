@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4141a6_a240de5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-10-23T18:40:21Z",
+      "side": 1,
+      "message": "M130 merge approved in [371156523](http://issuetracker.google.com/issues/371156523).",
+      "revId": "c07b091db2d3d3a524b54fc1a5fe6e9912f47933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
