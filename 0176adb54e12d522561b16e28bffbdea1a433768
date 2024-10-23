@@ -34,6 +34,24 @@
       "parentUuid": "afdaf5f7_a29daf6a",
       "revId": "0176adb54e12d522561b16e28bffbdea1a433768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7f9260_53d91ab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1588887
+      },
+      "writtenOn": "2024-10-23T09:45:13Z",
+      "side": 1,
+      "message": "I think that GPU couldn\u0027t probe due to wrong regulators configuration, but I can\u0027t recall. It was almost 2 months ago. I see that this patch is reverted and I verified that it wasn\u0027t needed.",
+      "parentUuid": "0a5bbc85_fcc6959a",
+      "revId": "0176adb54e12d522561b16e28bffbdea1a433768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
