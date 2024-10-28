@@ -35,6 +35,7 @@
 #define CREATE_TRACE_POINTS
 #include <trace/events/cros_file.h>
 #undef CREATE_TRACE_POINTS
+#include <trace/events/cros_net.h>
 
 /* How many LSMs were built into the kernel? */
 #define LSM_COUNT (__end_lsm_info - __start_lsm_info)
@@ -2218,6 +2219,7 @@ int security_socket_create(int family, int type, int protocol, int kern)
 int security_socket_post_create(struct socket *sock, int family,
 				int type, int protocol, int kern)
 {
+	trace_cros_security_socket_post_create_enter(sock, family, type, protocol, kern);
 	return call_int_hook(socket_post_create, 0, sock, family, type,
 						protocol, kern);
 }
