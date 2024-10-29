@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f82c164_c67e0614",
+        "filename": "drivers/staging/android/ashmem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-10-29T06:06:02Z",
+      "side": 1,
+      "message": "A silly nit: extra symbols after semicolon.",
+      "range": {
+        "startLine": 530,
+        "startChar": 39,
+        "endLine": 530,
+        "endChar": 42
+      },
+      "revId": "5a1df2360ead680daa015c024b9cceada77a8e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
