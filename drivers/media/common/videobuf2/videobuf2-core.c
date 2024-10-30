@@ -319,7 +319,10 @@ static void __vb2_plane_dmabuf_put(struct vb2_buffer *vb, struct vb2_plane *p)
 	p->length = 0;
 	p->m.fd = 0;
 	p->data_offset = 0;
+<<<<<<< HEAD   (36204a FROMGIT: Bluetooth: Fix type of len in rfcomm_sock_getsockop)
 	p->dbuf_duplicated = false;
+=======
+>>>>>>> BRANCH (54d90d Linux 6.1.113)
 }
 
 /*
@@ -1404,7 +1407,63 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 
 		dprintk(q, 3, "buffer for plane %d changed\n", plane);
 
+<<<<<<< HEAD   (36204a FROMGIT: Bluetooth: Fix type of len in rfcomm_sock_getsockop)
 		reacquired = true;
+=======
+		if (!reacquired) {
+			reacquired = true;
+			vb->copied_timestamp = 0;
+			call_void_vb_qop(vb, buf_cleanup, vb);
+		}
+
+		/* Release previously acquired memory if present */
+		__vb2_plane_dmabuf_put(vb, &vb->planes[plane]);
+
+		/* Acquire each plane's memory */
+		mem_priv = call_ptr_memop(attach_dmabuf,
+					  vb,
+					  q->alloc_devs[plane] ? : q->dev,
+					  dbuf,
+					  planes[plane].length);
+		if (IS_ERR(mem_priv)) {
+			dprintk(q, 1, "failed to attach dmabuf\n");
+			ret = PTR_ERR(mem_priv);
+			dma_buf_put(dbuf);
+			goto err;
+		}
+
+		vb->planes[plane].dbuf = dbuf;
+		vb->planes[plane].mem_priv = mem_priv;
+	}
+
+	/*
+	 * This pins the buffer(s) with dma_buf_map_attachment()). It's done
+	 * here instead just before the DMA, while queueing the buffer(s) so
+	 * userspace knows sooner rather than later if the dma-buf map fails.
+	 */
+	for (plane = 0; plane < vb->num_planes; ++plane) {
+		if (vb->planes[plane].dbuf_mapped)
+			continue;
+
+		ret = call_memop(vb, map_dmabuf, vb->planes[plane].mem_priv);
+		if (ret) {
+			dprintk(q, 1, "failed to map dmabuf for plane %d\n",
+				plane);
+			goto err;
+		}
+		vb->planes[plane].dbuf_mapped = 1;
+	}
+
+	/*
+	 * Now that everything is in order, copy relevant information
+	 * provided by userspace.
+	 */
+	for (plane = 0; plane < vb->num_planes; ++plane) {
+		vb->planes[plane].bytesused = planes[plane].bytesused;
+		vb->planes[plane].length = planes[plane].length;
+		vb->planes[plane].m.fd = planes[plane].m.fd;
+		vb->planes[plane].data_offset = planes[plane].data_offset;
+>>>>>>> BRANCH (54d90d Linux 6.1.113)
 	}
 
 	if (reacquired) {
