@@ -34,6 +34,24 @@
       "parentUuid": "daa817ee_ce2a3fab",
       "revId": "88cacbbf758dce70fb0b7efe21943f93bffc91f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2268ab_a0adf497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2024-11-05T05:48:40Z",
+      "side": 1,
+      "message": "These features are all in virtio drivers, so they are only included in kernels for VMs. Even for a guest kernel with the changes, the responsive host and event queue changes require certain crosvm command line flags to enable, although the other three would be enabled by default.",
+      "parentUuid": "e2bd5d38_4f804840",
+      "revId": "88cacbbf758dce70fb0b7efe21943f93bffc91f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
