@@ -104,7 +104,11 @@ static int axg_card_add_tdm_loopback(struct snd_soc_card *card,
 				     int *index)
 {
 	struct meson_card *priv = snd_soc_card_get_drvdata(card);
+<<<<<<< HEAD   (568293 UPSTREAM: wifi: ath10k: Fix memory leak in management tx)
 	struct snd_soc_dai_link *pad = &card->dai_link[*index];
+=======
+	struct snd_soc_dai_link *pad;
+>>>>>>> BRANCH (5dfaab Linux 5.4.285-rc2)
 	struct snd_soc_dai_link *lb;
 	struct snd_soc_dai_link_component *dlc;
 	int ret;
@@ -114,6 +118,7 @@ static int axg_card_add_tdm_loopback(struct snd_soc_card *card,
 	if (ret)
 		return ret;
 
+	pad = &card->dai_link[*index];
 	lb = &card->dai_link[*index + 1];
 
 	lb->name = devm_kasprintf(card->dev, GFP_KERNEL, "%s-lb", pad->name);
@@ -326,9 +331,19 @@ static int axg_card_add_link(struct snd_soc_card *card, struct device_node *np,
 		return ret;
 
 	if (axg_card_cpu_is_playback_fe(dai_link->cpus->of_node))
+<<<<<<< HEAD   (568293 UPSTREAM: wifi: ath10k: Fix memory leak in management tx)
 		return meson_card_set_fe_link(card, dai_link, np, true);
+=======
+		ret = meson_card_set_fe_link(card, dai_link, np, true);
+>>>>>>> BRANCH (5dfaab Linux 5.4.285-rc2)
 	else if (axg_card_cpu_is_capture_fe(dai_link->cpus->of_node))
+<<<<<<< HEAD   (568293 UPSTREAM: wifi: ath10k: Fix memory leak in management tx)
 		return meson_card_set_fe_link(card, dai_link, np, false);
+=======
+		ret = meson_card_set_fe_link(card, dai_link, np, false);
+	else
+		ret = meson_card_set_be_link(card, dai_link, np);
+>>>>>>> BRANCH (5dfaab Linux 5.4.285-rc2)
 
 
 	ret = meson_card_set_be_link(card, dai_link, np);

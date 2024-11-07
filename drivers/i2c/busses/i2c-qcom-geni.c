@@ -570,15 +570,17 @@ static int geni_i2c_probe(struct platform_device *pdev)
 	init_completion(&gi2c->done);
 	spin_lock_init(&gi2c->lock);
 	platform_set_drvdata(pdev, gi2c);
+<<<<<<< HEAD   (568293 UPSTREAM: wifi: ath10k: Fix memory leak in management tx)
 	ret = devm_request_irq(dev, gi2c->irq, geni_i2c_irq, 0,
+=======
+	ret = devm_request_irq(dev, gi2c->irq, geni_i2c_irq, IRQF_NO_AUTOEN,
+>>>>>>> BRANCH (5dfaab Linux 5.4.285-rc2)
 			       dev_name(dev), gi2c);
 	if (ret) {
 		dev_err(dev, "Request_irq failed:%d: err:%d\n",
 			gi2c->irq, ret);
 		return ret;
 	}
-	/* Disable the interrupt so that the system can enter low-power mode */
-	disable_irq(gi2c->irq);
 	i2c_set_adapdata(&gi2c->adap, gi2c);
 	gi2c->adap.dev.parent = dev;
 	gi2c->adap.dev.of_node = dev->of_node;
@@ -622,10 +624,13 @@ static int geni_i2c_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+<<<<<<< HEAD   (568293 UPSTREAM: wifi: ath10k: Fix memory leak in management tx)
 	ret = geni_icc_disable(&gi2c->se);
 	if (ret)
 		return ret;
 
+=======
+>>>>>>> BRANCH (5dfaab Linux 5.4.285-rc2)
 	dev_dbg(dev, "i2c fifo/se-dma mode. fifo depth:%d\n", tx_depth);
 
 	gi2c->suspended = 1;
