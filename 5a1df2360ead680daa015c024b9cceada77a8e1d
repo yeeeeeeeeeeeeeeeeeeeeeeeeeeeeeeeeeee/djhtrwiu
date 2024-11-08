@@ -22,6 +22,30 @@
       },
       "revId": "5a1df2360ead680daa015c024b9cceada77a8e1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea32e3f6_c5b7a9e6",
+        "filename": "drivers/staging/android/ashmem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2024-11-08T08:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f82c164_c67e0614",
+      "range": {
+        "startLine": 530,
+        "startChar": 39,
+        "endLine": 530,
+        "endChar": 42
+      },
+      "revId": "5a1df2360ead680daa015c024b9cceada77a8e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
