@@ -72,6 +72,21 @@ config I2C_HID_OF_GOODIX
 	  will be called i2c-hid-of-goodix.  It will also build/depend on
 	  the module i2c-hid.
 
+config I2C_HID_EGISVISION
+        tristate "Driver for EgisVision hid-i2c based devices on ACPI systems"
+        depends on ACPI
+        depends on DRM || !DRM
+        select I2C_HID_CORE
+        help
+          Say Y here if you want support for ev620 i2c devices that use
+          the i2c-hid protocol on ACPI-based systems.
+
+          If unsure, say N.
+
+          This support is also available as a module.  If so, the module
+          will be called i2c-hid-of-ev620.  It will also build/depend on
+          the module i2c-hid.
+
 config I2C_HID_CORE
 	tristate
 	# We need to call into panel code so if DRM=m, this can't be 'y'
