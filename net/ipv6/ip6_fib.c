@@ -1812,6 +1812,7 @@ static struct fib6_node *fib6_repair_tree(struct net *net,
 
 		RT6_TRACE("fixing tree: plen=%d iter=%d\n", fn->fn_bit, iter);
 		iter++;
+                (void)iter;
 
 		WARN_ON(fn->fn_flags & RTN_RTINFO);
 		WARN_ON(fn->fn_flags & RTN_TL_ROOT);

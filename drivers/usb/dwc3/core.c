@@ -1236,6 +1236,7 @@ static int dwc3_core_init(struct dwc3 *dwc)
 	int			ret;
 
 	hw_mode = DWC3_GHWPARAMS0_MODE(dwc->hwparams.hwparams0);
+        (void)hw_mode;
 
 	/*
 	 * Write Linux Version Code to our GUID register so it's easy to figure

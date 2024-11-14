@@ -288,6 +288,7 @@ static __always_inline int __calc_tpm2_event_size(struct tcg_pcr_event2_head *ev
 out:
 	if (do_mapping)
 		TPM_MEMUNMAP(mapping, mapping_size);
+                (void)mapping_size;
 	return size;
 }
 

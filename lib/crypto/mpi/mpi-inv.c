@@ -122,6 +122,7 @@ Y4:
 		}
 	} while (mpi_cmp_ui(t3, 0)); /* while t3 != 0 */
 	/* mpi_lshift( u3, k ); */
+        (void)k;
 	mpi_set(x, u1);
 
 	mpi_free(u1);
