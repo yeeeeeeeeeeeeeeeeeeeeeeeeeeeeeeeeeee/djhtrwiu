@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6e5935_9672530e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-15T10:04:39Z",
+      "side": 1,
+      "message": "Why not taking: \nhttps://git.linuxtv.org/media.git/commit/drivers/media/pci/intel/ipu6?id\u003dbde5d79d00255db609fe9d859eef8c7b6d38b137\n\nInstead?",
+      "revId": "ee3229e0d3129ed5e6bca92d849c8b6d34876568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
