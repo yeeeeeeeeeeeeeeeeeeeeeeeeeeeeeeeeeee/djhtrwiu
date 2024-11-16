@@ -3109,16 +3109,16 @@ static void read_ctrl_pos(struct lruvec *lruvec, int type, int tier, int gain,
 {
 	int i;
 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-	int hist = lru_hist_from_seq(lrugen->min_seq[type]);
+	int hist = lru_hist_from_seq(READ_ONCE(lrugen->min_seq[type]));
 
 	pos->gain = gain;
 	pos->refaulted = pos->total = 0;
 
 	for (i = tier % MAX_NR_TIERS; i <= min(tier, MAX_NR_TIERS - 1); i++) {
-		pos->refaulted += lrugen->avg_refaulted[type][i] +
+		pos->refaulted += READ_ONCE(lrugen->avg_refaulted[type][i]) +
 				  atomic_long_read(&lrugen->refaulted[hist][type][i]);
-		pos->total += lrugen->avg_total[type][i] +
-			      lrugen->protected[hist][type][i] +
+		pos->total += READ_ONCE(lrugen->avg_total[type][i]) +
+			      READ_ONCE(lrugen->protected[hist][type][i]) +
 			      atomic_long_read(&lrugen->evicted[hist][type][i]);
 	}
 }
@@ -4683,7 +4683,14 @@ static bool should_run_aging(struct lruvec *lruvec, unsigned long max_seq,
 
 	*nr_to_scan = size;
 	/* better to run aging even though eviction is still possible */
-	return evictable_min_seq(min_seq, swappiness) + MIN_NR_GENS == max_seq;
+	if (evictable_min_seq(min_seq, swappiness) + MIN_NR_GENS == max_seq)
+		return true;
+
+	if (!evictable_min_seq(min_seq, swappiness))
+		return false;
+
+	type = get_type_to_scan(lruvec, swappiness);
+	return min_seq[type] + MIN_NR_GENS > max_seq;
 }
 
 /*
