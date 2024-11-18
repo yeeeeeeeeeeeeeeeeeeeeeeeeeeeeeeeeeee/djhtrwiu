@@ -543,6 +543,7 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int hdr_pitch = pending->hdr_pitch;
 	unsigned int fmt = pending->format;
 	unsigned int offset = (pending->y << 16) | pending->x;
+	unsigned int rotation = pending->rotation;
 	unsigned int src_size = (pending->height << 16) | pending->width;
 	unsigned int blend_mode = state->base.pixel_blend_mode;
 	unsigned int ignore_pixel_alpha = 0;
@@ -572,6 +573,23 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	if (blend_mode == DRM_MODE_BLEND_PIXEL_NONE ||
 	    (state->base.fb && !state->base.fb->format->has_alpha))
 		ignore_pixel_alpha = OVL_CONST_BLEND;
+
+	/*
+	 * Treat rotate 180 as flip x + flip y, and XOR the original rotation value
+	 * to flip x + flip y to support both in the same time.
+	 */
+	if (rotation & DRM_MODE_ROTATE_180)
+		rotation ^= DRM_MODE_REFLECT_X | DRM_MODE_REFLECT_Y;
+
+	if (rotation & DRM_MODE_REFLECT_Y) {
+		con |= OVL_CON_VIRT_FLIP;
+		addr += (pending->height - 1) * pending->pitch;
+	}
+
+	if (rotation & DRM_MODE_REFLECT_X) {
+		con |= OVL_CON_HORZ_FLIP;
+		addr += pending->pitch - 1;
+	}
 
 	/*
 	 * OVL only supports 8 bits data in CRC calculation, transform 10-bit
@@ -648,16 +666,6 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 		mtk_ddp_write_mask(cmdq_pkt, csc_en,
 				   &ovl->cmdq_reg, ovl->regs, DISP_REG_OVL_CLRFMT_EXT1,
 				   OVL_CLRFMT_EXT1_CSC_EN(idx));
-	}
-
-	if (pending->rotation & DRM_MODE_REFLECT_Y) {
-		con |= OVL_CON_VIRT_FLIP;
-		addr += (pending->height - 1) * pending->pitch;
-	}
-
-	if (pending->rotation & DRM_MODE_REFLECT_X) {
-		con |= OVL_CON_HORZ_FLIP;
-		addr += pending->pitch - 1;
 	}
 
 	if (ovl->data->supports_afbc)
