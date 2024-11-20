@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c03e7d_c7300cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2024-11-20T07:53:41Z",
+      "side": 1,
+      "message": "Greg KH landed a different version with minimal code change to 6.6 stable.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/net/mac80211/mlme.c?h\u003dv6.6.62\u0026id\u003dbb9982d77734047bf5267bb9e095d28dfe64ee6a",
+      "revId": "4988f1b11a890f146b3b50c2ecf9b793ff9afec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
