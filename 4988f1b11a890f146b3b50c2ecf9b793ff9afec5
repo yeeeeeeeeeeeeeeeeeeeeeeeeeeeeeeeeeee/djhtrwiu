@@ -16,6 +16,41 @@
       "message": "Greg KH landed a different version with minimal code change to 6.6 stable.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/net/mac80211/mlme.c?h\u003dv6.6.62\u0026id\u003dbb9982d77734047bf5267bb9e095d28dfe64ee6a",
       "revId": "4988f1b11a890f146b3b50c2ecf9b793ff9afec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73338d6_6006a3e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2024-11-20T07:57:26Z",
+      "side": 1,
+      "message": "Wrong tree.",
+      "parentUuid": "93c03e7d_c7300cc5",
+      "revId": "4988f1b11a890f146b3b50c2ecf9b793ff9afec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859af7ea_d6423091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2024-11-20T07:57:26Z",
+      "side": 1,
+      "message": "Greg KH landed a new version of the revert with revised the commit message. Not sure what\u0027s purpose. Since the revert only applicable to 6.6 and 6.1, I suggest to use the commit in the Linux stable tree.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/net/mac80211?h\u003dv6.6.62\u0026id\u003dbb9982d77734047bf5267bb9e095d28dfe64ee6a",
+      "revId": "4988f1b11a890f146b3b50c2ecf9b793ff9afec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
