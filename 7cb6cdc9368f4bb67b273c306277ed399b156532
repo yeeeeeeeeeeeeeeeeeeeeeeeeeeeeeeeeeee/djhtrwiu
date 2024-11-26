@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb92988_ddf91cfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-11-26T06:41:18Z",
+      "side": 1,
+      "message": "Cherrypicked the below change to fix the compiler error (this commit is released in 5.15.172)\n\nhttps://gitlab.com/linux-kernel/stable/-/commit/2c3766fac98c62d9b366e366497d1055a25f0f6d",
+      "revId": "7cb6cdc9368f4bb67b273c306277ed399b156532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
