@@ -232,7 +232,7 @@ int cros_ec_check_result(struct cros_ec_device *ec_dev,
 			msg->command);
 		return -EAGAIN;
 	default:
-		dev_dbg(ec_dev->dev, "command 0x%02x returned %d\n",
+		dev_err(ec_dev->dev, "command 0x%02x returned %d\n",
 			msg->command, msg->result);
 		return 0;
 	}
@@ -317,7 +317,7 @@ static int cros_ec_get_proto_info(struct cros_ec_device *ec_dev, int devidx)
 		ret = cros_ec_send_command(ec_dev, msg);
 
 	if (ret < 0) {
-		dev_dbg(ec_dev->dev,
+		dev_err(ec_dev->dev,
 			"failed to check for EC[%d] protocol version: %d\n",
 			devidx, ret);
 		goto exit;
@@ -325,6 +325,8 @@ static int cros_ec_get_proto_info(struct cros_ec_device *ec_dev, int devidx)
 
 	mapped = cros_ec_map_error(msg->result);
 	if (mapped) {
+		dev_err(ec_dev->dev, "Command result (err: %d [%d])\n",
+			msg->result, mapped);
 		ret = mapped;
 		goto exit;
 	}

@@ -21,6 +21,7 @@
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
+#include <linux/printk.h>
 #include <linux/reboot.h>
 #include <linux/suspend.h>
 
@@ -177,12 +178,15 @@ static int ec_response_timed_out(void)
 {
 	unsigned long one_second = jiffies + HZ;
 	u8 data;
+	int i = 0;
 
-	usleep_range(200, 300);
+	usleep_range(20000, 300000);
 	do {
-		if (!(cros_ec_lpc_ops.read(EC_LPC_ADDR_HOST_CMD, 1, &data) &
-		    EC_LPC_STATUS_BUSY_MASK))
+		cros_ec_lpc_ops.read(EC_LPC_ADDR_HOST_CMD, 1, &data);
+		printk(KERN_ERR "GG: iter %d : status 0x%02X\n", i, data);
+		if (!(data & EC_LPC_STATUS_BUSY_MASK))
 			return 0;
+		i++;
 		usleep_range(100, 200);
 	} while (time_before(jiffies, one_second));
 
