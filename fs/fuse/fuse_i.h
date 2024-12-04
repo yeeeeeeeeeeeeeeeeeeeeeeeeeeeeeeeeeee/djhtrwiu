@@ -410,6 +410,9 @@ struct fuse_req {
 
 	/** fuse_mount this request belongs to */
 	struct fuse_mount *fm;
+
+	/** When (in jiffies) the request was created */
+	unsigned long create_time;
 };
 
 struct fuse_iqueue;
@@ -502,6 +505,9 @@ struct fuse_pqueue {
 	/** The list of requests under I/O */
 	struct list_head io;
 };
+
+/* Frequency (in seconds) of request timeout checks, if opted into */
+#define FUSE_WATCHDOG_TIMEOUT (60 * HZ)
 
 /**
  * Fuse device instance
@@ -890,6 +896,8 @@ struct fuse_conn {
 
 	/** Protects passthrough_req */
 	spinlock_t passthrough_req_lock;
+
+	struct task_struct *watchdog;
 };
 
 /*
@@ -1144,6 +1152,8 @@ void fuse_request_end(struct fuse_req *req);
 /* Abort all requests */
 void fuse_abort_conn(struct fuse_conn *fc);
 void fuse_wait_aborted(struct fuse_conn *fc);
+/* Check if any requests timed out */
+int fuse_watchdog_fn(void *conn);
 
 /**
  * Invalidate inode attributes
