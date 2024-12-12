@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d10146_af115d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-12T06:57:50Z",
+      "side": 1,
+      "message": "Should be okay to merge in general to pave the way for more DTS changes... \n\njust minor issues or maybe-redundant nodes.\n\nAfter addressing the comments, also change `WIP:` to `CHROMIUM:` so that I can merge",
+      "revId": "4daa514d7bde540989ea4e796e06deb11cccdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f9c7b9_d0b1a8bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-12T06:57:50Z",
+      "side": 1,
+      "message": "No compatible string?",
+      "revId": "4daa514d7bde540989ea4e796e06deb11cccdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adda5e5c_0d8eeb0b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-12T06:57:50Z",
+      "side": 1,
+      "message": "not standard I2C properties, and I don\u0027t see driver using it.",
+      "range": {
+        "startLine": 790,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 29
+      },
+      "revId": "4daa514d7bde540989ea4e796e06deb11cccdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6b262c_32916bfa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-12T06:57:50Z",
+      "side": 1,
+      "message": "I don\u0027t see driver for `mediatek,mt6985-uart-dma` compatible? and why can\u0027t it have a single continuous reg space?",
+      "revId": "4daa514d7bde540989ea4e796e06deb11cccdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
