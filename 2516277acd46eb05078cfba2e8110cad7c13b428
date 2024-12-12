@@ -16,6 +16,23 @@
       "message": "Seeing the following in the kernel logs:\n```\nrt5645 5-001a: ASoC: source widget I2S1 overwritten\nrt5645 5-001a: ASoC: source widget I2S2 overwritten\nrt5645 5-001a: ASoC: source widget I2S1 overwritten\nrt5645 5-001a: ASoC: source widget I2S2 overwritten\n```",
       "revId": "2516277acd46eb05078cfba2e8110cad7c13b428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46611d72_cc91c239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-12T07:41:21Z",
+      "side": 1,
+      "message": "Tested on Squirtle DVT, audio works normally.",
+      "revId": "2516277acd46eb05078cfba2e8110cad7c13b428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
