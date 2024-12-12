@@ -33,6 +33,24 @@
       "message": "Tested on Squirtle DVT, audio works normally.",
       "revId": "2516277acd46eb05078cfba2e8110cad7c13b428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5265af4_10409c54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-12T08:57:21Z",
+      "side": 1,
+      "message": "Also seen on v5.15 kernel. Ignoring it for now.",
+      "parentUuid": "439a4e66_30cf2d81",
+      "revId": "2516277acd46eb05078cfba2e8110cad7c13b428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
