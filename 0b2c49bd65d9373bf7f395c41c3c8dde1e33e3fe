@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5dc0786_0f0c3f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-12-13T08:14:35Z",
+      "side": 1,
+      "message": "FYI: chromeos-6.12 isn\u0027t ready for submission yet\n\nBut it\u0027s fine for the 2 patches to just \"Submit\" (bypassing CQ).",
+      "revId": "0b2c49bd65d9373bf7f395c41c3c8dde1e33e3fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
