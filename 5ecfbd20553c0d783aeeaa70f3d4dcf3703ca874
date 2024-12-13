@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7d480d_14e7f3c6",
+        "filename": "drivers/memory/mediatek/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-13T10:22:28Z",
+      "side": 1,
+      "message": "nit: I believe the default should be n.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4851cf25_0ef96fec",
+        "filename": "drivers/memory/mediatek/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-13T10:22:28Z",
+      "side": 1,
+      "message": "Use different config for testing e.g. CONFIG_MTK_SMPU_TEST",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cc2d65_a0486c8c",
+        "filename": "drivers/memory/mediatek/emi-mpu-test-v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-13T10:22:28Z",
+      "side": 1,
+      "message": "If these properties are fully for testing, I think they should be set in this file rather than in device tree.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0768898_17ce93d4",
+        "filename": "drivers/memory/mediatek/smpu-hook-v1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-13T10:22:28Z",
+      "side": 1,
+      "message": "What\u0027s the point of having a \"driver\" for registering a hook? Why not just merge this into smpu.c? Actually I think the better approach is registering the hook in the driver data or in the probe function.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ab4309_005fc53c",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-13T10:22:28Z",
+      "side": 1,
+      "message": "I don\u0027t find where this function being called.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e2703b_0f650690",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-13T10:22:28Z",
+      "side": 1,
+      "message": "Is it possible to use different compatible string for each component and put data in driver? You can refer drivers/soc/mediatek/mtk-svs.c or drivers/thermal/mediatek/lvts_thermal.c.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
