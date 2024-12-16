@@ -1083,6 +1083,7 @@ static int venc_queue_setup(struct vb2_queue *q,
 		return 0;
 	}
 
+<<<<<<< HEAD   (25f883 CHROMIUM: arm64: dts: mt8186: Add cpvdd node for squirtle)
 	if (test_bit(0, &core->sys_error)) {
 		if (inst->nonblock)
 			return -EAGAIN;
@@ -1093,6 +1094,8 @@ static int venc_queue_setup(struct vb2_queue *q,
 			return ret;
 	}
 
+=======
+>>>>>>> BRANCH (963e65 Linux 5.15.174)
 	ret = venc_pm_get(inst);
 	if (ret)
 		return ret;
@@ -1461,8 +1464,14 @@ static int venc_open(struct file *file)
 	if (inst->enc_state == VENUS_ENC_STATE_DEINIT)
 		inst->enc_state = VENUS_ENC_STATE_INIT;
 
+	if (inst->enc_state == VENUS_ENC_STATE_DEINIT)
+		inst->enc_state = VENUS_ENC_STATE_INIT;
+
+<<<<<<< HEAD   (25f883 CHROMIUM: arm64: dts: mt8186: Add cpvdd node for squirtle)
+=======
 	venus_helper_init_instance(inst);
 
+>>>>>>> BRANCH (963e65 Linux 5.15.174)
 	ret = venc_ctrl_init(inst);
 	if (ret)
 		goto err_free;

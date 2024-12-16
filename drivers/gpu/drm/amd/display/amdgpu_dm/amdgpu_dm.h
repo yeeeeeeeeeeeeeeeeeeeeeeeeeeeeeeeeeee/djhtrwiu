@@ -48,8 +48,12 @@
 
 #define AMDGPU_DM_MAX_NUM_EDP 2
 
+<<<<<<< HEAD   (25f883 CHROMIUM: arm64: dts: mt8186: Add cpvdd node for squirtle)
 #define AMDGPU_DMUB_NOTIFICATION_MAX 5
 
+=======
+#define AMDGPU_DMUB_NOTIFICATION_MAX 6
+>>>>>>> BRANCH (963e65 Linux 5.15.174)
 /*
 #include "include/amdgpu_dal_power_if.h"
 #include "amdgpu_dm_irq.h"

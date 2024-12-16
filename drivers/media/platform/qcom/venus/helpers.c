@@ -27,6 +27,11 @@ enum dpb_buf_owner {
 	FIRMWARE,
 };
 
+enum dpb_buf_owner {
+	DRIVER,
+	FIRMWARE,
+};
+
 struct intbuf {
 	struct list_head list;
 	u32 type;
@@ -122,12 +127,15 @@ int venus_helper_queue_dpb_bufs(struct venus_inst *inst)
 		if (buf->owned_by == FIRMWARE)
 			continue;
 
+<<<<<<< HEAD   (25f883 CHROMIUM: arm64: dts: mt8186: Add cpvdd node for squirtle)
 		/* free buffer from previous sequence which was released later */
 		if (dpb_size > buf->size) {
 			free_dpb_buf(inst, buf);
 			continue;
 		}
 
+=======
+>>>>>>> BRANCH (963e65 Linux 5.15.174)
 		fdata.clnt_data = buf->dpb_out_tag;
 
 		ret = hfi_session_process_buf(inst, &fdata);
@@ -149,7 +157,17 @@ int venus_helper_free_dpb_bufs(struct venus_inst *inst)
 	list_for_each_entry_safe(buf, n, &inst->dpbbufs, list) {
 		if (buf->owned_by == FIRMWARE)
 			continue;
+<<<<<<< HEAD   (25f883 CHROMIUM: arm64: dts: mt8186: Add cpvdd node for squirtle)
 		free_dpb_buf(inst, buf);
+=======
+
+		ida_free(&inst->dpb_ids, buf->dpb_out_tag);
+
+		list_del_init(&buf->list);
+		dma_free_attrs(inst->core->dev, buf->size, buf->va, buf->da,
+			       buf->attrs);
+		kfree(buf);
+>>>>>>> BRANCH (963e65 Linux 5.15.174)
 	}
 
 	if (list_empty(&inst->dpbbufs))
