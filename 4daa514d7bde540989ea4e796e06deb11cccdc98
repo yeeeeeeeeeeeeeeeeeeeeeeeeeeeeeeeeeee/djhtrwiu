@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8668e2c1_7a2d6cb8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-16T12:44:30Z",
+      "side": 1,
+      "message": "Thanks for reivew. This device node is not used. I remove it in PS:5",
+      "parentUuid": "87f9c7b9_d0b1a8bf",
+      "revId": "4daa514d7bde540989ea4e796e06deb11cccdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adda5e5c_0d8eeb0b",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e008d9c7_0ce3bde6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-16T12:44:30Z",
+      "side": 1,
+      "message": "Thanks for reivew. I remove them in PS:5",
+      "parentUuid": "adda5e5c_0d8eeb0b",
+      "range": {
+        "startLine": 790,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 29
+      },
+      "revId": "4daa514d7bde540989ea4e796e06deb11cccdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6b262c_32916bfa",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-12-12T06:57:50Z",
       "side": 1,
       "message": "I don\u0027t see driver for `mediatek,mt6985-uart-dma` compatible? and why can\u0027t it have a single continuous reg space?",
+      "revId": "4daa514d7bde540989ea4e796e06deb11cccdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a4c121_bf950eb0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-16T12:44:30Z",
+      "side": 1,
+      "message": "Thanks for reivew. I remove them in PS:5",
+      "parentUuid": "de6b262c_32916bfa",
       "revId": "4daa514d7bde540989ea4e796e06deb11cccdc98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
