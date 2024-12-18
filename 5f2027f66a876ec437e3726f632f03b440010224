@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59d7b4d_87eb9ab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3352035
+      },
+      "writtenOn": "2024-12-18T17:56:28Z",
+      "side": 1,
+      "message": "Hey, folks. I was told you are working on chromeos-6.12 branch and perhaps would help with this review. Thanks a lot.",
+      "revId": "5f2027f66a876ec437e3726f632f03b440010224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
