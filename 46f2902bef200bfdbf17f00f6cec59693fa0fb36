@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f2e4e0_1fd0865e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3797308
+      },
+      "writtenOn": "2024-12-21T03:17:05Z",
+      "side": 1,
+      "message": "Good and gorgeous",
+      "revId": "46f2902bef200bfdbf17f00f6cec59693fa0fb36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
