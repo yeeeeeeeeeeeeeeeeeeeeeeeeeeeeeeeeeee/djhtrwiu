@@ -176,14 +176,10 @@
 &pcie1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie1_pins_default>;
-	status = "okay";
+	/* pcie1 for SSD is reserved but unused. */
 };
 
 &pciephy0 {
-	status = "okay";
-};
-
-&pciephy1 {
 	status = "okay";
 };
 
@@ -423,8 +419,6 @@ ap_i2c_eusb: &i2c6 {
 	sd-uhs-ddr50;
 	vmmc-supply = <&pp2900_sd>;
 	vqmmc-supply = <&pp1800_2900_vmc>;
-
-	status = "okay";
 };
 
 &nor_flash {
