@@ -34,6 +34,24 @@
       "parentUuid": "e43b85f3_78f68fb9",
       "revId": "d9c3a2553bc1974daff6c3df3bd689397c5f6933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463cce0f_134adba7",
+        "filename": "drivers/media/platform/mediatek/mdp3/mdp_reg_imgi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:44:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bac98f4d_bb04e96e",
+      "revId": "d9c3a2553bc1974daff6c3df3bd689397c5f6933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
