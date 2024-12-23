@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca1c461_7bf44519",
+        "filename": "drivers/phy/mediatek/phy-mtk-pcie.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:33:36Z",
+      "side": 0,
+      "message": "If you remove this without modifying the device tree of mt8195, it might break mt8195",
+      "revId": "c5b0ce028752cc8c14b2a2c201e07b7de1572433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
