@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43b85f3_78f68fb9",
+        "filename": "drivers/media/platform/mediatek/mdp3/mdp_reg_imgi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:16:58Z",
+      "side": 1,
+      "message": "Define but not used. I believe you want to substitute those 0xFFFFFFFF in MM_REG_WRITE_MASK with these.",
+      "revId": "d9c3a2553bc1974daff6c3df3bd689397c5f6933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
