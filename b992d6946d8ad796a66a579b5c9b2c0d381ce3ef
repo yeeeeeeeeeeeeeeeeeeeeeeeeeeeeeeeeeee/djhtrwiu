@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419ec87c_41280b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-24T04:18:40Z",
+      "side": 1,
+      "message": "DRM maintainer reviewed the patch, so it\u0027s just a matter of time that this becomes FROMGIT/UPSTREAM",
+      "revId": "b992d6946d8ad796a66a579b5c9b2c0d381ce3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
