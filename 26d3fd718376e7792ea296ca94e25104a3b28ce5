@@ -16,6 +16,29 @@
       "message": "Turn this to a `CHROMIUM: ` instead of `WIP: `, and let\u0027s land this first.\n\nI\u0027d be hard to add any dt changes without a base to modify from.",
       "revId": "26d3fd718376e7792ea296ca94e25104a3b28ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e6f14c_a05a6533",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T03:51:47Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 434,
+        "endChar": 5
+      },
+      "revId": "26d3fd718376e7792ea296ca94e25104a3b28ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
