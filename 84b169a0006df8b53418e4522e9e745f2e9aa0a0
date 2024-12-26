@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c90b15_c6b262ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-26T06:53:27Z",
+      "side": 1,
+      "message": "The conflict bot mentions doesn\u0027t seem to be true.\n\nNeed another vote.",
+      "revId": "84b169a0006df8b53418e4522e9e745f2e9aa0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
