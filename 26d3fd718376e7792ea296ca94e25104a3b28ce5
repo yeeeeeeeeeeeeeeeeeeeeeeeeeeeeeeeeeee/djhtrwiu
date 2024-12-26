@@ -63,6 +63,30 @@
       },
       "revId": "26d3fd718376e7792ea296ca94e25104a3b28ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328b5028_8a920f4f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-26T08:20:45Z",
+      "side": 1,
+      "message": "Done. Patchset 6 remove the trailing whitespace.",
+      "parentUuid": "4cab2f20_b597ea96",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 434,
+        "endChar": 5
+      },
+      "revId": "26d3fd718376e7792ea296ca94e25104a3b28ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
