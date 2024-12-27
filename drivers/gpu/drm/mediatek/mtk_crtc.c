@@ -345,6 +345,8 @@ static void mtk_crtc_destroy(struct drm_crtc *crtc)
 	mtk_drm_cmdq_pkt_destroy(&mtk_crtc->cmdq_handle);
 
 	if (mtk_crtc->cmdq_client.chan) {
+		if (mtk_crtc->crc_provider)
+			mtk_crtc->crc_provider->funcs->crc_dettach(mtk_crtc->crc_provider->dev);
 		mbox_free_channel(mtk_crtc->cmdq_client.chan);
 		mtk_crtc->cmdq_client.chan = NULL;
 	}
@@ -948,9 +950,15 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 	if (cmdq_client.chan) {
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
+
+		if (mtk_crtc->crc_provider)
+			mtk_crtc->crc_provider->funcs->crc_store(mtk_crtc->crc_provider->dev,
+								 cmdq_handle);
+
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
 		if (mtk_crtc->sec_on)
 			cmdq_sec_insert_backup_cookie(cmdq_handle);
+
 		cmdq_pkt_finalize(cmdq_handle);
 		dma_sync_single_for_device(cmdq_client.chan->mbox->dev,
 					   cmdq_handle->pa_base,
@@ -1073,15 +1081,17 @@ static void mtk_crtc_crc_work(struct kthread_work *base)
 	struct mtk_crtc *mtk_crtc = container_of(work, typeof(*mtk_crtc), crc_work);
 	struct mtk_ddp_comp *comp = mtk_crtc->crc_provider;
 	u64 vblank = drm_crtc_vblank_count(&mtk_crtc->base);
+	void *val = NULL;
 
 	if (!mtk_crtc->base.crc.opened)
 		return;
 
 	comp->funcs->crc_read(comp->dev);
+	val = comp->funcs->crc_entry(comp->dev);
+	pr_err("crc=0x%08x, vblank=%llu\n", *((u32 *)val), vblank);
 
 	/* could take more than 50ms to finish */
-	drm_crtc_add_crc_entry(&mtk_crtc->base, true, vblank,
-				comp->funcs->crc_entry(comp->dev));
+	drm_crtc_add_crc_entry(&mtk_crtc->base, true, vblank, val);
 
 	drm_vblank_work_schedule(&mtk_crtc->crc_work, vblank + 1, true);
 }
@@ -1089,6 +1099,7 @@ static void mtk_crtc_crc_work(struct kthread_work *base)
 static int mtk_crtc_set_crc_source(struct drm_crtc *crtc, const char *src)
 {
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	u64 vblank = drm_crtc_vblank_count(crtc);
 
 	if (!src)
 		return -EINVAL;
@@ -1099,12 +1110,13 @@ static int mtk_crtc_set_crc_source(struct drm_crtc *crtc, const char *src)
 		return -EINVAL;
 	}
 
+	mtk_crtc_update_config(mtk_crtc, false);
+	pr_err("[%s] %d: vblank=%llu\n", __func__, __LINE__, vblank);
 	/*
 	 * skip the first crc because the first frame (vblank+1) is configured
 	 * by mtk_crtc_ddp_hw_init() when atomic enable
 	 */
-	drm_vblank_work_schedule(&mtk_crtc->crc_work,
-				 drm_crtc_vblank_count(crtc) + 2, false);
+	drm_vblank_work_schedule(&mtk_crtc->crc_work, vblank + 2, false);
 	return 0;
 }
 
@@ -1616,9 +1628,10 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 			if (comp->funcs->ctm_set)
 				has_ctm = true;
 
-			if (comp->funcs->crc_cnt &&
-			    comp->funcs->crc_entry &&
-			    comp->funcs->crc_read)
+			if (comp->funcs->crc_cnt && comp->funcs->crc_entry &&
+			    comp->funcs->crc_read && comp->funcs->crc_attach &&
+			    comp->funcs->crc_dettach && comp->funcs->crc_store &&
+			    comp->funcs->crc_reset)
 				mtk_crtc->crc_provider = comp;
 
 		}
@@ -1696,6 +1709,10 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 		/* for sending blocking cmd in crtc disable */
 		init_waitqueue_head(&mtk_crtc->cb_blocking_queue);
 		priv->mbox_index++;
+
+		if (mtk_crtc->crc_provider)
+			mtk_crtc->crc_provider->funcs->crc_attach(mtk_crtc->crc_provider->dev,
+								  &mtk_crtc->cmdq_client);
 	}
 
 	if (priv->data->has_secure) {
@@ -1766,171 +1783,3 @@ cmdq_err:
 
 	return 0;
 }
-
-#if IS_REACHABLE(CONFIG_MTK_CMDQ)
-void mtk_crtc_destroy_crc_cmdq(struct mtk_crtc_crc *crc)
-{
-	if (!crc->cnt)
-		return;
-
-	if (crc->pa) {
-		dma_unmap_single(crc->cmdq_client.chan->mbox->dev,
-				 crc->pa, crc->cnt * sizeof(*crc->va),
-				 DMA_TO_DEVICE);
-		crc->pa = 0;
-	}
-
-	if (crc->cmdq_client.chan) {
-		cmdq_pkt_destroy(&crc->cmdq_client, &crc->cmdq_handle);
-		mbox_free_channel(crc->cmdq_client.chan);
-		crc->cmdq_client.chan = NULL;
-	}
-}
-
-/**
- * mtk_crtc_create_crc_cmdq - Create a CMDQ thread for syncing the CRCs
- * @dev: Kernel device node of the CRC provider
- * @crc: Pointer of the CRC to init
- *
- * This function will create a looping thread on GCE (Global Command Engine) to
- * keep the CRC up to date by monitoring the assigned event (usually the frame
- * done event) of the CRC provider, and read the CRCs from the registers to a
- * shared memory for the workqueue to read. To start/stop the looping thread,
- * please call 'mtk_crtc_start_crc_cmdq()' and 'mtk_crtc_stop_crc_cmdq()'
- * defined below
- *
- * The reaseon why we don't update the CRCs with CPU is that the front porch of
- * 4k60 timing in CEA-861 is less than 60us, and register read/write speed is
- * relatively unreliable comparing to GCE due to the bus design.
- *
- * We must create a new thread instead of using the original one for plane
- * update is because:
- * 1. We cannot add another wait-for-event command at the end of cmdq packet, or
- *    the cmdq callback will delay for too long
- * 2. Will get the CRC of the previous frame if using the existed wait-for-event
- *    command which is at the beginning of the packet
- */
-void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
-{
-	int i;
-	dma_addr_t crc_pa;
-
-	if (!crc->cnt) {
-		dev_warn(dev, "%s: not support\n", __func__);
-		return;
-	}
-
-	if (!crc->va) {
-		dev_warn(dev, "%s: no memory\n", __func__);
-		return;
-	}
-
-	crc->cmdq_client.client.dev = dev;
-	crc->cmdq_client.client.tx_block = false;
-	crc->cmdq_client.client.knows_txdone = true;
-	crc->cmdq_client.client.rx_callback = NULL;
-	crc->cmdq_client.chan = mbox_request_channel(&crc->cmdq_client.client, 0);
-	if (IS_ERR(crc->cmdq_client.chan)) {
-		dev_warn(dev, "%s: failed to create mailbox client\n", __func__);
-		crc->cmdq_client.chan = NULL;
-		goto cleanup;
-	}
-
-	if (cmdq_pkt_create(&crc->cmdq_client, &crc->cmdq_handle, PAGE_SIZE)) {
-		dev_warn(dev, "%s: failed to create cmdq packet\n", __func__);
-		goto cleanup;
-	}
-
-	/* map the entry to get a dma address for cmdq to store the crc */
-	crc->pa = dma_map_single(crc->cmdq_client.chan->mbox->dev,
-				 crc->va, crc->cnt * sizeof(*crc->va),
-				 DMA_FROM_DEVICE);
-
-	if (dma_mapping_error(crc->cmdq_client.chan->mbox->dev, crc->pa)) {
-		dev_err(dev, "%s: failed to map dma\n", __func__);
-		goto cleanup;
-	}
-
-	if (crc->cmdq_event)
-		cmdq_pkt_wfe(&crc->cmdq_handle, crc->cmdq_event, true);
-
-	for (i = 0; i < crc->cnt; i++) {
-		crc_pa = crc->pa + i * sizeof(*crc->va);
-
-		if (cmdq_addr_need_offset(crc->cmdq_client.chan, crc_pa))
-			crc_pa += cmdq_get_offset_pa(crc->cmdq_client.chan);
-
-		/* put crc to spr1 register */
-		cmdq_pkt_assign(&crc->cmdq_handle, CMDQ_THR_SPR_IDX0,
-				CMDQ_ADDR_HIGH(crc->cmdq_reg->pa_base));
-		cmdq_pkt_read_s(&crc->cmdq_handle, CMDQ_THR_SPR_IDX0,
-				CMDQ_ADDR_LOW(crc->cmdq_reg->offset + crc->ofs[i]),
-				CMDQ_THR_SPR_IDX1);
-
-		/* copy spr1 register to physical address of the crc */
-		cmdq_pkt_assign(&crc->cmdq_handle, CMDQ_THR_SPR_IDX2,
-				CMDQ_ADDR_HIGH(crc_pa));
-		cmdq_pkt_write_s(&crc->cmdq_handle, CMDQ_THR_SPR_IDX2,
-				 CMDQ_ADDR_LOW(crc_pa),
-				 CMDQ_THR_SPR_IDX1);
-	}
-
-	/* reset crc */
-	mtk_ddp_write_mask(&crc->cmdq_handle, ~0, crc->cmdq_reg, 0,
-			   crc->rst_ofs, crc->rst_msk);
-
-	/* clear reset bit */
-	mtk_ddp_write_mask(&crc->cmdq_handle, 0, crc->cmdq_reg, 0,
-			   crc->rst_ofs, crc->rst_msk);
-
-	/* jump to head of the cmdq packet */
-	cmdq_pkt_jump_abs(&crc->cmdq_handle, crc->cmdq_handle.pa_base,
-			  cmdq_get_shift_pa(crc->cmdq_client.chan));
-
-	return;
-
-cleanup:
-	mtk_crtc_destroy_crc_cmdq(crc);
-}
-
-/**
- * mtk_crtc_start_crc_cmdq - Start the GCE looping thread for CRC update
- * @crc: Pointer of the CRC information
- */
-void mtk_crtc_start_crc_cmdq(struct mtk_crtc_crc *crc)
-{
-	if (!crc->cmdq_client.chan)
-		return;
-
-	dma_sync_single_for_device(crc->cmdq_client.chan->mbox->dev,
-				   crc->cmdq_handle.pa_base,
-				   crc->cmdq_handle.cmd_buf_size,
-				   DMA_TO_DEVICE);
-	mbox_send_message(crc->cmdq_client.chan, &crc->cmdq_handle);
-	mbox_client_txdone(crc->cmdq_client.chan, 0);
-}
-
-/**
- * mtk_crtc_stop_crc_cmdq - Stop the GCE looping thread for CRC update
- * @crc: Pointer of the CRC information
- */
-void mtk_crtc_stop_crc_cmdq(struct mtk_crtc_crc *crc)
-{
-	if (!crc->cmdq_client.chan)
-		return;
-
-	/* remove all the commands from the cmdq packet */
-	mbox_flush(crc->cmdq_client.chan, 2000);
-}
-
-void mtk_crtc_read_crc(struct mtk_crtc_crc *crc)
-{
-	if (!crc->cmdq_client.chan)
-		return;
-
-	/* sync to see the most up-to-date copy of the DMA buffer */
-	dma_sync_single_for_cpu(crc->cmdq_client.chan->mbox->dev,
-				crc->pa, crc->cnt * sizeof(*crc->va),
-				DMA_FROM_DEVICE);
-}
-#endif

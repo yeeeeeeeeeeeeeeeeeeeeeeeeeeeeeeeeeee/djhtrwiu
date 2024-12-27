@@ -260,6 +260,9 @@ static int crtc_crc_release(struct inode *inode, struct file *filep)
 	struct drm_crtc *crtc = filep->f_inode->i_private;
 	struct drm_crtc_crc *crc = &crtc->crc;
 
+	/* temp not closed crc */
+	return 0;
+
 	/* terminate the infinite while loop if 'drm_dp_aux_crc_work' running */
 	spin_lock_irq(&crc->lock);
 	crc->opened = false;
