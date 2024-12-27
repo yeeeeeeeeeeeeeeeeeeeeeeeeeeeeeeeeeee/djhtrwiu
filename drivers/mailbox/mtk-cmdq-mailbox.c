@@ -258,7 +258,14 @@ static void cmdq_task_insert_into_thread(struct cmdq_task *task)
 
 static bool cmdq_thread_is_in_wfe(struct cmdq_thread *thread)
 {
-	return readl(thread->base + CMDQ_THR_WAIT_TOKEN) & CMDQ_THR_IS_WAITING;
+	u32 wait_token = readl(thread->base + CMDQ_THR_WAIT_TOKEN);
+
+	if (!!(wait_token & CMDQ_THR_IS_WAITING)) {
+		pr_err("%s %d: is waiting for event:%d\n", __func__, __LINE__, wait_token & 0x3ff);
+		return true;
+	}
+
+	return false;
 }
 
 static void cmdq_task_exec_done(struct cmdq_task *task, int sta)
@@ -603,8 +610,10 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 		return ret;
 
 	spin_lock_irqsave(&thread->chan->lock, flags);
-	if (list_empty(&thread->task_busy_list))
+	if (list_empty(&thread->task_busy_list)) {
+		pr_err("%s %d: thread is empty\n", __func__, __LINE__);
 		goto out;
+	}
 
 	WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
 	if (!cmdq_thread_is_in_wfe(thread))
@@ -622,11 +631,12 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
 
+	pr_err("%s %d drop pkt \n", __func__, __LINE__);
 out:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	pm_runtime_mark_last_busy(cmdq->mbox.dev);
 
-	return 0;
+	return -ENOEXEC;
 
 wait:
 	cmdq_thread_resume(thread);
@@ -638,6 +648,7 @@ wait:
 
 		return -EFAULT;
 	}
+	pr_err("%s %d wait pkt done\n", __func__, __LINE__);
 	pm_runtime_mark_last_busy(cmdq->mbox.dev);
 
 	return 0;

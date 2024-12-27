@@ -107,7 +107,12 @@ struct mtk_ddp_comp_funcs {
 	enum drm_mode_status (*mode_valid)(struct device *dev, const struct drm_display_mode *mode);
 	size_t (*crc_cnt)(struct device *dev);
 	u32 *(*crc_entry)(struct device *dev);
+	u32 *(*crc_valid)(struct device *dev);
 	void (*crc_read)(struct device *dev);
+	void (*crc_attach)(struct device *dev, struct cmdq_client *cmdq_client);
+	void (*crc_dettach)(struct device *dev);
+	void (*crc_store)(struct device *dev, struct cmdq_pkt *cmdq_pkt);
+	void (*crc_reset)(struct device *dev, struct cmdq_pkt *cmdq_pkt);
 	void (*get_dsc_info)(struct device *dev, struct dsc_info *dsc_info);
 	void (*set_dsc_info)(struct device *dev, const struct dsc_info *dsc_info);
 };

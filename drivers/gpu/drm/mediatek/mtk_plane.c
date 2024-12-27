@@ -235,6 +235,8 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	swap(plane->state->fb, new_state->fb);
 	wmb(); /* Make sure the above parameters are set before update */
 	new_plane_state->pending.async_dirty = true;
+
+	pr_err("Jason: %s %d: idx:%d\n", __func__, __LINE__, plane->index);
 	mtk_crtc_async_update(new_state->crtc, plane, state);
 }
 
@@ -290,6 +292,7 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
 
+	pr_err("Jason: %s %d: idx:%d\n", __func__, __LINE__, plane->index);
 	if (mtk_plane_state->pending.is_secure) {
 		struct drm_plane_state *old_state = drm_atomic_get_old_plane_state(state, plane);
 

@@ -21,5 +21,10 @@ void mtk_disp_outproc_enable_vblank(struct device *dev);
 void mtk_disp_outproc_disable_vblank(struct device *dev);
 size_t mtk_disp_outproc_crc_cnt(struct device *dev);
 u32 *mtk_disp_outproc_crc_entry(struct device *dev);
+u32 *mtk_disp_outproc_crc_valid(struct device *dev);
 void mtk_disp_outproc_crc_read(struct device *dev);
+void mtk_disp_outproc_crc_attach(struct device *dev, struct cmdq_client *cmdq_client);
+void mtk_disp_outproc_crc_dettach(struct device *dev);
+void mtk_disp_outproc_crc_store(struct device *dev, struct cmdq_pkt *cmdq_pkt);
+void mtk_disp_outproc_crc_reset(struct device *dev, struct cmdq_pkt *cmdq_pkt);
 #endif

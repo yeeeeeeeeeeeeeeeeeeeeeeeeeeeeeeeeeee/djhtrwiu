@@ -33,13 +33,15 @@ struct mtk_crtc_crc {
 	u32 rst_msk;
 	size_t cnt;
 	u32 *va;
+	u32 *valid_va;
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	dma_addr_t pa;
 	u32 cmdq_event;
-	struct cmdq_client_reg *cmdq_reg;
-	struct cmdq_client cmdq_client;
-	struct cmdq_pkt cmdq_handle;
+	struct cmdq_client *cmdq_client;
+	dma_addr_t pa;
+	dma_addr_t valid_pa;
+	dma_addr_t gce_ofs;
 #endif
+	bool attached;
 };
 
 void mtk_crtc_commit(struct drm_crtc *crtc);
@@ -51,13 +53,4 @@ int mtk_crtc_plane_check(struct drm_crtc *crtc, struct drm_plane *plane,
 void mtk_crtc_async_update(struct drm_crtc *crtc, struct drm_plane *plane,
 			   struct drm_atomic_state *plane_state);
 struct device *mtk_crtc_dma_dev_get(struct drm_crtc *crtc);
-
-#if IS_REACHABLE(CONFIG_MTK_CMDQ)
-void mtk_crtc_destroy_crc_cmdq(struct mtk_crtc_crc *crc);
-void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc);
-void mtk_crtc_stop_crc_cmdq(struct mtk_crtc_crc *crc);
-void mtk_crtc_start_crc_cmdq(struct mtk_crtc_crc *crc);
-void mtk_crtc_read_crc(struct mtk_crtc_crc *crc);
-#endif
-
 #endif /* MTK_CRTC_H */

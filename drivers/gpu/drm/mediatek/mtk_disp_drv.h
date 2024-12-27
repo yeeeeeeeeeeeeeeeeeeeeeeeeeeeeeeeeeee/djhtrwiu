@@ -223,7 +223,12 @@ const u32 *mtk_ovlsys_adaptor_get_formats(struct device *dev);
 size_t mtk_ovlsys_adaptor_get_num_formats(struct device *dev);
 size_t mtk_ovlsys_adaptor_crc_cnt(struct device *dev);
 u32 *mtk_ovlsys_adaptor_crc_entry(struct device *dev);
+u32 *mtk_ovlsys_adaptor_crc_valid(struct device *dev);
 void mtk_ovlsys_adaptor_crc_read(struct device *dev);
+void mtk_ovlsys_adaptor_crc_attach(struct device *dev, struct cmdq_client *cmdq_client);
+void mtk_ovlsys_adaptor_crc_dettach(struct device *dev);
+void mtk_ovlsys_adaptor_crc_store(struct device *dev, struct cmdq_pkt *cmdq_pkt);
+void mtk_ovlsys_adaptor_crc_reset(struct device *dev, struct cmdq_pkt *cmdq_pkt);
 
 void mtk_rdma_bypass_shadow(struct device *dev);
 int mtk_rdma_clk_enable(struct device *dev);

@@ -85,6 +85,7 @@ struct cmdq_pkt {
 	void			*cl;
 	bool			loop;
 	void			*sec_data;
+	u64			vblank_id;
 };
 
 struct cmdq_thread {
