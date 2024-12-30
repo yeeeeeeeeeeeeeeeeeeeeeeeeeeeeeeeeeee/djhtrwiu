@@ -16,6 +16,23 @@
       "message": "/mnt/host/source/src/third_party/kernel/v5.10/arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:24.33-33.4: ERROR (phandle_references): /backlight_lcd0: Reference to non-existent node or label \"reg_vsys\"\n\n/mnt/host/source/src/third_party/kernel/v5.10/arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:76.25-84.4: ERROR (phandle_references): /regulator5: Reference to non-existent node or label \"reg_vsys\"\n\n/mnt/host/source/src/third_party/kernel/v5.10/arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:86.25-94.4: ERROR (phandle_references): /regulator6: Reference to non-existent node or label \"reg_vsys\"",
       "revId": "bcbe4029677da7b0a537c96f56002e1d4554cd56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a576102_d51c3867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-12-30T03:40:29Z",
+      "side": 1,
+      "message": "Need to check: V-1.",
+      "revId": "bcbe4029677da7b0a537c96f56002e1d4554cd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
