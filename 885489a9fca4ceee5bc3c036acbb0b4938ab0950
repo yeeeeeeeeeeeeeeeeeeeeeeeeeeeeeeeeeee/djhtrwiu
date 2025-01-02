@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb7ed97_aee33f16",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:11:48Z",
+      "side": 1,
+      "message": "The mailbox is clearly a separate hardware block. It does not belong here. Please split into multiple separate devices _and_ a proper mailbox driver.\n\nThe remoteproc device then consumes whatever mailbox channels it needs.",
+      "range": {
+        "startLine": 1916,
+        "startChar": 0,
+        "endLine": 1927,
+        "endChar": 42
+      },
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8e2d9a_3412f275",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:11:48Z",
+      "side": 1,
+      "message": "Drop all the `vcp_` prefixes. This _is_ the VCP block.",
+      "range": {
+        "startLine": 1932,
+        "startChar": 0,
+        "endLine": 1956,
+        "endChar": 23
+      },
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72db8dd5_56219e12",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:11:48Z",
+      "side": 1,
+      "message": "What the heck is reserved? Give it a proper name. Describe what triggers it.",
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760f080f_b298f91f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:11:48Z",
+      "side": 1,
+      "message": "This is all software configuration. It does not belong in the device tree, which describes _only hardware_.\n\nSome bits can be derived from other properly described nodes:\n- vcp-sram-size: derive from `sram_base` reg size\n- vcp-dram-size: derive from `memory-region` size\n- core-nums: properly describe the cores as sub-nodes; alternatively the number of cores available on the SoC should be fixed and known anyway, so it should be tied to the _SoC-specific_ compatible string.\n\nOther bits should be in the driver, or embedded in the firmware blob as a \nset of parameters that apply to that firmware blob.\n\nAnything else should be tied to the compatible string and put in the driver.",
+      "range": {
+        "startLine": 1970,
+        "startChar": 0,
+        "endLine": 2019,
+        "endChar": 45
+      },
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff3c585_1836748a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:11:48Z",
+      "side": 1,
+      "message": "This is clearly _two_ mailbox controllers.\n\nSplit them as such. Also the _mailbox_ should not have things such as send or recv tables. The consumer of the mailbox decides how it is used, not the mailbox itself.",
+      "range": {
+        "startLine": 2022,
+        "startChar": 0,
+        "endLine": 2067,
+        "endChar": 4
+      },
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
