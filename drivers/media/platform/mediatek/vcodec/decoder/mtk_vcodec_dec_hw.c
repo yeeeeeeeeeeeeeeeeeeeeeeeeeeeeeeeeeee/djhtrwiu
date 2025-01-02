@@ -190,6 +190,7 @@ static int mtk_vdec_hw_probe(struct platform_device *pdev)
 	subdev_dev->main_dev = main_dev;
 	subdev_dev->reg_base[VDEC_HW_SYS] = main_dev->reg_base[VDEC_HW_SYS];
 	subdev_dev->reg_base[VDEC_HW_XPC] = main_dev->reg_base[VDEC_HW_MISC];
+	subdev_dev->reg_base[VDEC_HW_MMPC] = main_dev->reg_base[VDEC_HW_XPC];
 	set_bit(subdev_dev->hw_idx, main_dev->subdev_bitmap);
 
 	if (IS_SUPPORT_VDEC_HW_IRQ(hw_idx)) {
