@@ -62,6 +62,7 @@
 #define CMDQ_THR_IRQ_DONE		0x1
 #define CMDQ_THR_IRQ_ERROR		0x12
 #define CMDQ_THR_IRQ_EN			(CMDQ_THR_IRQ_ERROR | CMDQ_THR_IRQ_DONE)
+#define CMDQ_THR_WAITING_EVENT		GENMASK(9, 0)
 #define CMDQ_THR_IS_WAITING		BIT(31)
 
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
@@ -150,6 +151,14 @@ bool cmdq_addr_need_offset(struct mbox_chan *chan, dma_addr_t addr)
 	return (addr >= cmdq->pdata->mminfra_offset);
 }
 EXPORT_SYMBOL(cmdq_addr_need_offset);
+
+void cmdq_set_flush_event(struct mbox_chan *chan, u16 event)
+{
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+
+	thread->flush_event = event;
+}
+EXPORT_SYMBOL(cmdq_set_flush_event);
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -259,9 +268,18 @@ static void cmdq_task_insert_into_thread(struct cmdq_task *task)
 	cmdq_thread_invalidate_fetched_data(thread);
 }
 
-static bool cmdq_thread_is_in_wfe(struct cmdq_thread *thread)
+static bool cmdq_thread_is_in_wfe(struct cmdq_thread *thread, u16 event)
 {
-	return readl(thread->base + CMDQ_THR_WAIT_TOKEN) & CMDQ_THR_IS_WAITING;
+	u32 val = readl(thread->base + CMDQ_THR_WAIT_TOKEN);
+
+	if (!(val & CMDQ_THR_IS_WAITING))
+		return false;
+
+	/* the event id is not set */
+	if (event == CMDQ_EVENT_INVALID)
+		return true;
+
+	return (val & CMDQ_THR_WAITING_EVENT) == event;
 }
 
 static void cmdq_task_exec_done(struct cmdq_task *task, int sta)
@@ -623,7 +641,7 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 		goto out;
 
 	WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
-	if (!cmdq_thread_is_in_wfe(thread))
+	if (!cmdq_thread_is_in_wfe(thread, thread->flush_event))
 		goto wait;
 
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
@@ -770,6 +788,7 @@ static int cmdq_probe(struct platform_device *pdev)
 	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
 		cmdq->thread[i].base = cmdq->base + CMDQ_THR_BASE +
 				CMDQ_THR_SIZE * i;
+		cmdq->thread[i].flush_event = CMDQ_EVENT_INVALID;
 		INIT_LIST_HEAD(&cmdq->thread[i].task_busy_list);
 		cmdq->mbox.chans[i].con_priv = (void *)&cmdq->thread[i];
 	}

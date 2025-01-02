@@ -28,6 +28,8 @@
 #define CMDQ_WFE_WAIT			BIT(15)
 #define CMDQ_WFE_WAIT_VALUE		0x1
 
+#define CMDQ_EVENT_INVALID		BIT(10)
+
 /*
  * WFE arg_b
  * bit 0-11: wait value
@@ -92,6 +94,7 @@ struct cmdq_thread {
 	void __iomem		*base;
 	struct list_head	task_busy_list;
 	u32			priority;
+	u16			flush_event;
 };
 
 struct cmdq {
@@ -116,5 +119,6 @@ struct cmdq_task {
 u8 cmdq_get_shift_pa(struct mbox_chan *chan);
 dma_addr_t cmdq_get_offset_pa(struct mbox_chan *chan);
 bool cmdq_addr_need_offset(struct mbox_chan *chan, dma_addr_t addr);
+void cmdq_set_flush_event(struct mbox_chan *chan, u16 event);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */
