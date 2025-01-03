@@ -51,6 +51,7 @@
 #define DSI_RESET			BIT(0)
 #define DSI_EN				BIT(1)
 #define DPHY_RESET			BIT(2)
+#define DSI_CM_MODE_WAIT_DATA_EVERY_LINE_EN	BIT(24)
 
 #define DSI_MODE_CTRL		0x34
 #define MODE				(3)
@@ -118,6 +119,24 @@
 #define LD0_HS_TX_EN			BIT(0)
 #define LD0_ULPM_EN			BIT(1)
 #define LD0_WAKEUP_EN			BIT(2)
+
+#define DSI_BUF_CON0		0x300
+#define BUF_BUF_EN BIT(0)
+#define DSI_BUF_CON1		0x304
+#define DSI_TX_BUF_RW_TIMES	(DSI_BUF_CON0 + 0x10)
+#define DSI_BUF_SODI_HIGH	(DSI_BUF_CON0 + 0x14)
+#define DSI_BUF_SODI_LOW	(DSI_BUF_CON0 + 0x18)
+#define DSI_BUF_PREULTRA_HIGH	(DSI_BUF_CON0 + 0x24)
+#define DSI_BUF_PREULTRA_LOW	(DSI_BUF_CON0 + 0x28)
+#define DSI_BUF_ULTRA_HIGH	(DSI_BUF_CON0 + 0x2c)
+#define DSI_BUF_ULTRA_LOW	(DSI_BUF_CON0 + 0x30)
+#define DSI_BUF_URGENT_HIGH	(DSI_BUF_CON0 + 0x34)
+#define DSI_BUF_URGENT_LOW	(DSI_BUF_CON0 + 0x38)
+#define DSI_BUF_PREURGENT_HIGH	(DSI_BUF_CON0 + 0x3c)
+#define DSI_DEBUG_SEL		0x274
+#define MM_RST_SEL		BIT(10)
+#define DSI_RESERVED		0x3F8
+#define DSI_VDE_BLOCK_ULTRA BIT(29)
 
 #define DSI_PHY_TIMECON0	0x600
 #define LPX				(0xff << 0)
@@ -320,6 +339,12 @@ struct mtk_dsi_driver_data {
 	bool has_size_ctl;
 	bool cmdq_long_packet_ctl;
 	bool support_per_frame_lp;
+	bool dsi_buffer;
+	const u32 buffer_unit;
+	const u32 sram_unit;
+	const u32 urgent_lo_fifo_us;
+	const u32 urgent_hi_fifo_us;
+	const u32 output_valid_fifo_us;
 };
 
 struct mtk_dsi {
@@ -766,6 +791,121 @@ static s32 mtk_dsi_wait_for_irq_done(struct mtk_dsi *dsi, u32 irq_flag,
 	return ret;
 }
 
+static int mtk_dsi_calculate_rw_times(struct mtk_dsi *dsi,
+		u32 width, u32 height)
+{
+	u32 rw_times = 0;
+	u32 ps_wc = 0, in_width = 16;
+	u32 dsi_buf_bpp;
+
+	if (dsi->format == MIPI_DSI_FMT_RGB565)
+		dsi_buf_bpp = 2;
+	else
+		dsi_buf_bpp = 3;
+	ps_wc = width * dsi_buf_bpp;
+
+	if ((ps_wc * height % in_width) == 0)
+		rw_times = ps_wc * height / in_width;
+	else
+		rw_times = ps_wc * height / in_width + 1;
+
+	pr_info("%s,width=%d,height=%d,ps_wc:%d,rw_times=%d\n",
+			__func__, width, height, ps_wc, rw_times);
+
+	return rw_times;
+}
+
+static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
+{
+	u32 mmsys_clk = 208;
+	u32 tmp = 0, rw_times;
+	u32 preultra_hi, preultra_lo, ultra_hi, ultra_lo, urgent_hi, urgent_lo;
+	u32 fill_rate;
+	u32 sodi_hi, sodi_lo;
+	u32 sram_unit, buffer_unit;
+	u32 urgent_lo_fifo_us, urgent_hi_fifo_us, output_valid_us;
+	u32 dsi_buf_bpp;
+	/* line counter mode for vdo mode */
+	int dli_relay_1tnp = 2;
+	u32 buf_con = 1554;
+
+	if (dsi->format == MIPI_DSI_FMT_RGB565)
+		dsi_buf_bpp = 2;
+	else
+		dsi_buf_bpp = 3;
+
+	pr_info("bincai dsi->vm.pixelclock / 1000000=%lu\n", dsi->vm.pixelclock / 1000000);
+	mmsys_clk = dsi->vm.pixelclock / 1000000;
+	if (!mmsys_clk) {
+		pr_info("%s:%d mmclk is zero\n", __func__, __LINE__);
+		mmsys_clk = 208;
+	}
+
+	buffer_unit = dsi->driver_data->buffer_unit;
+	sram_unit = dsi->driver_data->sram_unit;
+	urgent_lo_fifo_us = dsi->driver_data->urgent_lo_fifo_us ?
+				dsi->driver_data->urgent_lo_fifo_us : 11;
+	urgent_hi_fifo_us = dsi->driver_data->urgent_hi_fifo_us ?
+				dsi->driver_data->urgent_hi_fifo_us : 12;
+	output_valid_us = dsi->driver_data->output_valid_fifo_us ?
+				dsi->driver_data->output_valid_fifo_us : 25;
+
+	if (dsi->driver_data->support_per_frame_lp)
+		mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_CM_MODE_WAIT_DATA_EVERY_LINE_EN,
+			     DSI_CM_MODE_WAIT_DATA_EVERY_LINE_EN);
+	else
+		mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_CM_MODE_WAIT_DATA_EVERY_LINE_EN, 0);
+
+	tmp = output_valid_us * dsi->data_rate * dsi->lanes / 8 / buffer_unit;
+
+	/* check output valid threshold exceed FIFO size if FIFO size is pre-defined */
+	if (buf_con)
+		tmp = (tmp >= (buf_con - 1)) ? (buf_con - 1) : tmp;
+
+
+	rw_times = mtk_dsi_calculate_rw_times(dsi, dsi->vm.vactive, dsi->vm.hactive);
+
+	pr_info(
+		"%s,mode=0x%lx,valid_theshold=0x%x,lp_perline_en=%d,1t%dp,buf_con:%d\n",
+		__func__, dsi->mode_flags & MIPI_DSI_MODE_VIDEO, tmp,
+		dsi->driver_data->support_per_frame_lp, dli_relay_1tnp, buf_con);
+
+	mtk_dsi_mask(dsi, DSI_BUF_CON1, 0x7fff, tmp);
+	mtk_dsi_mask(dsi, DSI_DEBUG_SEL, MM_RST_SEL, MM_RST_SEL);
+
+	/* enable ultra signal between SOF to VACT */
+	mtk_dsi_mask(dsi, DSI_RESERVED, DSI_VDE_BLOCK_ULTRA, 0);
+	/* 1TNP */
+	fill_rate = mmsys_clk * dli_relay_1tnp * dsi_buf_bpp / buffer_unit;
+
+	if (buf_con)
+		tmp = buf_con * sram_unit / buffer_unit;
+	else
+		tmp = (readl(dsi->regs + DSI_BUF_CON1) >> 16) * sram_unit / buffer_unit;
+
+	sodi_hi = tmp - (12 * (fill_rate - dsi->data_rate * dsi->lanes / 8
+			/ buffer_unit) / 10);
+	/*dsi->driver_data*/
+	sodi_lo = (23 + 5) * dsi->data_rate * dsi->lanes / 8 / buffer_unit;
+	preultra_hi = 36 * dsi->data_rate * dsi->lanes / 8 / buffer_unit;
+	preultra_lo = 35 * dsi->data_rate * dsi->lanes / 8 / buffer_unit;
+	ultra_hi = 26 * dsi->data_rate * dsi->lanes / 8 / buffer_unit;
+	ultra_lo = 25 * dsi->data_rate * dsi->lanes / 8 / buffer_unit;
+	urgent_hi = urgent_hi_fifo_us * dsi->data_rate * dsi->lanes / 8 / buffer_unit;
+	urgent_lo = urgent_lo_fifo_us * dsi->data_rate * dsi->lanes / 8 / buffer_unit;
+
+	writel((sodi_hi & 0xfffff), dsi->regs + DSI_BUF_SODI_HIGH);
+	writel((sodi_lo & 0xfffff), dsi->regs + DSI_BUF_SODI_LOW);
+	writel((preultra_hi & 0xfffff), dsi->regs + DSI_BUF_PREULTRA_HIGH);
+	writel((preultra_lo & 0xfffff), dsi->regs + DSI_BUF_PREULTRA_LOW);
+	writel((ultra_hi & 0xfffff), dsi->regs + DSI_BUF_ULTRA_HIGH);
+	writel((ultra_lo & 0xfffff), dsi->regs + DSI_BUF_ULTRA_LOW);
+	writel((urgent_hi & 0xfffff), dsi->regs + DSI_BUF_URGENT_HIGH);
+	writel((urgent_lo & 0xfffff), dsi->regs + DSI_BUF_URGENT_LOW);
+	writel(rw_times, dsi->regs + DSI_TX_BUF_RW_TIMES);
+	mtk_dsi_mask(dsi, DSI_BUF_CON0, BUF_BUF_EN, BUF_BUF_EN);
+}
+
 static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 {
 	struct mtk_dsi *dsi = dev_id;
@@ -859,7 +999,9 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	mtk_dsi_reset_engine(dsi);
 	mtk_dsi_phy_timconfig(dsi);
-
+	if (dsi->driver_data->dsi_buffer) {
+		mtk_dsi_tx_buf_rw(dsi);
+	}
 	mtk_dsi_ps_control(dsi, true);
 	mtk_dsi_set_vm_cmd(dsi);
 	mtk_dsi_config_vdo_timing(dsi);
@@ -1469,6 +1611,12 @@ static const struct mtk_dsi_driver_data mt8196_dsi_driver_data = {
 	.has_shadow_ctl = true,
 	.has_size_ctl = true,
 	.cmdq_long_packet_ctl = true,
+	.buffer_unit = 32,
+	.sram_unit = 32,
+	.urgent_lo_fifo_us = 11,
+	.urgent_hi_fifo_us = 12,
+	.output_valid_fifo_us = 35,
+	.dsi_buffer = true
 };
 
 static const struct of_device_id mtk_dsi_of_match[] = {
