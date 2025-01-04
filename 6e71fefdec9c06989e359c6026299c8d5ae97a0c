@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310585f5_4ca0dd7d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-04T10:11:18Z",
+      "side": 1,
+      "message": "The clock header needs to land first.",
+      "revId": "6e71fefdec9c06989e359c6026299c8d5ae97a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
