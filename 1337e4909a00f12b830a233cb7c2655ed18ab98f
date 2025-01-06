@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac1207c_4b496592",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T12:38:07Z",
+      "side": 1,
+      "message": "`mediatek,mt8196-cksys-gp2`\nAlso change the one in the driver\n\nDon\u0027t use \u0027_\u0027 in compatible string. Apply to all the compatible string in this patch",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec0abf6_ae4c91bd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T12:38:07Z",
+      "side": 1,
+      "message": "All the properties from `peri-clock-con` are unused",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3687aeed_e46b46a1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T12:38:07Z",
+      "side": 1,
+      "message": "Unused",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984a5572_9f2ee899",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T12:38:07Z",
+      "side": 1,
+      "message": "All the properties from `mediatek,pwm-topclk-ctl-reg` are unused",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
