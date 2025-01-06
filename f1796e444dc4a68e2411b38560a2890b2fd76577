@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661ef164_fef6ae91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T05:35:51Z",
+      "side": 1,
+      "message": "The names of the thermal zone nodes need to follow the pattern \"XXX-thermal\". Please adjust.",
+      "revId": "f1796e444dc4a68e2411b38560a2890b2fd76577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
