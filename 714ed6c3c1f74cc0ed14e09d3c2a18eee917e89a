@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c554ec_ed47b980",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T08:59:46Z",
+      "side": 1,
+      "message": "Please provide background on why this should be disabled.",
+      "revId": "714ed6c3c1f74cc0ed14e09d3c2a18eee917e89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
