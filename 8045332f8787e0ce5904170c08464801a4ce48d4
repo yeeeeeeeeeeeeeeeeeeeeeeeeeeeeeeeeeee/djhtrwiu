@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5435e2bf_2942ee6f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-01-07T06:57:27Z",
+      "side": 1,
+      "message": "yes, but current not used audio afe sram.",
+      "parentUuid": "297fecef_5260174e",
+      "revId": "8045332f8787e0ce5904170c08464801a4ce48d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8598c15_0d327d8c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 23
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-06T11:37:45Z",
       "side": 1,
       "message": "Are the above 3 properties being used?",
+      "revId": "8045332f8787e0ce5904170c08464801a4ce48d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa1050f_b1def520",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-01-07T06:57:27Z",
+      "side": 1,
+      "message": "if audio use sram, it will use these three properties.",
+      "parentUuid": "a8598c15_0d327d8c",
       "revId": "8045332f8787e0ce5904170c08464801a4ce48d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
