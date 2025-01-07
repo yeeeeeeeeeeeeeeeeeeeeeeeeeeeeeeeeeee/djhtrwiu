@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "240cb75c_0134e7a4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T12:09:57Z",
+      "side": 1,
+      "message": "I dropped the TODO but kept the reserved-memory node to avoid potential conflicts. This is relatively fine IMO.",
+      "parentUuid": "203fbe58_db84feef",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74d2d459_c23881af",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-07T09:55:43Z",
       "side": 1,
       "message": "Is this node needed?",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a171371_3a95090c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T12:09:57Z",
+      "side": 1,
+      "message": "dropped",
+      "parentUuid": "74d2d459_c23881af",
       "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01e46a2_6bc31e05",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T12:09:57Z",
+      "side": 1,
+      "message": "dropped. It doesn\u0027t seem to be used anywhere indeed.",
+      "parentUuid": "51f55f3c_10e14b6d",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "472f9b37_2eb13d22",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-01-07T09:55:43Z",
       "side": 1,
       "message": "Do we really have the driver for this?",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19397bc6_cf5581f4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T12:09:57Z",
+      "side": 1,
+      "message": "dropped",
+      "parentUuid": "472f9b37_2eb13d22",
       "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
