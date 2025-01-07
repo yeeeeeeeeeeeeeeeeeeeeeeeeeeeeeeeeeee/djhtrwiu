@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "941efc2e_bbcdc8e5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-07T13:28:54Z",
+      "side": 1,
+      "message": "It\u0027s fine for downstream, but not sure if it\u0027s fine for upstream.",
+      "parentUuid": "240cb75c_0134e7a4",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74d2d459_c23881af",
