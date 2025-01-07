@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679fa484_f97f1a30",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:07:02Z",
+      "side": 1,
+      "message": "Done for this one\n\nI added some TODO to track the rest, and move the invalid compatibles to fallback.",
+      "parentUuid": "6ac1207c_4b496592",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bec0abf6_ae4c91bd",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-06T12:38:07Z",
       "side": 1,
       "message": "All the properties from `peri-clock-con` are unused",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7842b2f_62a9cfd2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec0abf6_ae4c91bd",
       "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ded5f82_7b9bd65f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3687aeed_e46b46a1",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "984a5572_9f2ee899",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-06T12:38:07Z",
       "side": 1,
       "message": "All the properties from `mediatek,pwm-topclk-ctl-reg` are unused",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9780799b_d89cdf53",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "984a5572_9f2ee899",
       "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

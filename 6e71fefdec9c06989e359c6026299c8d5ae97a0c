@@ -16,6 +16,42 @@
       "message": "The clock header needs to land first.",
       "revId": "6e71fefdec9c06989e359c6026299c8d5ae97a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92336aa7_db6c9833",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310585f5_4ca0dd7d",
+      "revId": "6e71fefdec9c06989e359c6026299c8d5ae97a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a25c993_d10dc1ff",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310585f5_4ca0dd7d",
+      "revId": "6e71fefdec9c06989e359c6026299c8d5ae97a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
