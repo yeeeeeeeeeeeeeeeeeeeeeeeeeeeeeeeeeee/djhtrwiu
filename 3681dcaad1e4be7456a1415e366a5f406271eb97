@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f388560_ca819d2d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T13:59:10Z",
+      "side": 1,
+      "message": "DT can be upstreamed in only one or few patches, with most of the downstream patches squashed, so that\u0027s totally fine.",
+      "parentUuid": "941efc2e_bbcdc8e5",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74d2d459_c23881af",
