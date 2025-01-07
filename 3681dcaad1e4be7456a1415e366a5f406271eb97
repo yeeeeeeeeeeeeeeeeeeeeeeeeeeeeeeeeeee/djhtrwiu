@@ -16,6 +16,74 @@
       "message": "Pin-Yen, Hsin-Te: Ping for review",
       "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203fbe58_db84feef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-07T09:55:43Z",
+      "side": 1,
+      "message": "Remove. Add when the first sub-node is added.",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d2d459_c23881af",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-07T09:55:43Z",
+      "side": 1,
+      "message": "Is this node needed?",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f55f3c_10e14b6d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-07T09:55:43Z",
+      "side": 1,
+      "message": "Do we really have the driver for this?",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472f9b37_2eb13d22",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-07T09:55:43Z",
+      "side": 1,
+      "message": "Do we really have the driver for this?",
+      "revId": "3681dcaad1e4be7456a1415e366a5f406271eb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

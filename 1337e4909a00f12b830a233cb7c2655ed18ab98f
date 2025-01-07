@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64b00bbe_b8d36d83",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-07T09:55:43Z",
+      "side": 1,
+      "message": "Remove all the properties from `peri-wakeup` are unused.",
+      "parentUuid": "a7842b2f_62a9cfd2",
+      "revId": "1337e4909a00f12b830a233cb7c2655ed18ab98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3687aeed_e46b46a1",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 15
