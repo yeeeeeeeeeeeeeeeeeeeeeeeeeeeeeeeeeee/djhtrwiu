@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65a21d8_ca66ac8c",
+        "filename": "drivers/memory/mediatek/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-08T11:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c7d480d_14e7f3c6",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4851cf25_0ef96fec",
@@ -135,6 +153,24 @@
       "writtenOn": "2024-12-13T10:22:28Z",
       "side": 1,
       "message": "Is it possible to use different compatible string for each component and put data in driver? You can refer drivers/soc/mediatek/mtk-svs.c or drivers/thermal/mediatek/lvts_thermal.c.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5bab38_a5fb2130",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-08T11:12:59Z",
+      "side": 1,
+      "message": "This is only one device, and some data is sensitive data. Maybe not suitable for put data in it.",
+      "parentUuid": "17e2703b_0f650690",
       "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

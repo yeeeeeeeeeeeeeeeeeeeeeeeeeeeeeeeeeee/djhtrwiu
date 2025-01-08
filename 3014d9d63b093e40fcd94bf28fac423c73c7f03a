@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cd0ab39_7480c2fc",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-08T11:12:59Z",
+      "side": 1,
+      "message": "When kernel module probe and init, smpu need to remember mpu pointer. After that, hook register can get true mpu pointer and data.",
+      "parentUuid": "beaab8f8_8ac59631",
+      "revId": "3014d9d63b093e40fcd94bf28fac423c73c7f03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cc031aa_0bbada61",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 24
