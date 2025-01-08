@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195c6b94_e489bbe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-01-08T08:06:53Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8726335209368660433) is being automatically retried for the following reasons:\n- Some tests are now retryable:kukui-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "4b06225b40caf346313a3f6c90631ab380e4cc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
