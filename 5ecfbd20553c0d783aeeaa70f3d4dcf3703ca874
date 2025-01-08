@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d0da1a6_557f17dc",
+        "filename": "drivers/memory/mediatek/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-08T10:54:14Z",
+      "side": 1,
+      "message": "Suggest to enable with smpu together. It help to debug when issue occur.",
+      "parentUuid": "4851cf25_0ef96fec",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1cc2d65_a0486c8c",
         "filename": "drivers/memory/mediatek/emi-mpu-test-v2.c",
         "patchSetId": 7
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-13T10:22:28Z",
       "side": 1,
       "message": "If these properties are fully for testing, I think they should be set in this file rather than in device tree.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da0a0cb_68b61382",
+        "filename": "drivers/memory/mediatek/emi-mpu-test-v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-08T10:54:14Z",
+      "side": 1,
+      "message": "This c code is not for test, it\u0027s for debug used. If smpu violation occur, it will very useful for debug. Maybe not change this architecture. If architecture changes, debug flow will be very defficult.",
+      "parentUuid": "f1cc2d65_a0486c8c",
       "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
