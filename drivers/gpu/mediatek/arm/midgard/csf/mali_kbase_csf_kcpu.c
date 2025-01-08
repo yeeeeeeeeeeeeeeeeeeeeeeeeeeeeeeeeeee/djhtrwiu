@@ -31,6 +31,9 @@
 #include "mali_kbase_csf_util.h"
 #include <linux/export.h>
 #include <linux/version_compat_defs.h>
+#include <mali_kbase_regs_history_debugfs.h>
+#include "mali_kbase_csf_firmware_log.h"
+#include <backend/gpu/mali_kbase_pm_internal.h>
 
 #if IS_ENABLED(CONFIG_SYNC_FILE)
 #include "mali_kbase_fence.h"
@@ -40,6 +43,173 @@ static DEFINE_SPINLOCK(kbase_csf_fence_lock);
 #endif
 
 #define FENCE_WAIT_TIMEOUT_MS 3000
+
+#define CSHW_BASE 0x0030000
+#define CSHW_CSHWIF_0 0x4000 /* () CSHWIF 0 registers */
+#define CSHWIF(n) (CSHW_BASE + CSHW_CSHWIF_0 + (n)*256)
+#define CSHWIF_REG(n, r) (CSHWIF(n) + r)
+#define NR_HW_INTERFACES 6
+
+#define CSHW_IT_COMP_REG(r) (CSHW_BASE + 0x1000 + r)
+#define CSHW_IT_FRAG_REG(r) (CSHW_BASE + 0x2000 + r)
+#define CSHW_IT_TILER_REG(r)(CSHW_BASE + 0x3000 + r)
+
+static u32 kbase_reg_read(struct kbase_device *kbdev, u32 offset)
+{
+	return readl(kbdev->reg + offset);
+}
+
+static void dump_iterator_registers(struct kbase_device *kbdev)
+{
+	dev_err(kbdev->dev, "Compute  CTRL: %x STATUS: %x JASID: %u IRQ_RAW: %8x IRQ_STATUS: %8x EP_EVT_STATUS: %x BLOCKED_SB_ENTRY: %8x FAULT_STATUS %x QUEUE_COUNT %x",
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0x0)),
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0x4)),
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0x8)),
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0xD0)),
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0xDC)),
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0xA4)),
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0xA0)),
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0xE0)),
+		kbase_reg_read(kbdev, CSHW_IT_COMP_REG(0x20)));
+	dev_err(kbdev->dev, "Fragment CTRL: %x STATUS: %x JASID: %u IRQ_RAW: %8x IRQ_STATUS: %8x EP_EVT_STATUS: %x BLOCKED_SB_ENTRY: %8x FAULT_STATUS %x QUEUE_COUNT %x",
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0x0)),
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0x4)),
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0x8)),
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0xD0)),
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0xDC)),
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0xA4)),
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0xA0)),
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0xE0)),
+		kbase_reg_read(kbdev, CSHW_IT_FRAG_REG(0x20)));
+	dev_err(kbdev->dev, "Tiler    CTRL: %x STATUS: %x JASID: %u IRQ_RAW: %8x IRQ_STATUS: %8x EP_EVT_STATUS: %x BLOCKED_SB_ENTRY: %8x FAULT_STATUS %x QUEUE_COUNT %x",
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0x0)),
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0x4)),
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0x8)),
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0xD0)),
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0xDC)),
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0xA4)),
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0xA0)),
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0xE0)),
+		kbase_reg_read(kbdev, CSHW_IT_TILER_REG(0x20)));
+	dev_err(kbdev->dev, "\n");
+}
+
+static void dump_hwif_registers(struct kbase_context *kctx)
+{
+	struct kbase_device *kbdev = kctx->kbdev;
+	unsigned int i;
+
+	for (i = 0; i < NR_HW_INTERFACES; i++) {
+		u64 rb_start_ptr = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x100)) |
+				   ((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0x104)) << 32);
+		u64 rb_end_ptr, rb_read_ptr, rb_write_ptr, lb_start_ptr, lb_end_ptr, lb_read_ptr;
+		//u32 config, cb_stack, call_depth, jasid;
+		u32 config, cb_stack;
+
+		if (!rb_start_ptr)
+		{
+			dev_err(kbdev->dev, "CSHWIF %d inactive", i);
+			continue;
+		}
+
+		rb_end_ptr = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x108)) |
+			     ((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0x10C)) << 32);
+		rb_read_ptr = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x110)) |
+			      ((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0x114)) << 32);
+		rb_write_ptr = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x118)) |
+			       ((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0x11C)) << 32);
+		lb_start_ptr = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x130)) |
+			       ((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0x134)) << 32);
+		lb_end_ptr = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x138)) |
+			     ((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0x13C)) << 32);
+		lb_read_ptr = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x140)) |
+			      ((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0x144)) << 32);
+		cb_stack = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x14C));
+		config = kbase_reg_read(kbdev, CSHWIF_REG(i, 0x34));
+
+		dev_err(kbdev->dev, "Register dump of CSHWIF %d", i);
+		dev_err(kbdev->dev,
+			"RB_START: %llx RB_END: %llx RB_READ: %llx RB_WRITE %llx LB_START: %llx LB_END: %llx LB_READ: %llx CB_STACK %x CONFIG(JASID) %x",
+			rb_start_ptr, rb_end_ptr, rb_read_ptr, rb_write_ptr, lb_start_ptr,
+			lb_end_ptr, lb_read_ptr, cb_stack, config);
+		dev_err(kbdev->dev,
+			"STATUS: %x EMUL_INSTR: %llx WAIT_STATUS: %x SB_SET_SEL: %x SB_SEL: %x PREFETCH_BUF_CFG %x PREFETCH_BUF_STATUS %x",
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x24)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x60)) |
+				((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0x64)) << 32),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x74)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x78)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x7C)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x14)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x1C)));
+		dev_err(kbdev->dev,
+			"CMD_COUNTER: %x EVT_RAW: %x EVT_IRQ_STATUS: %x EVT_HALT_STATUS: %x FAULT_STATUS: %x FAULT_ADDR: %llx",
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x80)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x98)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0xA4)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0xAC)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0xB0)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0xB8)) |
+				((u64)kbase_reg_read(kbdev, CSHWIF_REG(i, 0xBC)) << 32));
+		dev_err(kbdev->dev, "ITER_COMPUTE: %x ITER_FRAGMENT: %x ITER_TILER: %x",
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x28)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x2C)),
+			kbase_reg_read(kbdev, CSHWIF_REG(i, 0x30)));
+		dev_err(kbdev->dev, "\n");
+	}
+}
+
+static void debug_dump_registers(struct kbase_device *kbdev)
+{
+	unsigned long flags;
+
+	kbase_io_history_dump(kbdev);
+
+	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
+	dev_err(kbdev->dev, "\tMCU desired = %d\n", kbase_pm_is_mcu_desired(kbdev));
+	dev_err(kbdev->dev, "\tMCU sw state = %d\n", kbdev->pm.backend.mcu_state);
+	dev_err(kbdev->dev, "Register state:");
+	dev_err(kbdev->dev, "  GPU_IRQ_RAWSTAT=0x%08x  GPU_STATUS=0x%08x MCU_STATUS=0x%08x",
+		kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(GPU_IRQ_RAWSTAT)),
+		kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(GPU_STATUS)),
+		kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(MCU_STATUS)));
+	dev_err(kbdev->dev,
+		"  JOB_IRQ_RAWSTAT=0x%08x  MMU_IRQ_RAWSTAT=0x%08x  GPU_FAULTSTATUS=0x%08x",
+		kbase_reg_read32(kbdev, JOB_CONTROL_ENUM(JOB_IRQ_RAWSTAT)),
+		kbase_reg_read32(kbdev, MMU_CONTROL_ENUM(IRQ_RAWSTAT)),
+		kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(GPU_FAULTSTATUS)));
+	dev_err(kbdev->dev, "  GPU_IRQ_MASK=0x%08x  JOB_IRQ_MASK=0x%08x  MMU_IRQ_MASK=0x%08x",
+		kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(GPU_IRQ_MASK)),
+		kbase_reg_read32(kbdev, JOB_CONTROL_ENUM(JOB_IRQ_MASK)),
+		kbase_reg_read32(kbdev, MMU_CONTROL_ENUM(IRQ_MASK)));
+	if (kbdev->gpu_props.gpu_id.arch_id < GPU_ID_ARCH_MAKE(14, 10, 0)) {
+		dev_err(kbdev->dev, "  PWR_OVERRIDE0=0x%08x  PWR_OVERRIDE1=0x%08x",
+			kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(PWR_OVERRIDE0)),
+			kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(PWR_OVERRIDE1)));
+		dev_err(kbdev->dev,
+			"  SHADER_CONFIG=0x%08x  L2_MMU_CONFIG=0x%08x  TILER_CONFIG=0x%08x",
+			kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(SHADER_CONFIG)),
+			kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(L2_MMU_CONFIG)),
+			kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(TILER_CONFIG)));
+		dev_err(kbdev->dev,
+			"  SHADER_PRESENT=0x%08x  SHADER_READY=0x%08x  SHADER_PWRTRANS=0x%08x",
+			kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT)),
+			kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(SHADER_READY)),
+			kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(SHADER_PWRTRANS)));
+		dev_err(kbdev->dev, "\tTiler =%016llx\n",
+			kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(TILER_READY)));
+		dev_err(kbdev->dev, "\tL2    =%016llx\n",
+			kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(L2_READY)));
+		dev_err(kbdev->dev, "Cores transitioning :\n");
+		dev_err(kbdev->dev, "\tTiler =%016llx\n",
+			kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(TILER_PWRTRANS)));
+		dev_err(kbdev->dev, "\tL2    =%016llx\n",
+			kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(L2_PWRTRANS)));
+	}
+
+	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+}
+
 
 static int kbase_kcpu_map_import_prepare(struct kbase_kcpu_command_queue *kcpu_queue,
 					 struct base_kcpu_command_import_info *import_info,
@@ -1949,11 +2119,13 @@ static void kcpu_fence_timeout_dump(struct kbase_kcpu_command_queue *queue,
 				    struct kbasep_printer *kbpr)
 {
 	struct kbase_context *kctx = queue->kctx;
+	struct kbase_device *kbdev = kctx->kbdev;
 	struct kbase_kcpu_command *cmd;
 	struct kbase_kcpu_command_fence_info *fence_info;
 	struct kbase_kcpu_dma_fence *kcpu_fence;
 	struct dma_fence *fence;
 	struct kbase_sync_fence_info info;
+	unsigned long flags;
 	u16 i;
 
 	mutex_lock(&queue->lock);
@@ -2007,6 +2179,8 @@ static void kcpu_fence_timeout_dump(struct kbase_kcpu_command_queue *queue,
 
 	kbase_fence_put(fence);
 	mutex_unlock(&queue->lock);
+
+	debug_dump_registers(kctx->kbdev);
 
 	kbasep_csf_csg_active_dump_print(kctx->kbdev, kbpr);
 	kbasep_csf_csg_dump_print(kctx, kbpr);
