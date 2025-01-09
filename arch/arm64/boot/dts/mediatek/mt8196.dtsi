@@ -464,6 +464,10 @@
 		#size-cells = <0>;
 	};
 
+	clkchk {
+		compatible = "mediatek,mt8196-clkchk";
+	};
+
 	clkitg: clkitg {
 		compatible = "simple-bus";
 		#address-cells = <1>;
@@ -659,6 +663,10 @@
 				<GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
 				<GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>;
 		clock-frequency = <13000000>;
+	};
+
+	pdchk {
+		compatible = "mediatek,mt8196-pdchk";
 	};
 
 	psci {
