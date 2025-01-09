@@ -343,6 +343,7 @@ static void dl_rq_change_utilization(struct rq *rq, struct sched_dl_entity *dl_s
 	__add_rq_bw(new_bw, &rq->dl);
 }
 
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 static void dl_change_utilization(struct task_struct *p, u64 new_bw)
 {
 	WARN_ON_ONCE(p->dl.flags & SCHED_FLAG_SUGOV);
@@ -353,6 +354,8 @@ static void dl_change_utilization(struct task_struct *p, u64 new_bw)
 	dl_rq_change_utilization(task_rq(p), &p->dl, new_bw);
 }
 
+=======
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 static void __dl_clear_params(struct sched_dl_entity *dl_se);
 
 /*
@@ -412,8 +415,14 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se);
 static void task_non_contending(struct sched_dl_entity *dl_se)
 {
 	struct hrtimer *timer = &dl_se->inactive_timer;
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 	struct rq *rq = rq_of_dl_se(dl_se);
 	struct dl_rq *dl_rq = &rq->dl;
+=======
+	struct dl_rq *dl_rq = dl_rq_of_se(dl_se);
+	struct rq *rq = rq_of_dl_rq(dl_rq);
+	struct task_struct *p = dl_task_of(dl_se);
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 	s64 zerolag_time;
 
 	/*
@@ -445,9 +454,16 @@ static void task_non_contending(struct sched_dl_entity *dl_se)
 	if ((zerolag_time < 0) || hrtimer_active(&dl_se->inactive_timer)) {
 		if (dl_server(dl_se)) {
 			sub_running_bw(dl_se, dl_rq);
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 		} else {
 			struct task_struct *p = dl_task_of(dl_se);
+=======
 
+		if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+			struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
+
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 			if (dl_task(p))
 				sub_running_bw(dl_se, dl_rq);
 
@@ -461,6 +477,14 @@ static void task_non_contending(struct sched_dl_entity *dl_se)
 				raw_spin_unlock(&dl_b->lock);
 				__dl_clear_params(dl_se);
 			}
+=======
+			if (READ_ONCE(p->__state) == TASK_DEAD)
+				sub_rq_bw(dl_se, &rq->dl);
+			raw_spin_lock(&dl_b->lock);
+			__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(task_cpu(p)));
+			raw_spin_unlock(&dl_b->lock);
+			__dl_clear_params(dl_se);
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 		}
 
 		return;
@@ -768,7 +792,11 @@ static inline void deadline_queue_pull_task(struct rq *rq)
 static void
 enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags);
 static void enqueue_task_dl(struct rq *rq, struct task_struct *p, int flags);
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 static void dequeue_dl_entity(struct sched_dl_entity *dl_se, int flags);
+=======
+static void __dequeue_task_dl(struct rq *rq, struct task_struct *p, int flags);
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 static void wakeup_preempt_dl(struct rq *rq, struct task_struct *p, int flags);
 
 static inline void replenish_dl_new_period(struct sched_dl_entity *dl_se,
@@ -1444,7 +1472,35 @@ static u64 grub_reclaim(u64 delta, struct rq *rq, struct sched_dl_entity *dl_se)
 
 s64 dl_scaled_delta_exec(struct rq *rq, struct sched_dl_entity *dl_se, s64 delta_exec)
 {
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 	s64 scaled_delta_exec;
+=======
+	struct task_struct *curr = rq->curr;
+	struct sched_dl_entity *dl_se = &curr->dl;
+	s64 delta_exec, scaled_delta_exec;
+	int cpu = cpu_of(rq);
+
+	if (!dl_task(curr) || !on_dl_rq(dl_se))
+		return;
+
+	/*
+	 * Consumed budget is computed considering the time as
+	 * observed by schedulable tasks (excluding time spent
+	 * in hardirq context, etc.). Deadlines are instead
+	 * computed using hard walltime. This seems to be the more
+	 * natural solution, but the full ramifications of this
+	 * approach need further study.
+	 */
+	delta_exec = update_curr_common(rq);
+	if (unlikely(delta_exec <= 0)) {
+		if (unlikely(dl_se->dl_yielded))
+			goto throttle;
+		return;
+	}
+
+	if (dl_entity_is_special(dl_se))
+		return;
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 
 	/*
 	 * For tasks that participate in GRUB, we implement GRUB-PA: the
@@ -2027,7 +2083,11 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
 	 * be counted in the active utilization; hence, we need to call
 	 * add_running_bw().
 	 */
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 	if (!dl_se->dl_defer && dl_se->dl_throttled && !(flags & ENQUEUE_REPLENISH)) {
+=======
+	if (dl_se->dl_throttled && !(flags & ENQUEUE_REPLENISH)) {
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 		if (flags & ENQUEUE_WAKEUP)
 			task_contending(dl_se, flags);
 
@@ -2045,7 +2105,13 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
 	} else if (flags & ENQUEUE_REPLENISH) {
 		replenish_dl_entity(dl_se);
 	} else if ((flags & ENQUEUE_RESTORE) &&
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 		   dl_time_before(dl_se->deadline, rq_clock(rq_of_dl_se(dl_se)))) {
+=======
+		  !is_dl_boosted(dl_se) &&
+		  dl_time_before(dl_se->deadline,
+				 rq_clock(rq_of_dl_rq(dl_rq_of_se(dl_se))))) {
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 		setup_new_dl_entity(dl_se);
 	}
 
@@ -2150,11 +2216,27 @@ static void enqueue_task_dl(struct rq *rq, struct task_struct *p, int flags)
 
 	enqueue_dl_entity(&p->dl, flags);
 
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 	if (dl_server(&p->dl))
 		return;
-
+=======
 	if (!task_current(rq, p) && !p->dl.dl_throttled && p->nr_cpus_allowed > 1)
 		enqueue_pushable_dl_task(rq, p);
+}
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
+
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
+	if (!task_current(rq, p) && !p->dl.dl_throttled && p->nr_cpus_allowed > 1)
+		enqueue_pushable_dl_task(rq, p);
+=======
+static void __dequeue_task_dl(struct rq *rq, struct task_struct *p, int flags)
+{
+	update_stats_dequeue_dl(&rq->dl, &p->dl, flags);
+	dequeue_dl_entity(&p->dl, flags);
+
+	if (!p->dl.dl_throttled)
+		dequeue_pushable_dl_task(rq, p);
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 }
 
 static void dequeue_task_dl(struct rq *rq, struct task_struct *p, int flags)
@@ -2164,9 +2246,13 @@ static void dequeue_task_dl(struct rq *rq, struct task_struct *p, int flags)
 	if (p->on_rq == TASK_ON_RQ_MIGRATING)
 		flags |= DEQUEUE_MIGRATING;
 
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 	dequeue_dl_entity(&p->dl, flags);
 	if (!p->dl.dl_throttled && !dl_server(&p->dl))
 		dequeue_pushable_dl_task(rq, p);
+=======
+	__dequeue_task_dl(rq, p, flags);
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 }
 
 /*

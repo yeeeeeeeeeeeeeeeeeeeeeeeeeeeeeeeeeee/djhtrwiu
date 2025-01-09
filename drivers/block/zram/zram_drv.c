@@ -178,6 +178,7 @@ static inline u32 zram_get_priority(struct zram *zram, u32 index)
 static void zram_accessed(struct zram *zram, u32 index)
 {
 	zram_clear_flag(zram, index, ZRAM_IDLE);
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 	zram_clear_flag(zram, index, ZRAM_PP_SLOT);
 #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
 	zram->table[index].ac_time = ktime_get_boottime();
@@ -276,6 +277,12 @@ static struct zram_pp_slot *select_pp_slot(struct zram_pp_ctl *ctl)
 	return pps;
 }
 #endif
+=======
+#ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
+	zram->table[index].ac_time = ktime_get_boottime();
+#endif
+}
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 
 static inline void update_used_max(struct zram *zram,
 					const unsigned long pages)
@@ -390,7 +397,14 @@ static void mark_idle(struct zram *zram, ktime_t cutoff)
 
 	for (index = 0; index < nr_pages; index++) {
 		/*
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 		 * Do not mark ZRAM_SAME slots as ZRAM_IDLE, because no
+=======
+		 * Do not mark ZRAM_UNDER_WB slot as ZRAM_IDLE to close race.
+		 * See the comment in writeback_store.
+		 *
+		 * Also do not mark ZRAM_SAME slots as ZRAM_IDLE, because no
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 		 * post-processing (recompress, writeback) happens to the
 		 * ZRAM_SAME slot.
 		 *
@@ -399,6 +413,10 @@ static void mark_idle(struct zram *zram, ktime_t cutoff)
 		zram_slot_lock(zram, index);
 		if (!zram_allocated(zram, index) ||
 		    zram_test_flag(zram, index, ZRAM_WB) ||
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
+=======
+		    zram_test_flag(zram, index, ZRAM_UNDER_WB) ||
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 		    zram_test_flag(zram, index, ZRAM_SAME)) {
 			zram_slot_unlock(zram, index);
 			continue;

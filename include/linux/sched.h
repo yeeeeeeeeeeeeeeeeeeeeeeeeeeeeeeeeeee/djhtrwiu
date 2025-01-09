@@ -63,8 +63,11 @@ struct robust_list_head;
 struct root_domain;
 struct rq;
 struct sched_attr;
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 struct sched_param;
 struct sched_dl_entity;
+=======
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 struct seq_file;
 struct sighand_struct;
 struct signal_struct;
@@ -371,6 +374,10 @@ enum uclamp_id {
 extern struct root_domain def_root_domain;
 extern struct mutex sched_domains_mutex;
 #endif
+
+struct sched_param {
+	int sched_priority;
+};
 
 struct sched_info {
 #ifdef CONFIG_SCHED_INFO

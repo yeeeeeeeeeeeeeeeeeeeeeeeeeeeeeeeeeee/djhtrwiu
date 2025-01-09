@@ -1038,6 +1038,10 @@ static inline int rt_se_prio(struct sched_rt_entity *rt_se)
 static void update_curr_rt(struct rq *rq)
 {
 	struct task_struct *curr = rq->curr;
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
+=======
+	struct sched_rt_entity *rt_se = &curr->rt;
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 	s64 delta_exec;
 
 	if (curr->sched_class != &rt_sched_class)
@@ -1047,9 +1051,12 @@ static void update_curr_rt(struct rq *rq)
 	if (unlikely(delta_exec <= 0))
 		return;
 
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 #ifdef CONFIG_RT_GROUP_SCHED
 	struct sched_rt_entity *rt_se = &curr->rt;
 
+=======
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 	if (!rt_bandwidth_enabled())
 		return;
 

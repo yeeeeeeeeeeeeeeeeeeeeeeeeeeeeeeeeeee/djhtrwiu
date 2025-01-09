@@ -1214,6 +1214,7 @@ static inline void update_curr_task(struct task_struct *p, s64 delta_exec)
 	trace_sched_stat_runtime(p, delta_exec);
 	account_group_exec_runtime(p, delta_exec);
 	cgroup_account_cputime(p, delta_exec);
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 	if (p->dl_server)
 		dl_server_update(p->dl_server, delta_exec);
 }
@@ -1246,6 +1247,37 @@ static void update_curr(struct cfs_rq *cfs_rq)
 		return;
 
 	delta_exec = update_curr_se(rq, curr);
+=======
+}
+
+/*
+ * Used by other classes to account runtime.
+ */
+s64 update_curr_common(struct rq *rq)
+{
+	struct task_struct *curr = rq->curr;
+	s64 delta_exec;
+
+	delta_exec = update_curr_se(rq, &curr->se);
+	if (likely(delta_exec > 0))
+		update_curr_task(curr, delta_exec);
+
+	return delta_exec;
+}
+
+/*
+ * Update the current task's runtime statistics.
+ */
+static void update_curr(struct cfs_rq *cfs_rq)
+{
+	struct sched_entity *curr = cfs_rq->curr;
+	s64 delta_exec;
+
+	if (unlikely(!curr))
+		return;
+
+	delta_exec = update_curr_se(rq_of(cfs_rq), curr);
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 	if (unlikely(delta_exec <= 0))
 		return;
 
@@ -1253,6 +1285,7 @@ static void update_curr(struct cfs_rq *cfs_rq)
 	update_deadline(cfs_rq, curr);
 	update_min_vruntime(cfs_rq);
 
+<<<<<<< HEAD   (374845 FROMLIST: dma-buf: system_heap: Add a system-uncached heap r)
 	if (entity_is_task(curr)) {
 		struct task_struct *p = task_of(curr);
 
@@ -1266,6 +1299,10 @@ static void update_curr(struct cfs_rq *cfs_rq)
 		if (p->dl_server != &rq->fair_server)
 			dl_server_update(&rq->fair_server, delta_exec);
 	}
+=======
+	if (entity_is_task(curr))
+		update_curr_task(task_of(curr), delta_exec);
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 
 	account_cfs_rq_runtime(cfs_rq, delta_exec);
 }
@@ -3273,7 +3310,7 @@ static bool vma_is_accessed(struct mm_struct *mm, struct vm_area_struct *vma)
 	 * This is also done to avoid any side effect of task scanning
 	 * amplifying the unfairness of disjoint set of VMAs' access.
 	 */
-	if (READ_ONCE(current->mm->numa_scan_seq) < 2)
+	if ((READ_ONCE(current->mm->numa_scan_seq) - vma->numab_state->start_scan_seq) < 2)
 		return true;
 
 	pids = vma->numab_state->pids_active[0] | vma->numab_state->pids_active[1];
@@ -3420,10 +3457,18 @@ retry_pids:
 
 		/* Initialise new per-VMA NUMAB state. */
 		if (!vma->numab_state) {
-			vma->numab_state = kzalloc(sizeof(struct vma_numab_state),
-				GFP_KERNEL);
-			if (!vma->numab_state)
+			struct vma_numab_state *ptr;
+
+			ptr = kzalloc(sizeof(*ptr), GFP_KERNEL);
+			if (!ptr)
 				continue;
+
+			if (cmpxchg(&vma->numab_state, NULL, ptr)) {
+				kfree(ptr);
+				continue;
+			}
+
+			vma->numab_state->start_scan_seq = mm->numa_scan_seq;
 
 			vma->numab_state->next_scan = now +
 				msecs_to_jiffies(sysctl_numa_balancing_scan_delay);
@@ -12293,7 +12338,7 @@ static void _nohz_idle_balance(struct rq *this_rq, unsigned int flags)
 		 * work being done for other CPUs. Next load
 		 * balancing owner will pick it up.
 		 */
-		if (need_resched()) {
+		if (!idle_cpu(this_cpu) && need_resched()) {
 			if (flags & NOHZ_STATS_KICK)
 				has_blocked_load = true;
 			goto abort;
