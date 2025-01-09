@@ -173,6 +173,24 @@
       "parentUuid": "17e2703b_0f650690",
       "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a0469a_50ca6eb3",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-09T10:29:35Z",
+      "side": 1,
+      "message": "I can find 4 node in device tree, so I don\u0027t think this is only for one device.\n\nAbout putting data in driver, I mean move those dt property in platform data and tie to different compatible string.",
+      "parentUuid": "eb5bab38_a5fb2130",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
