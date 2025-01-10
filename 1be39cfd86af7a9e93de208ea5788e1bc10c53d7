@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed0b379_7b32d67f",
+        "filename": "drivers/phy/mediatek/phy-mtk-pcie.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-10T11:04:14Z",
+      "side": 1,
+      "message": "Why you need to move num_lanes out from  mtk_pcie_phy_data",
+      "revId": "1be39cfd86af7a9e93de208ea5788e1bc10c53d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
