@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead6c76c_68c35ed8",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-10T10:21:55Z",
+      "side": 1,
+      "message": "move \u0027}\u0027 to new line",
+      "revId": "df9adb73c49e96150d58fc7235a748a6f062f316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
