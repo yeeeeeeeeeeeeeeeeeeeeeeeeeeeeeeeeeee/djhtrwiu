@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51797066_a1c3c8f2",
+        "filename": "drivers/memory/mediatek/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T08:05:31Z",
+      "side": 1,
+      "message": "Pure debug code shouldn\u0027t be in the final production build.\n\nIf this is for debug usage, move all the debug code to a separate `TEST-ONLY` CL.\nYou can keep that in ToT for testing / debugging, and we\u0027ll simply drop that before project launch.",
+      "parentUuid": "7d0da1a6_557f17dc",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1cc2d65_a0486c8c",
         "filename": "drivers/memory/mediatek/emi-mpu-test-v2.c",
         "patchSetId": 7

@@ -50,6 +50,40 @@
       "message": "Use `/* */` instead of `//`",
       "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177b6f39_5aee73f1",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T08:05:31Z",
+      "side": 1,
+      "message": "This driver contains too many useless info-level logs like this.\n\nGo through all your `_info()` and reevalute the severity:\n\n- if it\u0027s in an error path, that should be `_err()`\n- if it\u0027s a critcal information that you need to see every single time, it can stay as `_info()`\n- otherwise, all move to debug level log.\n\nAnd always consider using `dev_` instead of `pr_` like this. (but the `driver removed` line itself is useless)",
+      "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce81fd9_fa09ca64",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T08:05:31Z",
+      "side": 1,
+      "message": "I think you can just unconditionally set to NULL for everything. everything will be tore down anyways.",
+      "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
