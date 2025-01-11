@@ -16,6 +16,24 @@
       "message": "Why you need to move num_lanes out from  mtk_pcie_phy_data",
       "revId": "1be39cfd86af7a9e93de208ea5788e1bc10c53d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c04f1693_73f59be7",
+        "filename": "drivers/phy/mediatek/phy-mtk-pcie.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1451702
+      },
+      "writtenOn": "2025-01-11T02:51:27Z",
+      "side": 1,
+      "message": "Some SoCs may have more than one PCIe port, and each port may have a different number of lanes. The num_lanes in the SoC data cannot distinguish between each port, so moving it to the device tree may be better.",
+      "parentUuid": "9ed0b379_7b32d67f",
+      "revId": "1be39cfd86af7a9e93de208ea5788e1bc10c53d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
