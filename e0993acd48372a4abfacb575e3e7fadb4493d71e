@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e25088_d8b3d589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-11T13:38:58Z",
+      "side": 1,
+      "message": "The comment still needs to be addressed.\n\nI\u0027d be hard to migrate in the future",
+      "revId": "e0993acd48372a4abfacb575e3e7fadb4493d71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
