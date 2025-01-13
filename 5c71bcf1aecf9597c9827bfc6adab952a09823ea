@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f379a065_f65261cd",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-13T07:52:42Z",
+      "side": 1,
+      "message": "Remove this line",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af126203_3dcb3ed8",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-13T07:52:42Z",
+      "side": 1,
+      "message": "Remove this line",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f7bad3_89bf44b6",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-13T07:52:42Z",
+      "side": 1,
+      "message": "Does this node exist?",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdd8068_1453c16b",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-13T07:52:42Z",
+      "side": 1,
+      "message": "Do you ever call platform_set_drvdata???",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85608799_c28a9e8e",
+        "filename": "include/soc/mediatek/emi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-13T07:52:42Z",
+      "side": 1,
+      "message": "Also move this file to TEST-ONLY patch. It looks like you don\u0027t include this header file in the driver.",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f119d570_4b276d30",
+        "filename": "include/soc/mediatek/smpu.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-13T07:52:42Z",
+      "side": 1,
+      "message": "I don\u0027t think this line is needed.",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
