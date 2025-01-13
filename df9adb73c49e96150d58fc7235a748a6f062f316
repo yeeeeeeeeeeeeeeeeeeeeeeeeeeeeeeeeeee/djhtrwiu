@@ -16,6 +16,24 @@
       "message": "move \u0027}\u0027 to new line",
       "revId": "df9adb73c49e96150d58fc7235a748a6f062f316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d9ed13_d95f9357",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-01-13T01:10:25Z",
+      "side": 1,
+      "message": "will fix it in next patch",
+      "parentUuid": "ead6c76c_68c35ed8",
+      "revId": "df9adb73c49e96150d58fc7235a748a6f062f316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
