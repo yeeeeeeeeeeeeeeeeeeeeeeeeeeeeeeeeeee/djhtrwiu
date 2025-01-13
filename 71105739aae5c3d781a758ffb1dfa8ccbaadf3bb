@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab1c961_5292dc57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:12:55Z",
+      "side": 1,
+      "message": "And please run buildtest to ensure it can pass CQ: https://docs.google.com/document/d/111yprwpoN8-bxrAh_B1c_1JzD4M0O42WCKpiCMKMISs/edit?tab\u003dt.0#bookmark\u003did.iyatt8qmnwon",
+      "revId": "71105739aae5c3d781a758ffb1dfa8ccbaadf3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3076d58_b51e1bcf",
