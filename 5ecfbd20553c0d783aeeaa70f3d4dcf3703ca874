@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8345a11_902f470e",
+        "filename": "drivers/memory/mediatek/emi-mpu-test-v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "close as the code has been moved to TEST-ONLY",
+      "parentUuid": "1da0a0cb_68b61382",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0768898_17ce93d4",
@@ -155,6 +173,24 @@
       "writtenOn": "2024-12-13T10:22:28Z",
       "side": 1,
       "message": "What\u0027s the point of having a \"driver\" for registering a hook? Why not just merge this into smpu.c? Actually I think the better approach is registering the hook in the driver data or in the probe function.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3124469_815f3a79",
+        "filename": "drivers/memory/mediatek/smpu-hook-v1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "There should be little change needed here.\n\nMake smpu_isr_vio_hook() nonstatic, and add another simple header for definition, and include the header in smpu.c.\n\nThen module_init() can be dropped in this file as this now only does hook implementation, while hook registertaion can be done directly in smpu_probe().\n\nThe hook registration should be part of smpu main file but not in a separate module especially when that\u0027s the only thing it does.",
+      "parentUuid": "f0768898_17ce93d4",
       "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -243,6 +279,24 @@
       "side": 1,
       "message": "I can find 4 node in device tree, so I don\u0027t think this is only for one device.\n\nAbout putting data in driver, I mean move those dt property in platform data and tie to different compatible string.",
       "parentUuid": "eb5bab38_a5fb2130",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007bd94f_217352f9",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "Close as the driver is downstream and refactor will take long for the owner",
+      "parentUuid": "04a0469a_50ca6eb3",
       "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

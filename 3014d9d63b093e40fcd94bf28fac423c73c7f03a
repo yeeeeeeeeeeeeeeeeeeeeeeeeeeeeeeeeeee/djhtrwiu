@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1fc9670_6cb97159",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "Close as the driver is downstream and refactor will take long for the owner",
+      "parentUuid": "0678ccd6_2645d43f",
+      "revId": "3014d9d63b093e40fcd94bf28fac423c73c7f03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc031aa_0bbada61",

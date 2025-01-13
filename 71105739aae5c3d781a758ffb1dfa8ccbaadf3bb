@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1404e800_beec8a15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "Add more infromation for future maintenance.\n\nWhat does SMPU stand for and do to memory, and more importantly, mention that this is intentionally a downstream driver, do not try to upstream it.",
+      "revId": "71105739aae5c3d781a758ffb1dfa8ccbaadf3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97d28dc_b5ea4b88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK\u003db:383958185",
+      "revId": "71105739aae5c3d781a758ffb1dfa8ccbaadf3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e601ad46_f2385ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "Looks better, and close some comments where we discussed and owner said it\u0027d take long to refactor",
+      "revId": "71105739aae5c3d781a758ffb1dfa8ccbaadf3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3076d58_b51e1bcf",
+        "filename": "drivers/memory/mediatek/smpu-hook-v1.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "static",
+      "revId": "71105739aae5c3d781a758ffb1dfa8ccbaadf3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6af0af_430bf36b",
+        "filename": "drivers/memory/mediatek/smpu-hook-v1.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "static",
+      "revId": "71105739aae5c3d781a758ffb1dfa8ccbaadf3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1dd3899_306fec3b",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T04:03:18Z",
+      "side": 1,
+      "message": "Should be replaced by `module_platform_driver()` to shorten code and ensure unregister on module exit (if necessary).",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 734,
+        "endChar": 23
+      },
+      "revId": "71105739aae5c3d781a758ffb1dfa8ccbaadf3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
