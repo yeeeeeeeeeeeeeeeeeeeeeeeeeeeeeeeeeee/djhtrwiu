@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0dc09f1_7f118cfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T08:02:51Z",
+      "side": 1,
+      "message": "Looks okay in general, but one question, have you test this with on existing platforms?\n\nMy concern is that maybe some struct change can cause SCP on existing platforms to break, as the struct is not compatible anymore.",
+      "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
