@@ -33,6 +33,24 @@
       "message": "Use the same pio node as above.",
       "revId": "63ba30c75d6cf17056ac8fac3ce871d63e76bf39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87fca7e_3a764794",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 34
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-13T11:33:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0def94_d0648732",
+      "revId": "63ba30c75d6cf17056ac8fac3ce871d63e76bf39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
