@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef7f270_91f4cb40",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-13T02:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa0f78aa_33ac5d9e",
+      "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c34bdb_2f688f03",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-09T10:29:35Z",
       "side": 1,
       "message": "Fix the format",
+      "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ba607c_129c6d89",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-13T02:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c34bdb_2f688f03",
       "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed87e488_696a2fe8",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-13T02:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1dda9f_16dbab47",
+      "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "177b6f39_5aee73f1",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-10T08:05:31Z",
       "side": 1,
       "message": "This driver contains too many useless info-level logs like this.\n\nGo through all your `_info()` and reevalute the severity:\n\n- if it\u0027s in an error path, that should be `_err()`\n- if it\u0027s a critcal information that you need to see every single time, it can stay as `_info()`\n- otherwise, all move to debug level log.\n\nAnd always consider using `dev_` instead of `pr_` like this. (but the `driver removed` line itself is useless)",
+      "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "369898cd_e3a80779",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-13T02:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177b6f39_5aee73f1",
       "revId": "e4870c7a31c8f81d5a2cd00cea61dae690c3f861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6ef7d9_9d8d0aa8",
+        "filename": "drivers/memory/mediatek/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-13T02:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51797066_a1c3c8f2",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1cc2d65_a0486c8c",
@@ -154,6 +172,24 @@
       "writtenOn": "2024-12-13T10:22:28Z",
       "side": 1,
       "message": "I don\u0027t find where this function being called.",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ac926b_a9751531",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-13T02:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58ab4309_005fc53c",
       "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
