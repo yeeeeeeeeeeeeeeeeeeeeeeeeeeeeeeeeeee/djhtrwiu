@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "967811e5_57ad0329",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-14T11:51:05Z",
+      "side": 1,
+      "message": "This request may wait for stage 2 release",
+      "parentUuid": "f379a065_f65261cd",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af126203_3dcb3ed8",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 39
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f06a736f_5cb66444",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-14T11:51:05Z",
+      "side": 1,
+      "message": "This request may wait for stage 2 release",
+      "parentUuid": "af126203_3dcb3ed8",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40f7bad3_89bf44b6",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 39
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-13T07:52:42Z",
       "side": 1,
       "message": "Does this node exist?",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19e053f_b2f4a6b2",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-14T11:51:05Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "40f7bad3_89bf44b6",
       "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +153,24 @@
       "writtenOn": "2025-01-13T07:52:42Z",
       "side": 1,
       "message": "I don\u0027t think this line is needed.",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1396174f_157f3072",
+        "filename": "include/soc/mediatek/smpu.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-14T11:51:05Z",
+      "side": 1,
+      "message": "This line may need exist for smpu.c and smpu-hook-v1.c",
+      "parentUuid": "f119d570_4b276d30",
       "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
