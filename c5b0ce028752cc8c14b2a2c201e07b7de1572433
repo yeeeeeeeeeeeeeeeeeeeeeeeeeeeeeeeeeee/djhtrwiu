@@ -16,6 +16,24 @@
       "message": "If you remove this without modifying the device tree of mt8195, it might break mt8195",
       "revId": "c5b0ce028752cc8c14b2a2c201e07b7de1572433",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47dd728_d6004bd4",
+        "filename": "drivers/phy/mediatek/phy-mtk-pcie.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T08:31:47Z",
+      "side": 0,
+      "message": "Due to the backward compatibility issue, please use the approach mentioned in another comment.",
+      "parentUuid": "5ca1c461_7bf44519",
+      "revId": "c5b0ce028752cc8c14b2a2c201e07b7de1572433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
