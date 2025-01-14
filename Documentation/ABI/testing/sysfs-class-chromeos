@@ -31,3 +31,15 @@ Date:		August 2015
 KernelVersion:	4.2
 Description:
 		Show the information about the EC software and hardware.
+
+What:		/sys/class/chromeos/cros_ec/dp_states
+Date:		January 2025
+Description:
+		Show the mux state for each typec port.
+		dp_states entry shows if Display Port is connected.
+
+What:		/sys/class/chromeos/cros_ec/hpd_states
+Date:		January 2025
+Description:
+		Show the mux state for each typec port.
+		hpd_states entry shows if Hot Plug Detect level is asserted.
