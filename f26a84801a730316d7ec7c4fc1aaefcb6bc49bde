@@ -16,6 +16,24 @@
       "message": "Looks okay in general, but one question, have you test this with on existing platforms?\n\nMy concern is that maybe some struct change can cause SCP on existing platforms to break, as the struct is not compatible anymore.",
       "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5d988b_8d38e8a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-01-14T08:33:30Z",
+      "side": 1,
+      "message": "Thanks for your help reviewing.\n\nYes, the \u0027venc ipi msg\u0027 struct is changed, but we modify it at end of structure, so it will not break the compatible on existing platform, and we have tested it on SCP platform before.",
+      "parentUuid": "e0dc09f1_7f118cfc",
+      "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
