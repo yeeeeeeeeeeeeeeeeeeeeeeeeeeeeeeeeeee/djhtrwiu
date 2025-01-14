@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1eae838_58ce8059",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 3526,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T06:09:39Z",
+      "side": 1,
+      "message": "Audio routing belongs in the board dts. You are describing the route from the external codec to the actual headphone jack. Neither of them are in the SoC.",
+      "range": {
+        "startLine": 3525,
+        "startChar": 0,
+        "endLine": 3526,
+        "endChar": 30
+      },
+      "revId": "c8c45879ee57c6fd4ea7f7e1c913f7305570fdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6405af80_7f4b2bfc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 3556,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T06:09:39Z",
+      "side": 1,
+      "message": "For upstreaming:\n\nAccording to the binding, pinmux node names must end in `-pins`. Please also add `_pins` to the label to match their type.\n\nThis applies to all the nodes in this CL.\n\n```suggestion\n\taud_clk_mosi_off_pins: aud-clk-mosi-off-pins {\n```",
+      "range": {
+        "startLine": 3556,
+        "startChar": 0,
+        "endLine": 3556,
+        "endChar": 37
+      },
+      "revId": "c8c45879ee57c6fd4ea7f7e1c913f7305570fdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe894c1e_ba37382d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T06:09:39Z",
+      "side": 1,
+      "message": "For upstreaming:\n\nPlease make the name match the actual pin usage / signal type.\n\nThis applies to all the nodes in this CL.\n```suggestion\n\t\tpins-mosi {\n```",
+      "revId": "c8c45879ee57c6fd4ea7f7e1c913f7305570fdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fa03ec_d80fdf2e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 3615,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T06:09:39Z",
+      "side": 1,
+      "message": "For upstreaming:\n\nThere\u0027s no difference between the two nodes in terms of pinconfig settings. Please just combine the two.\n\nThis applies to all the nodes in this CL that have multiple sub-nodes with the only difference being the pinmux \"pin number\".\n\n\n```suggestion\n\t\tpins-mosi {\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO56__FUNC_GPIO56\u003e,\n\t\t\t\t \u003cPINMUX_GPIO57__FUNC_GPIO57\u003e;\n\t\t\tinput-enable;\n\t\t\tbias-pull-down;\n\t\t};\n```",
+      "range": {
+        "startLine": 3605,
+        "startChar": 0,
+        "endLine": 3615,
+        "endChar": 4
+      },
+      "revId": "c8c45879ee57c6fd4ea7f7e1c913f7305570fdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
