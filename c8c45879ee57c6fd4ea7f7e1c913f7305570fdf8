@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb8fcaf_45663b78",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 3526,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-14T08:37:09Z",
+      "side": 1,
+      "message": "`snd_soc_of_parse_audio_routing` will check route number is not empty and even.\nPerhaps I can keep the current state and add a comment?",
+      "parentUuid": "c25721f0_ceeca546",
+      "range": {
+        "startLine": 3525,
+        "startChar": 0,
+        "endLine": 3526,
+        "endChar": 30
+      },
+      "revId": "c8c45879ee57c6fd4ea7f7e1c913f7305570fdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6405af80_7f4b2bfc",
