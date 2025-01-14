@@ -295,18 +295,68 @@ static ssize_t kb_wake_angle_store(struct device *dev,
 	return count;
 }
 
+static int check_usb_pd_mux_states(struct device *dev,
+				   const uint8_t flag,
+				   char *buf)
+{
+	struct cros_ec_dev *ec = to_cros_ec_dev(dev);
+	ssize_t size = 0;
+	int port_num;
+
+	for (port_num = 0; port_num < EC_USB_PD_MAX_PORTS; port_num++) {
+		int state;
+		struct ec_response_usb_pd_mux_info resp;
+		struct ec_params_usb_pd_mux_info req = {
+			.port = port_num,
+		};
+		int ret;
+
+		ret = cros_ec_cmd(ec->ec_dev, 0, EC_CMD_USB_PD_MUX_INFO,
+			  &req, sizeof(req), &resp, sizeof(resp));
+
+		if (ret < 0)
+			break;
+
+		state = !!(resp.flags & flag);
+		size += sprintf(buf + size, "port%d=%d ", port_num, state);
+	}
+
+	if (size)
+		size += sprintf(buf + size, "\n");
+
+	return size ? : -EIO;
+}
+
+static ssize_t dp_states_show(struct device *dev,
+				   struct device_attribute *attr,
+				   char *buf)
+{
+	return check_usb_pd_mux_states(dev, USB_PD_MUX_DP_ENABLED, buf);
+}
+
+static ssize_t hpd_states_show(struct device *dev,
+				   struct device_attribute *attr,
+				   char *buf)
+{
+	return check_usb_pd_mux_states(dev, USB_PD_MUX_HPD_LVL, buf);
+}
+
 /* Module initialization */
 
 static DEVICE_ATTR_RW(reboot);
 static DEVICE_ATTR_RO(version);
 static DEVICE_ATTR_RO(flashinfo);
 static DEVICE_ATTR_RW(kb_wake_angle);
+static DEVICE_ATTR_RO(dp_states);
+static DEVICE_ATTR_RO(hpd_states);
 
 static struct attribute *__ec_attrs[] = {
 	&dev_attr_kb_wake_angle.attr,
 	&dev_attr_reboot.attr,
 	&dev_attr_version.attr,
 	&dev_attr_flashinfo.attr,
+	&dev_attr_dp_states.attr,
+	&dev_attr_hpd_states.attr,
 	NULL,
 };
 
