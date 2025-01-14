@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25721f0_ceeca546",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 3526,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T08:26:53Z",
+      "side": 1,
+      "message": "Can you just add an empty entry instead, and leave a comment saying it should be removed when upstreaming?",
+      "parentUuid": "69337d53_19f984b3",
+      "range": {
+        "startLine": 3525,
+        "startChar": 0,
+        "endLine": 3526,
+        "endChar": 30
+      },
+      "revId": "c8c45879ee57c6fd4ea7f7e1c913f7305570fdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6405af80_7f4b2bfc",
