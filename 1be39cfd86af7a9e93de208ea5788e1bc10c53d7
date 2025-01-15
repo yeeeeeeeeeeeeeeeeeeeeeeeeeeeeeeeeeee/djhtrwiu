@@ -70,6 +70,24 @@
       "parentUuid": "74a128a5_f5b6a19d",
       "revId": "1be39cfd86af7a9e93de208ea5788e1bc10c53d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d78f5c_20b7b06f",
+        "filename": "drivers/phy/mediatek/phy-mtk-pcie.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1451702
+      },
+      "writtenOn": "2025-01-15T03:28:23Z",
+      "side": 1,
+      "message": "Please check this patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6174702/1",
+      "parentUuid": "ad8bfdb3_45c576c1",
+      "revId": "1be39cfd86af7a9e93de208ea5788e1bc10c53d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
