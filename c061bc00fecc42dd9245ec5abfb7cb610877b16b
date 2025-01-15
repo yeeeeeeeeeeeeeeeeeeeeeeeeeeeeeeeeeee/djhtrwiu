@@ -16,6 +16,24 @@
       "message": "No, all these `mediatek,*` should be specified as MT8196 platform data in the driver.",
       "revId": "c061bc00fecc42dd9245ec5abfb7cb610877b16b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4813fc6c_ad44ccee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1561137
+      },
+      "writtenOn": "2025-01-15T09:40:46Z",
+      "side": 1,
+      "message": "Thanks for your suggestion, I will revise this question in the next version.",
+      "parentUuid": "fc23f0ff_c89ce7b3",
+      "revId": "c061bc00fecc42dd9245ec5abfb7cb610877b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
