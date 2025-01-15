@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a256d9_34aaf1f5",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-01-15T06:34:37Z",
+      "side": 1,
+      "message": "this is defined as satic. And it only used in _core.c or _dec_hw.c. Is it necessary  define both in mtk_jpeg_core.h?",
+      "parentUuid": "3a592caa_57c362ac",
+      "revId": "1192970e93f5367a0fae424a1405c006f57ffc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64365556_f48145bb",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-13T07:20:20Z",
       "side": 1,
       "message": "mtk_jpeg_clk_on() should return int, and then mtk_jpegenc_pm_resume() can simply return mtk_jpeg_clk_on() to pass the error.",
+      "revId": "1192970e93f5367a0fae424a1405c006f57ffc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfb6fda_46f0036d",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-01-15T06:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64365556_f48145bb",
       "revId": "1192970e93f5367a0fae424a1405c006f57ffc19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

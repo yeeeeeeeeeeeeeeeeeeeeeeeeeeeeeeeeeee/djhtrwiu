@@ -16,6 +16,24 @@
       "message": "Maybe a dumb question: so you don\u0027t need ctx and frame num for src_buf anymore?",
       "revId": "22e6ae736bfb27c6d7c8f7311fa48651e9f15ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b728cf99_2c346424",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-01-15T06:34:37Z",
+      "side": 0,
+      "message": "only the dst_buf needs to reorder. So the src_buf doesn\u0027t need to set.",
+      "parentUuid": "629aea2f_fa229d54",
+      "revId": "22e6ae736bfb27c6d7c8f7311fa48651e9f15ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
