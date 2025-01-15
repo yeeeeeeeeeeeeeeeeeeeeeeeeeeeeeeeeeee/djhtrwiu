@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a814fbfc_bca3fb6f",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-15T06:46:09Z",
+      "side": 1,
+      "message": "I mean remove `EXPORT_SYMBOL_GPL(...)`. Even for downstream, this is not acceptable.",
+      "parentUuid": "967811e5_57ad0329",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af126203_3dcb3ed8",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 39
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "052f95d6_973ce1d8",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-15T06:46:09Z",
+      "side": 1,
+      "message": "I mean remove `EXPORT_SYMBOL_GPL(...)`. Even for downstream, this is not acceptable.",
+      "parentUuid": "f06a736f_5cb66444",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40f7bad3_89bf44b6",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 39
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Yes",
       "parentUuid": "40f7bad3_89bf44b6",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebd5ace_d8606646",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-15T06:46:09Z",
+      "side": 1,
+      "message": "Can you point out where it is? I only see ssmpu and nsmpu in current ToT. Also, even it exist, please use `of_find_compatible_node` instead.",
+      "parentUuid": "c19e053f_b2f4a6b2",
       "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7daa531c_7558d394",
+        "filename": "include/soc/mediatek/emi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-15T06:46:09Z",
+      "side": 1,
+      "message": "No. Those being used are also defined in smpu.h. You think you use the MACRO defined in this file, but NO. You actually use the definition in smpu.h. The only C file using this header is emi-mpu-test-v2.c, which is in TEST-ONLY patch, so please move this header file in that TEST-ONLY patch.",
+      "parentUuid": "06b7e0bf_4e41fa52",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f119d570_4b276d30",
         "filename": "include/soc/mediatek/smpu.h",
         "patchSetId": 39
@@ -189,6 +261,24 @@
       "side": 1,
       "message": "This line may need exist for smpu.c and smpu-hook-v1.c",
       "parentUuid": "f119d570_4b276d30",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d648aad1_7d598bb9",
+        "filename": "include/soc/mediatek/smpu.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-15T06:46:09Z",
+      "side": 1,
+      "message": "After you deal with the comment about smpu-hook-v1.c, you should only have 1 module and this is not needed.",
+      "parentUuid": "1396174f_157f3072",
       "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
