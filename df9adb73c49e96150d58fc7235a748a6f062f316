@@ -34,6 +34,24 @@
       "parentUuid": "ead6c76c_68c35ed8",
       "revId": "df9adb73c49e96150d58fc7235a748a6f062f316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1848e9a_e5bc5d17",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-15T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d9ed13_d95f9357",
+      "revId": "df9adb73c49e96150d58fc7235a748a6f062f316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
