@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c547661_4d367709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T11:04:15Z",
+      "side": 1,
+      "message": "Should be good now. I\u0027ve squashed the parent CL into this.",
+      "revId": "227a4e1541506883f7c26efd01800e4cf52cddc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
