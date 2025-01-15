@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f1dd4d_98e72b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T07:38:56Z",
+      "side": 1,
+      "message": "One final thing to do: locally cherrypick the entire jpeg series to the chromeos-6.6 branch and run build test:\nhttps://docs.google.com/document/d/111yprwpoN8-bxrAh_B1c_1JzD4M0O42WCKpiCMKMISs/edit?tab\u003dt.0#bookmark\u003did.iyatt8qmnwon\n\nIf that passes, that means likely your patches can land without CQ issues.",
+      "revId": "5376ec6e46e315c21610ededa0a7802f7f15ad68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
