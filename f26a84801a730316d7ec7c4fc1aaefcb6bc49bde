@@ -52,6 +52,24 @@
       "parentUuid": "ef5d988b_8d38e8a1",
       "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98201864_6f771efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-16T04:05:41Z",
+      "side": 1,
+      "message": "But one thing, please locally verify that the entire vcodec change series can pass build test on top of the base chromeos-6.6 branch:\n\nhttps://docs.google.com/document/d/111yprwpoN8-bxrAh_B1c_1JzD4M0O42WCKpiCMKMISs/edit?tab\u003dt.0#bookmark\u003did.iyatt8qmnwon",
+      "parentUuid": "b2c0665a_e80cddd7",
+      "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
