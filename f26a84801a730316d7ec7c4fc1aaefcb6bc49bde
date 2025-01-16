@@ -88,6 +88,24 @@
       "parentUuid": "98201864_6f771efd",
       "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb66aa96_67d2b324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-16T08:43:00Z",
+      "side": 1,
+      "message": "Interesting. Can you go to `/build/arm64-generic/var/cache/portage/sys-kernel/chromeos-kernel-6_6/`, check `.config` and see if vcodec configs are \u003dy or \u003dm?",
+      "parentUuid": "7e75febb_517fa90c",
+      "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
