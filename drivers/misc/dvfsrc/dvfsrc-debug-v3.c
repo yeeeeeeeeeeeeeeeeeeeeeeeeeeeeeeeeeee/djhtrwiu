@@ -11,7 +11,7 @@
 #include <linux/platform_device.h>
 #include <linux/regulator/consumer.h>
 #include <soc/mediatek/mtk_dvfsrc.h>
-#include <soc/mediatek/mtk_sip_svc.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 
 #include "dvfsrc-helper.h"
 #include "dvfsrc-common.h"
