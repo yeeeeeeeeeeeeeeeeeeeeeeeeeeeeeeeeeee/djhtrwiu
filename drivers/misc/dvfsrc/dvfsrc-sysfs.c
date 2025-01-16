@@ -15,7 +15,7 @@
 #include "dvfsrc-common.h"
 #include "dvfsrc-helper.h"
 #include <soc/mediatek/mtk_dvfsrc.h>
-#include <soc/mediatek/mtk_sip_svc.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <linux/sysfs.h>
 
 static DEFINE_MUTEX(bw_lock);

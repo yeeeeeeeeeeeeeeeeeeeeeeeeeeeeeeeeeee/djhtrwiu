@@ -13,7 +13,7 @@
 #include <linux/interconnect.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_opp.h>
-#include <soc/mediatek/mtk_sip_svc.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <soc/mediatek/mtk_dvfsrc.h>
 #include <linux/regmap.h>
 #include <linux/mfd/mt6397/core.h>
