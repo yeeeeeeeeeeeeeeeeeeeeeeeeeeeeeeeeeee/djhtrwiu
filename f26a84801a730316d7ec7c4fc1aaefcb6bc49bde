@@ -70,6 +70,24 @@
       "parentUuid": "b2c0665a_e80cddd7",
       "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e75febb_517fa90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-01-16T08:27:24Z",
+      "side": 1,
+      "message": "It seems like the buildtest does not build vcodec locally, because I set an error deliberately to make the emerge-arm64-generic build failed, but it still can build pass.",
+      "parentUuid": "98201864_6f771efd",
+      "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
