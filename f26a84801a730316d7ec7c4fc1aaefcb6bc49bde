@@ -34,6 +34,24 @@
       "parentUuid": "e0dc09f1_7f118cfc",
       "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c0665a_e80cddd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-16T03:51:45Z",
+      "side": 1,
+      "message": "Hey Irui, sorry for the delayed reply, too many things are ongoing.\n\nThat sounds good that you\u0027ve already tested it with SCP. I have no concerns then.",
+      "parentUuid": "ef5d988b_8d38e8a1",
+      "revId": "f26a84801a730316d7ec7c4fc1aaefcb6bc49bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
