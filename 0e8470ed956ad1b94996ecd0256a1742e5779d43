@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c4394d_0f0d90e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-19T14:32:08Z",
+      "side": 1,
+      "message": "This path is internal reviewing.\nPlease skip reviewing this path, until we close this comment.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "0e8470ed956ad1b94996ecd0256a1742e5779d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
