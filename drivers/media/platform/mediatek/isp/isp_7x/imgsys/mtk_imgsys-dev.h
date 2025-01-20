@@ -255,9 +255,11 @@ struct mtk_imgsys_request {
 	struct req_frame img_fparam;
 	struct work_struct composer_work;
 	struct work_struct runner_work;
+	struct gce_cb_work gce_cb_work;
 	struct mtk_imgsys_hw_working_buf *working_buf;
 	struct swfrm_info_t *swfrm_info;
 	atomic_t buf_count;
+	struct completion ndd_user_complete;
 	int request_fd;
 };
 
@@ -433,8 +435,7 @@ struct swfrm_info_t {
 	struct mtk_imgsys_timeval eqtime;
 	int chan_id;
 	char *hw_ts_log;
-	struct completion *ndd_user_complete;
-} __attribute((__packed__));
+} __attribute__((__packed__));
 
 struct buf_va_info_t {
 	int buf_fd;

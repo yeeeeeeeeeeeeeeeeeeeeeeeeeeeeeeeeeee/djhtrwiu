@@ -89,11 +89,20 @@ struct ndd_frm_info_t {
 static ssize_t debugfs_write(struct file *file, const char __user *user_buffer,
 			     size_t count, loff_t *ppos)
 {
-	if (count != sizeof(ndd_request))
+	char buffer[64];
+	int ret;
+
+	if (count > sizeof(buffer))
 		return -EINVAL;
 
-	if (copy_from_user(&ndd_request, user_buffer, count))
+	if (copy_from_user(buffer, user_buffer, count))
 		return -EFAULT;
+
+	ret = sscanf(buffer, "fd=%d total_frmnum=%d", &ndd_request.fd, &ndd_request.total_frmnum);
+	if (ret != 2) {
+		return -EINVAL;
+	}
+	buffer[count] = '\0';
 
 	*ppos += count;
 
@@ -109,6 +118,7 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 	size_t buffer_size = count;
 	bool found = false;
 	int frm, ret = 0;
+	struct mtk_imgsys_request *req =NULL;
 
 	mutex_lock(&ndd_mutex);
 
@@ -141,7 +151,8 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 				buffer_size -= sizeof(struct ndd_frm_info_t);
 			}
 
-			complete(cur_ndd_swfrm->gwfrm_info->ndd_user_complete);
+			req = (struct mtk_imgsys_request *)(cur_ndd_swfrm->gwfrm_info->req);
+			complete(&req->ndd_user_complete);
 
 			list_del(&cur_ndd_swfrm->list);
 			kfree(cur_ndd_swfrm);

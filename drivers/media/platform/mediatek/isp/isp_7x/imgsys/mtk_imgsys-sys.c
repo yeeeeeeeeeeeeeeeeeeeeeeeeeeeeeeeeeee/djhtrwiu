@@ -174,28 +174,27 @@ static void cmdq_cb_done_worker(struct work_struct *work)
 	struct swfrm_info_t *gwfrm_info = NULL;
 	struct gce_cb_work *gwork;
 	struct img_sw_buffer swbuf_data = {0};
+	struct mtk_imgsys_request *req = NULL;
 
 	gwork = container_of(work, struct gce_cb_work, work);
-	gwfrm_info = gwork->req_sbuf_kva;
+	if (!gwork || !gwork->req_sbuf_kva) {
+		pr_err("%s: failed due to NULL data\n", __func__);
+		return;
+	}
 
+	gwfrm_info = gwork->req_sbuf_kva;
+	req = (struct mtk_imgsys_request *)(gwfrm_info->req);
 	pipe = gwork->pipe;
 	if (!pipe->streaming)
-		goto out;
+		return;
 
 	if (gwfrm_info->user_info[0].ndd_fp[0] != '\0')
-		wait_for_completion(gwfrm_info->ndd_user_complete);
+		wait_for_completion(&req->ndd_user_complete);
 
-	/* send to SCP after frame done & del node from list */
 	swbuf_data.offset = gwfrm_info->req_sbuf_goft;
 	imgsys_scp_send(pipe->imgsys_dev, IPI_IMGSYS_DEQUE_DONE_ID,
 		    &swbuf_data, sizeof(struct img_sw_buffer),
 		    gwork->reqfd, 1);
-
-out:
-	if (gwfrm_info->user_info[0].ndd_fp[0] != '\0')
-		kfree(gwfrm_info->ndd_user_complete);
-
-	kfree(gwork);
 }
 
 static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
@@ -205,7 +204,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	struct mtk_imgsys_request *req;
 	struct mtk_imgsys_dev *imgsys_dev;
 	struct swfrm_info_t *swfrminfo_cb;
-	struct gce_cb_work *gwork;
 
 	swfrminfo_cb = data.data;
 	pipe = (struct mtk_imgsys_pipe *)swfrminfo_cb->pipe;
@@ -231,16 +229,12 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	mtk_imgsys_notify(req, swfrminfo_cb->frm_owner);
 
 	if (swfrminfo_cb->hw_hang < 0) {
-		gwork = kzalloc(sizeof(*gwork), GFP_KERNEL);
-		if (!gwork)
-			return;
+		req->gce_cb_work.reqfd = swfrminfo_cb->request_fd;
+		req->gce_cb_work.req_sbuf_kva = swfrminfo_cb->req_sbuf_kva;
+		req->gce_cb_work.pipe = swfrminfo_cb->pipe;
 
-		gwork->reqfd = swfrminfo_cb->request_fd;
-		gwork->req_sbuf_kva = swfrminfo_cb->req_sbuf_kva;
-		gwork->pipe = swfrminfo_cb->pipe;
-
-		INIT_WORK(&gwork->work, cmdq_cb_done_worker);
-		queue_work(req->imgsys_pipe->imgsys_dev->mdpcb_wq, &gwork->work);
+		INIT_WORK(&req->gce_cb_work.work, cmdq_cb_done_worker);
+		queue_work(req->imgsys_pipe->imgsys_dev->mdpcb_wq, &req->gce_cb_work.work);
 	}
 }
 
@@ -359,9 +353,7 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	up(&imgsys_dev->sem);
 
 	if (swfrm_info->user_info[0].ndd_fp[0] != '\0') {
-		swfrm_info->ndd_user_complete =
-			kzalloc(sizeof(*swfrm_info->ndd_user_complete), GFP_KERNEL);
-		init_completion(swfrm_info->ndd_user_complete);
+		init_completion(&req->ndd_user_complete);
 		imgsys_ndd_swfrm_list_add(imgsys_dev, swfrm_info);
 	}
 
