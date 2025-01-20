@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "452b380a_c0f2fbb8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-20T06:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eb7ed97_aee33f16",
+      "range": {
+        "startLine": 1916,
+        "startChar": 0,
+        "endLine": 1927,
+        "endChar": 42
+      },
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea8e2d9a_3412f275",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-02T11:11:48Z",
       "side": 1,
       "message": "Drop all the `vcp_` prefixes. This _is_ the VCP block.",
+      "range": {
+        "startLine": 1932,
+        "startChar": 0,
+        "endLine": 1956,
+        "endChar": 23
+      },
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7753c9_a438bf30",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-20T06:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea8e2d9a_3412f275",
       "range": {
         "startLine": 1932,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ee893a_fbd02227",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-20T06:37:42Z",
+      "side": 1,
+      "message": "Done, reserved is unused, already drop it.",
+      "parentUuid": "72db8dd5_56219e12",
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760f080f_b298f91f",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "051e4c78_4a6dc4b9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-20T06:37:42Z",
+      "side": 1,
+      "message": "Fix it, done",
+      "parentUuid": "760f080f_b298f91f",
+      "range": {
+        "startLine": 1970,
+        "startChar": 0,
+        "endLine": 2019,
+        "endChar": 45
+      },
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aff3c585_1836748a",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-01-02T11:11:48Z",
       "side": 1,
       "message": "This is clearly _two_ mailbox controllers.\n\nSplit them as such. Also the _mailbox_ should not have things such as send or recv tables. The consumer of the mailbox decides how it is used, not the mailbox itself.",
+      "range": {
+        "startLine": 2022,
+        "startChar": 0,
+        "endLine": 2067,
+        "endChar": 4
+      },
+      "revId": "885489a9fca4ceee5bc3c036acbb0b4938ab0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34558560_9bd17b17",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-20T06:37:42Z",
+      "side": 1,
+      "message": "refact it, done",
+      "parentUuid": "aff3c585_1836748a",
       "range": {
         "startLine": 2022,
         "startChar": 0,
