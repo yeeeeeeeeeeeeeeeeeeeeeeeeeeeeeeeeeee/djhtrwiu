@@ -303,6 +303,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12bc6f0_78865867",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-20T13:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37d632e2_b0edc0bc",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85608799_c28a9e8e",
@@ -459,6 +477,24 @@
       "side": 1,
       "message": "smpu-hook-v1.c source code merge into smpu.c will cause too much time to test it. Due to project schedule, we suggust move to stage 2.",
       "parentUuid": "d648aad1_7d598bb9",
+      "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24654ff8_71eefb4f",
+        "filename": "include/soc/mediatek/smpu.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-20T13:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b945a93d_bbf8a7a1",
       "revId": "5c71bcf1aecf9597c9827bfc6adab952a09823ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
