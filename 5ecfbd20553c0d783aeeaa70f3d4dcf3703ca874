@@ -233,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fd948c2_4a484361",
+        "filename": "drivers/memory/mediatek/smpu-hook-v1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-20T13:57:27Z",
+      "side": 1,
+      "message": "I think the dependency between these 2 drivers is really concerning. This \"init\" function can only be called after **all** smpu device get probed. How do you guarantee that?",
+      "parentUuid": "6006c163_04e6c88b",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58ab4309_005fc53c",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 7
