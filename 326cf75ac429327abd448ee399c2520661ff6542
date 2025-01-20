@@ -448,6 +448,24 @@
       "parentUuid": "a5d72cac_fbd4726f",
       "revId": "326cf75ac429327abd448ee399c2520661ff6542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8424286d_4a863930",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-20T16:11:15Z",
+      "side": 1,
+      "message": "ok, please do.",
+      "parentUuid": "512cb26a_c789e040",
+      "revId": "326cf75ac429327abd448ee399c2520661ff6542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

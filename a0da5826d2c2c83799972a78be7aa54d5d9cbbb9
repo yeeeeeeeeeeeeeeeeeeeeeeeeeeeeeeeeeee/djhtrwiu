@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963f6487_89f15210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-20T16:11:15Z",
+      "side": 1,
+      "message": "After fixing the comment, you can turn this to CHROMIUM.",
+      "revId": "a0da5826d2c2c83799972a78be7aa54d5d9cbbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
