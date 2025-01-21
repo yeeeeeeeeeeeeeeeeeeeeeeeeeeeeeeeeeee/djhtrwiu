@@ -19,6 +19,7 @@
 /* Private */
 #define DVFSRC_OPP_BW_QUERY
 #define DVFSRC_FORCE_OPP_SUPPORT
+#define DVFSRC_DEBUG_ENHANCE
 #define DVFSRC_PROPERTY_ENABLE
 #define CREATE_TRACE_POINTS
 #include <trace/events/mtk_qos_trace.h>
@@ -152,6 +153,61 @@ u32 dvfsrc_get_required_opp_peak_bw(struct device_node *np, int index)
 	return peak_bw;
 }
 EXPORT_SYMBOL(dvfsrc_get_required_opp_peak_bw);
+#endif
+
+#ifdef DVFSRC_DEBUG_ENHANCE
+#define DVFSRC_DEBUG_DUMP 0
+#define DVFSRC_DEBUG_AEE 1
+#define DVFSRC_DEBUG_VCORE_CHK 2
+
+#define DVFSRC_AEE_LEVEL_ERROR 0
+#define DVFSRC_AEE_FORCE_ERROR 1
+#define DVFSRC_AEE_VCORE_CHK_ERROR 2
+#define DVFSRC_AEE_TIMEOUT_ERROR 3
+
+static BLOCKING_NOTIFIER_HEAD(dvfsrc_debug_notifier);
+
+int register_dvfsrc_debug_notifier(struct notifier_block *nb)
+{
+	return blocking_notifier_chain_register(&dvfsrc_debug_notifier, nb);
+}
+EXPORT_SYMBOL_GPL(register_dvfsrc_debug_notifier);
+
+int unregister_dvfsrc_debug_notifier(struct notifier_block *nb)
+{
+	return blocking_notifier_chain_unregister(&dvfsrc_debug_notifier, nb);
+}
+EXPORT_SYMBOL_GPL(unregister_dvfsrc_debug_notifier);
+
+static void mtk_dvfsrc_dump_notify(struct mtk_dvfsrc *dvfsrc, u32 flag)
+{
+	blocking_notifier_call_chain(&dvfsrc_debug_notifier,
+			DVFSRC_DEBUG_DUMP, (void *) &flag);
+}
+
+static void mtk_dvfsrc_aee_notify(struct mtk_dvfsrc *dvfsrc, u32 aee_type)
+{
+	blocking_notifier_call_chain(&dvfsrc_debug_notifier,
+			DVFSRC_DEBUG_AEE, (void *) &aee_type);
+}
+
+static void mtk_dvfsrc_vcore_check(struct mtk_dvfsrc *dvfsrc, u32 vcore_level)
+{
+	int ret;
+
+	ret = blocking_notifier_call_chain(&dvfsrc_debug_notifier,
+		DVFSRC_DEBUG_VCORE_CHK, (void *) &vcore_level);
+
+	if (ret == NOTIFY_BAD) {
+		dev_info(dvfsrc->dev,
+			"VCORE_ERROR= %d, %d 0x%08x\n",
+			vcore_level,
+			dvfsrc->dvd->get_current_level(dvfsrc),
+			dvfsrc->dvd->get_target_level(dvfsrc));
+		mtk_dvfsrc_dump_notify(dvfsrc, 0);
+		mtk_dvfsrc_aee_notify(dvfsrc, DVFSRC_AEE_VCORE_CHK_ERROR);
+	}
+}
 #endif
 
 static u32 dvfsrc_read(struct mtk_dvfsrc *dvfs, u32 offset)
@@ -621,7 +677,10 @@ static irqreturn_t mtk_dvfsrc_irq_handler_thread(int irq, void *data)
 
 	if (val & 0x2) {
 		dev_info(dvfsrc->dev, "DVFSRC Timeout Handler %d !\n", dvfsrc->irq_counter);
-		if (dvfsrc->irq_counter == 3) {
+		if (dvfsrc->irq_counter < 3) {
+			mtk_dvfsrc_dump_notify(dvfsrc, 0);
+			mtk_dvfsrc_aee_notify(dvfsrc, DVFSRC_AEE_TIMEOUT_ERROR);
+		} else if (dvfsrc->irq_counter == 3) {
 			dvfsrc_write(dvfsrc, DVFSRC_INT_EN,
 					dvfsrc_read(dvfsrc, DVFSRC_INT_EN) & ~0x2);
 			dev_info(dvfsrc->dev, "DVFSRC Timeout IRQ Disable\n");
@@ -638,6 +697,9 @@ static int mtk_dvfsrc_probe(struct platform_device *pdev)
 	struct mtk_dvfsrc *dvfsrc;
 	int ret;
 #ifdef DVFSRC_PROPERTY_ENABLE
+	u32 is_bringup = 0;
+	u32 dvfsrc_flag = 0;
+	u32 dvfsrc_vmode = 0;
 	struct device_node *np = pdev->dev.of_node;
 #endif
 	dvfsrc = devm_kzalloc(&pdev->dev, sizeof(*dvfsrc), GFP_KERNEL);
@@ -662,18 +724,24 @@ static int mtk_dvfsrc_probe(struct platform_device *pdev)
 #endif
 
 #ifdef DVFSRC_PROPERTY_ENABLE
+	of_property_read_u32(np, "dvfsrc-bringup", &is_bringup);
+	of_property_read_u32(np, "dvfsrc-flag", &dvfsrc_flag);
+	of_property_read_u32(np, "dvfsrc-vmode", &dvfsrc_vmode);
 	if (dvfsrc->dvd->dis_ddr_check)
 		dvfsrc->disable_wait_level = dvfsrc->dvd->dis_ddr_check;
 	else
 		dvfsrc->disable_wait_level = of_property_read_bool(np, "disable-wait-level");
 
-	arm_smccc_smc(MTK_SIP_VCOREFS_CONTROL, MTK_SIP_DVFSRC_INIT,
-			  0, 0, 0, 0, 0, 0, &ares);
-	if (!ares.a0) {
-		dvfsrc->dram_type = ares.a1;
-		dvfsrc->dvfsrc_enable = true;
+	if (!is_bringup) {
+		arm_smccc_smc(MTK_SIP_VCOREFS_CONTROL, MTK_SIP_DVFSRC_INIT,
+			      dvfsrc_flag, dvfsrc_vmode, 0, 0, 0, 0, &ares);
+		if (!ares.a0) {
+			dvfsrc->dram_type = ares.a1;
+			dvfsrc->dvfsrc_enable = true;
+		} else
+			dev_info(dvfsrc->dev, "dvfs mode is disabled\n");
 	} else
-		dev_info(dvfsrc->dev, "dvfs mode is disabled\n");
+		dev_info(dvfsrc->dev, "dvfs mode is bringup mode\n");
 #else
 	arm_smccc_smc(MTK_SIP_VCOREFS_CONTROL, MTK_SIP_DVFSRC_INIT, 0, 0, 0,
 		0, 0, 0, &ares);
@@ -720,12 +788,20 @@ static int mtk_dvfsrc_probe(struct platform_device *pdev)
 		goto unregister_regulator;
 	}
 
+	dvfsrc->devfreq = platform_device_register_data(dvfsrc->dev,
+			"mtk-dvfsrc-devfreq", -1, NULL, 0);
+	if (IS_ERR(dvfsrc->devfreq)) {
+		dev_err(dvfsrc->dev, "Failed create devfreq device\n");
+		ret = PTR_ERR(dvfsrc->devfreq);
+		goto unregister_icc;
+	}
+
 	dvfsrc->dvfsrc_start = platform_device_register_data(dvfsrc->dev,
 			"mtk-dvfsrc-start", -1, NULL, 0);
 	if (IS_ERR(dvfsrc->dvfsrc_start)) {
 		dev_err(dvfsrc->dev, "Failed create dvfsrc-start device\n");
 		ret = PTR_ERR(dvfsrc->dvfsrc_start);
-		goto unregister_icc;
+		goto unregister_devfreq;
 	}
 
 	ret = devm_of_platform_populate(dvfsrc->dev);
@@ -736,6 +812,8 @@ static int mtk_dvfsrc_probe(struct platform_device *pdev)
 
 unregister_start:
 	platform_device_unregister(dvfsrc->dvfsrc_start);
+unregister_devfreq:
+	platform_device_unregister(dvfsrc->devfreq);
 unregister_icc:
 	platform_device_unregister(dvfsrc->icc);
 unregister_regulator:
