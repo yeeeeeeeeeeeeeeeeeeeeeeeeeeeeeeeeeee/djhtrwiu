@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "740be95e_77f5aa03",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-21T11:03:11Z",
+      "side": 0,
+      "message": "According to https://lore.kernel.org/all/a3031e7d-fe9d-4db8-8ccd-923165c9af72@suse.com/T/, get_cpu_vendor needs to be non-static",
+      "revId": "c503774dfef2da9dfe156019f22c10f7375ef123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfcf2d5_0b0fb97d",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-21T11:03:11Z",
+      "side": 1,
+      "message": "According to a vulneribility fix - https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id\u003df36b01994d68ffc253c8296e2228dfe6e6431c03",
+      "revId": "b37e66a341d26fbab42eff925afd589ff40d30cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
