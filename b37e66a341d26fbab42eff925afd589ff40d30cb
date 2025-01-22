@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ecb6e0a_dc11ffac",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-22T07:00:05Z",
+      "side": 1,
+      "message": "I see that call was added internally in 2012, and hasn\u0027t been in upstream. This is the patch that commit is referring to - https://lore.kernel.org/lkml/1348279853-44499-7-git-send-email-john.stultz@linaro.org/. However that call isnt a part of this patch. I\u0027m not sure if we should add it inspite of it not being in upstream.",
+      "parentUuid": "0ee0b26d_b849b5db",
+      "revId": "b37e66a341d26fbab42eff925afd589ff40d30cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ebfcf2d5_0b0fb97d",
