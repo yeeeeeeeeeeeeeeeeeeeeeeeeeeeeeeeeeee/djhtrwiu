@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "834833b0_645d9a9a",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-22T11:34:26Z",
+      "side": 1,
+      "message": "Got it, thank you!",
+      "parentUuid": "42586cd2_15b0ba21",
+      "revId": "b37e66a341d26fbab42eff925afd589ff40d30cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ebfcf2d5_0b0fb97d",
         "filename": "net/netfilter/xt_IDLETIMER.c",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "writtenOn": "2025-01-22T06:03:31Z",
       "side": 1,
       "message": "Ditto, what about `unregister_pm_notifier(\u0026info-\u003etimer-\u003epm_nb)`?",
+      "revId": "b37e66a341d26fbab42eff925afd589ff40d30cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "360ff82e_94442357",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-22T11:34:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd39e24b_6b5351e8",
       "revId": "b37e66a341d26fbab42eff925afd589ff40d30cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
