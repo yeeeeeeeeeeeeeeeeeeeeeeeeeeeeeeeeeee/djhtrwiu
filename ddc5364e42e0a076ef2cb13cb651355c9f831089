@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e318848a_0236393f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T07:04:10Z",
+      "side": 1,
+      "message": "Return directly and remove the tag.",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 10
+      },
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468719f2_828a3b42",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T07:04:10Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (comp_id \u003c 0) {\n```",
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1551c6bc_1e27f155",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T07:04:10Z",
+      "side": 1,
+      "message": "Clean this up.",
+      "range": {
+        "startLine": 2767,
+        "startChar": 1,
+        "endLine": 2768,
+        "endChar": 46
+      },
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b04d5c_72f613dc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3398,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T07:04:10Z",
+      "side": 1,
+      "message": "Wrong comment style.",
+      "range": {
+        "startLine": 3398,
+        "startChar": 2,
+        "endLine": 3398,
+        "endChar": 4
+      },
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259fb1d1_d3339b19",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T07:04:10Z",
+      "side": 1,
+      "message": "I doubt if this should go to `.enable` instead. Or maybe it doesn\u0027t matter?",
+      "range": {
+        "startLine": 851,
+        "startChar": 1,
+        "endLine": 851,
+        "endChar": 15
+      },
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
