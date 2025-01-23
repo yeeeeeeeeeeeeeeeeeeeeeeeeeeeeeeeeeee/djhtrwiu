@@ -16,6 +16,24 @@
       "message": "The name of the thermal_zone must not exceed 19 characters. Please shorten your names and please verify the thermal zones are working before upload.",
       "revId": "bdf0a111f5b99295b51ce360104e624bbced5379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d71e4f6_b889ace6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 3231837
+      },
+      "writtenOn": "2025-01-23T00:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "661b31bd_003512ec",
+      "revId": "bdf0a111f5b99295b51ce360104e624bbced5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
