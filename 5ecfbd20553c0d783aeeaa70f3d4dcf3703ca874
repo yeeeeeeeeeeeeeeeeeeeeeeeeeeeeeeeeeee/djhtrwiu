@@ -251,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c269cdd8_4f6370fc",
+        "filename": "drivers/memory/mediatek/smpu-hook-v1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-23T11:49:34Z",
+      "side": 1,
+      "message": "This architecture ran on MTK smart phone a long time. The module driver ko brings up earlier. System resource not enough issue may not happened. If the driver dts maintains well, The probe failure issue happened is very low. The architecture and error handling will refactor in phase 2.",
+      "parentUuid": "5fd948c2_4a484361",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58ab4309_005fc53c",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 7
