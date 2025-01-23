@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18756235_f41c6bce",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-23T07:31:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a74a81c_cafaaa11",
+      "range": {
+        "startLine": 665,
+        "startChar": 0,
+        "endLine": 665,
+        "endChar": 46
+      },
+      "revId": "c3d576616dd2dcbd5c4902ef88c9d59b4fa8f347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ecda057_1af38765",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9700424f_1109f8d6",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-23T07:31:56Z",
+      "side": 1,
+      "message": "Right, my bad. Fixed.",
+      "parentUuid": "9ecda057_1af38765",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 63
+      },
+      "revId": "c3d576616dd2dcbd5c4902ef88c9d59b4fa8f347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7c305e9_c1429309",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-23T07:13:01Z",
       "side": 1,
       "message": "Ditto, this is not the right place.",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 693,
+        "endChar": 46
+      },
+      "revId": "c3d576616dd2dcbd5c4902ef88c9d59b4fa8f347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5bf357_0da2d57e",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-23T07:31:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d7c305e9_c1429309",
       "range": {
         "startLine": 693,
         "startChar": 0,
