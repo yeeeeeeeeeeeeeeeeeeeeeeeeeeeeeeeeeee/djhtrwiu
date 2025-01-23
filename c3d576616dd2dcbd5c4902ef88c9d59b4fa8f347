@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a74a81c_cafaaa11",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-01-23T07:13:01Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right place. You need to do it when you free the tg_info.",
+      "range": {
+        "startLine": 665,
+        "startChar": 0,
+        "endLine": 665,
+        "endChar": 46
+      },
+      "revId": "c3d576616dd2dcbd5c4902ef88c9d59b4fa8f347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ecda057_1af38765",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-01-23T07:13:01Z",
+      "side": 1,
+      "message": "Somewhere here, after sysfs removal, just like in the old code.",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 63
+      },
+      "revId": "c3d576616dd2dcbd5c4902ef88c9d59b4fa8f347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c305e9_c1429309",
+        "filename": "net/netfilter/xt_IDLETIMER.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-01-23T07:13:01Z",
+      "side": 1,
+      "message": "Ditto, this is not the right place.",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 693,
+        "endChar": 46
+      },
+      "revId": "c3d576616dd2dcbd5c4902ef88c9d59b4fa8f347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
