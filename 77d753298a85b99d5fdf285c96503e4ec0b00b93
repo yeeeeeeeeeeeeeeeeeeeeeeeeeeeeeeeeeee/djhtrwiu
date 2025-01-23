@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70fb2d6_a51dc796",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-23T03:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a4399b_949f1a6f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 31
+      },
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a00e27_1133f2c7",
@@ -105,6 +129,24 @@
       "writtenOn": "2025-01-21T11:28:02Z",
       "side": 1,
       "message": "indent",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5793ceff_d39f1888",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-23T03:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee3b1f18_4cbfe59b",
       "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
