@@ -33,16 +33,17 @@ extern void ged_monitor_3D_fence_set_enable(GED_BOOL bEnable);
 extern unsigned int g_ui32EventStatus;
 extern unsigned int g_ui32EventDebugStatus;
 
-extern void (*ged_dvfs_cal_gpu_utilization_ex_fp)(
-		unsigned int *pui32Loading,
-		unsigned int *pui32Block,
-		unsigned int *pui32Idle,
-		void *Util_Ex);
+extern void (*ged_dvfs_cal_gpu_utilization_ex_fp)(unsigned int *pui32Loading,
+						  unsigned int *pui32Block,
+						  unsigned int *pui32Idle,
+						  void *Util_Ex);
 
 extern void (*ged_dvfs_gpu_freq_commit_fp)(unsigned long ui32NewFreqID,
-	GED_DVFS_COMMIT_TYPE eCommitType, int *pbCommited);
+					   GED_DVFS_COMMIT_TYPE eCommitType,
+					   int *pbCommited);
 extern void (*ged_dvfs_gpu_freq_dual_commit_fp)(unsigned long gpuNewFreqID,
-	unsigned long stackNewFreqID, int *pbCommited);
+						unsigned long stackNewFreqID,
+						int *pbCommited);
 
 extern bool mtk_get_bottom_gpu_freq(unsigned int *pui32FreqLevel);
 extern GED_LOG_BUF_HANDLE ghLogBuf_GED;
@@ -92,10 +93,12 @@ extern bool g_force_disable_dcs;
 extern struct mutex gsPolicyLock;
 extern unsigned int ged_is_fdvfs_support(void);
 extern void mtk_gpueb_dvfs_commit(unsigned long ui32NewFreqID,
-	GED_DVFS_COMMIT_TYPE eCommitType, int *pbCommited);
-extern int mtk_gpueb_sysram_batch_read(int max_read_count,
-	char *batch_string, int batch_str_size);
+				  GED_DVFS_COMMIT_TYPE eCommitType,
+				  int *pbCommited);
+extern int mtk_gpueb_sysram_batch_read(int max_read_count, char *batch_string,
+				       int batch_str_size);
 
 /* set core_mask to DDK */
 extern int (*ged_dvfs_set_gpu_core_mask_fp)(u64 core_mask);
+extern struct device *ged_get_device(void);
 #endif
