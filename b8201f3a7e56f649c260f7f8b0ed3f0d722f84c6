@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa39864_565366e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T15:30:20Z",
+      "side": 1,
+      "message": "Just a couple more style changes.\n\nThe mailbox still needs work, but I would need to look at the whole code, and we don\u0027t have time for that right now.",
+      "revId": "b8201f3a7e56f649c260f7f8b0ed3f0d722f84c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9056d6_65cc0cbd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T15:30:20Z",
+      "side": 1,
+      "message": "Align folded lines. Xavier or owner or whoever is rebasing can just click the apply edit button.\n\n```suggestion\n\t\t\tvcp-mem-tbl \u003d \u003c0 0x1a00000\u003e, /* VCP_RTOS_MEM_ID 26MB */\n\t\t\t\t      \u003c1 0x30000\u003e, /* VDEC_MEM_ID 192KB */\n\t\t\t\t      \u003c2 0x12000\u003e, /* VENC_MEM_ID 72KB */\n\t\t\t\t      \u003c3 0x1000\u003e; /* LOGGER 4KB*/\n```",
+      "range": {
+        "startLine": 1815,
+        "startChar": 0,
+        "endLine": 1818,
+        "endChar": 31
+      },
+      "revId": "b8201f3a7e56f649c260f7f8b0ed3f0d722f84c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7243ea00_937b49fc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T15:30:20Z",
+      "side": 1,
+      "message": "Empty line between nodes.",
+      "revId": "b8201f3a7e56f649c260f7f8b0ed3f0d722f84c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
