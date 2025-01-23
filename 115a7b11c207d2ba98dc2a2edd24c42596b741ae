@@ -51,6 +51,24 @@
       "parentUuid": "aa590593_bab6fb8b",
       "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432d6408_7d53028a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T12:43:49Z",
+      "side": 1,
+      "message": "What about existing platforms (old SoCs) that do not support DSC? Or display panels that do not support DSC? Which limitation applies?\n\nAlso, I meant that you need to explain the change in the commit message, not here.",
+      "parentUuid": "11f34f1e_0538d0fc",
+      "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
