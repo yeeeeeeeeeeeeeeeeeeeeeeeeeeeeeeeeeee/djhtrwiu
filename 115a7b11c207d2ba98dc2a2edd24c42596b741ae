@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3346805_8eae0dae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:23:44Z",
+      "side": 1,
+      "message": "```suggestion\nWIP: drm/mediatek: dsi: Add support for DSC\n```",
+      "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa590593_bab6fb8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:23:44Z",
+      "side": 1,
+      "message": "Should probably read:\n\n\"Add support for DSC (Display Stream Compression) to MediaTek DSI driver\".\n\nPlease also explain why the pixel clock limit was raised\n```\n \tif (mode-\u003eclock * bpp / dsi-\u003elanes \u003e 2000000)\n```\n\nOnce done please also change this to `CHROMIUM:`",
+      "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
