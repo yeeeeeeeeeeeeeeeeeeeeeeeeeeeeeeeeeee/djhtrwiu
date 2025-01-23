@@ -3,21 +3,22 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 
-#include <linux/slab.h>
-#include <linux/fs.h>
-#include <linux/debugfs.h>
-#include <linux/seq_file.h>
-#include <linux/proc_fs.h>
-#include <linux/io.h>
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include <linux/of.h>
-
-#include <mt-plat/mtk_gpu_utility.h>
-#include <mtk_gpufreq.h>
+#include "linux/debugfs.h"
+#include "linux/device.h"
+#include "linux/io.h"
+#include "linux/module.h"
+#include "linux/of.h"
+#include "linux/proc_fs.h"
+#include "linux/seq_file.h"
+#include "ged_global.h"
 #include "gpu_bm.h"
+#include "mt-plat/mtk_gpu_utility.h"
+#include "mtk_gpufreq.h"
+#if IS_ENABLED(CONFIG_MTK_QOS_FRAMEWORK)
+#include "mtk_qos_ipi.h"
+#endif /* CONFIG_MTK_QOS_FRAMEWORK */
 
-struct v1_data *gpu_info_buf;
+static struct v1_data *gpu_info_buf;
 static int gpu_bm_inited;
 static int g_mode_sport_flag;
 static int g_mode_hmlp_flag;
@@ -25,13 +26,15 @@ static DEFINE_MUTEX(g_GPU_BM_lock);
 static unsigned int g_mode;
 static unsigned int g_value;
 static unsigned int idx, min_idx, high_idx, low_idx;
-#if defined(CONFIG_MTK_GPUFREQ_V2)
-static unsigned int idx_freq, min_freq, high_freq, low_freq, peak_perf_limit_freq;
+static unsigned int idx_freq, min_freq, high_freq, low_freq,
+	peak_perf_limit_freq;
 static int gpu_bm_freq_inited;
-#endif
 static int gpu_bm_idx_inited;
 static int gpu_opp_num;
 static int gpu_opp_high;
+static struct setupfw_t setupfw_data;
+static void setupfw_work_handler(struct work_struct *work);
+static DECLARE_DELAYED_WORK(g_setupfw_work, setupfw_work_handler);
 
 static void _mgq_proc_show_v1(struct seq_file *m)
 {
@@ -41,8 +44,6 @@ static void _mgq_proc_show_v1(struct seq_file *m)
 	seq_printf(m, "freq: \t%d\n", gpu_info_buf->freq);
 	seq_printf(m, "mode: \t%d\n", g_mode);
 	seq_printf(m, "value: \t%d\n", g_value);
-	//seq_printf(m, "bw: \t0x%x\n", readl(gpu_info_buf + 5));
-	//seq_printf(m, "pbw: \t0x%x\n", readl(gpu_info_buf + 6));
 }
 
 static int _mgq_proc_show(struct seq_file *m, void *v)
@@ -66,13 +67,12 @@ static int _mgq_proc_open(struct inode *inode, struct file *file)
 	return single_open(file, _mgq_proc_show, NULL);
 }
 
-static ssize_t
-_mgq_proc_write(struct file *file, const char __user *buffer,
-					size_t count, loff_t *f_pos)
+static ssize_t _mgq_proc_write(struct file *file, const char __user *buffer,
+			       size_t count, loff_t *f_pos)
 {
 	int mode = -1;
 	char buf[32];
-	unsigned int len = 0;
+	unsigned int len;
 
 	len = (count < (sizeof(buf) - 1)) ? count : (sizeof(buf) - 1);
 	if (copy_from_user(buf, buffer, len))
@@ -89,27 +89,31 @@ _mgq_proc_write(struct file *file, const char __user *buffer,
 	mutex_lock(&g_GPU_BM_lock);
 
 	if (!kstrtoint(buf, 10, &mode)) {
-		pr_info("@%s: mode: %d\n", __func__, mode);
+		dev_dbg(ged_get_device(), "@%s: mode: %d\n", __func__, mode);
 
 		if (mode == GPU_BW_SPORT_MODE) {
 			g_mode_sport_flag = GPU_BW_SPORT_MODE;
 			g_value = 0;
-		} else if (mode >= GPU_BW_MLP_RATIO_FLOOR && mode <= GPU_BW_MLP_RATIO_CEIL) {
+		} else if (mode >= GPU_BW_MLP_RATIO_FLOOR &&
+			   mode <= GPU_BW_MLP_RATIO_CEIL) {
 			g_mode_hmlp_flag = GPU_BW_MLP_MODE;
 			g_value = mode;
 		} else if (mode == GPU_BW_DEFAULT_MODE) {
 			g_mode = GPU_BW_DEFAULT_MODE;
 			g_value = 0;
-		} else if (mode >= GPU_BW_RATIO_FLOOR && mode <= GPU_BW_RATIO_CEIL) {
+		} else if (mode >= GPU_BW_RATIO_FLOOR &&
+			   mode <= GPU_BW_RATIO_CEIL) {
 			g_mode = GPU_BW_DEFAULT_MODE;
 			g_value = mode;
 		} else if (mode == GPU_BW_NO_PRED_MODE)
 			g_mode = GPU_BW_NO_PRED_MODE;
-		else if (mode >= GPU_BW_NO_PRED_RATIO_FLOOR && mode <= GPU_BW_NO_PRED_RATIO_CEIL) {
+		else if (mode >= GPU_BW_NO_PRED_RATIO_FLOOR &&
+			 mode <= GPU_BW_NO_PRED_RATIO_CEIL) {
 			g_mode = GPU_BW_NO_PRED_MODE;
 			g_value = mode;
 		} else
-			pr_info("@%s: wrong input: %d\n", __func__, mode);
+			dev_info(ged_get_device(), "@%s: wrong input: %d\n",
+				 __func__, mode);
 	}
 
 	if (mode != 1)
@@ -138,33 +142,61 @@ static const struct proc_ops _mgq_proc_fops = {
 
 static int _MTKGPUQoS_initDebugFS(void)
 {
-	struct proc_dir_entry *dir = NULL;
+	struct proc_dir_entry *dir;
 
 	dir = proc_mkdir("mgq", NULL);
 	if (!dir) {
-		pr_debug("@%s: create /proc/mgq failed\n", __func__);
+		dev_dbg(ged_get_device(), "@%s: create /proc/mgq failed\n",
+			__func__);
 		return -ENOMEM;
 	}
 
 	if (!proc_create("job_status", 0660, dir, &_mgq_proc_fops))
-		pr_debug("@%s: create /proc/mgq/job_status failed\n", __func__);
+		dev_dbg(ged_get_device(),
+			"@%s: create /proc/mgq/job_status failed\n", __func__);
 
 	return 0;
 }
 
-static struct setupfw_t setupfw_data;
-static void setupfw_work_handler(struct work_struct *work);
-static DECLARE_DELAYED_WORK(g_setupfw_work, setupfw_work_handler);
-
 static void setupfw_work_handler(struct work_struct *work)
 {
-	/* TODO: implement after MTK_QOS_FRAMEWORK is enabled */
-	(void)(work);
+#if IS_ENABLED(CONFIG_MTK_QOS_FRAMEWORK)
+	struct qos_ipi_data qos_d;
+	int ret;
+
+	qos_d.cmd = QOS_IPI_SETUP_GPU_INFO;
+	qos_d.u.gpu_info.addr = (unsigned int)setupfw_data.phyaddr;
+#if IS_ENABLED(CONFIG_ARM64)
+	qos_d.u.gpu_info.addr_hi = (unsigned int)(setupfw_data.phyaddr >> 32);
+#else
+	qos_d.u.gpu_info.addr_hi = (unsigned int)(setupfw_data.phyaddr);
+#endif /* CONFIG_ARM64 */
+	qos_d.u.gpu_info.size = (unsigned int)setupfw_data.size;
+
+	ret = qos_ipi_to_sspm_scmi_command(qos_d.cmd, qos_d.u.gpu_info.addr,
+					   qos_d.u.gpu_info.addr_hi,
+					   qos_d.u.gpu_info.size,
+					   QOS_IPI_SCMI_SET);
+
+	if (ret)
+		dev_info(ged_get_device(), "%s: sspm_ipi_to_scmi fail (%d)\n",
+			 __func__, ret);
+	else
+		dev_info(ged_get_device(),
+			 "@%s: sspm_ipi_to_scmi success! (%d)\n", __func__,
+			 ret);
+
+	gpu_bm_inited = 1;
+	dev_dbg(ged_get_device(), "%s: addr:0x%x, addr_hi:0x%x, ret:%d\n",
+		__func__, qos_d.u.gpu_info.addr, qos_d.u.gpu_info.addr_hi, ret);
+
+#else
+	dev_dbg(ged_get_device(), "%s: sspm_ipi is not support!\n", __func__);
+#endif /* MTK_QOS_FRAMEWORK */
 }
 
 static void _MTKGPUQoS_setupFW(phys_addr_t phyaddr, size_t size)
 {
-
 	setupfw_data.phyaddr = phyaddr;
 	setupfw_data.size = size;
 
@@ -177,7 +209,8 @@ void MTKGPUQoS_mode(int seg_flag)
 
 	mtk_get_gpu_loading(&loading);
 
-#if defined(CONFIG_MTK_GPUFREQ_V2)
+	mutex_lock(&g_GPU_BM_lock);
+
 	idx_freq = gpufreq_get_cur_out_freq(TARGET_DEFAULT);
 	idx = gpufreq_get_cur_oppidx(TARGET_DEFAULT);
 
@@ -196,65 +229,40 @@ void MTKGPUQoS_mode(int seg_flag)
 		min_freq = gpufreq_get_freq_by_idx(TARGET_DEFAULT, min_idx);
 		high_freq = gpufreq_get_freq_by_idx(TARGET_DEFAULT, high_idx);
 		low_freq = gpufreq_get_freq_by_idx(TARGET_DEFAULT, low_idx);
-		peak_perf_limit_freq = gpufreq_get_freq_by_idx(TARGET_DEFAULT, GPU_BM_PEAK_INDEX_TOP_LIMIT);
+		peak_perf_limit_freq = gpufreq_get_freq_by_idx(
+			TARGET_DEFAULT, GPU_BM_PEAK_INDEX_TOP_LIMIT);
 		gpu_bm_freq_inited = 1;
 	}
-#else
-	idx = mt_gpufreq_get_cur_freq_index();
-
-	if (!gpu_bm_idx_inited) {
-		gpu_opp_num = mt_gpufreq_get_dvfs_table_num();
-		min_idx = gpu_opp_num - 1;
-		if (gpu_opp_high != -1)
-			high_idx = gpu_opp_high;
-		else
-			high_idx = (gpu_opp_num - 1) / 4 + 1;
-			low_idx = (gpu_opp_num - 1) / 3 * 2 + 1;
-			gpu_bm_idx_inited = 1;
-	}
-#endif
 
 	/* sport mode */
 	if (g_mode_sport_flag) {
 		/* if gpu freq at top quartile, boost dram freq. */
-#if defined(CONFIG_MTK_GPUFREQ_V2)
-		if(gpu_bm_freq_inited) {
+		if (gpu_bm_freq_inited) {
 			if (idx_freq >= high_freq) {
 				if (g_mode == GPU_BW_DEFAULT_MODE)
 					gpu_info_buf->freq = GPU_BW_RATIO_CEIL;
 				else if (g_mode == GPU_BW_NO_PRED_MODE)
-					gpu_info_buf->freq = GPU_BW_RATIO_CEIL + 2000;
-			} else
-				if (g_mode == GPU_BW_DEFAULT_MODE)
-					gpu_info_buf->freq = 0;
-				else if (g_mode == GPU_BW_NO_PRED_MODE)
-					gpu_info_buf->freq = 2000;
+					gpu_info_buf->freq =
+						GPU_BW_RATIO_CEIL + 2000;
+			} else if (g_mode == GPU_BW_DEFAULT_MODE)
+				gpu_info_buf->freq = 0;
+			else if (g_mode == GPU_BW_NO_PRED_MODE)
+				gpu_info_buf->freq = 2000;
 		} else {
 			if (idx <= high_idx) {
 				if (g_mode == GPU_BW_DEFAULT_MODE)
 					gpu_info_buf->freq = GPU_BW_RATIO_CEIL;
 				else if (g_mode == GPU_BW_NO_PRED_MODE)
-					gpu_info_buf->freq = GPU_BW_RATIO_CEIL + 2000;
-			} else
-				if (g_mode == GPU_BW_DEFAULT_MODE)
-					gpu_info_buf->freq = 0;
-				else if (g_mode == GPU_BW_NO_PRED_MODE)
-					gpu_info_buf->freq = 2000;
-		}
-		return;
-#else
-		if (idx <= high_idx) {
-			if (g_mode == GPU_BW_DEFAULT_MODE)
-				gpu_info_buf->freq = GPU_BW_RATIO_CEIL;
-			else if (g_mode == GPU_BW_NO_PRED_MODE)
-				gpu_info_buf->freq = GPU_BW_RATIO_CEIL + 2000;
-		} else
-			if (g_mode == GPU_BW_DEFAULT_MODE)
+					gpu_info_buf->freq =
+						GPU_BW_RATIO_CEIL + 2000;
+			} else if (g_mode == GPU_BW_DEFAULT_MODE)
 				gpu_info_buf->freq = 0;
 			else if (g_mode == GPU_BW_NO_PRED_MODE)
 				gpu_info_buf->freq = 2000;
+		}
+
+		mutex_unlock(&g_GPU_BM_lock);
 		return;
-#endif
 	}
 
 	/* default avg prediction */
@@ -263,23 +271,26 @@ void MTKGPUQoS_mode(int seg_flag)
 		 * if gpu loading < 40% and gpu freq is lowest,
 		 * don't do GPU QoS prediction.
 		 */
-#if defined(CONFIG_MTK_GPUFREQ_V2)
-		if(gpu_bm_freq_inited) {
+		if (gpu_bm_freq_inited) {
 			if ((idx_freq <= min_freq) && (loading < 40))
 				gpu_info_buf->freq = GPU_BW_NO_PRED_MODE;
 			else {
 				if (seg_flag && idx_freq <= low_freq)
 					gpu_info_buf->freq = GPU_BW_LP_MODE;
 				else if (idx_freq >= peak_perf_limit_freq)
-					gpu_info_buf->freq = GPU_BM_PEAK_PERF_MODE_LIMIT;
+					gpu_info_buf->freq =
+						GPU_BM_PEAK_PERF_MODE_LIMIT;
 				else if (idx_freq >= high_freq)
-					gpu_info_buf->freq = GPU_BM_PEAK_PERF_MODE;
-				else if (g_mode_hmlp_flag && idx_freq < high_freq)
+					gpu_info_buf->freq =
+						GPU_BM_PEAK_PERF_MODE;
+				else if (g_mode_hmlp_flag &&
+					 idx_freq < high_freq)
 					gpu_info_buf->freq = g_value;
 				else
 					gpu_info_buf->freq = 0;
 
-				if (g_value >= GPU_BW_RATIO_FLOOR && g_value <= GPU_BW_RATIO_CEIL)
+				if (g_value >= GPU_BW_RATIO_FLOOR &&
+				    g_value <= GPU_BW_RATIO_CEIL)
 					/* apply a ratio for bw prediction */
 					gpu_info_buf->freq = g_value;
 			}
@@ -290,51 +301,44 @@ void MTKGPUQoS_mode(int seg_flag)
 				if (seg_flag && idx >= low_idx)
 					gpu_info_buf->freq = GPU_BW_LP_MODE;
 				else if (idx <= GPU_BM_PEAK_INDEX_TOP_LIMIT)
-					gpu_info_buf->freq = GPU_BM_PEAK_PERF_MODE_LIMIT;
+					gpu_info_buf->freq =
+						GPU_BM_PEAK_PERF_MODE_LIMIT;
 				else if (idx <= high_idx)
-					gpu_info_buf->freq = GPU_BM_PEAK_PERF_MODE;
+					gpu_info_buf->freq =
+						GPU_BM_PEAK_PERF_MODE;
 				else if (g_mode_hmlp_flag && idx > high_idx)
 					gpu_info_buf->freq = g_value;
 				else
 					gpu_info_buf->freq = 0;
 
-				if (g_value >= GPU_BW_RATIO_FLOOR && g_value <= GPU_BW_RATIO_CEIL)
+				if (g_value >= GPU_BW_RATIO_FLOOR &&
+				    g_value <= GPU_BW_RATIO_CEIL)
 					/* apply a ratio for bw prediction */
 					gpu_info_buf->freq = g_value;
 			}
 		}
-#else
-		if ((idx == min_idx) && (loading < 40))
-			gpu_info_buf->freq = GPU_BW_NO_PRED_MODE;
-		else {
-			if (seg_flag && idx >= low_idx)
-				gpu_info_buf->freq = GPU_BW_LP_MODE;
-			else if (idx <= GPU_BM_PEAK_INDEX_TOP_LIMIT)
-				gpu_info_buf->freq = GPU_BM_PEAK_PERF_MODE_LIMIT;
-			else if (idx <= high_idx)
-				gpu_info_buf->freq = GPU_BM_PEAK_PERF_MODE;
-			else if (g_mode_hmlp_flag && idx > high_idx)
-				gpu_info_buf->freq = g_value;
-			else
-				gpu_info_buf->freq = 0;
 
-			if (g_value >= GPU_BW_RATIO_FLOOR && g_value <= GPU_BW_RATIO_CEIL)
-				/* apply a ratio for bw prediction */
-				gpu_info_buf->freq = g_value;
-		}
-#endif
+		dev_dbg(ged_get_device(),
+			"@%s: ctx: %u, frame: %u, freq: %u, job: %u, version: %u, loading: %u\n",
+			__func__, gpu_info_buf->ctx, gpu_info_buf->frame,
+			gpu_info_buf->freq, gpu_info_buf->job,
+			gpu_info_buf->version, loading);
+
+		mutex_unlock(&g_GPU_BM_lock);
 		return;
 	}
 
 	/* no bw prediction */
 	if (g_mode == GPU_BW_NO_PRED_MODE) {
 		gpu_info_buf->freq = GPU_BW_NO_PRED_MODE;
-		if (g_value >= GPU_BW_NO_PRED_RATIO_FLOOR && g_value <= GPU_BW_NO_PRED_RATIO_CEIL)
+		if (g_value >= GPU_BW_NO_PRED_RATIO_FLOOR &&
+		    g_value <= GPU_BW_NO_PRED_RATIO_CEIL)
 			/* apply a ratio for bw prediction */
 			gpu_info_buf->freq = g_value;
+
+		mutex_unlock(&g_GPU_BM_lock);
 		return;
 	}
-
 }
 EXPORT_SYMBOL(MTKGPUQoS_mode);
 
@@ -350,12 +354,13 @@ void MTKGPUQoS_mode_ratio(int mode)
 
 	mutex_lock(&g_GPU_BM_lock);
 
-	pr_info("@%s: mode: %d\n", __func__, mode);
+	dev_dbg(ged_get_device(), "@%s: mode: %d\n", __func__, mode);
 
 	if (mode == GPU_BW_SPORT_MODE) {
 		g_mode_sport_flag = GPU_BW_SPORT_MODE;
 		g_value = 0;
-	} else if (mode >= GPU_BW_MLP_RATIO_FLOOR && mode <= GPU_BW_MLP_RATIO_CEIL) {
+	} else if (mode >= GPU_BW_MLP_RATIO_FLOOR &&
+		   mode <= GPU_BW_MLP_RATIO_CEIL) {
 		g_mode_hmlp_flag = GPU_BW_MLP_MODE;
 		g_value = mode;
 	} else if (mode == GPU_BW_DEFAULT_MODE) {
@@ -366,11 +371,13 @@ void MTKGPUQoS_mode_ratio(int mode)
 		g_value = mode;
 	} else if (mode == GPU_BW_NO_PRED_MODE)
 		g_mode = GPU_BW_NO_PRED_MODE;
-	else if (mode >= GPU_BW_NO_PRED_RATIO_FLOOR && mode <= GPU_BW_NO_PRED_RATIO_CEIL) {
+	else if (mode >= GPU_BW_NO_PRED_RATIO_FLOOR &&
+		 mode <= GPU_BW_NO_PRED_RATIO_CEIL) {
 		g_mode = GPU_BW_NO_PRED_MODE;
 		g_value = mode;
 	} else
-		pr_info("@%s: wrong input: %d\n", __func__, mode);
+		dev_info(ged_get_device(), "@%s: wrong input: %d\n", __func__,
+			 mode);
 
 	if (mode != 1)
 		g_mode_sport_flag = 0;
@@ -389,35 +396,47 @@ EXPORT_SYMBOL(MTKGPUQoS_mode_ratio);
 
 static void bw_v1_gpu_power_change_notify(int power_on)
 {
-	static int ctx;
+	if (!gpu_info_buf)
+		return;
 
 	if (!power_on) {
-		ctx = gpu_info_buf->ctx;
-		gpu_info_buf->ctx = 0; // ctx
+		gpu_info_buf->ctx = 0; /* turn off gpu qos */
+
+		dev_dbg(ged_get_device(),
+			"@%s: ctx: %u, frame: %u, freq: %u, job: %u, version: %u\n",
+			__func__, gpu_info_buf->ctx, gpu_info_buf->frame,
+			gpu_info_buf->freq, gpu_info_buf->job,
+			gpu_info_buf->version);
+
 		return;
 	}
-	gpu_info_buf->ctx = ctx;
 
+	gpu_info_buf->ctx = task_pid_nr(current); /* turn on gpu qos */
 	MTKGPUQoS_mode(0);
 }
 
 static void _MTKGPUQoS_init(void)
 {
-	struct device_node *gpu_bm_node = NULL;
-	bool enable_mode = false;
+	struct device_node *gpu_bm_node;
+	bool enable_mode;
 
 	/* get GPU QoS pre-defined device node from dts */
 	gpu_bm_node = of_find_compatible_node(NULL, NULL, "mediatek,gpu-qos");
 	if (unlikely(!gpu_bm_node))
-		pr_info("@%s: Failed to find gpu_qos node\n", __func__);
+		dev_err(ged_get_device(), "@%s: Failed to find gpu_qos node\n",
+			__func__);
 	else {
 		/* check and get qos mode & value by getting qos-mode & qos-value property */
 		enable_mode = of_property_read_bool(gpu_bm_node, "qos-mode");
 		if (likely(enable_mode)) {
 			of_property_read_u32(gpu_bm_node, "qos-mode", &g_mode);
-			of_property_read_u32(gpu_bm_node, "qos-value", &g_value);
-			pr_info("@%s: g_mode: %d, g_value: %d\n", __func__, g_mode, g_value);
-			if (g_value >= GPU_BW_RATIO_FLOOR && g_value <= GPU_BW_RATIO_CEIL) {
+			of_property_read_u32(gpu_bm_node, "qos-value",
+					     &g_value);
+			dev_info(ged_get_device(),
+				"@%s: g_mode: %d, g_value: %d\n", __func__,
+				g_mode, g_value);
+			if (g_value >= GPU_BW_RATIO_FLOOR &&
+			    g_value <= GPU_BW_RATIO_CEIL) {
 				if (g_mode == GPU_BW_DEFAULT_MODE)
 					gpu_info_buf->freq = g_value;
 				else if (g_mode == GPU_BW_NO_PRED_MODE)
@@ -428,12 +447,13 @@ static void _MTKGPUQoS_init(void)
 				else if (g_mode == GPU_BW_NO_PRED_MODE)
 					gpu_info_buf->freq = g_mode;
 			}
-			of_property_read_u32(gpu_bm_node, "qos-opp-high", &gpu_opp_high);
+			of_property_read_u32(gpu_bm_node, "qos-opp-high",
+					     &gpu_opp_high);
 			if (!gpu_opp_high)
 				gpu_opp_high = -1;
-			pr_info("@%s: qos-opp-high: %d\n", __func__, gpu_opp_high);
+			dev_info(ged_get_device(), "@%s: qos-opp-high: %d\n",
+				__func__, gpu_opp_high);
 		}
-
 	}
 }
 
@@ -444,10 +464,8 @@ void MTKGPUQoS_setup(struct v1_data *v1, phys_addr_t phyaddr, size_t size)
 	gpu_bm_idx_inited = 0;
 	g_mode_sport_flag = 0;
 	g_mode_hmlp_flag = 0;
-#if defined(CONFIG_MTK_GPUFREQ_V2)
 	idx_freq = min_freq = high_freq = low_freq = peak_perf_limit_freq = -1;
 	gpu_bm_freq_inited = 0;
-#endif
 
 	_MTKGPUQoS_init();
 	_MTKGPUQoS_initDebugFS();
