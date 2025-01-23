@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c36f5f_5a76e6b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:17:46Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"disalbe\" is a possible misspelling of \"disable\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"disalbe\" is a possible misspelling of \"disable\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "d250b424f2fae6317bb2ccd29a82d5fd1680d93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb5a23c_b305ef57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:17:46Z",
+      "side": 1,
+      "message": "Please explain why\n\n1. phy power on was moved from before clocks are enabled to after clocks are enabled?\n2. runtime PM is now enabled?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "d250b424f2fae6317bb2ccd29a82d5fd1680d93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
