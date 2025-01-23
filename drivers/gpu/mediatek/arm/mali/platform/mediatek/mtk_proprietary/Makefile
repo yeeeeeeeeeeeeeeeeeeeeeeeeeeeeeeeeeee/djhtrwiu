@@ -9,3 +9,4 @@ obj-y += gpufreq/
 obj-y += ged/
 obj-y += gpu_pdma/
 obj-y += gpu_bm/
+obj-$(CONFIG_MTK_QOS_FRAMEWORK) += qos/

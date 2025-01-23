@@ -34,6 +34,7 @@
 #include "ged_dcs.h"
 #include "ged_async.h"
 #include "ged_clk_rate_trace.h"
+#include "ged_gpu_bm.h"
 
 #if defined(MTK_GPU_BM_2)
 #include <gpu_bm.h>
@@ -3697,6 +3698,9 @@ void ged_dvfs_run(
 		ged_dvfs_cal_gpu_utilization_ex(&gpu_loading,
 			&gpu_block, &gpu_idle, &g_Util_Ex);
 
+		/* apply bandwidth based on the current utilization before DVFS changing */
+		mtk_bandwidth_update(qos_inc_frame_nr(), qos_get_frame_nr());
+
 		ged_log_buf_print(ghLogBuf_DVFS,
 			"[GED_K][FB_DVFS] fallback mode");
 		spin_unlock_irqrestore(&gsGpuUtilLock, ui32IRQFlags);
@@ -3885,12 +3889,12 @@ int ged_dvfs_query_opp_cost(struct GED_DVFS_OPP_STAT *psReport,
 		int i32NumOpp, bool bStript, u64 *last_ts)
 {
 	if (ged_kpi_enabled() && g_aOppStat != NULL && psReport &&
-		i32NumOpp > 0 && i32NumOpp <= g_real_oppfreq_num &&
-		gpu_opp_logs_enable == 1) {
+	    i32NumOpp > 0 && i32NumOpp <= g_real_oppfreq_num &&
+	    gpu_opp_logs_enable == 1) {
 		*last_ts = g_last_opp_cost_update_ts_ms;
 
 		memcpy(psReport, g_aOppStat,
-				i32NumOpp * sizeof(struct GED_DVFS_OPP_STAT));
+		       i32NumOpp * sizeof(struct GED_DVFS_OPP_STAT));
 
 		return 0;
 	}
@@ -4074,6 +4078,7 @@ int ged_dvfs_get_fallback_tuning(void)
 void ged_dvfs_notify_power_off(void)
 {
 	ged_clk_rate_change_notify();
+	atomic_set(&g_gpu_loading_log, 0);
 	if (g_last_commit_type == GED_DVFS_FALLBACK_COMMIT)
 		g_fallback_idle++;
 }
@@ -4246,7 +4251,7 @@ GED_ERROR ged_dvfs_system_init(void)
 	} else {
 		GED_LOGI("Success to find reduce_mips_dvfs_node");
 		of_property_read_u32(reduce_mips_dvfs_node, "reduce-mips-support",
-								&eb_policy_dts_flag);
+				     &eb_policy_dts_flag);
 	}
 
 	/* get min oppidx (limit min oppidx in gpueb) */
@@ -4329,4 +4334,3 @@ module_param(g_gpu_timer_based_emu, uint, 0644);
 
 module_param(gpu_opp_logs_enable, uint, 0644);
 #endif /* ENABLE_COMMON_DVFS */
-
