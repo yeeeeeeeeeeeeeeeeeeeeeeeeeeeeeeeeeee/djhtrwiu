@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df168c8_bed5f74e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b69cd2_1e22dd54",
+      "range": {
+        "startLine": 1815,
+        "startChar": 0,
+        "endLine": 1818,
+        "endChar": 31
+      },
+      "revId": "b8201f3a7e56f649c260f7f8b0ed3f0d722f84c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7243ea00_937b49fc",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "fix done, please help review again, thanks!",
       "parentUuid": "7243ea00_937b49fc",
+      "revId": "b8201f3a7e56f649c260f7f8b0ed3f0d722f84c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e59c300_73a05c2a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:01:23Z",
+      "side": 1,
+      "message": "Forgot to mention, but this applies to _all_ nodes, including those in the table below. But since that likely needs to be reworked before upstreaming, lets just ignore it for now...",
+      "parentUuid": "cb8349b7_ec26d500",
       "revId": "b8201f3a7e56f649c260f7f8b0ed3f0d722f84c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
