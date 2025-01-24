@@ -87,6 +87,24 @@
       "parentUuid": "11f34f1e_0538d0fc",
       "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ab2bc9_33a63752",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183309
+      },
+      "writtenOn": "2025-01-24T05:18:47Z",
+      "side": 1,
+      "message": "we update the commit msg",
+      "parentUuid": "432d6408_7d53028a",
+      "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
