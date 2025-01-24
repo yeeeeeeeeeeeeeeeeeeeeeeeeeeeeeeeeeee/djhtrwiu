@@ -105,6 +105,24 @@
       "parentUuid": "432d6408_7d53028a",
       "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1904b6_9bb0b5cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:35:42Z",
+      "side": 1,
+      "message": "You did not answer the part about older SoCs such as MT8195 and MT8188.\n\nCan they support data rate of 1500000 ~ 2000000? What about MT8196 with DSC disabled?",
+      "parentUuid": "51ab2bc9_33a63752",
+      "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
