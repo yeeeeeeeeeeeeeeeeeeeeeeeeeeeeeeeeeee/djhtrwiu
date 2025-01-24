@@ -22,6 +22,30 @@
       },
       "revId": "0d6c72e176ebaf8fde1eb3045c852ee9c8da2f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ef4e8c_b6b01284",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:43:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910c507c_7f42915f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "0d6c72e176ebaf8fde1eb3045c852ee9c8da2f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
