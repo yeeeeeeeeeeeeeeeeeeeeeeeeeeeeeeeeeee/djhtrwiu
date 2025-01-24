@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede02eb6_51471202",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 63
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-24T16:37:02Z",
+      "side": 1,
+      "message": "fix done.",
+      "parentUuid": "5bab59ee_fe5c764c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "42fd7a467fb1040b987a2a6cbdd49d08fe968b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "35a5966b_54d4cd96",
