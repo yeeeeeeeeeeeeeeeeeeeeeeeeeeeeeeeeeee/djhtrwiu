@@ -216,11 +216,13 @@
 	type = "passive";
 };
 
+#if 0
 &soc_max_alert0 {
 	temperature = <90000>;
 	hysteresis = <2000>;
 	type = "passive";
 };
+#endif
 
 &pio {
 	gpio-line-names =
