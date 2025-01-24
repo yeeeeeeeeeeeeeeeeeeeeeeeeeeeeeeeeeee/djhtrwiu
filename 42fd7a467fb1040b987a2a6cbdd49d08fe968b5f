@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bab59ee_fe5c764c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 63
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-24T14:58:25Z",
+      "side": 1,
+      "message": "Xavier will update commit msg to:\n\nCHROMIUM: arm64: dts: mt8196: add device node for VCP\n\nVCP (Video Companion Processor) is a coprocessor that supports display and multimedia functions on MT8196.\n\n1.Add device node for the VCP\n2.Add reserved memory for the VCP\u0027s firmware\n3.Add list of IPIs supported by the VCP firmware.",
+      "parentUuid": "5a4c7ed6_5bc9822a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "42fd7a467fb1040b987a2a6cbdd49d08fe968b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "35a5966b_54d4cd96",
