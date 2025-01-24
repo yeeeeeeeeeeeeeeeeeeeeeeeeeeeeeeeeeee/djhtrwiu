@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "78663ace_f3e8a427",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 63
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-24T14:22:46Z",
+      "side": 1,
+      "message": "CHROMIUM: arm64: dts: mt8196: add device not for VCP\n\n1.Add VCP(Video Companion Processor) device node to support mt8196 subsys\n  VCP remoteproc load, and VCP is for vdenc、venc、vdisp、vmm feature\n  work.\n2.Add reserved memory for VCP-RTOS、vdenc、venc to used.\n3.Add mbox device node to support ipi-rpmsg communicate between the two.",
+      "parentUuid": "0fcda84a_ab6807d2",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "42fd7a467fb1040b987a2a6cbdd49d08fe968b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "35a5966b_54d4cd96",
