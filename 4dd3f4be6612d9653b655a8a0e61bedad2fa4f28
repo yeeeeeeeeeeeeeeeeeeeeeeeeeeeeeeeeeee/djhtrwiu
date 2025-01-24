@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631c4edf_dc5266cb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 73
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-01-24T17:50:24Z",
+      "side": 1,
+      "message": "thermal-sensor@14414000\n```suggestion\n\t\tlvts: thermal-sensor@14414000 {\n```",
+      "range": {
+        "startLine": 1277,
+        "startChar": 8,
+        "endLine": 1277,
+        "endChar": 12
+      },
+      "revId": "4dd3f4be6612d9653b655a8a0e61bedad2fa4f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
