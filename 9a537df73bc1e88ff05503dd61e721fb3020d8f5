@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "686fbf63_8add3a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-24T02:04:22Z",
+      "side": 1,
+      "message": "OKOK, I think we can ignore these code review, thanks!",
+      "parentUuid": "52c4a7d6_0f1b866d",
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe0964e_18d60471",
         "filename": "drivers/misc/dvfsrc/Kconfig",
         "patchSetId": 66
