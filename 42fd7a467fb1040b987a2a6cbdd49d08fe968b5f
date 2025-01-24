@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcda84a_ab6807d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 63
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:07:16Z",
+      "side": 1,
+      "message": "Some of this doesn\u0027t apply. Others are obvious from the patch itself.\n\nPlease explain what is VCP, what it does, why it is needed, etc. Basically, why are you adding the device node and reserved memory.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "42fd7a467fb1040b987a2a6cbdd49d08fe968b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a5966b_54d4cd96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 63
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:07:16Z",
+      "side": 1,
+      "message": "Please fix up the commit message body to explain what VCP is and its role in the system. If possible please also fix up the style for the ipi table.\n\nAfterwards please change the subject tag to `CHROMIUM`.",
+      "revId": "42fd7a467fb1040b987a2a6cbdd49d08fe968b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
