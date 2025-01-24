@@ -269,6 +269,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e1b36c1_1f3d9add",
+        "filename": "drivers/memory/mediatek/smpu-hook-v1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T02:01:53Z",
+      "side": 1,
+      "message": "In my opinion, the mechanism of init and probe order is quiet fragile. I propose just add `mpu-\u003eby_plat_isr_hook \u003d smpu_isr_vio_hook;` in smpu_probe",
+      "parentUuid": "c269cdd8_4f6370fc",
+      "revId": "5ecfbd20553c0d783aeeaa70f3d4dcf3703ca874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58ab4309_005fc53c",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 7

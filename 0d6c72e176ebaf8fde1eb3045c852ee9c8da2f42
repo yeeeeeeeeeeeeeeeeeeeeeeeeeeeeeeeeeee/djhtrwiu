@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910c507c_7f42915f",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T02:01:53Z",
+      "side": 1,
+      "message": "Remove. This can\u0027t be build as module due to Kconfig setting, and CONFIG_MTK_AEE_AED is not defined.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "0d6c72e176ebaf8fde1eb3045c852ee9c8da2f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
