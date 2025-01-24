@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b9f175_be21f5aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T08:40:27Z",
+      "side": 1,
+      "message": "Please change to CHROMIUM, and please make it say \"enable runtime PM\" with the correct \"dsi\" patch prefix.\n```suggestion\nCHROMIUM: drm/mediatek: dsi: Enable runtime PM\n```",
+      "revId": "fc18dcbe12b47e0bbdd5468aea1e5676c2d675f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a46bc3_c4461ec2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T08:40:27Z",
+      "side": 1,
+      "message": "The runtime PM calls are against the host, not the PHY. This should be updated to explain why runtime PM is enabled, why it is needed.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "fc18dcbe12b47e0bbdd5468aea1e5676c2d675f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
