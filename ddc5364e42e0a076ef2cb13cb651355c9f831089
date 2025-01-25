@@ -198,6 +198,30 @@
       },
       "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e069009e_ff24a23d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T16:59:11Z",
+      "side": 1,
+      "message": "DP has not yet been upstreamed. After discussion, the changes in mtk_dpi.c will be ported to mtk_dpi_v2.c.\n\nChanges have been placed in mtk_dpi_v2.c.",
+      "parentUuid": "259fb1d1_d3339b19",
+      "range": {
+        "startLine": 851,
+        "startChar": 1,
+        "endLine": 851,
+        "endChar": 15
+      },
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
