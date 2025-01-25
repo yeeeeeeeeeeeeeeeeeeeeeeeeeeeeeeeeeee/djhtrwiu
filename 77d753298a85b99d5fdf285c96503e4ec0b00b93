@@ -188,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4df537_78f8fa90",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T17:12:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "32d5efd2_aab5316d",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee3b1f18_4cbfe59b",
@@ -270,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64858a3e_867e505a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T17:12:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1009d296_90344a44",
+      "range": {
+        "startLine": 804,
+        "startChar": 1,
+        "endLine": 805,
+        "endChar": 73
+      },
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53f4099f_ce88d1f4",
@@ -301,6 +343,24 @@
       "side": 1,
       "message": "DP has not yet been upstreamed. After discussion, the changes in mtk_dpi.c will be ported to mtk_dpi_v2.c.\n\nChanges have been placed in mtk_dpi_v2.c.",
       "parentUuid": "53f4099f_ce88d1f4",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f62a37d_d5b96b5b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T17:12:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f351f71c_30f24e65",
       "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -340,6 +400,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8ad424_9d123c5d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T17:12:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2caac921_c2aa5970",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38bf187c_d926c7d5",
@@ -371,6 +449,24 @@
       "side": 1,
       "message": "DP has not yet been upstreamed. After discussion, the changes in mtk_dpi.c will be ported to mtk_dpi_v2.c.\n\nChanges have been placed in mtk_dpi_v2.c.",
       "parentUuid": "38bf187c_d926c7d5",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162fbb6c_4b41bff4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T17:12:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9dae6d65_dc9d9e43",
       "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -410,6 +506,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d62e74_c252eef4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T17:12:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9cadab90_90d63f3d",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fd029df_889a6ddc",
@@ -441,6 +555,24 @@
       "side": 1,
       "message": "DP has not yet been upstreamed. After discussion, the changes in mtk_dpi.c will be ported to mtk_dpi_v2.c.\n\nChanges have been placed in mtk_dpi_v2.c.",
       "parentUuid": "3fd029df_889a6ddc",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96f5df3_ab2c79da",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T17:12:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "97d08995_981f18db",
       "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
