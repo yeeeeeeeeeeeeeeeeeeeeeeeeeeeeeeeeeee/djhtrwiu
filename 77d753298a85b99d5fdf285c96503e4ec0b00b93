@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c3fa60_137e5237",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T16:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a00e27_1133f2c7",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ac7faa_706eec5a",
@@ -82,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "535fc0a4_ba1477e1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T16:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ac7faa_706eec5a",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f117c675_4c291e84",
@@ -95,6 +131,24 @@
       "writtenOn": "2025-01-21T11:28:02Z",
       "side": 1,
       "message": "dev_dbg",
+      "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8263f67_605a6d89",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T16:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f117c675_4c291e84",
       "revId": "77d753298a85b99d5fdf285c96503e4ec0b00b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

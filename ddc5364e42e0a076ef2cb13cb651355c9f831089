@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7055d43f_1678a6b2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T16:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1551c6bc_1e27f155",
+      "range": {
+        "startLine": 2767,
+        "startChar": 1,
+        "endLine": 2768,
+        "endChar": 46
+      },
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2b04d5c_72f613dc",
@@ -77,6 +101,30 @@
       "writtenOn": "2025-01-22T07:04:10Z",
       "side": 1,
       "message": "Wrong comment style.",
+      "range": {
+        "startLine": 3398,
+        "startChar": 2,
+        "endLine": 3398,
+        "endChar": 4
+      },
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3a3f33_607f0ab7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3398,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T16:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2b04d5c_72f613dc",
       "range": {
         "startLine": 3398,
         "startChar": 2,
