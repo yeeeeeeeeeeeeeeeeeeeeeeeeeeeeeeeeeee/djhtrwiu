@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "436102de_48b760b0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-26T15:07:06Z",
+      "side": 1,
+      "message": "Move this part to the CL:6184438.\n\nOtherwise, it\u0027ll be re-declared to the `static mtk_dsc_xxx` in mtk_ddp_comp.c.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "f893ab2a2f6a5cabd3e74c49d3e76159caef9450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
