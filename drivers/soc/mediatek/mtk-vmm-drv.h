@@ -4,8 +4,8 @@
  * Author: Yunfei Dong <yunfei.dong@mediatek.com>
  */
 
-#ifndef _MTK_VMM_SUBSYS_H_
-#define _MTK_VMM_SUBSYS_H_
+#ifndef _MTK_VMM_DRV_H_
+#define _MTK_VMM_DRV_H_
 
 #include <linux/clk.h>
 #include <linux/delay.h>
@@ -24,7 +24,7 @@
 #endif
 
 #define mtk_vmm_dbg(dev, fmt, args...) \
-	dev_dbg(dev, "[vmm] %s(%d): " fmt "\n", __func__, __LINE__, ##args)
+	dev_err(dev, "[vmm] %s(%d): " fmt "\n", __func__, __LINE__, ##args)
 
 #define mtk_vmm_err(dev, fmt, args...) \
 	dev_err(dev, "[vmm] err %s(%d): " fmt "\n", __func__, __LINE__, ##args)
@@ -39,22 +39,18 @@
 #define HW_CCF_BACKUP2_STATUS       (0x1444)
 #define HW_CCF_BACKUP2_STATUS_DBG   (0x1448)
 
-struct mtk_vmm_user_drv {
-	struct mtk_vmm_main_drv *main_drv;
-	struct task_struct      *kthr_vcp;
-	struct regmap           *hwccf_regmap;
-	struct device           *dev;
-};
-
-struct mtk_vmm_main_drv {
+struct mtk_vmm_drv {
 	struct platform_device *regulator;
-	struct platform_device *plat_dev;
 	struct mtk_vcp_device  *vcp_device;
+	struct notifier_block vcp_nb;
 	struct regmap          *hwccf_regmap;
 	struct mutex           ctrl_mutex;
-	void                   *user_drv;
-	bool                   vcp_is_active;
+	struct device          *dev;
+	struct task_struct     *kthr_vcp;
 	phandle                vcp_phandle;
+	bool                   vcp_is_active;
+	bool                   need_update;
+
 };
 
-#endif /* _MTK_VMM_SUBSYS_H_ */
+#endif /* _MTK_VMM_DRV_H_ */
