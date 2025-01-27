@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7cd6e51_0b2576a3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 80
+      },
+      "lineNbr": 4333,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T08:06:22Z",
+      "side": 1,
+      "message": "Style: add empty line before child nodes. Applies to all the other thermal zone nodes as well.",
+      "revId": "0d0915bc7220d46ecfcba6401eb0c6741f8d8108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

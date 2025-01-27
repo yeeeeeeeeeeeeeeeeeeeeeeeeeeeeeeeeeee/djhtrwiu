@@ -52,6 +52,52 @@
       "parentUuid": "d0ee1787_aedfd1ba",
       "revId": "f1796e444dc4a68e2411b38560a2890b2fd76577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25cde0e_285dd11e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T08:06:22Z",
+      "side": 1,
+      "message": "These are four separate controllers, not one.\n\nThis likely needs refactoring when upstreamed.",
+      "range": {
+        "startLine": 1389,
+        "startChar": 0,
+        "endLine": 1396,
+        "endChar": 41
+      },
+      "revId": "f1796e444dc4a68e2411b38560a2890b2fd76577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14de299_10ed43cf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 4902,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T08:06:22Z",
+      "side": 1,
+      "message": "Style:\n\nNo need for the special node name. `trip-crit` is fine.\n\nAlso, please drop the label, since it is not referenced anywhere.\n\nThis applies to all the thermal zone nodes.",
+      "range": {
+        "startLine": 4902,
+        "startChar": 0,
+        "endLine": 4902,
+        "endChar": 32
+      },
+      "revId": "f1796e444dc4a68e2411b38560a2890b2fd76577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
