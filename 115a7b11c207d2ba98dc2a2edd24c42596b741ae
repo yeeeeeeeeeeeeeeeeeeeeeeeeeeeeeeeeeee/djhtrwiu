@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45967c3_dfb17126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3843796
+      },
+      "writtenOn": "2025-01-31T08:04:46Z",
+      "side": 1,
+      "message": "\u003e Done",
+      "parentUuid": "c29c6cbb_53277d1e",
+      "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa590593_bab6fb8b",
@@ -157,6 +175,24 @@
       "side": 1,
       "message": "Keep mt8196 as 2000000  and other SoCs 1500000",
       "parentUuid": "5e7e8d37_20a2b6eb",
+      "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe7f0b0_0808820d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3843796
+      },
+      "writtenOn": "2025-01-31T08:04:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ecae81ef_7da12680",
       "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
