@@ -141,6 +141,24 @@
       "parentUuid": "ee1904b6_9bb0b5cd",
       "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecae81ef_7da12680",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183309
+      },
+      "writtenOn": "2025-01-31T03:27:17Z",
+      "side": 1,
+      "message": "Keep mt8196 as 2000000  and other SoCs 1500000",
+      "parentUuid": "5e7e8d37_20a2b6eb",
+      "revId": "115a7b11c207d2ba98dc2a2edd24c42596b741ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
