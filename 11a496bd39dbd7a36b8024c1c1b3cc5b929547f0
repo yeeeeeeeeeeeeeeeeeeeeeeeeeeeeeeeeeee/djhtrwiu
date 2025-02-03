@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e91419c_decd32d7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T10:32:17Z",
+      "side": 1,
+      "message": "```suggestion\n{\n\tif (comp-\u003efuncs \u0026\u0026 comp-\u003efuncs-\u003eget_dsc_info)\n\t\tcomp-\u003efuncs-\u003eget_dsc_info(comp-\u003edev, dsc_info);\n}\n```",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 1
+      },
+      "revId": "11a496bd39dbd7a36b8024c1c1b3cc5b929547f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb170f29_db1570aa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T10:32:17Z",
+      "side": 1,
+      "message": "```suggestion\n{\n\tif (comp-\u003efuncs \u0026\u0026 comp-\u003efuncs-\u003eset_dsc_info)\n\t\tcomp-\u003efuncs-\u003eset_dsc_info(comp-\u003edev, dsc_info);\n}\n\n```",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 0
+      },
+      "revId": "11a496bd39dbd7a36b8024c1c1b3cc5b929547f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b481e56_de79b17d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T10:32:17Z",
+      "side": 1,
+      "message": "Remove `//1/16;`",
+      "revId": "11a496bd39dbd7a36b8024c1c1b3cc5b929547f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8767f4_516c6b53",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T10:32:17Z",
+      "side": 1,
+      "message": "Remove `//1/16;`",
+      "range": {
+        "startLine": 2787,
+        "startChar": 47,
+        "endLine": 2787,
+        "endChar": 54
+      },
+      "revId": "11a496bd39dbd7a36b8024c1c1b3cc5b929547f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282419fa_c17b329d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T10:32:17Z",
+      "side": 1,
+      "message": "Won\u0027t this be useless when you call memcpy right after memset?",
+      "revId": "11a496bd39dbd7a36b8024c1c1b3cc5b929547f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e989f8b8_83df543d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_v2.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T10:32:17Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "11a496bd39dbd7a36b8024c1c1b3cc5b929547f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0d8ead_ed6ee535",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_v2.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T10:32:17Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "11a496bd39dbd7a36b8024c1c1b3cc5b929547f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
