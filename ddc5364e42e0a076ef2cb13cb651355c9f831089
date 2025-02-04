@@ -222,6 +222,30 @@
       },
       "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dfa79d_129d60f7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-04T03:14:17Z",
+      "side": 1,
+      "message": "Fixed in mtk_dpi_v2.c",
+      "parentUuid": "e069009e_ff24a23d",
+      "range": {
+        "startLine": 851,
+        "startChar": 1,
+        "endLine": 851,
+        "endChar": 15
+      },
+      "revId": "ddc5364e42e0a076ef2cb13cb651355c9f831089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
