@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6887404_fcf90a9b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-04T04:45:01Z",
+      "side": 1,
+      "message": "dev_err",
+      "revId": "8e005b4604843fc9b3d0107fc1eb1c554da58c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5344d3b_95eca406",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-04T04:45:01Z",
+      "side": 1,
+      "message": "dev_err",
+      "revId": "8e005b4604843fc9b3d0107fc1eb1c554da58c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
