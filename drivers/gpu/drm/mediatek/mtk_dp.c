@@ -33,6 +33,11 @@
 #include <sound/hdmi-codec.h>
 #include <video/videomode.h>
 
+#define MTK_EDPTX_DEBUG
+#ifdef MTK_EDPTX_DEBUG
+#include "mtk_edp_debug.h"
+#endif
+
 #include "mtk_dp_reg.h"
 
 #define EDP_VIDEO_UNMUTE		0x22
@@ -435,6 +440,7 @@ static const struct regmap_config mtk_edp_phy_regmap_config = {
 static int mtk_dp_suspend(struct device *dev);
 static int mtk_dp_resume(struct device *dev);
 static int mtk_dp_poweron(struct mtk_dp *mtk_dp);
+struct mtk_dp *g_mtk_dp;
 
 static struct mtk_dp *mtk_dp_from_bridge(struct drm_bridge *b)
 {
@@ -2297,6 +2303,32 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	return IRQ_HANDLED;
 }
 
+#define DPCD_00600		0x00600
+#define DPCD_00000		0x00000
+#define DPCD_00700		0x00700
+
+/* test for debug */
+void mtk_edp_aux_read_test(u32 count)
+{
+	u8 tmp[0x10];
+	int i;
+
+	pr_notice("[shuijing] %s \n", __func__);
+
+	memset(tmp, 0x0, sizeof(tmp));
+
+	tmp[0x0] = 0x1;
+	drm_dp_dpcd_write(&g_mtk_dp->aux, DPCD_00600, tmp, 0x1);
+	mdelay(2);
+
+	for (i = 0; i < count; i++) {
+		drm_dp_dpcd_read(&g_mtk_dp->aux, DPCD_00000, tmp, 0x10);
+		mdelay(20);
+		pr_notice("[shuijing] %s tmp0=0x%x tmp1=0x%x tmp2=0x%x\n",
+			__func__, tmp[0], tmp[1], tmp[2]);
+	}
+}
+
 static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 {
 	struct mtk_dp *mtk_dp = dev;
@@ -3095,7 +3127,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	ret = mtk_dp_dt_parse(mtk_dp, pdev);
 	if (ret)
 		return dev_err_probe(dev, ret, "Failed to parse dt\n");
-
+	g_mtk_dp = mtk_dp;
 	/*
 	 * Request the interrupt and install service routine only if we are
 	 * on full DisplayPort.
@@ -3209,7 +3241,10 @@ static int mtk_dp_probe(struct platform_device *pdev)
 		if (ret)
 			return dev_err_probe(dev, ret, "Failed to add bridge\n");
 	}
-
+#ifdef MTK_EDPTX_DEBUG
+	pr_notice("[eDPTX] edptx debugfs %s\n", __func__);
+	mtk_edp_debugfs_init();
+#endif
 	dev_dbg(dev, "%s power.usage_count %d\n",
 		__func__, atomic_read(&dev->power.usage_count));
 
