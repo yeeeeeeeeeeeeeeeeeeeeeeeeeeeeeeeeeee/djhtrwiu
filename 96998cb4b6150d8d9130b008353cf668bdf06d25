@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6031ff7_d97c4bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-05T13:24:15Z",
+      "side": 1,
+      "message": "Just found something need to be fixed. Also, some indent seems to be wrong, but I guess we can run cros format right before submit to CQ",
+      "revId": "96998cb4b6150d8d9130b008353cf668bdf06d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0dd0d9_cd53358d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 2612,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-05T13:24:15Z",
+      "side": 1,
+      "message": "Isn\u0027t this an error?",
+      "revId": "96998cb4b6150d8d9130b008353cf668bdf06d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f901bb_11a5c106",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 2623,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-05T13:24:15Z",
+      "side": 1,
+      "message": "Split into `mtk_dp_dsc_enable_v2` and `mtk_dp_dsc_disable_v2`",
+      "revId": "96998cb4b6150d8d9130b008353cf668bdf06d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38a592f_261d22ee",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-05T13:24:15Z",
+      "side": 1,
+      "message": "```suggestion\n\thde_last_num \u003d DIV_ROUND_UP(hde_last_num,3);\n```",
+      "revId": "96998cb4b6150d8d9130b008353cf668bdf06d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d09cc4_db4bae11",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-05T13:24:15Z",
+      "side": 1,
+      "message": "isn\u0027t this an error?",
+      "revId": "96998cb4b6150d8d9130b008353cf668bdf06d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
