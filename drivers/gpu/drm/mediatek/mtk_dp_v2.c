@@ -311,7 +311,7 @@ static unsigned long mtk_dp_atf_call_v2(struct mtk_dp *mtk_dp, unsigned int cmd,
 	arm_smccc_smc(MTK_DP_SIP_CONTROL_AARCH32, cmd, para,
 		      x3, 0xfefd, 0, 0, 0, &res);
 
-	dev_dbg(mtk_dp->dev, "%s, cmd:0x%x, p1:0x%x, ret:0x%lx-0x%lx",
+	dev_err(mtk_dp->dev, "%s, cmd:0x%x, p1:0x%x, ret:0x%lx-0x%lx",
 		__func__, cmd, para, res.a0, res.a1);
 	return res.a1;
 }
@@ -487,7 +487,7 @@ static u8 dp_aux_read_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK) {
 			/* for no reply should wait at least 3200 us */
 			usleep_range(AUX_NO_REPLY_WAIT_TIME, AUX_NO_REPLY_WAIT_TIME + 1);
-			dev_dbg(mtk_dp->dev, "(AUX Read)HW Timeout 400us irq");
+			dev_err(mtk_dp->dev, "(AUX Read)HW Timeout 400us irq");
 			break;
 		}
 	}
@@ -502,13 +502,13 @@ static u8 dp_aux_read_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 				 MCU_ACK_TRANSACTION_COMPLETE_AUX_TX_P0_FLDMASK);
 		WRITE_BYTE(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
 
-		dev_dbg(mtk_dp->dev, "wait_reply_count:%x, TimeOut", wait_reply_count);
+		dev_err(mtk_dp->dev, "wait_reply_count:%x, TimeOut", wait_reply_count);
 		return AUX_HW_FAILED;
 	}
 
 	reply_cmd = READ_BYTE(mtk_dp, REG_3624_AUX_TX_P0) & GENMASK(3,0);
 	if (reply_cmd)
-		dev_dbg(mtk_dp->dev, "reply_cmd:%x, NACK or Defer\n", reply_cmd);
+		dev_err(mtk_dp->dev, "reply_cmd:%x, NACK or Defer\n", reply_cmd);
 
 	if (length == 0)
 		WRITE_BYTE(mtk_dp, REG_362C_AUX_TX_P0, 0x00);
@@ -537,7 +537,7 @@ static u8 dp_aux_read_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 		dev_dbg(mtk_dp->dev, "[AUX] Read reply_cmd:%d\n", reply_cmd);
 		ret = reply_cmd;
 	} else {
-		dev_dbg(mtk_dp->dev, "[AUX] Timeout Read reply_cmd:%d\n", reply_cmd);
+		dev_err(mtk_dp->dev, "[AUX] Timeout Read reply_cmd:%d\n", reply_cmd);
 		ret = AUX_HW_FAILED;
 	}
 
@@ -602,7 +602,7 @@ static u8 dp_aux_write_bytes_v2(struct mtk_dp *mtk_dp,
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK) {
 			/* for no reply should wait at least 3200 us */
 			usleep_range(AUX_NO_REPLY_WAIT_TIME, AUX_NO_REPLY_WAIT_TIME + 1);
-			dev_dbg(mtk_dp->dev, "(AUX write)HW Timeout 400us irq");
+			dev_err(mtk_dp->dev, "(AUX write)HW Timeout 400us irq");
 			break;
 		}
 		usleep_range(1, 2);
@@ -616,14 +616,14 @@ static u8 dp_aux_write_bytes_v2(struct mtk_dp *mtk_dp,
 		WRITE_BYTE(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
 		WRITE_BYTE(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
 
-		dev_dbg(mtk_dp->dev, "reply_cmd:0x%x, wait_reply_count:%d\n",
+		dev_err(mtk_dp->dev, "reply_cmd:0x%x, wait_reply_count:%d\n",
 		        reply_cmd, wait_reply_count);
 		return AUX_HW_FAILED;
 	}
 
 	reply_cmd = READ_BYTE(mtk_dp, REG_3624_AUX_TX_P0) & GENMASK(3,0);
 	if (reply_cmd)
-		dev_dbg(mtk_dp->dev, "reply_cmd:%x, NACK or Defer\n", reply_cmd);
+		dev_err(mtk_dp->dev, "reply_cmd:%x, NACK or Defer\n", reply_cmd);
 
 	WRITE_BYTE(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
 
@@ -636,7 +636,7 @@ static u8 dp_aux_write_bytes_v2(struct mtk_dp *mtk_dp,
 		dev_dbg(mtk_dp->dev, "[AUX] Write reply_cmd:%d\n", reply_cmd);
 		ret = reply_cmd;
 	} else {
-		dev_dbg(mtk_dp->dev, "[AUX] Timeout, Write reply_cmd:%d\n", reply_cmd);
+		dev_err(mtk_dp->dev, "[AUX] Timeout, Write reply_cmd:%d\n", reply_cmd);
 		ret = AUX_HW_FAILED;
 	}
 
@@ -658,7 +658,7 @@ static bool mtk_dp_aux_write_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 		retry_limit--;
 		if (reply_status) {
 			usleep_range(50, 51);
-			dev_dbg(mtk_dp->dev, "Retry Num:%d\n", retry_limit);
+			dev_err(mtk_dp->dev, "Retry Num:%d\n", retry_limit);
 		} else {
 			return true;
 		}
@@ -725,7 +725,7 @@ static bool mtk_dp_aux_read_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 						    dpcd_addr, length, data);
 		if (reply_status) {
 			usleep_range(50, 51);
-			dev_dbg(mtk_dp->dev, "Retry Num:%d\n", retry_limit);
+			dev_err(mtk_dp->dev, "Retry Num:%d\n", retry_limit);
 		} else {
 			return true;
 		}
@@ -920,14 +920,14 @@ static void mtk_dp_fec_init_setting_v2(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_fec_enable_v2(struct mtk_dp *mtk_dp)
 {
-	dev_dbg(mtk_dp->dev, "FEC enable\n");
+	dev_err(mtk_dp->dev, "FEC enable\n");
 
 	WRITE_BYTE_MASK(mtk_dp, REG_3540_DP_TRANS_P0, BIT(0), BIT(0));
 }
 
 static void mtk_dp_fec_disable_v2(struct mtk_dp *mtk_dp)
 {
-	dev_dbg(mtk_dp->dev, "FEC disable\n");
+	dev_err(mtk_dp->dev, "FEC disable\n");
 
 	WRITE_BYTE_MASK(mtk_dp, REG_3540_DP_TRANS_P0, 0, BIT(0));
 }
@@ -941,13 +941,13 @@ static void mtk_dp_fec_ready_v2(struct mtk_dp *mtk_dp, u8 err_cnt_sel)
 		dev_err(mtk_dp->dev, "fail to read FEC DPCD\n");
 		return;
 	}
-	dev_dbg(mtk_dp->dev, "FEC cap:0x%x\n", *fec_cap);
+	dev_err(mtk_dp->dev, "FEC cap:0x%x\n", *fec_cap);
 
 	if (drm_dp_sink_supports_fec(*fec_cap)) {
 		data[0] = (err_cnt_sel << 1) | 0x1;     /* FEC Ready */
 		drm_dp_dpcd_write(&mtk_dp->aux, 0x120, data, 0x1);
 		drm_dp_dpcd_read(&mtk_dp->aux, 0x280, data, 0x3);
-		dev_dbg(mtk_dp->dev, "FEC status & error Count:0x%x, 0x%x, 0x%x\n",
+		dev_err(mtk_dp->dev, "FEC status & error Count:0x%x, 0x%x, 0x%x\n",
 		        data[0], data[1], data[2]);
 	}
 }
@@ -1013,7 +1013,7 @@ static void mtk_dp_msa_set_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id en
 	WRITE_2BYTE(mtk_dp, REG_3178_DP_ENCODER0_P0 + reg_offset,
 		    dp_timing->vde);
 
-	dev_dbg(mtk_dp->dev, "[%d] set MSA, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d\n",
+	dev_err(mtk_dp->dev, "[%d] set MSA, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d\n",
 		encoder_id,
 		dp_timing->htt, dp_timing->vtt,
 		dp_timing->hde, dp_timing->vde, dp_timing->frame_rate);
@@ -1059,7 +1059,7 @@ static void mtk_dp_mn_calculate_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 
 	if (mtk_dp->info[encoder_id].dp_output_timing.frame_rate > 0) {
 		frame_rate = mtk_dp->info[encoder_id].dp_output_timing.frame_rate;
-		dev_dbg(mtk_dp->dev, "[DPTX] Frame Rate = %d\n",
+		dev_err(mtk_dp->dev, "[DPTX] Frame Rate = %d\n",
 		        mtk_dp->info[encoder_id].dp_output_timing.frame_rate);
 
 		pix_clk = (u32)mtk_dp->info[encoder_id].dp_output_timing.htt *
@@ -1068,7 +1068,7 @@ static void mtk_dp_mn_calculate_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	} else if (mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate > 0) {
 		frame_rate = 60;
 		pix_clk = mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate * 1000;
-		dev_dbg(mtk_dp->dev, "[DPTX] Pix Clk (kHz) = %llu\n",
+		dev_err(mtk_dp->dev, "[DPTX] Pix Clk (kHz) = %llu\n",
 		        mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate);
 	} else {
 		frame_rate = 60;
@@ -1076,18 +1076,18 @@ static void mtk_dp_mn_calculate_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 			  (u32)mtk_dp->info[encoder_id].dp_output_timing.vtt *
 			  (u32)frame_rate;
 
-		dev_dbg(mtk_dp->dev, "[DPTX] both frame_rate & pix_clk = 0\n");
+		dev_err(mtk_dp->dev, "[DPTX] both frame_rate & pix_clk = 0\n");
 	}
 
-	dev_dbg(mtk_dp->dev, "pix_clk = 0x%x\r\n", pix_clk);
+	dev_err(mtk_dp->dev, "pix_clk = 0x%x\r\n", pix_clk);
 
 	val = pix_clk / (100000);
 
 	if (val > 0) {
 		m_vid = (val * n_vid) / pll_rate;
 
-		dev_dbg(mtk_dp->dev, "[DPTX] Cal PR = %d x(1/10) Mhz\n", val);
-		dev_dbg(mtk_dp->dev, "[DPTX] m_vid 0x%x\n", m_vid);
+		dev_err(mtk_dp->dev, "[DPTX] Cal PR = %d x(1/10) Mhz\n", val);
+		dev_err(mtk_dp->dev, "[DPTX] m_vid 0x%x\n", m_vid);
 		mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate = pix_clk / 1000;
 		mtk_dp->info[encoder_id].video_m = m_vid;
 		mtk_dp->info[encoder_id].video_n = n_vid;
@@ -1102,7 +1102,7 @@ static void mtk_dp_mn_calculate_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 		mtk_dp->info[encoder_id].video_m = m_vid;
 		mtk_dp->info[encoder_id].video_n = n_vid;
 	} else {
-		dev_dbg(mtk_dp->dev, "Set video MN fail, due to invalid link rate\n");
+		dev_err(mtk_dp->dev, "Set video MN fail, due to invalid link rate\n");
 	}
 }
 
@@ -1114,7 +1114,7 @@ static void mtk_dp_mvid_renew_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 	htt = mtk_dp->info[encoder_id].dp_output_timing.htt;
 	if (htt % 4 != 0) {
 		mvid = READ_4BYTE(mtk_dp, REG_33C8_DP_ENCODER1_P0 + reg_offset);
-		dev_dbg(mtk_dp->dev, "Encoder:%d, Odd Htt:%d, m_vid:%d, overwrite\n",
+		dev_err(mtk_dp->dev, "Encoder:%d, Odd Htt:%d, m_vid:%d, overwrite\n",
 		        encoder_id, htt, mvid);
 		mtk_dp_mn_overwrite_v2(mtk_dp, encoder_id, true, mvid, 0x8000);
 	}
@@ -1178,7 +1178,7 @@ static void mtk_dp_color_set_format_v2(struct mtk_dp *mtk_dp,
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	dev_dbg(mtk_dp->dev, "Set Color Format:0x%x\n", color_format);
+	dev_err(mtk_dp->dev, "Set Color Format:0x%x\n", color_format);
 
 	if (color_format == DP_PIXELFORMAT_RGB ||
 	    color_format == DP_PIXELFORMAT_YUV444)
@@ -1197,7 +1197,7 @@ static void mtk_dp_color_set_depth_v2(struct mtk_dp *mtk_dp,
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	dev_dbg(mtk_dp->dev, "Set Color Depth:%d (0~4=6/8/10/12/16 bpp)\n", color_depth);
+	dev_err(mtk_dp->dev, "Set Color Depth:%d (0~4=6/8/10/12/16 bpp)\n", color_depth);
 
 	switch (color_depth) {
 	case DP_COLOR_DEPTH_6BIT:
@@ -1710,7 +1710,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_30B4_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE ACM\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE ACM\n");
 		}
 
 		break;
@@ -1734,7 +1734,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, (REG_30B4_DP_ENCODER0_P0 + 1 + reg_offset), 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE ISRC\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE ISRC\n");
 		}
 
 		break;
@@ -1749,7 +1749,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, (REG_30A4_DP_ENCODER0_P0 + 1 + reg_offset), 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE AVI\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE AVI\n");
 		}
 
 		break;
@@ -1764,7 +1764,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_30A8_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE AUI\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE AUI\n");
 		}
 
 		break;
@@ -1779,7 +1779,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_30A8_DP_ENCODER0_P0 + 1 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE SPD\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE SPD\n");
 		}
 
 		break;
@@ -1794,7 +1794,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_30AC_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE MPEG\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE MPEG\n");
 		}
 
 		break;
@@ -1809,7 +1809,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, (REG_30AC_DP_ENCODER0_P0 + 1 + reg_offset), 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE NTSC\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE NTSC\n");
 		}
 
 		break;
@@ -1824,7 +1824,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_30B0_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE VSP\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE VSP\n");
 		}
 
 		break;
@@ -1839,7 +1839,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_30B8_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE VSC\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE VSC\n");
 		}
 
 		break;
@@ -1854,7 +1854,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_30B0_DP_ENCODER0_P0 + 1 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE EXT\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE EXT\n");
 		}
 
 		break;
@@ -1869,7 +1869,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE PPS0\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE PPS0\n");
 		}
 
 		break;
@@ -1884,7 +1884,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE PPS1\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE PPS1\n");
 		}
 
 		break;
@@ -1899,7 +1899,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE PPS2\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE PPS2\n");
 		}
 
 		break;
@@ -1914,7 +1914,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE PPS3\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE PPS3\n");
 		}
 
 		break;
@@ -1933,7 +1933,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
 			WRITE_BYTE(mtk_dp, REG_31DC_DP_ENCODER0_P0 + reg_offset, 0x05);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE DRM\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE DRM\n");
 		}
 
 		break;
@@ -1954,7 +1954,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 			WRITE_BYTE_MASK(mtk_dp, REG_31EC_DP_ENCODER0_P0 + reg_offset,
 					1 << ADS_CFG_DP_ENCODER0_P0_FLDMASK_POS,
 					ADS_CFG_DP_ENCODER0_P0_FLDMASK);
-			dev_dbg(mtk_dp->dev, "SENT SDP TYPE ADS\n");
+			dev_err(mtk_dp->dev, "SENT SDP TYPE ADS\n");
 		}
 
 		break;
@@ -2028,7 +2028,7 @@ void mtk_dp_audio_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	dev_dbg(mtk_dp->dev, "[%d] enable:%d\n", encoder_id, enable);
+	dev_err(mtk_dp->dev, "[%d] enable:%d\n", encoder_id, enable);
 
 	mtk_dp->info[encoder_id].audio_mute = enable;
 
@@ -2086,7 +2086,7 @@ static void mtk_dp_audio_sample_arrange_v2(struct mtk_dp *mtk_dp,
 				 0, GENMASK(11, 0));
 	}
 
-	dev_dbg(mtk_dp->dev, "Encoder %d, Audio arrange patch enable = %d, value = 0x%x\n",
+	dev_err(mtk_dp->dev, "Encoder %d, Audio arrange patch enable = %d, value = 0x%x\n",
 	       encoder_id, enable, value);
 }
 
@@ -2148,7 +2148,7 @@ void mtk_dp_audio_pg_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 		WRITE_BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, BIT(0), BIT(0));
 	}
 
-	dev_dbg(mtk_dp->dev, "encoder_id = %d, fs = %d, ch = %d\n", encoder_id, fs, channel);
+	dev_err(mtk_dp->dev, "encoder_id = %d, fs = %d, ch = %d\n", encoder_id, fs, channel);
 
 	WRITE_BYTE_MASK(mtk_dp, REG_33F0_DP_ENCODER1_P0 + 1 + reg_offset, BIT(1), BIT(1));
 
@@ -2405,7 +2405,7 @@ static void mtk_dp_audio_sdp_config_v2(struct mtk_dp *mtk_dp, const enum dp_enco
 		SDP_DB[0x3] = 0x00;
 
 	mtk_dp_audio_sdp_setting_v2(mtk_dp, encoder_id, ch);
-	dev_dbg(mtk_dp->dev, "[%d] I2S Set Audio Channel = %d\n", encoder_id, ch);
+	dev_err(mtk_dp->dev, "[%d] I2S Set Audio Channel = %d\n", encoder_id, ch);
 	mtk_dp_spkg_sdp_v2(mtk_dp, encoder_id, true, DP_SDP_PKG_AUI, SDP_HB, SDP_DB);
 }
 
@@ -2419,7 +2419,7 @@ void mtk_dp_audio_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id enco
 	fs = mtk_dp->info[encoder_id].audio_cur_cfg.sample_rate;
 	len = mtk_dp->info[encoder_id].audio_cur_cfg.word_length_bits;
 
-	dev_dbg(mtk_dp->dev, "[%d] ch:%d, fs:%d, len:%d\n", encoder_id, ch, fs, len);
+	dev_err(mtk_dp->dev, "[%d] ch:%d, fs:%d, len:%d\n", encoder_id, ch, fs, len);
 
 	mtk_dp_audio_sdp_config_v2(mtk_dp, encoder_id, ch, fs, len);
 
@@ -2427,7 +2427,7 @@ void mtk_dp_audio_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id enco
 
 	mtk_dp_audio_pg_enable_v2(mtk_dp, encoder_id, ch, fs, false);
 
-	dev_dbg(mtk_dp->dev, "[%d] Set audio M div %s\n", encoder_id, table[DP_AUDIO_M_DIV_D2]);
+	dev_err(mtk_dp->dev, "[%d] Set audio M div %s\n", encoder_id, table[DP_AUDIO_M_DIV_D2]);
 	mtk_dp_audio_set_mdiv_v2(mtk_dp, encoder_id, DP_AUDIO_M_DIV_D2);
 }
 
@@ -2437,7 +2437,7 @@ bool mtk_dp_parse_audio_cap_v2(struct mtk_dp *mtk_dp, struct mtk_dp_audio_cfg *c
 		return false;
 
 	if (cfg->sad_count <= 0) {
-		dev_dbg(mtk_dp->dev, "The SADs is NULL\n");
+		dev_err(mtk_dp->dev, "The SADs is NULL\n");
 		return false;
 	}
 
@@ -2454,7 +2454,7 @@ void mtk_dp_audio_update_plugged_status_v2(struct mtk_dp *mtk_dp)
 	if (!mtk_dp->mst_enable && mtk_dp->mtk_con[DP_FIRST_CON]) {
 		plugged = mtk_dp->mtk_con[DP_FIRST_CON]->video_enable &
 			mtk_dp->info[DP_SST_ENCODER_PORT].audio_cur_cfg.detect_monitor;
-		dev_dbg(mtk_dp->dev, "SST, video enable:%d, detect monitor:%d\n",
+		dev_err(mtk_dp->dev, "SST, video enable:%d, detect monitor:%d\n",
 			mtk_dp->mtk_con[DP_FIRST_CON]->video_enable,
 			mtk_dp->info[DP_SST_ENCODER_PORT].audio_cur_cfg.detect_monitor);
 	} else {
@@ -2466,7 +2466,7 @@ void mtk_dp_audio_update_plugged_status_v2(struct mtk_dp *mtk_dp)
 			plugged = mtk_dp->mtk_con[con_id]->video_enable &&
 				mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor;
 
-			dev_dbg(mtk_dp->dev,
+			dev_err(mtk_dp->dev,
 				"MST, enc[%d] con[%d], video enable:%d, detect monitor:%d\n",
 				encoder_id, con_id, mtk_dp->mtk_con[con_id]->video_enable,
 				mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor);
@@ -2477,7 +2477,7 @@ void mtk_dp_audio_update_plugged_status_v2(struct mtk_dp *mtk_dp)
 	}
 
 	if (mtk_dp->plugged_cb && mtk_dp->codec_dev) {
-		dev_dbg(mtk_dp->dev, "audio supported:%d, audio enable:%d, plugged:%d\n",
+		dev_err(mtk_dp->dev, "audio supported:%d, audio enable:%d, plugged:%d\n",
 		        mtk_dp->data->audio_supported, mtk_dp->audio_enable, plugged);
 		mtk_dp->plugged_cb(mtk_dp->codec_dev, plugged);
 	}
@@ -2554,7 +2554,7 @@ void mtk_dp_dsc_support_v2(struct mtk_dp *mtk_dp)
 {
 	mtk_dsc_read_dsc_dpcd_v2(mtk_dp, &mtk_dp->aux, mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd);
 
-	dev_dbg(mtk_dp->dev, "sink dsc capable:%d\n",
+	dev_err(mtk_dp->dev, "sink dsc capable:%d\n",
 		drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd));
 }
 
@@ -2562,7 +2562,7 @@ void mtk_dp_dsc_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	dev_dbg(mtk_dp->dev, "DSC enable\n");
+	dev_err(mtk_dp->dev, "DSC enable\n");
 
 	WRITE_2BYTE_MASK(mtk_dp, REG_31C4_DP_ENCODER0_P0 + reg_offset,
 			 0,
@@ -2592,7 +2592,7 @@ void mtk_dp_dsc_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encod
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	dev_dbg(mtk_dp->dev, "DSC disable\n");
+	dev_err(mtk_dp->dev, "DSC disable\n");
 
 	WRITE_2BYTE_MASK(mtk_dp, REG_31C4_DP_ENCODER0_P0 + reg_offset,
 			 0,
@@ -2652,12 +2652,12 @@ void mtk_dp_dsc_set_param_v2(struct mtk_dp *mtk_dp,
 	hde_last_num = ((hde_num_even + lane_count) * slice_num);
 	hde_last_num = DIV_ROUND_UP(hde_last_num,3);
 
-	dev_dbg(mtk_dp->dev, "encoder_id = %d\n", encoder_id);
-	dev_dbg(mtk_dp->dev, "slice_num = %d\n", slice_num);
-	dev_dbg(mtk_dp->dev, "chunk_size = %d\n", chunk_num);
-	dev_dbg(mtk_dp->dev, "lane count = %d\n", lane_count);
-	dev_dbg(mtk_dp->dev, "hde_last_num = %d\n", hde_last_num);
-	dev_dbg(mtk_dp->dev, "hde_num_even = %d\n", hde_num_even);
+	dev_err(mtk_dp->dev, "encoder_id = %d\n", encoder_id);
+	dev_err(mtk_dp->dev, "slice_num = %d\n", slice_num);
+	dev_err(mtk_dp->dev, "chunk_size = %d\n", chunk_num);
+	dev_err(mtk_dp->dev, "lane count = %d\n", lane_count);
+	dev_err(mtk_dp->dev, "hde_last_num = %d\n", hde_last_num);
+	dev_err(mtk_dp->dev, "hde_num_even = %d\n", hde_num_even);
 
 	mtk_dp_set_chunk_size_v2(mtk_dp, encoder_id, slice_num - 1, chunk_num, chunk_num % 12,
 				 lane_count, hde_last_num, hde_num_even);
@@ -2670,7 +2670,7 @@ void mtk_dp_dsc_set_pps_v2(struct mtk_dp *mtk_dp,
 	int i;
 
 	for (i = 0; i < 128; i += 8)
-		dev_dbg(mtk_dp->dev, "0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x\n",
+		dev_err(mtk_dp->dev, "0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x\n",
 			pps->pps_raw[i + 0], pps->pps_raw[i + 1],
 			pps->pps_raw[i + 2], pps->pps_raw[i + 3],
 			pps->pps_raw[i + 4], pps->pps_raw[i + 5],
@@ -2694,46 +2694,46 @@ void mtk_dp_dsc_parse_pps_param_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	u8 bpp;
 
 	pps_struct.pps.major = (pps[0] >> 4) & 0xF;
-	dev_dbg(mtk_dp->dev, "major:%d\n", pps_struct.pps.major);
+	dev_err(mtk_dp->dev, "major:%d\n", pps_struct.pps.major);
 	pps_struct.pps.minor = pps[0] & 0xF;
-	dev_dbg(mtk_dp->dev, "minor:%d\n", pps_struct.pps.minor);
+	dev_err(mtk_dp->dev, "minor:%d\n", pps_struct.pps.minor);
 
 	pps_struct.pps.color_depth = (pps[3] >> 4) & 0xF;
-	dev_dbg(mtk_dp->dev, "color_depth:%d\n", pps_struct.pps.color_depth);
+	dev_err(mtk_dp->dev, "color_depth:%d\n", pps_struct.pps.color_depth);
 	pps_struct.pps.buffer_depth = pps[3] & 0xF;
-	dev_dbg(mtk_dp->dev, "buffer_depth:%d\n", pps_struct.pps.buffer_depth);
+	dev_err(mtk_dp->dev, "buffer_depth:%d\n", pps_struct.pps.buffer_depth);
 
 	pps_struct.pps.bp_enable = (pps[4] >> 5) & 0x1;
-	dev_dbg(mtk_dp->dev, "bp_enable:%d\n", pps_struct.pps.bp_enable);
+	dev_err(mtk_dp->dev, "bp_enable:%d\n", pps_struct.pps.bp_enable);
 	pps_struct.pps.convert_rgb = (pps[4] >> 4) & 0x1;
-	dev_dbg(mtk_dp->dev, "convert_rgb:%d\n", pps_struct.pps.convert_rgb);
+	dev_err(mtk_dp->dev, "convert_rgb:%d\n", pps_struct.pps.convert_rgb);
 	pps_struct.pps.simple_422 = (pps[4] >> 3) & 0x1;
-	dev_dbg(mtk_dp->dev, "simple_422:%d\n", pps_struct.pps.simple_422);
+	dev_err(mtk_dp->dev, "simple_422:%d\n", pps_struct.pps.simple_422);
 	pps_struct.pps.vbr_enable = (pps[4] >> 1) & 0x1;
-	dev_dbg(mtk_dp->dev, "vbr_enable:%d\n", pps_struct.pps.vbr_enable);
+	dev_err(mtk_dp->dev, "vbr_enable:%d\n", pps_struct.pps.vbr_enable);
 
 	pps_struct.pps.bit_per_pixel = ((pps[4] & 0x3) << 4) |
 						(pps[5]  >> 4);
-	dev_dbg(mtk_dp->dev, "bit_per_pixel:%d\n", pps_struct.pps.bit_per_pixel);
+	dev_err(mtk_dp->dev, "bit_per_pixel:%d\n", pps_struct.pps.bit_per_pixel);
 
 	pps_struct.pps.pic_height = (pps[6] << 8) | pps[7];
-	dev_dbg(mtk_dp->dev, "pic_height:%d\n", pps_struct.pps.pic_height);
+	dev_err(mtk_dp->dev, "pic_height:%d\n", pps_struct.pps.pic_height);
 	pps_struct.pps.pic_width = (pps[8] << 8) | pps[9];
-	dev_dbg(mtk_dp->dev, "pic_width:%d\n", pps_struct.pps.pic_width);
+	dev_err(mtk_dp->dev, "pic_width:%d\n", pps_struct.pps.pic_width);
 	pps_struct.pps.slice_height = (pps[10] << 8) | pps[11];
-	dev_dbg(mtk_dp->dev, "slice_height:%d\n", pps_struct.pps.slice_height);
+	dev_err(mtk_dp->dev, "slice_height:%d\n", pps_struct.pps.slice_height);
 	pps_struct.pps.slice_width = (pps[12] << 8) | pps[13];
-	dev_dbg(mtk_dp->dev, "slice_width:%d\n", pps_struct.pps.slice_width);
+	dev_err(mtk_dp->dev, "slice_width:%d\n", pps_struct.pps.slice_width);
 	pps_struct.pps.chunk_size = (pps[14] << 8) | pps[15];
-	dev_dbg(mtk_dp->dev, "chunk_size:%d\n", pps_struct.pps.chunk_size);
+	dev_err(mtk_dp->dev, "chunk_size:%d\n", pps_struct.pps.chunk_size);
 
 	pps_struct.pps.native_420 = (pps[88] >> 1) & 0x1;
-	dev_dbg(mtk_dp->dev, "native_420:%d\n", pps_struct.pps.native_420);
+	dev_err(mtk_dp->dev, "native_420:%d\n", pps_struct.pps.native_420);
 	pps_struct.pps.native_422 = pps[88] & 0x1;
-	dev_dbg(mtk_dp->dev, "native_422:%d\n", pps_struct.pps.native_422);
+	dev_err(mtk_dp->dev, "native_422:%d\n", pps_struct.pps.native_422);
 
 	bpp = ((pps[4] & 0x3) << 4) | (pps[5]  >> 4);
-	dev_dbg(mtk_dp->dev, "bpp:%d\n", bpp);
+	dev_err(mtk_dp->dev, "bpp:%d\n", bpp);
 
 	memcpy(&mtk_dp->info[encoder_id].pps.pps_raw, pps, 128);
 }
@@ -2801,13 +2801,13 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 
 	vdsc_cfg->line_buf_depth = bpc + 1;
 
-	dev_dbg(mtk_dp->dev, "line_buf_depth:%d\n", vdsc_cfg->line_buf_depth);
+	dev_err(mtk_dp->dev, "line_buf_depth:%d\n", vdsc_cfg->line_buf_depth);
 
 	vdsc_cfg->block_pred_enable =
 		mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_BLK_PREDICTION_SUPPORT - DP_DSC_SUPPORT] &
 		DP_DSC_BLK_PREDICTION_IS_SUPPORTED;
 
-	dev_dbg(mtk_dp->dev, "block_pred_enable:%d\n", vdsc_cfg->block_pred_enable);
+	dev_err(mtk_dp->dev, "block_pred_enable:%d\n", vdsc_cfg->block_pred_enable);
 
 	drm_dsc_compute_rc_parameters(vdsc_cfg);
 
@@ -2830,7 +2830,7 @@ void mtk_dp_dsc_check_prepare_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 
 	memcpy(mtk_dp->prop_dsc_cfg[encoder_id]->values,
 	       &mtk_dsc_cfg, sizeof(struct drm_dsc_config));
-	dev_dbg(mtk_dp->dev, "dsc version:%d", mtk_dsc_cfg.dsc_version_minor);
+	dev_err(mtk_dp->dev, "dsc version:%d", mtk_dsc_cfg.dsc_version_minor);
 }
 
 u32 mtk_dp_dsc_cal_clock_v2(struct drm_display_mode *mode)
@@ -2909,7 +2909,7 @@ static void mtk_dp_phy_set_lane_pwr_v2(struct mtk_dp *mtk_dp, enum dp_lane_count
 		PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_TX_CTL_0,
 				    power_bmp << TX_LN_EN_FLDMASK_POS,
 				TX_LN_EN_FLDMASK);
-		dev_dbg(mtk_dp->dev, "set lane pwr %x\n", (PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET
+		dev_err(mtk_dp->dev, "set lane pwr %x\n", (PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET
 						+ DP_PHY_DIG_TX_CTL_0) &
 					TX_LN_EN_FLDMASK) >> TX_LN_EN_FLDMASK_POS);
 	} while (--power_indx >= 0);
@@ -2926,7 +2926,7 @@ static void mtk_dp_phy_clear_lane_pwr_v2(struct mtk_dp *mtk_dp)
 		PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_TX_CTL_0,
 				    power_bmp << TX_LN_EN_FLDMASK_POS,
 				    TX_LN_EN_FLDMASK);
-		dev_dbg(mtk_dp->dev, "clear lane pwr %x\n", (PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET
+		dev_err(mtk_dp->dev, "clear lane pwr %x\n", (PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET
 							     + DP_PHY_DIG_TX_CTL_0) &
 							     TX_LN_EN_FLDMASK) >> TX_LN_EN_FLDMASK_POS);
 	} while (power_bmp > 0);
@@ -2939,7 +2939,7 @@ static void mtk_dp_phy_power_on_v2(struct mtk_dp *mtk_dp)
 	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
 			    0x3 << FORCE_PWR_STATE_VAL_FLDMASK_POS, FORCE_PWR_STATE_VAL_FLDMASK);
 
-	dev_dbg(mtk_dp->dev, "DP PHYD power on\n");
+	dev_err(mtk_dp->dev, "DP PHYD power on\n");
 }
 
 static void mtk_dp_phy_power_down_v2(struct mtk_dp *mtk_dp)
@@ -2956,7 +2956,7 @@ static void mtk_dp_phy_power_down_v2(struct mtk_dp *mtk_dp)
 	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_SW_RST,
 			    BIT(1) | BIT(3), BIT(1) | BIT(3));
 
-	dev_dbg(mtk_dp->dev, "DP PHYD power down\n");
+	dev_err(mtk_dp->dev, "DP PHYD power down\n");
 }
 
 static void mtk_dp_phy_reset_swing_pre_v2(struct mtk_dp *mtk_dp)
@@ -3021,7 +3021,7 @@ static void mtk_dp_phy_ssc_enable_v2(struct mtk_dp *mtk_dp, bool enable)
 		PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_1,
 				    0x0, TPLL_SSC_EN_FLDMASK);
 
-	dev_dbg(mtk_dp->dev, "Phy SSC enable = %d\n", enable);
+	dev_err(mtk_dp->dev, "Phy SSC enable = %d\n", enable);
 }
 
 static void mtk_dp_phy_param_init_v2(struct mtk_dp *mtk_dp, u32 *buffer, u32 size)
@@ -3089,7 +3089,7 @@ static void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
 	tmp |= BIT(18);
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	dev_dbg(mtk_dp->dev, "Swap enable\n");
+	dev_err(mtk_dp->dev, "Swap enable\n");
 }
 
 static void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
@@ -3105,7 +3105,7 @@ static void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
 	tmp &= ~BIT(18);
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	dev_dbg(mtk_dp->dev, "Swap disable\n");
+	dev_err(mtk_dp->dev, "Swap disable\n");
 }
 
 static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
@@ -3169,7 +3169,7 @@ static void mtk_dp_phy_training_config_v2(struct mtk_dp *mtk_dp, const u8 link_r
 
 static void mtk_dp_phy_set_idle_pattern_v2(struct mtk_dp *mtk_dp, bool enable)
 {
-	dev_dbg(mtk_dp->dev, "Idle pattern enable:%d\n", enable);
+	dev_err(mtk_dp->dev, "Idle pattern enable:%d\n", enable);
 	WRITE_BYTE_MASK(mtk_dp, REG_3580_DP_TRANS_P0 + 1, enable ? 0x0f : 0x00, 0x0f);
 }
 
@@ -3190,7 +3190,7 @@ static bool mtk_dp_ssc_check_v2(struct mtk_dp *mtk_dp, bool *p_enable)
 		return false;
 	}
 
-	dev_dbg(mtk_dp->dev, "%s SSC via DPCD_00107\n",
+	dev_err(mtk_dp->dev, "%s SSC via DPCD_00107\n",
 		(*p_enable) ? "Enable" : "Disable ");
 
 	return true;
@@ -3200,7 +3200,7 @@ static void mtk_dp_video_mute_sw_v2(struct mtk_dp *mtk_dp, const enum dp_encoder
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	dev_dbg(mtk_dp->dev, "encoder:%d, enable:%d\n", encoder_id, enable);
+	dev_err(mtk_dp->dev, "encoder:%d, enable:%d\n", encoder_id, enable);
 
 	WRITE_BYTE_MASK(mtk_dp, REG_304C_DP_ENCODER0_P0 + reg_offset, enable ? BIT(2) : 0, BIT(2));
 }
@@ -3209,7 +3209,7 @@ void mtk_dp_video_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	dev_dbg(mtk_dp->dev, "encoder:%d, enable:%d\n", encoder_id, enable);
+	dev_err(mtk_dp->dev, "encoder:%d, enable:%d\n", encoder_id, enable);
 
 	mtk_dp->info[encoder_id].video_mute = enable;
 
@@ -3310,7 +3310,7 @@ static void mtk_dp_sdp_set_down_cnt_init_v2(struct mtk_dp *mtk_dp, const enum dp
 
 	sdp_down_cnt = mtk_dp_calculate_sdp_down_cnt_v2(mtk_dp, sdp_down_cnt);
 
-	dev_dbg(mtk_dp->dev, "pixcel_rate:%llu sdp_down_cnt:%x\n",
+	dev_err(mtk_dp->dev, "pixcel_rate:%llu sdp_down_cnt:%x\n",
 		mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate, sdp_down_cnt);
 
 	/* [11 : 0]REG_sdp_down_cnt_init */
@@ -3329,7 +3329,7 @@ static void mtk_dp_sdp_set_down_cnt_init_in_hblanking_v2(struct mtk_dp *mtk_dp,
 					mtk_dp->training_info.link_rate * 2700 * 2,
 				mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate);
 
-	dev_dbg(mtk_dp->dev, "[%d] htt:%d, hde:%d, link_rate:%d, pixcel_rate:%llu, color_format:0x%x\n",
+	dev_err(mtk_dp->dev, "[%d] htt:%d, hde:%d, link_rate:%d, pixcel_rate:%llu, color_format:0x%x\n",
 		encoder_id,
 		mtk_dp->info[encoder_id].dp_output_timing.htt,
 		mtk_dp->info[encoder_id].dp_output_timing.hde,
@@ -3342,7 +3342,7 @@ static void mtk_dp_sdp_set_down_cnt_init_in_hblanking_v2(struct mtk_dp *mtk_dp,
 
 	sdp_down_cnt = mtk_dp_calculate_sdp_down_cnt_v2(mtk_dp, sdp_down_cnt);
 
-	dev_dbg(mtk_dp->dev, "sdp_down_cnt_blank:%x\n", sdp_down_cnt);
+	dev_err(mtk_dp->dev, "sdp_down_cnt_blank:%x\n", sdp_down_cnt);
 
 	/* [11 : 0]REG_sdp_down_cnt_init_in_hblank */
 	WRITE_2BYTE_MASK(mtk_dp, REG_3364_DP_ENCODER1_P0 + reg_offset, sdp_down_cnt, GENMASK(11,0));
@@ -3401,7 +3401,7 @@ static void mtk_dp_tu_set_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id enc
 	n_value = tu_size / 10;
 	f_value = tu_size % 10;
 
-	dev_dbg(mtk_dp->dev, "tu_size:%d n_value:%d f_value:%d\n", tu_size, n_value, f_value);
+	dev_err(mtk_dp->dev, "tu_size:%d n_value:%d f_value:%d\n", tu_size, n_value, f_value);
 	if (mtk_dp->training_info.link_lane_count > 0) {
 		sram_read_start = mtk_dp->info[encoder_id].dp_output_timing.hde /
 			(mtk_dp->training_info.link_lane_count * 4 * 2 * 2);
@@ -3423,7 +3423,7 @@ static bool mtk_dp_swingt_set_pre_emphasis_v2(struct mtk_dp *mtk_dp,
 					      enum dp_swing_num swing_level,
 					      enum dp_preemphasis_num pre_emphasis_level)
 {
-	dev_dbg(mtk_dp->dev, "lane:%d, set Swing:0x%x, Emp:0x%x\n",
+	dev_err(mtk_dp->dev, "lane:%d, set Swing:0x%x, Emp:0x%x\n",
 	        lane_num, swing_level, pre_emphasis_level);
 
 	switch (lane_num) {
@@ -3478,7 +3478,7 @@ static void mtk_dp_enable_video_interlance_v2(struct mtk_dp *mtk_dp,
 
 	WRITE_BYTE_MASK(mtk_dp, REG_3030_DP_ENCODER0_P0 + 1 + reg_offset,
 			BIT(6) | BIT(5), GENMASK(6,5));
-	dev_dbg(mtk_dp->dev, "DP imode force-ov\n");
+	dev_err(mtk_dp->dev, "DP imode force-ov\n");
 }
 
 static void mtk_dp_disable_video_interlance_v2(struct mtk_dp *mtk_dp,
@@ -3488,7 +3488,7 @@ static void mtk_dp_disable_video_interlance_v2(struct mtk_dp *mtk_dp,
 
 	WRITE_BYTE_MASK(mtk_dp, REG_3030_DP_ENCODER0_P0 + 1 + reg_offset,
 			BIT(6), GENMASK(6,5));
-	dev_dbg(mtk_dp->dev, "DP pmode force-ov\n");
+	dev_err(mtk_dp->dev, "DP pmode force-ov\n");
 }
 
 static void mtk_dp_set_lane_count_v2(struct mtk_dp *mtk_dp, const enum dp_lane_count lane_count)
@@ -3502,7 +3502,7 @@ static void mtk_dp_set_lane_count_v2(struct mtk_dp *mtk_dp, const enum dp_lane_c
 	} else if (value < mtk_dp->training_info.max_link_lane_count) {
 		WRITE_BYTE_MASK(mtk_dp, REG_35F0_DP_TRANS_P0, BIT(3), GENMASK(3,2));
 	} else {
-		dev_dbg(mtk_dp->dev, "Un-expected lane count:%d\n", lane_count);
+		dev_err(mtk_dp->dev, "Un-expected lane count:%d\n", lane_count);
 		return;
 	}
 
@@ -3521,7 +3521,7 @@ static void mtk_dp_set_lane_count_v2(struct mtk_dp *mtk_dp, const enum dp_lane_c
 
 static void mtk_dp_set_training_pattern_v2(struct mtk_dp *mtk_dp, int value)
 {
-	dev_dbg(mtk_dp->dev, "Set Train Pattern:0x%x\n", value);
+	dev_err(mtk_dp->dev, "Set Train Pattern:0x%x\n", value);
 
 	if (value <= DP_TPS4) {
 		if (value == DP_TPS1) /* if Set TPS1 */
@@ -3564,7 +3564,7 @@ static void mtk_dp_set_misc_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 	format = mtk_dp->info[encoder_id].format;
 	depth = mtk_dp->info[encoder_id].depth;
 
-	dev_dbg(mtk_dp->dev, "format:0x%x, depth:0x%x\n", format, depth);
+	dev_err(mtk_dp->dev, "format:0x%x, depth:0x%x\n", format, depth);
 
 	/* MISC0[7:5] color depth */
 	DP_MISC.misc.color_depth = depth;
@@ -3626,7 +3626,7 @@ static void mtk_dp_set_dp_out_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 	mtk_dp_mn_calculate_v2(mtk_dp, encoder_id);
 
 	mtk_dp_pg_enable_v2(mtk_dp, encoder_id, false);
-	dev_dbg(mtk_dp->dev, "Set dpintf output\n");
+	dev_err(mtk_dp->dev, "Set dpintf output\n");
 
 	mtk_dp_mvid_renew_v2(mtk_dp, encoder_id);
 	mtk_dp_tu_set_v2(mtk_dp, encoder_id);
@@ -3642,17 +3642,17 @@ static void mtk_dp_verify_clock_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 
 	m = READ_4BYTE(mtk_dp, REG_33C8_DP_ENCODER1_P0 + reg_offset);
 	pix_clk = div_u64(m * ls_clk * 1000 * 1000, n);
-	dev_dbg(mtk_dp->dev, "[%d] video M:0x%llx, DP calc pixel clock:%llu Hz, dp_intf clock:%llu Hz\n",
+	dev_err(mtk_dp->dev, "[%d] video M:0x%llx, DP calc pixel clock:%llu Hz, dp_intf clock:%llu Hz\n",
 	       encoder_id, m, pix_clk, pix_clk / 4);
 
 	m = READ_4BYTE(mtk_dp, REG_33D0_DP_ENCODER1_P0);
 	fs = div_u64( m * ls_clk * 1000 * 1000, n * 512);
-	dev_dbg(mtk_dp->dev, "[%d] audio M:0x%llx, fs:%llu\n", encoder_id, m, fs);
+	dev_err(mtk_dp->dev, "[%d] audio M:0x%llx, fs:%llu\n", encoder_id, m, fs);
 }
 
 void mtk_dp_video_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
-	dev_dbg(mtk_dp->dev, "Output Video[%d] enable\n", encoder_id);
+	dev_err(mtk_dp->dev, "Output Video[%d] enable\n", encoder_id);
 
 	mtk_dp_set_dp_out_v2(mtk_dp, encoder_id);
 	mtk_dp_verify_clock_v2(mtk_dp, encoder_id);
@@ -3661,7 +3661,7 @@ void mtk_dp_video_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id enco
 static void mtk_dp_stop_sent_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
 void mtk_dp_video_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
-	dev_dbg(mtk_dp->dev, "Output Video[%d] disable\n", encoder_id);
+	dev_err(mtk_dp->dev, "Output Video[%d] disable\n", encoder_id);
 
 	mtk_dp_stop_sent_sdp_v2(mtk_dp, encoder_id);
 	mtk_dp_sdp_path_reset_v2(mtk_dp, encoder_id);
@@ -3710,19 +3710,19 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	dp_timing->vfp = vm.vfront_porch;
 	dp_timing->vde = vm.vactive;
 
-	dev_dbg(mtk_dp->dev, "frame_rate:%d\n", dp_timing->frame_rate);
-	dev_dbg(mtk_dp->dev, "htt:%d\n", dp_timing->htt);
-	dev_dbg(mtk_dp->dev, "hbp:%d\n", dp_timing->hbp);
-	dev_dbg(mtk_dp->dev, "hsw:%d\n", dp_timing->hsw);
-	dev_dbg(mtk_dp->dev, "hsp:%d\n", dp_timing->hsp);
-	dev_dbg(mtk_dp->dev, "hfp:%d\n", dp_timing->hfp);
-	dev_dbg(mtk_dp->dev, "hde:%d\n", dp_timing->hde);
-	dev_dbg(mtk_dp->dev, "vtt:%d\n", dp_timing->vtt);
-	dev_dbg(mtk_dp->dev, "vbp:%d\n", dp_timing->vbp);
-	dev_dbg(mtk_dp->dev, "vsw:%d\n", dp_timing->vsw);
-	dev_dbg(mtk_dp->dev, "vsp:%d\n", dp_timing->vsp);
-	dev_dbg(mtk_dp->dev, "vfp:%d\n", dp_timing->vfp);
-	dev_dbg(mtk_dp->dev, "vde:%d\n", dp_timing->vde);
+	dev_err(mtk_dp->dev, "frame_rate:%d\n", dp_timing->frame_rate);
+	dev_err(mtk_dp->dev, "htt:%d\n", dp_timing->htt);
+	dev_err(mtk_dp->dev, "hbp:%d\n", dp_timing->hbp);
+	dev_err(mtk_dp->dev, "hsw:%d\n", dp_timing->hsw);
+	dev_err(mtk_dp->dev, "hsp:%d\n", dp_timing->hsp);
+	dev_err(mtk_dp->dev, "hfp:%d\n", dp_timing->hfp);
+	dev_err(mtk_dp->dev, "hde:%d\n", dp_timing->hde);
+	dev_err(mtk_dp->dev, "vtt:%d\n", dp_timing->vtt);
+	dev_err(mtk_dp->dev, "vbp:%d\n", dp_timing->vbp);
+	dev_err(mtk_dp->dev, "vsw:%d\n", dp_timing->vsw);
+	dev_err(mtk_dp->dev, "vsp:%d\n", dp_timing->vsp);
+	dev_err(mtk_dp->dev, "vfp:%d\n", dp_timing->vfp);
+	dev_err(mtk_dp->dev, "vde:%d\n", dp_timing->vde);
 
 	mtk_dp_mn_calculate_v2(mtk_dp, encoder_id);
 
@@ -3784,11 +3784,11 @@ static u8 mtk_dp_get_sink_count_v2(struct mtk_dp *mtk_dp)
 	else
 		ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, &tmp, 0x1);
 	if (ret < 0) {
-		dev_dbg(mtk_dp->dev, "Failed to read DPCD: %d\n", ret);
+		dev_err(mtk_dp->dev, "Failed to read DPCD: %d\n", ret);
 		return 0;
 	}
 
-	dev_dbg(mtk_dp->dev, "sink count:%d\n", DP_GET_SINK_COUNT(tmp));
+	dev_err(mtk_dp->dev, "sink count:%d\n", DP_GET_SINK_COUNT(tmp));
 	return DP_GET_SINK_COUNT(tmp);
 }
 
@@ -3830,7 +3830,7 @@ static bool mtk_dp_check_sink_cap_v2(struct mtk_dp *mtk_dp)
 	}
 
 	mtk_dp->training_info.dpcd_rev = tmp[0x0];
-	dev_dbg(mtk_dp->dev, "SINK DPCD version:0x%x\n", mtk_dp->training_info.dpcd_rev);
+	dev_err(mtk_dp->dev, "SINK DPCD version:0x%x\n", mtk_dp->training_info.dpcd_rev);
 
 	if (drm_dp_read_dpcd_caps(&mtk_dp->aux, mtk_dp->rx_cap) != 0)
 		return false;
@@ -3848,10 +3848,10 @@ static bool mtk_dp_check_sink_cap_v2(struct mtk_dp *mtk_dp)
 
 	if ((tmp[0x3] & BIT(0)) == 0x1) {
 		mtk_dp->training_info.sink_ssc_en = true;
-		dev_dbg(mtk_dp->dev, "SINK SUPPORT SSC\n");
+		dev_err(mtk_dp->dev, "SINK SUPPORT SSC\n");
 	} else {
 		mtk_dp->training_info.sink_ssc_en = false;
-		dev_dbg(mtk_dp->dev, "SINK NOT SUPPORT SSC\n");
+		dev_err(mtk_dp->dev, "SINK NOT SUPPORT SSC\n");
 	}
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00021, tmp, 0x1);
@@ -3882,7 +3882,7 @@ static bool mtk_dp_check_sink_cap_v2(struct mtk_dp *mtk_dp)
 		mtk_dp->training_info.dp_mst_en = (tmp[0x0] & BIT(0));
 	}
 
-	dev_dbg(mtk_dp->dev, "mst_cap:%d, mst_en:%d, mst_branch:%d, port_present:%d\n",
+	dev_err(mtk_dp->dev, "mst_cap:%d, mst_en:%d, mst_branch:%d, port_present:%d\n",
 		mtk_dp->training_info.dp_mst_cap,
 		mtk_dp->training_info.dp_mst_en,
 		mtk_dp->training_info.dp_mst_branch,
@@ -3914,10 +3914,10 @@ static bool mtk_dp_check_sink_cap_v2(struct mtk_dp *mtk_dp)
 static void mtk_dp_hotplug_uevent_v2(struct mtk_dp *mtk_dp)
 {
 	if (mtk_dp->drm_dev) {
-		dev_dbg(mtk_dp->dev, "notify drm framework hotplug event\n");
+		dev_err(mtk_dp->dev, "notify drm framework hotplug event\n");
 		drm_helper_hpd_irq_event(mtk_dp->drm_dev);
 	} else {
-		dev_dbg(mtk_dp->dev, "there is no drm dev\n");
+		dev_err(mtk_dp->dev, "there is no drm dev\n");
 	}
 }
 
@@ -4174,7 +4174,7 @@ static void mtk_dp_hdcp_disable_handle(struct work_struct *data)
 	if (mtk_dp->hdcp_info.auth_status == AUTH_ZERO)
 		goto end;
 
-	dev_dbg(mtk_dp->dev, "[HDCP] disable HDCP\n");
+	dev_err(mtk_dp->dev, "[HDCP] disable HDCP\n");
 
 	if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_2X)
 		mtk_dp_hdcp2x_disable(&mtk_dp->hdcp_info);
@@ -4300,7 +4300,7 @@ end:
 void mtk_dp_hdcp_enable(struct mtk_dp *mtk_dp)
 {
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
-		dev_dbg(mtk_dp->dev, "[HDCP] cable_plug_in:%d, dp_ready:%d",
+		dev_err(mtk_dp->dev, "[HDCP] cable_plug_in:%d, dp_ready:%d",
 		       mtk_dp->training_info.cable_plug_in, mtk_dp->dp_ready);
 		return;
 	}
@@ -4341,7 +4341,7 @@ static void mtk_dp_hdcp_prop_work(struct work_struct *work)
 		/* only update between ENABLED/DESIRED */
 		if (mtk_dp->con_state[encoder_id].content_protection !=
 			DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
-			dev_dbg(mtk_dp->dev, "[HDCP][%d] con:%d, cp:%d, ct:%d, status:%d, version:%d\n",
+			dev_err(mtk_dp->dev, "[HDCP][%d] con:%d, cp:%d, ct:%d, status:%d, version:%d\n",
 				encoder_id, con_id,
 				mtk_dp->con_state[encoder_id].content_protection,
 				mtk_dp->con_state[encoder_id].content_protection,
@@ -4361,7 +4361,7 @@ void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 
 	mutex_lock(&mtk_dp->hdcp_mutex);
 
-	dev_dbg(mtk_dp->dev, "[HDCP][%d] atomic check, [cp ct]:old[%d %d], new[%d %d]\n", id,
+	dev_err(mtk_dp->dev, "[HDCP][%d] atomic check, [cp ct]:old[%d %d], new[%d %d]\n", id,
 		mtk_dp->con_state[id].content_protection,
 		mtk_dp->con_state[id].hdcp_content_type,
 		state->content_protection, state->hdcp_content_type);
@@ -4412,7 +4412,6 @@ static enum drm_mode_status mtk_dp_check_mode_v2(struct mtk_dp *mtk_dp,
 	}
 
 end:
-	dev_dbg(mtk_dp->dev, "dsc:%d, ret:%d\n", *dsc, ret);
 	return ret;
 }
 
@@ -4438,7 +4437,7 @@ static void mtk_dp_encoder_mode_set_v2(struct drm_encoder *encoder,
 
 	drm_mode_copy(&mtk_dp->mode[encoder_id], adjusted);
 
-	dev_dbg(mtk_dp->dev, "encoder[%d] mode set, HV tt:%d %d, HV act:%d %d, fps:%d, clk:%d\n",
+	dev_err(mtk_dp->dev, "encoder[%d] SST mode set, HV tt:%d %d, HV act:%d %d, fps:%d, clk:%d\n",
 		encoder_id,
 		mtk_dp->mode[encoder_id].htotal, mtk_dp->mode[encoder_id].vtotal,
 		mtk_dp->mode[encoder_id].hdisplay, mtk_dp->mode[encoder_id].vdisplay,
@@ -4450,7 +4449,7 @@ static void mtk_dp_encoder_mode_set_v2(struct drm_encoder *encoder,
 		bridge_state = drm_priv_to_bridge_state(bridge->base.state);
 		out_bus_format = bridge_state->output_bus_cfg.format;
 
-		dev_dbg(mtk_dp->dev, "encoder[%d] input format 0x%04x, output format 0x%04x\n",
+		dev_err(mtk_dp->dev, "encoder[%d] SST mode set, input format:0x%04x, output format:0x%04x\n",
 			encoder_id,
 			bridge_state->input_bus_cfg.format,
 			bridge_state->output_bus_cfg.format);
@@ -4487,7 +4486,7 @@ static void mtk_dp_encoder_disable_v2(struct drm_encoder *encoder)
 
 	mtk_dp = mtk_con->mtk_dp;
 
-	dev_dbg(mtk_dp->dev, "encoder[%d] disable", mtk_con->encoder_id);
+	dev_err(mtk_dp->dev, "encoder[%d] SST disable", mtk_con->encoder_id);
 
 	mtk_dp_video_mute_v2(mtk_dp, DP_ENCODER_ID_0, true);
 	mtk_dp_audio_mute_v2(mtk_dp, DP_ENCODER_ID_0, true);
@@ -4511,10 +4510,10 @@ static void mtk_dp_encoder_enable_v2(struct drm_encoder *encoder)
 
 	mtk_dp = mtk_con->mtk_dp;
 
-	dev_dbg(mtk_dp->dev, "encoder[%d] enable", mtk_con->encoder_id);
+	dev_err(mtk_dp->dev, "encoder[%d] SST enable", mtk_con->encoder_id);
 
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
-		dev_dbg(mtk_dp->dev, "encoder[%d] cable_plug_in:%d, dp_ready:%d",
+		dev_err(mtk_dp->dev, "encoder[%d] cable_plug_in:%d, dp_ready:%d",
 			mtk_con->encoder_id,
 			mtk_dp->training_info.cable_plug_in, mtk_dp->dp_ready);
 		return;
@@ -4540,13 +4539,13 @@ static void mtk_dp_encoder_enable_v2(struct drm_encoder *encoder)
 		       sizeof(mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg));
 	}
 
-	dev_dbg(mtk_dp->dev, "pattern_gen:%d, audio_enable:%d\n",
+	dev_err(mtk_dp->dev, "pattern_gen:%d, audio_enable:%d\n",
 		mtk_dp->info[DP_ENCODER_ID_0].pattern_gen, mtk_dp->audio_enable);
 
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 
 	/* HDCP */
-	dev_dbg(mtk_dp->dev, "hdcp_content_type:%d, content protection: %d",
+	dev_err(mtk_dp->dev, "hdcp_content_type:%d, content protection: %d",
 		mtk_dp->con_state[DP_SST_ENCODER_PORT].hdcp_content_type,
 		mtk_dp->con_state[DP_SST_ENCODER_PORT].content_protection);
 	if (mtk_dp->con_state[DP_SST_ENCODER_PORT].content_protection ==
@@ -4589,7 +4588,7 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 		dp_mode = drm_dp_read_mst_cap(&mtk_dp->aux, mtk_dp->rx_cap);
 		if (dp_mode == DRM_DP_MST) {
 			if (!mtk_dp->mst_enable && mtk_dp->dp_ready) {
-				dev_dbg(mtk_dp->dev, "support MST\n");
+				dev_err(mtk_dp->dev, "support MST\n");
 				mtk_dp->mst_enable = true;
 
 				mtk_dp_mst_drv_prepare(mtk_dp);
@@ -4598,7 +4597,7 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 		}
 
 		if (mtk_dp->mst_enable) {
-			dev_dbg(mtk_dp->dev, "support SST\n");
+			dev_err(mtk_dp->dev, "support SST\n");
 			mtk_dp_mst_drv_unprepare(mtk_dp);
 			mtk_dp->mst_enable = false;
 		}
@@ -4608,7 +4607,7 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 		ret = connector_status_connected;
 
 end:
-	dev_dbg(mtk_dp->dev, "connector[%d], plug in:%d, sink count:%d, mst:%d, detect:%d",
+	dev_err(mtk_dp->dev, "connector[%d], plug in:%d, sink count:%d, mst:%d, detect:%d",
 		mtk_dp_con_id(mtk_dp, mtk_con),
 		mtk_dp->training_info.cable_plug_in,
 		mtk_dp->training_info.sink_count,
@@ -4622,7 +4621,7 @@ static void mtk_dp_con_destroy_v2(struct drm_connector *connector)
 	struct mtk_dp *mtk_dp = mtk_con->mtk_dp;
 	int id =  mtk_dp_con_id(mtk_dp, mtk_con);
 
-	dev_dbg(mtk_dp->dev, "[%d]\n", id);
+	dev_err(mtk_dp->dev, "connector[%d] destroy\n", id);
 
 	if (id < 0)
 		return;
@@ -4654,7 +4653,7 @@ static void mtk_dp_con_early_unregister_v2(struct drm_connector *connector)
 
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
-	dev_dbg(mtk_dp->dev, "[DP] con early unregister\n");
+	dev_err(mtk_dp->dev, "connector[%d] early unregister\n", mtk_dp_con_id(mtk_dp, mtk_con));
 }
 
 static const struct drm_connector_funcs mtk_dp_con_funcs = {
@@ -4681,21 +4680,15 @@ static enum drm_mode_status mtk_dp_con_mode_valid_v2(struct drm_connector *conne
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
 
-	dev_dbg(mtk_dp->dev, "[%d] sst Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d, YCBCR422:%d\n",
-		mtk_con->encoder_id, mode->htotal, mode->vtotal,
+	bpp = connector->display_info.color_formats & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
+	mode_status = mtk_dp_check_mode_v2(mtk_dp, mode, bpp, &dsc);
+
+	dev_err(mtk_dp->dev, "connector[%d] SST mode valid status:%d, dsc:%d, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d, YCBCR422:%d\n",
+		mtk_dp_con_id(mtk_dp, mtk_con), mode_status, dsc,
+		mode->htotal, mode->vtotal,
 		mode->hdisplay, mode->vdisplay,
 		drm_mode_vrefresh(mode), mode->clock,
 		connector->display_info.color_formats & DRM_COLOR_FORMAT_YCBCR422);
-
-	bpp = connector->display_info.color_formats & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
-
-	mode_status = mtk_dp_check_mode_v2(mtk_dp, mode, bpp, &dsc);
-
-	dev_dbg(mtk_dp->dev, "[%d] sst status:%d, dsc:%d, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d\n",
-		mtk_con->encoder_id, mode_status, dsc,
-		mode->htotal, mode->vtotal,
-		mode->hdisplay, mode->vdisplay,
-		drm_mode_vrefresh(mode), mode->clock);
 
 	return mode_status;
 }
@@ -4713,7 +4706,7 @@ static int mtk_dp_con_get_modes_v2(struct drm_connector *connector)
 	mtk_dp = mtk_con->mtk_dp;
 
 	if (!mtk_con->edid) {
-		dev_dbg(mtk_dp->dev, "get edid\n");
+		dev_err(mtk_dp->dev, "get edid\n");
 		mtk_con->edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
 		if (!mtk_con->edid) {
 			dev_err(mtk_dp->dev, "Failed to read EDID\n");
@@ -4737,7 +4730,7 @@ static int mtk_dp_con_get_modes_v2(struct drm_connector *connector)
 	num_modes = drm_add_edid_modes(&mtk_con->connector, mtk_con->edid);
 
 fail:
-	dev_dbg(mtk_dp->dev, "num_modes:%d\n", num_modes);
+	dev_err(mtk_dp->dev, "connector[%d] modes:%d\n", mtk_dp_con_id(mtk_dp, mtk_con), num_modes);
 	return num_modes;
 }
 
@@ -4770,16 +4763,16 @@ static struct mtk_dp_con *mtk_dp_create_connector_v2(struct mtk_dp *mtk_dp)
 	bridge = devm_drm_of_get_bridge(mtk_dp->dev, mtk_dp->dev->of_node,
 					DP_SST_ENCODER_PORT, DP_ENCODER_ENDPOINT);
 	if (IS_ERR(bridge)) {
-		dev_dbg(mtk_dp->dev, "create con, can not find bridge[%d, %d]",
+		dev_err(mtk_dp->dev, "create con, can not find bridge[%d, %d]",
 			DP_SST_ENCODER_PORT, DP_ENCODER_ENDPOINT);
 		return NULL;
 	}
 	if (!bridge->encoder) {
-		dev_dbg(mtk_dp->dev, "create con, bridge have no encoder[%d, %d]",
+		dev_err(mtk_dp->dev, "create con, bridge have no encoder[%d, %d]",
 			DP_SST_ENCODER_PORT, DP_ENCODER_ENDPOINT);
 		return NULL;
 	}
-	dev_dbg(mtk_dp->dev, "create con, found dp_intf[%d] bridge node:%pOF\n",
+	dev_err(mtk_dp->dev, "create con, found dp_intf[%d] bridge node:%pOF\n",
 		DP_SST_ENCODER_PORT, bridge->of_node);
 
 	mtk_con = kzalloc(sizeof(*mtk_con), GFP_KERNEL);
@@ -4791,7 +4784,7 @@ static struct mtk_dp_con *mtk_dp_create_connector_v2(struct mtk_dp *mtk_dp)
 	ret = drm_connector_init(mtk_dp->drm_dev, &mtk_con->connector,
 				 &mtk_dp_con_funcs, DRM_MODE_CONNECTOR_DisplayPort);
 	if (ret) {
-		dev_dbg(mtk_dp->dev, "create con, failed to init connector:%d\n", ret);
+		dev_err(mtk_dp->dev, "create con, failed to init connector:%d\n", ret);
 		kfree(mtk_con);
 		return NULL;
 	}
@@ -4806,7 +4799,7 @@ static struct mtk_dp_con *mtk_dp_create_connector_v2(struct mtk_dp *mtk_dp)
 
 	ret = drm_connector_attach_encoder(&mtk_con->connector, bridge->encoder);
 	if (ret) {
-		dev_dbg(mtk_dp->dev, "create con, failed to attach encoder:%d\n", ret);
+		dev_err(mtk_dp->dev, "create con, failed to attach encoder:%d\n", ret);
 		kfree(mtk_con);
 		return NULL;
 	}
@@ -4822,7 +4815,7 @@ static struct mtk_dp_con *mtk_dp_create_connector_v2(struct mtk_dp *mtk_dp)
 
 	ret = drm_connector_register(&mtk_con->connector);
 	if (ret) {
-		dev_dbg(mtk_dp->dev, "create con, failed to register connector:%d\n", ret);
+		dev_err(mtk_dp->dev, "create con, failed to register connector:%d\n", ret);
 		kfree(mtk_con);
 		return NULL;
 	}
@@ -4830,7 +4823,7 @@ static struct mtk_dp_con *mtk_dp_create_connector_v2(struct mtk_dp *mtk_dp)
 	drm_encoder_helper_add(bridge->encoder, &mtk_dp_encoder_helper_funcs);
 
 	mtk_dp->mtk_con[DP_FIRST_CON] = mtk_con;
-	dev_dbg(mtk_dp->dev, "create con, create mtk connector[%d]\n", DP_FIRST_CON);
+	dev_err(mtk_dp->dev, "create con, create mtk connector[%d]\n", DP_FIRST_CON);
 
 	return mtk_dp->mtk_con[DP_FIRST_CON];
 }
@@ -4849,14 +4842,14 @@ static int mtk_dp_bridge_attach_v2(struct drm_bridge *bridge,
 	mtk_dp->drm_dev = bridge->dev;
 
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
-		dev_dbg(mtk_dp->dev, "Driver does not provide a connector");
+		dev_err(mtk_dp->dev, "Driver does not provide a connector");
 		return -EINVAL;
 	}
 
 	mtk_dp->aux.drm_dev = bridge->dev;
 	ret = drm_dp_aux_register(&mtk_dp->aux);
 	if (ret) {
-		dev_dbg(mtk_dp->dev, "failed to register DP AUX channel:%d\n", ret);
+		dev_err(mtk_dp->dev, "failed to register DP AUX channel:%d\n", ret);
 		return ret;
 	}
 
@@ -4942,11 +4935,14 @@ set_fmts:
 	else
 		input_fmts[0] = fmt;
 
-	dev_dbg(mtk_dp->dev, "get_input_bus_fmts, fmt:%s",
+	dev_err(mtk_dp->dev, "input fmts, fmt:%s, dsc:%d, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d",
 		(!use_platform_format) ?
 		(input_fmts[0] == MEDIA_BUS_FMT_YUYV8_1X16) ?
 			"MEDIA_BUS_FMT_YUYV8_1X16" : "MEDIA_BUS_FMT_RGB888_1X24" :
-		"mt8196_input_fmts");
+		"mt8196_input_fmts",
+		dsc, mode->htotal, mode->vtotal,
+		mode->hdisplay, mode->vdisplay,
+		drm_mode_vrefresh(mode), mode->clock);
 	return input_fmts;
 
 end:
@@ -5125,12 +5121,12 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 		loop++;
 
 		if (!mtk_dp->training_info.cable_plug_in) {
-			dev_dbg(mtk_dp->dev, "Training Abort, HPD is low\n");
+			dev_err(mtk_dp->dev, "Training Abort, HPD is low\n");
 			return DP_LT_NONE;
 		}
 
 		if (mtk_dp->training_info.cr_done == 0x0) {
-			dev_dbg(mtk_dp->dev, "CR Training START\n");
+			dev_err(mtk_dp->dev, "CR Training START\n");
 			mtk_dp_set_scramble_v2(mtk_dp, false);
 
 			if (control == 0x0)	{
@@ -5159,7 +5155,7 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 			}
 
 			if (drm_dp_clock_recovery_ok(dpcd_202, lane_count)) {
-				dev_dbg(mtk_dp->dev, "CR Training Success\n");
+				dev_err(mtk_dp->dev, "CR Training Success\n");
 
 				mtk_dp->training_info.cr_done = true;
 
@@ -5178,10 +5174,10 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 				}
 
 				cr_loop++;
-				dev_dbg(mtk_dp->dev, "CR Training Fail\n");
+				dev_err(mtk_dp->dev, "CR Training Fail\n");
 			}
 		} else if (mtk_dp->training_info.eq_done == 0x0) {
-			dev_dbg(mtk_dp->dev, "EQ Training START\n");
+			dev_err(mtk_dp->dev, "EQ Training START\n");
 
 			if (control == 0x1) {
 				if (mtk_dp->training_info.tps4_support) {
@@ -5222,15 +5218,15 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 			}
 
 			if (drm_dp_channel_eq_ok(dpcd_202, lane_count)) {
-				dev_dbg(mtk_dp->dev, "EQ Training Success\n");
+				dev_err(mtk_dp->dev, "EQ Training Success\n");
 				if (dpcd_202[2] & 0x1) {
 					mtk_dp->training_info.eq_done = true;
-					dev_dbg(mtk_dp->dev, "Inter-lane skew Success\n");
+					dev_err(mtk_dp->dev, "Inter-lane skew Success\n");
 					break;
 				}
 			}
 
-			dev_dbg(mtk_dp->dev, "EQ Training Fail\n");
+			dev_err(mtk_dp->dev, "EQ Training Fail\n");
 			eq_loop++;
 			if (dpcd_206 == dpcd_202[0x4])
 				loop++;
@@ -5240,7 +5236,7 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 
 		mtk_dp_training_check_swing_pre_v2(mtk_dp, lane_count, dpcd_202,
 						   dpcd_buffer, true, false);
-		dev_dbg(mtk_dp->dev, "retry_times:%d, loop:%d\n", retry_times, loop);
+		dev_err(mtk_dp->dev, "retry_times:%d, loop:%d\n", retry_times, loop);
 	} while ((loop < DP_LT_RETRY_LIMIT) &&
 		 (cr_loop < DP_LT_MAX_CR_LOOP) &&
 		 (eq_loop < DP_LT_MAX_EQ_LOOP));
@@ -5256,7 +5252,7 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 		mtk_dp_set_scramble_v2(mtk_dp, true);
 		mtk_dp_set_enhanced_frame_mode_v2(mtk_dp, ENABLE_DP_EF_MODE);
 
-		dev_dbg(mtk_dp->dev, "Training PASS, link rate:0x%x, lane count:%d\n",
+		dev_err(mtk_dp->dev, "Training PASS, link rate:0x%x, lane count:%d\n",
 			mtk_dp->training_info.link_rate,
 			mtk_dp->training_info.link_lane_count);
 		return DP_LT_PASS;
@@ -5284,7 +5280,7 @@ static int mtk_dp_set_training_start_v2(struct mtk_dp *mtk_dp)
 
 	link_rate = mtk_dp->rx_cap[1];
 	lane_count = mtk_dp->rx_cap[2] & GENMASK(4, 0);
-	dev_dbg(mtk_dp->dev, "RX support link rate:0x%x, lane count:%d",
+	dev_err(mtk_dp->dev, "RX support link rate:0x%x, lane count:%d",
 		link_rate, lane_count);
 
 	link_rate = (link_rate >= max_link_rate) ?
@@ -5316,14 +5312,14 @@ static int mtk_dp_set_training_start_v2(struct mtk_dp *mtk_dp)
 
 	do {
 		if (!mtk_dp->training_info.cable_plug_in) {
-			dev_dbg(mtk_dp->dev, "plug out, stop training");
+			dev_err(mtk_dp->dev, "plug out, stop training");
 			return DP_RET_PLUG_OUT;
 		}
 
 		mtk_dp->training_info.cr_done = false;
 		mtk_dp->training_info.eq_done = false;
 
-		dev_dbg(mtk_dp->dev, "training with link rate:0x%x, lane count:%d",
+		dev_err(mtk_dp->dev, "training with link rate:0x%x, lane count:%d",
 			link_rate, lane_count);
 
 		mtk_dp_training_flow_v2(mtk_dp, link_rate, lane_count);
@@ -5529,10 +5525,10 @@ static bool mtk_dp_link_ok_v2(struct mtk_dp *mtk_dp,
 	if (ok)
 		return true;
 
-	dev_dbg(mtk_dp->dev, "ln0_1:0x%x ln2_3:0x%x align:0x%x sink:0x%x adj_req0_1:0x%x adj_req2_3:0x%x\n",
+	dev_err(mtk_dp->dev, "ln0_1:0x%x ln2_3:0x%x align:0x%x sink:0x%x adj_req0_1:0x%x adj_req2_3:0x%x\n",
 		link_status[0], link_status[1], link_status[2],
 		link_status[3], link_status[4], link_status[5]);
-	dev_dbg(mtk_dp->dev, "%s link not ok, retraining\n", uhbr ? "128b/132b" : "8b/10b");
+	dev_err(mtk_dp->dev, "%s link not ok, retraining\n", uhbr ? "128b/132b" : "8b/10b");
 
 	return false;
 }
@@ -5544,7 +5540,7 @@ static bool mtk_dp_mst_link_status(struct mtk_dp *mtk_dp)
 
 	if (drm_dp_dpcd_read(&mtk_dp->aux, DP_LANE0_1_STATUS_ESI, link_status,
 			     esi_link_status_size) != esi_link_status_size) {
-		dev_dbg(mtk_dp->dev, "fail to read link status\n");
+		dev_err(mtk_dp->dev, "fail to read link status\n");
 		return false;
 	}
 
@@ -5581,7 +5577,7 @@ static bool mtk_dp_mst_hpd_event_handler(struct mtk_dp *mtk_dp)
 		drm_dp_mst_hpd_irq_handle_event(&mtk_dp->mgr, esi, ack, &handled);
 
 		if (esi[1] & DP_CP_IRQ) {
-			dev_dbg(mtk_dp->dev, "DP CP IRQ\n");
+			dev_err(mtk_dp->dev, "DP CP IRQ\n");
 			ack[1] |= DP_CP_IRQ;
 		}
 
@@ -5626,13 +5622,13 @@ static void mtk_dp_check_device_service_irq_v2(struct mtk_dp *mtk_dp)
 	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_DEVICE_SERVICE_IRQ_VECTOR, val);
 
 	if (val & DP_AUTOMATED_TEST_REQUEST)
-		dev_dbg(mtk_dp->dev, "DP_AUTOMATED_TEST_REQUEST\n");
+		dev_err(mtk_dp->dev, "DP_AUTOMATED_TEST_REQUEST\n");
 
 	if (val & DP_CP_IRQ)
-		dev_dbg(mtk_dp->dev, "DP_CP_IRQ\n");
+		dev_err(mtk_dp->dev, "DP_CP_IRQ\n");
 
 	if (val & DP_SINK_SPECIFIC_IRQ)
-		dev_dbg(mtk_dp->dev, "Sink specific irq unhandled\n");
+		dev_err(mtk_dp->dev, "Sink specific irq unhandled\n");
 }
 
 static bool mtk_dp_check_link_service_irq_v2(struct mtk_dp *mtk_dp)
@@ -5652,7 +5648,7 @@ static bool mtk_dp_check_link_service_irq_v2(struct mtk_dp *mtk_dp)
 		return reprobe_needed;
 
 	if (val & HDMI_LINK_STATUS_CHANGED)
-		dev_dbg(mtk_dp->dev, "link status changed!\n");
+		dev_err(mtk_dp->dev, "link status changed!\n");
 
 	return reprobe_needed;
 }
@@ -5681,7 +5677,7 @@ static bool mtk_dp_hpd_event_handler_v2(struct mtk_dp *mtk_dp)
 	sink_cnt = mtk_dp_get_sink_count_v2(mtk_dp);
 
 	if (sink_cnt == 0 || sink_cnt != mtk_dp->training_info.sink_count) {
-		dev_dbg(mtk_dp->dev, "sink count change:%d\n", sink_cnt);
+		dev_err(mtk_dp->dev, "sink count change:%d\n", sink_cnt);
 		mtk_dp->dp_ready = false;
 		mdelay(200);
 		return false;
@@ -5731,14 +5727,14 @@ static void mtk_dp_init_property_v2(struct mtk_dp *mtk_dp)
 		bridge = devm_drm_of_get_bridge(mtk_dp->dev,
 						mtk_dp->dev->of_node, i, DP_ENCODER_ENDPOINT);
 		if (IS_ERR(bridge)) {
-			dev_dbg(mtk_dp->dev, "find encoder, can not find bridge[%d, %d]", i, 0);
+			dev_err(mtk_dp->dev, "find encoder, can not find bridge[%d, %d]", i, 0);
 			continue;
 		}
 		if (!bridge->encoder) {
-			dev_dbg(mtk_dp->dev, "find encoder, bridge have no encoder[%d, %d]", i, 0);
+			dev_err(mtk_dp->dev, "find encoder, bridge have no encoder[%d, %d]", i, 0);
 			continue;
 		}
-		dev_dbg(mtk_dp->dev, "find encoder, found dp_intf[%d] bridge node:%pOF\n", i, bridge->of_node);
+		dev_err(mtk_dp->dev, "find encoder, found dp_intf[%d] bridge node:%pOF\n", i, bridge->of_node);
 
 		snprintf(result, sizeof(result), "%s%d", dsc_enable, i);
 		prop = mtk_dp_find_property_v2(bridge->encoder,
@@ -5786,11 +5782,11 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 
 	if (cable_state_change) {
 		if (!mtk_dp->training_info.cable_plug_in) {
-			dev_dbg(mtk_dp->dev, "HPD_DISCON\n");
+			dev_err(mtk_dp->dev, "HPD_DISCON\n");
 			mtk_dp_hotplug_uevent_v2(mtk_dp);
 			mtk_dp_disconnect_release_v2(mtk_dp);
 		} else {
-			dev_dbg(mtk_dp->dev, "HPD_CON\n");
+			dev_err(mtk_dp->dev, "HPD_CON\n");
 			mtk_dp_init_property_v2(mtk_dp);
 			mtk_dp_initial_setting_v2(mtk_dp);
 			mtk_dp_analog_power_on_v2(mtk_dp);
@@ -5865,7 +5861,7 @@ static void mtk_dp_hpd_handle_in_isr_v2(struct mtk_dp *mtk_dp)
 		mtk_dp->training_info.cable_state_change = true;
 		mtk_dp->need_debounce = true;
 
-		dev_dbg(mtk_dp->dev, "HPD_CON_ISR\n");
+		dev_err(mtk_dp->dev, "HPD_CON_ISR\n");
 	}
 
 	if (mtk_dp->training_info.phy_status & HPD_DISCONNECT) {
@@ -5875,7 +5871,7 @@ static void mtk_dp_hpd_handle_in_isr_v2(struct mtk_dp *mtk_dp)
 		mtk_dp->training_info.cable_state_change = true;
 		mtk_dp->need_debounce = true;
 
-		dev_dbg(mtk_dp->dev, "HPD_DISCON_ISR\n");
+		dev_err(mtk_dp->dev, "HPD_DISCON_ISR\n");
 	}
 
 	/* handle IRQ in thread */
@@ -5942,11 +5938,11 @@ static int mtk_dp_dt_parse_pdata_v2(struct mtk_dp *mtk_dp,
 	u32 phy_params_dts[DP_PHY_REG_COUNT];
 
 	if (of_address_to_resource(dev->of_node, 0, &regs) != 0)
-		dev_dbg(mtk_dp->dev, "Missing reg[0] in %s node\n",
+		dev_err(mtk_dp->dev, "Missing reg[0] in %s node\n",
 			dev->of_node->full_name);
 
 	if (of_address_to_resource(dev->of_node, 1, &regs) != 0)
-		dev_dbg(mtk_dp->dev, "Missing reg[1] in %s node\n",
+		dev_err(mtk_dp->dev, "Missing reg[1] in %s node\n",
 			dev->of_node->full_name);
 
 	mtk_dp->regs = of_iomap(dev->of_node, 0);
@@ -5957,7 +5953,7 @@ static int mtk_dp_dt_parse_pdata_v2(struct mtk_dp *mtk_dp,
 	ret = of_property_read_u32_array(dev->of_node, "dptx,phy_params",
 					 phy_params_dts, ARRAY_SIZE(phy_params_dts));
 	if (ret) {
-		dev_dbg(mtk_dp->dev, "get phy_params fail, use default val, ret:%d\n", ret);
+		dev_err(mtk_dp->dev, "get phy_params fail, use default val, ret:%d\n", ret);
 		mtk_dp_phy_param_init_v2(mtk_dp,
 					 phy_params_int, ARRAY_SIZE(phy_params_int));
 	} else {
@@ -6004,19 +6000,19 @@ static int mtk_dp_suspend_v2(struct device *dev)
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
 	if (!mtk_dp) {
-		dev_dbg(mtk_dp->dev, "[DP] suspend, dp not initial\n");
+		dev_err(mtk_dp->dev, "[DP] suspend, dp not initial\n");
 		return 0;
 	}
 
 	if (mtk_dp->disp_state == DP_DISP_STATE_SUSPENDING ||
 	    mtk_dp->disp_state == DP_DISP_STATE_SUSPEND) {
-		dev_dbg(mtk_dp->dev, "[DP] have suspended and do nothing\n");
+		dev_err(mtk_dp->dev, "[DP] have suspended and do nothing\n");
 		return 0;
 	}
 
 	mtk_dp->disp_state = DP_DISP_STATE_SUSPENDING;
 
-	dev_dbg(mtk_dp->dev, "[DP] suspend +\n");
+	dev_err(mtk_dp->dev, "[DP] suspend +\n");
 
 	mtk_dp_hpd_interrupt_enable_v2(mtk_dp, false);
 
@@ -6027,10 +6023,10 @@ static int mtk_dp_suspend_v2(struct device *dev)
 	clk_disable_unprepare(mtk_dp->pclk);
 
 	mtk_dp->disp_state = DP_DISP_STATE_SUSPEND;
-	dev_dbg(mtk_dp->dev, "pm_runtime_put_sync\n");
+	dev_err(mtk_dp->dev, "pm_runtime_put_sync\n");
 	pm_runtime_put_sync(mtk_dp->dev);
 
-	dev_dbg(mtk_dp->dev, "[DP] suspend -\n");
+	dev_err(mtk_dp->dev, "[DP] suspend -\n");
 
 	return 0;
 }
@@ -6041,16 +6037,16 @@ static int mtk_dp_resume_v2(struct device *dev)
 	int ret = 0;
 
 	if (!mtk_dp) {
-		dev_dbg(mtk_dp->dev, "[DP] resume, dp not initial\n");
+		dev_err(mtk_dp->dev, "[DP] resume, dp not initial\n");
 		return 0;
 	}
 
 	if (mtk_dp->disp_state == DP_DISP_STATE_RESUME) {
-		dev_dbg(mtk_dp->dev, "[DP] have resumed and do nothing\n");
+		dev_err(mtk_dp->dev, "[DP] have resumed and do nothing\n");
 		return 0;
 	}
 
-	dev_dbg(mtk_dp->dev, "pm_runtime_get_sync\n");
+	dev_err(mtk_dp->dev, "pm_runtime_get_sync\n");
 	pm_runtime_get_sync(dev);
 	mtk_dp->disp_state = DP_DISP_STATE_RESUME;
 
@@ -6070,7 +6066,7 @@ static int mtk_dp_resume_v2(struct device *dev)
 
 	mtk_dp_hpd_interrupt_enable_v2(mtk_dp, true);
 
-	dev_dbg(mtk_dp->dev, "[DP] resume done\n");
+	dev_err(mtk_dp->dev, "[DP] resume done\n");
 
 	return 0;
 }
@@ -6082,7 +6078,7 @@ static int mtk_drm_dp_notifier_v2(struct notifier_block *notifier,
 	struct mtk_dp *mtk_dp = container_of(notifier, struct mtk_dp, notifier);
 	struct device *dev = mtk_dp->dev;
 
-	dev_dbg(mtk_dp->dev, "%s pm_event %lu dev %s usage_count %d nb priority %d\n",
+	dev_err(mtk_dp->dev, "%s pm_event %lu dev %s usage_count %d nb priority %d\n",
 		__func__, pm_event, dev_name(dev), atomic_read(&dev->power.usage_count),
 		notifier->priority);
 
@@ -6105,14 +6101,14 @@ static int mtk_dp_pm_init_v2(struct mtk_dp *mtk_dp, struct platform_device *pdev
 	mtk_dp->genpd_dp_tx = dev_pm_domain_attach_by_name(dev, "pd_dp_tx");
 	if (IS_ERR_OR_NULL(mtk_dp->genpd_dp_tx)) {
 		ret = PTR_ERR(mtk_dp->genpd_dp_tx) ? : -ENODATA;
-		dev_dbg(mtk_dp->dev, "failed to attach pd_dp_tx pm-domain: %d\n", ret);
+		dev_err(mtk_dp->dev, "failed to attach pd_dp_tx pm-domain: %d\n", ret);
 		return -ENODEV;
 	}
 
 	mtk_dp->genpd_dp_phy = dev_pm_domain_attach_by_name(dev, "pd_dp_phy");
 	if (IS_ERR_OR_NULL(mtk_dp->genpd_dp_phy)) {
 		ret = PTR_ERR(mtk_dp->genpd_dp_phy) ? : -ENODATA;
-		dev_dbg(mtk_dp->dev, "failed to attach pd_dp_phy pm-domain: %d\n", ret);
+		dev_err(mtk_dp->dev, "failed to attach pd_dp_phy pm-domain: %d\n", ret);
 		return -ENODEV;
 	}
 
@@ -6120,7 +6116,7 @@ static int mtk_dp_pm_init_v2(struct mtk_dp *mtk_dp, struct platform_device *pdev
 						 DL_FLAG_PM_RUNTIME |
 						 DL_FLAG_STATELESS);
 	if (!mtk_dp->genpd_dl_dp_tx) {
-		dev_dbg(mtk_dp->dev, "failed to add dp tx link\n");
+		dev_err(mtk_dp->dev, "failed to add dp tx link\n");
 		return -ENODEV;
 	}
 
@@ -6128,7 +6124,7 @@ static int mtk_dp_pm_init_v2(struct mtk_dp *mtk_dp, struct platform_device *pdev
 						  DL_FLAG_PM_RUNTIME |
 						  DL_FLAG_STATELESS);
 	if (!mtk_dp->genpd_dl_dp_phy) {
-		dev_dbg(mtk_dp->dev, "failed to add dp phy link\n");
+		dev_err(mtk_dp->dev, "failed to add dp phy link\n");
 		return -ENODEV;
 	}
 
@@ -6160,12 +6156,12 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 		return ret;
 
 	pm_runtime_enable(mtk_dp->dev);
-	dev_dbg(mtk_dp->dev, "pm_runtime_get_sync\n");
+	dev_err(mtk_dp->dev, "pm_runtime_get_sync\n");
 	pm_runtime_get_sync(mtk_dp->dev);
 
 	irq_num = platform_get_irq(pdev, 0);
 	if (irq_num < 0) {
-		dev_dbg(mtk_dp->dev, "failed to request dp irq resource\n");
+		dev_err(mtk_dp->dev, "failed to request dp irq resource\n");
 		return -EPROBE_DEFER;
 	}
 
@@ -6182,12 +6178,12 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 
 		ret = mtk_dp_register_audio_driver_v2(dev);
 		if (ret) {
-			dev_dbg(mtk_dp->dev, "Failed to register audio driver: %d\n", ret);
+			dev_err(mtk_dp->dev, "Failed to register audio driver: %d\n", ret);
 			return ret;
 		}
 	}
 
-	dev_dbg(mtk_dp->dev, "irq:%d\n", irq_num);
+	dev_err(mtk_dp->dev, "irq:%d\n", irq_num);
 	spin_lock_init(&mtk_dp->irq_thread_lock);
 
 	irq_set_status_flags(irq_num, IRQ_TYPE_LEVEL_HIGH);
@@ -6196,7 +6192,7 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 					IRQ_TYPE_LEVEL_HIGH, dev_name(&pdev->dev),
 					mtk_dp);
 	if (ret) {
-		dev_dbg(mtk_dp->dev, "failed to request mediatek dp irq\n");
+		dev_err(mtk_dp->dev, "failed to request mediatek dp irq\n");
 		return -EPROBE_DEFER;
 	}
 
@@ -6215,7 +6211,7 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 	INIT_DELAYED_WORK(&mtk_dp->check_work, mtk_dp_hdcp_check_work);
 	mtk_dp->hdcp_workqueue = create_workqueue("mtk_dp_hdcp_work");
 	if (!mtk_dp->hdcp_workqueue) {
-		dev_dbg(mtk_dp->dev, "failed to create hdcp work queue");
+		dev_err(mtk_dp->dev, "failed to create hdcp work queue");
 		return -ENOMEM;
 	}
 
@@ -6238,7 +6234,7 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 	if (ret < 0)
 		dev_err(mtk_dp->dev, "Failed to clk_set_parent:%d\n", ret);
 
-	dev_dbg(mtk_dp->dev, "pclk:%ld\n", clk_get_rate(mtk_dp->pclk));
+	dev_err(mtk_dp->dev, "pclk:%ld\n", clk_get_rate(mtk_dp->pclk));
 
 	mtk_dp->notifier.notifier_call = mtk_drm_dp_notifier_v2;
 	ret = register_pm_notifier(&mtk_dp->notifier);
