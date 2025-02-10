@@ -717,6 +717,7 @@ struct xhci_virt_ep {
 	/* Bandwidth checking storage */
 	struct xhci_bw_info	bw_info;
 	struct list_head	bw_endpoint_list;
+	unsigned long		stop_time;
 	/* Isoch Frame ID checking storage */
 	int			next_frame_id;
 	/* Use new Isoch TRB layout needed for extended TBC support */
@@ -1949,7 +1950,11 @@ void xhci_ring_doorbell_for_active_rings(struct xhci_hcd *xhci,
 void xhci_cleanup_command_queue(struct xhci_hcd *xhci);
 void inc_deq(struct xhci_hcd *xhci, struct xhci_ring *ring);
 unsigned int count_trbs(u64 addr, u64 len);
+<<<<<<< HEAD   (fd00ca FIXUP: CHROMIUM: arm64: dts: mt8196: Add MT8196 EVB dts)
 int xhci_pending_interrupt(struct xhci_hcd *xhci);
+=======
+void xhci_process_cancelled_tds(struct xhci_virt_ep *ep);
+>>>>>>> BRANCH (b60ce9 Revert "x86, crash: wrap crash dumping code into crash relat)
 
 /* xHCI roothub code */
 void xhci_set_link_state(struct xhci_hcd *xhci, struct xhci_port *port,
