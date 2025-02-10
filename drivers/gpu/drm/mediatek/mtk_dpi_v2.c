@@ -199,7 +199,7 @@ static void mtk_dpi_sw_reset_v2(struct mtk_dpi *dpi, bool reset)
 
 static void mtk_dpi_enable_v2(struct mtk_dpi *dpi)
 {
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] enable dpi");
+	dev_err(dpi->dev, "[DPTX] enable dpi");
 	mtk_dpi_mask_v2(dpi, DPI_EN, EN, EN);
 }
 
@@ -452,7 +452,7 @@ static void mtk_dpi_config_color_format_v2(struct mtk_dpi *dpi,
 {
 	mtk_dpi_config_channel_swap_v2(dpi, MTK_DPI_OUT_CHANNEL_SWAP_RGB);
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] format:%d", format);
+	dev_err(dpi->dev, "[DPTX] format:%d", format);
 
 	if (format == MTK_DPI_COLOR_FORMAT_YCBCR_422) {
 		mtk_dpi_config_yuv422_enable_v2(dpi);
@@ -497,7 +497,7 @@ static void mtk_dpi_power_off_v2(struct mtk_dpi *dpi)
 	if (--dpi->refcount != 0)
 		return;
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] power off\n");
+	dev_err(dpi->dev, "[DPTX] power off\n");
 
 	mtk_dpi_disable_v2(dpi);
 
@@ -514,7 +514,7 @@ static int mtk_dpi_power_on_v2(struct mtk_dpi *dpi)
 	if (++dpi->refcount != 1)
 		return 0;
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] power on\n");
+	dev_err(dpi->dev, "[DPTX] power on\n");
 
 	ret = clk_prepare_enable(dpi->hf_fmm_ck);
 	if (ret) {
@@ -560,7 +560,7 @@ static void mtk_dpi_set_golden_setting_v2(struct mtk_dpi *dpi, u32 hsize, u32 vs
 
 	unsigned int rw_times = 0;
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] HV:%d x %d, sodi_high:%d, sodi_low:%d\n",
+	dev_err(dpi->dev, "[DPTX] HV:%d x %d, sodi_high:%d, sodi_low:%d\n",
 		    hsize, vsize,
 		    dp_buf_sodi_high,
 		    dp_buf_sodi_low);
@@ -605,7 +605,7 @@ static int mtk_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 		mode_htotal =  mode->htotal;
 		vm.pixelclock = div_u64(mode->clock * 1000 * htotal, mode_htotal);
 
-		drm_dbg_kms(dpi->bridge.dev,
+		dev_err(dpi->dev,
 			    "[DPTX] DSC compress mode, hactive:%d, pixelclock:%lu\n",
 			    vm.hactive, vm.pixelclock);
 		dpi->color_format = MTK_DPI_COLOR_FORMAT_RGB;
@@ -621,7 +621,7 @@ static int mtk_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 
 	pll_rate = vm.pixelclock * (1 << clksrc);
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] pixel:%lu, clksrc:%d, pll_rate/4:%lu\n",
+	dev_err(dpi->dev, "[DPTX] pixel:%lu, clksrc:%d, pll_rate/4:%lu\n",
 		     vm.pixelclock, clksrc, pll_rate / 4);
 
 	ret = clk_set_rate(dpi->pclk_src[TVDPLL_PLL], pll_rate / 4);
@@ -636,15 +636,15 @@ static int mtk_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 			 ret);
 	}
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] pclk_src[TVDPLL_PLL]:%ld\n",
+	dev_err(dpi->dev, "[DPTX] pclk_src[TVDPLL_PLL]:%ld\n",
 		    clk_get_rate(dpi->pclk_src[TVDPLL_PLL]));
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] pclk_src[clksrc]:%ld\n",
+	dev_err(dpi->dev, "[DPTX] pclk_src[clksrc]:%ld\n",
 		    clk_get_rate(dpi->pclk_src[clksrc]));
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] pclk:%ld\n",
+	dev_err(dpi->dev, "[DPTX] pclk:%ld\n",
 		    clk_get_rate(dpi->pclk));
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] hf_fmm_ck:%ld\n",
+	dev_err(dpi->dev, "[DPTX] hf_fmm_ck:%ld\n",
 		    clk_get_rate(dpi->hf_fmm_ck));
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] hf_fdp_ck:%ld\n",
+	dev_err(dpi->dev, "[DPTX] hf_fdp_ck:%ld\n",
 		    clk_get_rate(dpi->hf_fdp_ck));
 
 	dpi_pol.ck_pol = MTK_DPI_POLARITY_FALLING;
@@ -739,7 +739,7 @@ static int mtk_dpi_bridge_atomic_check_v2(struct drm_bridge *bridge,
 		if (dpi->conf->num_output_fmts)
 			out_bus_format = dpi->conf->output_fmts[0];
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] input format 0x%04x, output format 0x%04x\n",
+	dev_err(dpi->dev, "[DPTX] input format 0x%04x, output format 0x%04x\n",
 		bridge_state->input_bus_cfg.format,
 		bridge_state->output_bus_cfg.format);
 
@@ -754,7 +754,7 @@ static int mtk_dpi_bridge_atomic_check_v2(struct drm_bridge *bridge,
 
 	dpi->dsc_enable = dpi->prop_dsc_enable->values[0];
 	memcpy(&dpi->dsc_config, dpi->prop_dsc_cfg->values, sizeof(struct drm_dsc_config));
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] dsc enable:%d, dsc version:%d\n", dpi->dsc_enable, dpi->dsc_config.dsc_version_minor);
+	dev_err(dpi->dev, "[DPTX] dsc enable:%d, dsc version:%d\n", dpi->dsc_enable, dpi->dsc_config.dsc_version_minor);
 
 	return 0;
 }
@@ -827,7 +827,7 @@ static void mtk_dpi_bridge_mode_set_v2(struct drm_bridge *bridge,
 
 	drm_mode_copy(&dpi->mode, adjusted_mode);
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] mode set, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d\n",
+	dev_err(dpi->dev, "[DPTX] mode set, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d\n",
 		dpi->mode.htotal, dpi->mode.vtotal,
 		dpi->mode.hdisplay, dpi->mode.vdisplay, drm_mode_vrefresh(mode));
 }
@@ -846,14 +846,14 @@ static void mtk_dpi_bridge_enable_v2(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi_v2(bridge);
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] dpi enabled\n");
+	dev_err(dpi->dev, "[DPTX] dpi enabled\n");
 
 	if (dpi->pinctrl && dpi->pins_dpi)
 		pinctrl_select_state(dpi->pinctrl, dpi->pins_dpi);
 
 	if (dpi->dsc_enable) {
 		dpi->color_format = MTK_DPI_COLOR_FORMAT_RGB;
-		drm_dbg_kms(dpi->bridge.dev, "[DPTX] dsc enable with the output format as RGB\n");
+		dev_err(dpi->dev, "[DPTX] dsc enable with the output format as RGB\n");
 	}
 
 	mtk_dpi_power_on_v2(dpi);
@@ -897,7 +897,7 @@ void mtk_dpi_start_v2(struct device *dev)
 {
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] start\n");
+	dev_err(dev, "[DPTX] start\n");
 
 	mtk_dpi_power_on_v2(dpi);
 }
@@ -906,7 +906,7 @@ void mtk_dpi_stop_v2(struct device *dev)
 {
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] stop\n");
+	dev_err(dev, "[DPTX] stop\n");
 
 	mtk_dpi_power_off_v2(dpi);
 }
@@ -916,7 +916,7 @@ unsigned int mtk_dpi_encoder_index_v2(struct device *dev)
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 	unsigned int encoder_index = drm_encoder_index(&dpi->encoder);
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] encoder index:%d\n", encoder_index);
+	dev_err(dev, "[DPTX] encoder index:%d\n", encoder_index);
 	return encoder_index;
 }
 
@@ -929,7 +929,7 @@ void mtk_dpi_get_dsc_info_v2(struct device *dev, struct dsc_info *dsc_info)
 		memcpy(&dsc_info->dsc_config, &dpi->dsc_config, sizeof(struct drm_dsc_config));
 	}
 
-	drm_dbg_kms(dpi->bridge.dev,
+	dev_err(dev,
 		    "[DPTX] get dsc info, compression_enable:%d\n", dsc_info->compression_enable);
 }
 
@@ -944,7 +944,7 @@ static int mtk_dpi_bind_v2(struct device *dev, struct device *master, void *data
 	char result[20];
 	int ret;
 
-	drm_dbg_kms(dpi->bridge.dev, "[DPTX] encoder init\n");
+	dev_err(dev, "[DPTX] encoder init\n");
 	dpi->mmsys_dev = priv->mmsys_dev;
 	ret = drm_simple_encoder_init(drm_dev, &dpi->encoder,
 				      DRM_MODE_ENCODER_TMDS);
@@ -1035,7 +1035,7 @@ static const struct mtk_dpi_conf mt8196_dpintf_conf = {
 
 static void mt8196_get_clk_v2(struct mtk_dpi *dp_intf)
 {
-	drm_dbg_kms(dp_intf->bridge.dev, "[DPTX] get clk\n");
+	dev_err(dp_intf->dev, "[DPTX] get clk\n");
 
 	dp_intf->pclk = devm_clk_get(dp_intf->dev, "mux_dp");
 	dp_intf->pclk_src[TCK_26M] = devm_clk_get(dp_intf->dev, "dpi_26m");
@@ -1076,7 +1076,7 @@ static int mtk_dpi_probe_v2(struct platform_device *pdev)
 	dpi->output_fmt = MEDIA_BUS_FMT_RGB888_1X24;
 
 	device_property_read_u32(dev, "num", &dpi->num);
-	dev_dbg(dev, "[DPTX] num:%u", dpi->num);
+	dev_err(dev, "[DPTX] num:%u", dpi->num);
 
 	remote = of_graph_get_remote_node(dev->of_node, 0, 0);
 	if (!remote) {
@@ -1104,7 +1104,7 @@ static int mtk_dpi_probe_v2(struct platform_device *pdev)
 		dev_err(dev, "[DPTX] fail to find next bridge\n");
 		return -EPROBE_DEFER;
 	}
-	dev_dbg(dev, "[DPTX] find next_bridge[%d]:%pOF", dpi->num, dpi->next_bridge->of_node);
+	dev_err(dev, "[DPTX] find next_bridge[%d]:%pOF", dpi->num, dpi->next_bridge->of_node);
 
 	dpi->pinctrl = devm_pinctrl_get(&pdev->dev);
 	if (IS_ERR(dpi->pinctrl)) {

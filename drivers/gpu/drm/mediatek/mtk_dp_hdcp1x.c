@@ -543,7 +543,7 @@ int mtk_dp_hdcp1x_enable(struct mtk_hdcp_info *hdcp_info)
 		if (!ret) {
 			hdcp_info->auth_version = HDCP_VERSION_1X;
 			hdcp_info->auth_status = AUTH_PASS;
-			dev_dbg(mtk_dp->dev, "[HDCP1.X] Authentication done\n");
+			dev_err(mtk_dp->dev, "[HDCP1.X] Authentication done\n");
 
 			return 0;
 		}
@@ -571,7 +571,7 @@ int mtk_dp_hdcp1x_disable(struct mtk_hdcp_info *hdcp_info)
 
 	hdcp_info->auth_version = HDCP_NONE;
 	hdcp_info->auth_status = AUTH_ZERO;
-	dev_dbg(mtk_dp->dev, "[HDCP1.X] Disable Authentication\n");
+	dev_err(mtk_dp->dev, "[HDCP1.X] Disable Authentication\n");
 
 	return 0;
 }
