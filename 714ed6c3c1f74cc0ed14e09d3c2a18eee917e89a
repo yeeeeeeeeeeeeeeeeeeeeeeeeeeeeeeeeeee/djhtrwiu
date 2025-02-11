@@ -16,6 +16,24 @@
       "message": "Please provide background on why this should be disabled.",
       "revId": "714ed6c3c1f74cc0ed14e09d3c2a18eee917e89a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4e1da1_f8d1c047",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-02-11T02:29:25Z",
+      "side": 1,
+      "message": "The previous bug id is wrong. This patch fixed BUG\u003db:373547801. It prevents abnormal disconnection caused by LPM when connecting bluetooth",
+      "parentUuid": "43c554ec_ed47b980",
+      "revId": "714ed6c3c1f74cc0ed14e09d3c2a18eee917e89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
