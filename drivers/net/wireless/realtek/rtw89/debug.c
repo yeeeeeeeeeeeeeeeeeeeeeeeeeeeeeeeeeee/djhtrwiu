@@ -14,7 +14,7 @@
 #include "sar.h"
 
 #ifdef CONFIG_RTW89_DEBUGMSG
-unsigned int rtw89_debug_mask;
+unsigned int rtw89_debug_mask = 0x8000;
 EXPORT_SYMBOL(rtw89_debug_mask);
 module_param_named(debug_mask, rtw89_debug_mask, uint, 0644);
 MODULE_PARM_DESC(debug_mask, "Debugging mask");

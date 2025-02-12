@@ -2003,6 +2003,8 @@ static void rtw89_correct_cck_chan(struct rtw89_dev *rtwdev,
 	    status->rate_idx < RTW89_HW_RATE_OFDM6) {
 		status->freq = ieee80211_channel_to_frequency(chan, band);
 		status->band = band;
+		rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "%s rx_status->freq %d",
+			    __func__, status->freq);
 	}
 }
 
@@ -2143,6 +2145,9 @@ static void rtw89_core_rx_to_mac80211(struct rtw89_dev *rtwdev,
 				      struct ieee80211_rx_status *rx_status)
 {
 	struct napi_struct *napi = &rtwdev->napi;
+	struct ieee80211_hdr *hdr;
+
+	hdr = (struct ieee80211_hdr *)skb_ppdu->data;
 
 	/* In low power mode, napi isn't scheduled. Receive it to netif. */
 	if (unlikely(!napi_is_scheduled(napi)))
@@ -2152,6 +2157,10 @@ static void rtw89_core_rx_to_mac80211(struct rtw89_dev *rtwdev,
 	rtw89_core_rx_stats(rtwdev, phy_ppdu, desc_info, skb_ppdu);
 	rtw89_core_update_rx_status_by_ppdu(rtwdev, rx_status, phy_ppdu);
 	rtw89_core_update_radiotap(rtwdev, skb_ppdu, rx_status);
+	if (ieee80211_is_probe_resp(hdr->frame_control))
+		rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "rx probe resp %pM seq: %d freq: %d",
+			    hdr->addr2, hdr->seq_ctrl >> 4, rx_status->freq);
+
 	/* In low power mode, it does RX in thread context. */
 	local_bh_disable();
 	ieee80211_rx_napi(rtwdev->hw, NULL, skb_ppdu, napi);
@@ -2418,6 +2427,8 @@ static void rtw89_core_update_rx_status(struct rtw89_dev *rtwdev,
 		nl_band = rtw89_hw_to_nl80211_band(band);
 		rx_status->freq = ieee80211_channel_to_frequency(chan, nl_band);
 		rx_status->band = nl_band;
+		rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "%s rx_status->freq %d",
+			    __func__, rx_status->freq);
 	}
 
 	if (desc_info->icv_err || desc_info->crc32_err)

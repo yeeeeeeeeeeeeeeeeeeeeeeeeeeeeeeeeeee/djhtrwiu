@@ -1928,6 +1928,8 @@ static void rtw8852bx_fill_freq_with_ppdu(struct rtw89_dev *rtwdev,
 	rtw89_decode_chan_idx(rtwdev, chan, &ch, &band);
 	status->freq = ieee80211_channel_to_frequency(ch, band);
 	status->band = band;
+	rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "%s rx_status->freq %d",
+		    __func__, status->freq);
 }
 
 static void __rtw8852bx_query_ppdu(struct rtw89_dev *rtwdev,
