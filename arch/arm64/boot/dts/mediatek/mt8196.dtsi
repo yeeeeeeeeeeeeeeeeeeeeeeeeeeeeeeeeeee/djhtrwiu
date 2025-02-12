@@ -2908,7 +2908,9 @@
 			compatible = "mediatek,mt8196-wdt",
 					"mediatek,mt6589-wdt",
 					"syscon", "simple-mfd";
+			mediatek,disable-extrst;
 			reg = <0 0x1c010000 0 0x1000>;
+			#reset-cells = <1>;
 		};
 
 		dvfsrc: dvfsrc@1c013000 {
