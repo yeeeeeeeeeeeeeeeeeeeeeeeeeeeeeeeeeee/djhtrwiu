@@ -52,7 +52,7 @@ static int virtio_video_query_cap_resp_buf(struct virtio_video *vv, void
 	int ret = 0;
 	int resp_size = vv->max_caps_len;
 
-	*resp_buf = kzalloc(vv->max_caps_len, GFP_KERNEL);
+	*resp_buf = devm_kzalloc(&vv->vdev->dev, vv->max_caps_len, GFP_KERNEL);
 	if (!*resp_buf) {
 		ret = -ENOMEM;
 		goto err;
@@ -119,10 +119,6 @@ static int virtio_video_init(struct virtio_video *vv)
 err_init:
 	v4l2_device_unregister(&vv->v4l2_dev);
 err:
-	virtio_video_remove(vv->vdev);
-	kfree(input_resp_buf);
-	kfree(output_resp_buf);
-
 	return ret;
 };
 
