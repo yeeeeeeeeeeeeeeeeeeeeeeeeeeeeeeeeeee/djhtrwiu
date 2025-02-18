@@ -25,6 +25,8 @@
 
 #include <trace/events/sched.h>
 
+#include "locking/mutex.h"
+
 /*
  * The number of tasks checked:
  */
@@ -85,6 +87,39 @@ static struct notifier_block panic_block = {
 	.notifier_call = hung_task_panic,
 };
 
+
+#ifdef CONFIG_DEBUG_MUTEXES
+static void debug_show_blocker(struct task_struct *task)
+{
+	struct task_struct *g, *t;
+	unsigned long owner;
+	struct mutex *lock;
+
+	if (!task->blocked_on)
+		return;
+
+	lock = debug_mutex_find_lock(task->blocked_on);
+	pr_err("INFO: task %s:%d is blocked on a mutex, ", task->comm, task->pid);
+	if (!lock) {
+		pr_err("but it is not found.\n");
+		return;
+	}
+	owner = debug_mutex_get_owner(lock);
+	if (owner) {
+		/* Ensure the owner information is correct. */
+		for_each_process_thread(g, t)
+			if ((unsigned long)t == owner) {
+				pr_err("the owner is %s:%d.\n", t->comm, t->pid);
+				sched_show_task(t);
+				return;
+			}
+	}
+	pr_err("but the owner is not found.\n");
+}
+#else
+#define debug_show_blocker(t)	do {} while (0)
+#endif
+
 static void check_hung_task(struct task_struct *t, unsigned long timeout)
 {
 	unsigned long switch_count = t->nvcsw + t->nivcsw;
@@ -137,7 +172,7 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
 			" disables this message.\n");
 		sched_show_task(t);
 		hung_task_show_lock = true;
-
+		debug_show_blocker(t);
 		if (sysctl_hung_task_all_cpu_backtrace)
 			hung_task_show_all_bt = true;
 	}

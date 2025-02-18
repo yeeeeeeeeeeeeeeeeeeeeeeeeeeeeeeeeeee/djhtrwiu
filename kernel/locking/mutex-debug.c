@@ -116,3 +116,19 @@ void mutex_destroy(struct mutex *lock)
 }
 
 EXPORT_SYMBOL_GPL(mutex_destroy);
+
+struct mutex *debug_mutex_find_lock(struct mutex_waiter *waiter)
+{
+	struct mutex *pos;
+
+	list_for_each_entry(pos, &waiter->list, wait_list) {
+		/* Don't touch anything except magic and wait_list. */
+		if (pos->magic == pos)
+			/*
+			 * mutex::magic is init with the mutex address,
+			 * but waiter's next field is the task address.
+			 */
+			return pos;
+	}
+	return NULL;
+}
