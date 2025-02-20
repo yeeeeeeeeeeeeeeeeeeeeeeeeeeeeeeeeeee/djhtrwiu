@@ -655,6 +655,9 @@ static void radeon_gem_va_update_vm(struct radeon_device *rdev,
 
 	if (bo_va->it.start)
 		r = radeon_vm_bo_update(rdev, bo_va, bo_va->bo->tbo.resource);
+=======
+	if (bo_va->it.start && bo_va->bo)
+		r = radeon_vm_bo_update(rdev, bo_va, &bo_va->bo->tbo.mem);
 
 error_unlock:
 	mutex_unlock(&bo_va->vm->mutex);
