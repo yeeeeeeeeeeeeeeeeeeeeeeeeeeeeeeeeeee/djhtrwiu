@@ -33,6 +33,24 @@
       "message": "That will not fix the fundamental problem that a thread is stuck for 2 minutes in the kernel.\nLooking around, I wonder if we should tune some vm variable to prevent long writeback: There is a very hold CL that hold up to 60% of memory until the process triggers write back (`dirty_ratio`): the idea is to not wake up the SSD too often.\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/3326/1/sys-apps/baselayout/files/sysctl.conf\n\nI did also changed the [`dirty_background_ratio`](https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/194114) to improve performance by delaying the kernel flusher, but looking at the [documentation](https://docs.kernel.org/admin-guide/sysctl/vm.html), it will increase the burstiness.",
       "revId": "d517ca96d1fde339c4b2837ddba54678a77ca702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6d87f6_5c350eb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-02-26T05:42:58Z",
+      "side": 1,
+      "message": "\u003e That will not fix the fundamental problem that a thread is stuck for 2 minutes in the kernel.\n\nCorrect, if we have slow I/O then we just wait, slowly making progress w/o trigerring the watchdog.  Similarly to what bio does e.g. in `blk_io_schedule()`, `blk_execute_rq()` and `submit_bio_wait()`.",
+      "parentUuid": "b528a6dc_90e3c4f0",
+      "revId": "d517ca96d1fde339c4b2837ddba54678a77ca702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
