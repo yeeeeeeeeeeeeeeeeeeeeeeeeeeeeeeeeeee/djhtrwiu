@@ -35,6 +35,8 @@
 
 #include "mtk_dp_reg.h"
 
+#define MTK_EDPTX_DEBUG
+
 #define EDP_VIDEO_UNMUTE		0x22
 #define EDP_VIDEO_UNMUTE_VAL		0xfefd
 #define MTK_SIP_DP_CONTROL		(0x82000523 | 0x40000000)
@@ -105,6 +107,7 @@ struct mtk_dp {
 	bool enabled;
 	bool need_debounce;
 	int irq;
+	int swing_value;
 	u8 max_lanes;
 	u8 max_linkrate;
 	u8 rx_cap[DP_RECEIVER_CAP_SIZE];
@@ -1756,8 +1759,12 @@ static void mtk_dp_train_update_swing_pre(struct mtk_dp *mtk_dp, int lanes,
 		int index = lane / 2;
 		int shift = lane % 2 ? DP_ADJUST_VOLTAGE_SWING_LANE1_SHIFT : 0;
 
-		swing = (dpcd_adjust_req[index] >> shift) &
-			DP_ADJUST_VOLTAGE_SWING_LANE0_MASK;
+		if (mtk_dp->swing_value != 0){
+			swing = mtk_dp->swing_value;
+		} else {
+		        swing = (dpcd_adjust_req[index] >> shift) &
+                        DP_ADJUST_VOLTAGE_SWING_LANE0_MASK;
+		}
 		preemphasis = ((dpcd_adjust_req[index] >> shift) &
 			       DP_ADJUST_PRE_EMPHASIS_LANE0_MASK) >>
 			      DP_ADJUST_PRE_EMPHASIS_LANE0_SHIFT;
@@ -2311,6 +2318,7 @@ static int mtk_dp_dt_parse(struct mtk_dp *mtk_dp,
 	struct device_node *endpoint;
 	struct device *dev = &pdev->dev;
 	int ret;
+	int level;
 	struct resource *regs;
 	void __iomem *base;
 	void __iomem *phy_base;
@@ -2358,6 +2366,11 @@ static int mtk_dp_dt_parse(struct mtk_dp *mtk_dp,
 	}
 
 	mtk_dp->max_linkrate = drm_dp_link_rate_to_bw_code(linkrate * 100);
+
+	if (of_get_property(dev->of_node, "swing-level", &level)) {
+		of_property_read_u32(dev->of_node,
+				     "swing-level", &mtk_dp->swing_value);
+	}
 
 	return 0;
 }
