@@ -515,18 +515,29 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	struct videomode vm = { 0 };
 	unsigned long pll_rate;
 	unsigned int factor;
+	void *IO_BASE = ioremap(0x10000000, 0x4);
+	int ret;
 
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	factor = dvo->conf->cal_factor(mode->clock);
 	drm_display_mode_to_videomode(mode, &vm);
 	pll_rate = vm.pixelclock * factor;
 
-	dev_dbg(dvo->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
-			   pll_rate, vm.pixelclock);
+	dev_info(dvo->dev, "qWant PLL %lu Hz, pixel clock %lu Hz factor=%d\n",
+			   pll_rate, vm.pixelclock, factor);
+	dev_info(dvo->dev, "%s %d posdiv=%x,pcw=%x\n", __func__, __LINE__, readl(IO_BASE + 0x000C43C), readl(IO_BASE + 0x000C440));
 
-	clk_set_rate(dvo->tvd_clk, pll_rate);
+	ret = clk_set_rate(dvo->tvd_clk, pll_rate);
+	if (ret) {
+		dev_err(dvo->dev, "cannot set [tvd_clk]: err=%d\n",
+			 ret);
+	}
 	pll_rate = clk_get_rate(dvo->tvd_clk);
-
+	vm.pixelclock = clk_get_rate(dvo->pixel_clk);
+	//dev_info(dvo->dev, "1posdiv=%x,pcw=%x\n",readl(edp_pcw), readl(edp_posdiv));
+	dev_info(dvo->dev, "%s %d posdiv=%x,pcw=%x\n", __func__, __LINE__, readl(IO_BASE + 0x000C43C), readl(IO_BASE + 0x000C440));
+	dev_info(dvo->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
+			   pll_rate, vm.pixelclock);
 	/*
 	 * Depending on the IP version, we may output a different amount of
 	 * pixels for each iteration: divide the clock by this number and
@@ -534,9 +545,32 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	 */
 	vm.pixelclock = pll_rate / factor;
 	vm.pixelclock /= dvo->conf->pixels_per_iter;
-	clk_set_rate(dvo->pixel_clk, vm.pixelclock);
-
+	ret = clk_set_rate(dvo->pixel_clk, vm.pixelclock);
+	if (ret) {
+		dev_err(dvo->dev, "cannot set pixel_clk: err=%d\n",
+			 ret);
+	}
+	writel(0x0316D89C, IO_BASE + 0x000C440);
+	udelay(50);
+	/*writel(0x00003C73, IO_BASE + 0x000C43C);
+	udelay(50);
+	writel(0x0316D89C, IO_BASE + 0x000C440);
+	udelay(50);
+	writel(0x0016D89C, IO_BASE + 0x000C444);
+	udelay(50);
+	writel(0x80000010, IO_BASE + 0x000C448);
+	udelay(50);
+	writel(0x80000001, IO_BASE + 0x000C448);
+	udelay(50);
+	dev_info(dvo->dev, "bincai pixel clokc / 2 = %lu\n", vm.pixelclock/2);
+	writel(0xff000000, IO_BASE + 0x0000118);
+	dev_info(dvo->dev, "[eDPTX] edp_clk_sel=0x%x\n", readl(IO_BASE + 0x0000110));
+	writel(0x03000000, IO_BASE + 0x0000114);
+	dev_info(dvo->dev, "[eDPTX] edp_clk_sel=0x%x\n", readl(IO_BASE + 0x0000110));
+	writel(0x0000060, IO_BASE + 0x000000C);*/
+	dev_info(dvo->dev, "[eDPTX] edp_clk_sel=0x%x\n", readl(IO_BASE + 0x0000110));
 	vm.pixelclock = clk_get_rate(dvo->pixel_clk);
+	dev_info(dvo->dev, "%s %d posdiv=%x,pcw=%x\n", __func__, __LINE__, readl(IO_BASE + 0x000C43C), readl(IO_BASE + 0x000C440));
 
 	dev_dbg(dvo->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
 			   pll_rate, vm.pixelclock);
@@ -902,7 +936,6 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 
 	dvo->bridge.funcs = &mtk_dvo_bridge_funcs;
 	dvo->bridge.of_node = dev->of_node;
-	dvo->bridge.type = DRM_MODE_CONNECTOR_DPI;
 
 	ret = devm_drm_bridge_add(dev, &dvo->bridge);
 	if (ret)
