@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e5325c_475cdc8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-02T16:17:48Z",
+      "side": 1,
+      "message": "False. The words you mentioned were from the patch author, not maintainer.\n\nMaintainer explicitly said NAK to adding `RTC_MIN_YEAR_OFFSET`:\nhttps://lore.kernel.org/all/202501091546387cff95fd@mail.local/\n\nalso, please cite with the patchwork or lore link in commit message so we don\u0027t have to dig out the thread.",
+      "revId": "d2457fb424452f49592b8ff0df7bad30701fec99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba4bcbb_d2727af3",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-02T16:17:48Z",
+      "side": 1,
+      "message": "Since there\u0027s not yet a conclusion about how this should be fixed... to get things working on rauru, at least add `/* TODO: work around year offset issue */` to the added lines so we can follow up easier.",
+      "revId": "d2457fb424452f49592b8ff0df7bad30701fec99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
