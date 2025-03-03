@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f001acaa_fd2d3cf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-03-03T12:03:37Z",
+      "side": 1,
+      "message": "Solve the RTC problem in the suspension process in this issue: b:373743373;\nThere is no RTC issue mentioned in this issue: b:379802719",
+      "parentUuid": "a6e212bb_5464c759",
+      "revId": "446a30b458a05a69c2e91020e347a2b016165c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2a6e1be8_c3a2a502",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
