@@ -233,13 +233,27 @@ static void loop_set_size(struct loop_device *lo, loff_t size)
 		kobject_uevent(&disk_to_dev(lo->lo_disk)->kobj, KOBJ_CHANGE);
 }
 
+static int lo_fallocate_bvec(struct file *file, struct bio_vec *bvec,
+			      loff_t *ppos)
+{
+	struct iov_iter i;
+	ssize_t bw;
+
+	if (file->f_op->fallocate) {
+		int ret = file->f_op->fallocate(file, FALLOC_FL_KEEP_SIZE,
+						*ppos, bvec->bv_len);
+		if (ret < 0)
+			return ret;
+	}
+	return 0;
+}
+
 static int lo_write_bvec(struct file *file, struct bio_vec *bvec, loff_t *ppos)
 {
 	struct iov_iter i;
 	ssize_t bw;
 
 	iov_iter_bvec(&i, ITER_SOURCE, bvec, 1, bvec->bv_len);
-
 	file_start_write(file);
 	bw = vfs_iter_write(file, &i, ppos, 0);
 	file_end_write(file);
@@ -261,6 +275,13 @@ static int lo_write_simple(struct loop_device *lo, struct request *rq,
 	struct bio_vec bvec;
 	struct req_iterator iter;
 	int ret = 0;
+
+	rq_for_each_bvec(bvec, rq, iter) {
+		ret = lo_fallocate_bvec(lo->lo_backing_file, &bvec, &pos);
+		if (ret < 0)
+			continue;
+		cond_resched();
+	}
 
 	rq_for_each_segment(bvec, rq, iter) {
 		ret = lo_write_bvec(lo->lo_backing_file, &bvec, &pos);
@@ -2131,7 +2152,7 @@ static int loop_control_remove(int idx)
 		pr_warn_once("deleting an unspecified loop device is not supported.\n");
 		return -EINVAL;
 	}
-		
+
 	/* Hide this loop device for serialization. */
 	ret = mutex_lock_killable(&loop_ctl_mutex);
 	if (ret)
