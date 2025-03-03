@@ -51,6 +51,47 @@
       "message": "We take this as a temporary patch to bypass the RTC issues that affects suspend/resume on rauru.\n\nBut note that this is not upstreamable based on maintainer\u0027s response and need further discussion about the proper fix.",
       "revId": "446a30b458a05a69c2e91020e347a2b016165c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9334da1e_49241d56",
+        "filename": "include/linux/mfd/mt6685/rtc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-03T12:23:36Z",
+      "side": 1,
+      "message": "YEAR?",
+      "range": {
+        "startLine": 15,
+        "startChar": 13,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6431c00a_382eb71b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/mfd/mt6685/rtc.h",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "/* We map HW YEAR 0 (2000) to 1968 not 1970 because 2000 is the leap year */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "446a30b458a05a69c2e91020e347a2b016165c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
