@@ -127,6 +127,30 @@
       ],
       "revId": "446a30b458a05a69c2e91020e347a2b016165c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe69d1b_ed90d56e",
+        "filename": "include/linux/mfd/mt6685/rtc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-03T14:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9334da1e_49241d56",
+      "range": {
+        "startLine": 15,
+        "startChar": 13,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "446a30b458a05a69c2e91020e347a2b016165c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
