@@ -65,7 +65,7 @@
 		.up_rsel = _up_resl,					\
 		.down_rsel = _down_rsel,				\
 	}
-
+#define FLAG_RACE_FREE_ACCESS	0x00000001
 /* List these attributes which could be modified for the pin */
 enum {
 	PINCTRL_PIN_REG_MODE,
@@ -246,6 +246,7 @@ struct mtk_pin_soc {
 	/* Specific parameters per SoC */
 	u8				gpio_m;
 	bool				ies_present;
+	u32				capability_flags;
 	const char * const		*base_names;
 	unsigned int			nbase_names;
 	const unsigned int		*pull_type;

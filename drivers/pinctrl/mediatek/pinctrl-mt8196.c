@@ -1732,6 +1732,7 @@ static const struct mtk_pin_soc mt8196_data = {
 	.eint_hw = &mt8196_eint_hw,
 	.nfuncs	= 8,
 	.gpio_m	= 0,
+	.capability_flags = FLAG_RACE_FREE_ACCESS,
 	.base_names	= mt8196_pinctrl_register_base_names,
 	.nbase_names	= ARRAY_SIZE(mt8196_pinctrl_register_base_names),
 	.pull_type = mt8196_pull_type,
