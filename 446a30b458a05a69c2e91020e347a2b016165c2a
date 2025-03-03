@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e212bb_5464c759",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-03T11:23:59Z",
+      "side": 1,
+      "message": "To double check, this workarond is also for b:373743373 i.e. b:379802719?",
+      "revId": "446a30b458a05a69c2e91020e347a2b016165c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6e1be8_c3a2a502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-03T11:23:59Z",
+      "side": 1,
+      "message": "We take this as a temporary patch to bypass the RTC issues that affects suspend/resume on rauru.\n\nBut note that this is not upstreamable based on maintainer\u0027s response and need further discussion about the proper fix.",
+      "revId": "446a30b458a05a69c2e91020e347a2b016165c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
