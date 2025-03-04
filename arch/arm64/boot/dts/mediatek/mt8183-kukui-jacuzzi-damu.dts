@@ -27,6 +27,10 @@
 	mediatek,dmic-mode = <1>; /* one-wire */
 };
 
+&mt6358codec {
+	mediatek,dmic-mode = <1>; /* one-wire */
+};
+
 &qca_wifi {
 	qcom,ath10k-calibration-variant = "GO_DAMU";
 };
