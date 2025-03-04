@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f95549_9c8c9c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2025-03-04T03:28:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "985bd2c2_c7a9f8cc",
+      "revId": "6a97730cb9759c0110e96c738f6c9a523fddd113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c674492_33d269b9",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Ok. This issue also got reported in upstream yesterday and the fix has been submitted. I will cherry-pick to Chrome once its merged to maintainer tree.",
       "parentUuid": "1c674492_33d269b9",
+      "revId": "6a97730cb9759c0110e96c738f6c9a523fddd113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56219e7_1ef1d604",
+        "filename": "drivers/bluetooth/btintel_pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2025-03-04T03:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e959891_5c0e2537",
       "revId": "6a97730cb9759c0110e96c738f6c9a523fddd113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
