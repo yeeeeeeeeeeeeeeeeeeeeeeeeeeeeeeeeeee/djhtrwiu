@@ -691,7 +691,7 @@ static const char * const *get_pwr_names(void)
 
 	return pwr_names;
 }
-
+#if 0
 static u32 _get_pwr_status(u32 pwr_sta_ofs, u32 pwr_sta_2nd_ofs)
 {
 	static void __iomem *pwr_sta, *pwr_sta_2nd;
@@ -721,7 +721,7 @@ static u32 *get_all_pwr_status(void)
 
 	return pwr_sta;
 }
-
+#endif
 /*
  * init functions
  */
@@ -733,7 +733,7 @@ static struct clkdbg_ops clkdbg_mt8189_ops = {
 	.fmeter_freq = fmeter_freq_op,
 	.get_all_clk_names = get_mt8189_all_clk_names,
 	.get_pwr_names = get_pwr_names,
-	.get_all_pwr_status = get_all_pwr_status,
+	//.get_all_pwr_status = get_all_pwr_status,
 };
 
 static int clk_dbg_mt8189_probe(struct platform_device *pdev)
