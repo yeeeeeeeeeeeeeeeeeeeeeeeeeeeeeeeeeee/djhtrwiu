@@ -6,6 +6,9 @@
 #ifndef MTK_APU_LOADIMAGE_H
 #define MTK_APU_LOADIMAGE_H
 
+#include <linux/firmware.h>
+#include <linux/remoteproc.h>
+
 #define APUSYS_FW_ALIGN			(16)
 #define MTK_APUSYS_SEC_MEM_ALIGN	(0x200000)
 #define PT_MAGIC			(0x58901690)
@@ -32,5 +35,7 @@ enum PT_ID_APUSYS {
 	PT_ID_CE_BIN,
 	PT_ID_CE_BIN_DUMMY
 };
+
+int mtk_apu_load(struct rproc *rproc, const struct firmware *fw);
 
 #endif /* MTK_APU_LOADIMAGE_H */
