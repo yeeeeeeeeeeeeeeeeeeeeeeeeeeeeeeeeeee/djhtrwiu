@@ -168,5 +168,6 @@ void mtk_apu_config_remove(struct mtk_apu *apu);
 int mtk_apu_mem_init(struct mtk_apu *apu);
 int mtk_apu_timesync_init(struct mtk_apu *apu);
 void mtk_apu_timesync_remove(struct mtk_apu *apu);
+void mtk_apu_init_mdw_dev(struct device *dev);
 
 #endif /* MTK_APU_RPROC_H */
