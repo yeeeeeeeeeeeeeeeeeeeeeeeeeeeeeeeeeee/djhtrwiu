@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b87818b_78f7fd1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T11:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c30845_b887f4c5",
+      "revId": "5c017ad3bb4bd11b69cd751254308d47ebee896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "091ffe7f_e7141f39",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-10T07:10:16Z",
       "side": 1,
       "message": "Can you use `uint32_t` to be explicit?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "5c017ad3bb4bd11b69cd751254308d47ebee896d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47d1068_6cd0922c",
+        "filename": "include/linux/remoteproc/mtk_apu_loadimage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T11:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "091ffe7f_e7141f39",
       "range": {
         "startLine": 14,
         "startChar": 0,
