@@ -4,9 +4,8 @@
  */
 
 #include <linux/firmware.h>
-#include <linux/of_address.h>
-
 #include <linux/firmware/mediatek/mtk-apu.h>
+#include <linux/of_address.h>
 #include <linux/remoteproc/mtk_apu.h>
 #include <linux/remoteproc/mtk_apu_loadimage.h>
 
@@ -313,7 +312,7 @@ int mtk_apu_load(struct rproc *rproc, const struct firmware *fw)
 	apu->apusys_sec_mem_start = apu->resv_mem_pa;
 	apu->apusys_sec_mem_size = sec_mem_size;
 	apu->apu_sec_mem_base = apu->resv_mem_va;
-	dev_dbg(apu->dev, "%s: apu_apusys-rv_secure: start = 0x%llx, size = 0x%llx\n",
+	dev_dbg(apu->dev, "%s: apu_apusys-rv_secure: start = 0x%llx, size = 0x%zx\n",
 		__func__, apu->apusys_sec_mem_start, apu->apusys_sec_mem_size);
 
 	kfree(sec_info);
