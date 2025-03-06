@@ -6,8 +6,14 @@
 #include "mali_kbase_config_platform.h"
 #include "mali_kbase_runtime_pm.h"
 
-/* Upstream binding only uses one clock */
-static const char * const mt8189_gpu_clks[] = { NULL };
+/* list of clocks required by GPU */
+static const char * const mt8189_gpu_clks[] = {
+	"clk_mux",
+	"clk_main_parent",
+	"clk_sub_parent",
+	"subsys_bg3d",
+	"clk_pll_src",
+};
 
 const struct mtk_hw_config mt8189_hw_config = {
 	.num_pm_domains = 2,
@@ -33,6 +39,7 @@ const struct mtk_hw_config mt8189_hw_config = {
 };
 
 struct mtk_platform_context mt8189_platform_context = {
+	.manual_mux_reparent = true,
 	.config = &mt8189_hw_config,
 };
 
