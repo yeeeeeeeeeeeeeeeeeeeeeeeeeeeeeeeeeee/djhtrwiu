@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17537950_84c556ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2025-03-06T00:58:08Z",
+      "side": 1,
+      "message": "Patch LGTM, but Kiran did you tested the crashdump on PTLRVP? Is the dump generated in the format that Intel expected?",
+      "revId": "df1faedda989cbbe408cc3a8487c5e473a8f27ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
