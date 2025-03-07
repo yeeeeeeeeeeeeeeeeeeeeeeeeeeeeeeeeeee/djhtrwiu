@@ -33,6 +33,24 @@
       "message": "CR+2, but wait for MR",
       "revId": "665dfd72e2b43a152c3b759a66418db5f0ef60f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136733e0_f8c2a6b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-07T16:51:13Z",
+      "side": 1,
+      "message": "approved: b/400900924#comment18",
+      "parentUuid": "ed5bb490_7c12acb1",
+      "revId": "665dfd72e2b43a152c3b759a66418db5f0ef60f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
