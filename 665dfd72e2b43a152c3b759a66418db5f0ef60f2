@@ -16,6 +16,23 @@
       "message": "Pending M135 merge approval",
       "revId": "665dfd72e2b43a152c3b759a66418db5f0ef60f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b813cd0d_91e70f2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-07T07:33:16Z",
+      "side": 1,
+      "message": "CR+2, but wait for MR",
+      "revId": "665dfd72e2b43a152c3b759a66418db5f0ef60f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
