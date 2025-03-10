@@ -7,6 +7,7 @@
 #include <dt-bindings/clock/mt8196-clk.h>
 #include <dt-bindings/clock/mmdvfs-clk.h>
 #include <dt-bindings/interconnect/mtk,emi.h>
+#include <dt-bindings/interconnect/mtk,mmqos.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/mailbox/mediatek,mt8196-gce.h>
@@ -4982,18 +4983,43 @@
 				compatible = "mediatek,mt8196-jpgdec-hw";
 				reg = <0 0x38040000 0 0x10000>;
 				interrupts = <GIC_SPI 489 IRQ_TYPE_LEVEL_HIGH 0>;
-				clocks = <&venc_gcon_clk CLK_VEN1_CKE3_JPGDEC_JPGDEC>;
-				clock-names = "jpgdec";
+				mediatek,larbs = <&smi_larb7>;
+				operating-points-v2 = <&opp_table_venc>;
+				clocks = <&venc_gcon_clk CLK_VEN1_CKE3_JPGDEC_JPGDEC>,
+				       <&mmdvfs_mux MMDVFS_USER_JPEGDEC>;
+				clock-names = "MT_CG_VENC_JPGDEC",
+					"mmdvfs_clk";
 				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN0>;
+				interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L7_P17_JPGDEC_W)
+					&mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L7_P18_JPGDEC_BS)
+						&mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L7_P30_JPGDEC_HUF)
+						&mmqos SLAVE_COMMON(0)>;
+				interconnect-names = "path_jpegdec_wdma",
+					"path_jpegdec_bsdma",
+					"path_jpegdec_huff_offset";
 			};
 
 			jpgdec1: jpeg-decoder@38840000 {
 				compatible = "mediatek,mt8196-jpgdec-hw";
 				reg = <0 0x38840000 0 0x10000>;
 				interrupts = <GIC_SPI 494 IRQ_TYPE_LEVEL_HIGH 0>;
-				clocks = <&venc_gcon_core1_clk CLK_VEN2_CKE3_JPGDEC_JPGDEC>;
-				clock-names = "jpgdec";
+				mediatek,larbs = <&smi_larb8>;
+				operating-points-v2 = <&opp_table_venc>;
+				clocks = <&venc_gcon_core1_clk CLK_VEN2_CKE3_JPGDEC_JPGDEC>,
+				       <&mmdvfs_mux MMDVFS_USER_JPEGDEC>;
+				clock-names = "MT_CG_VENC_JPGDEC_C2", "mmdvfs_clk";
 				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN1>;
+				interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L8_P17_JPGDEC_W)
+					&mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L8_P18_JPGDEC_BS)
+						&mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L8_P30_JPGDEC_HUF)
+						&mmqos SLAVE_COMMON(1)>;
+				interconnect-names = "path_jpegdec_wdma",
+					"path_jpegdec_bsdma",
+					"path_jpegdec_huff_offset";
 			};
 		};
 
@@ -5009,9 +5035,24 @@
 				compatible = "mediatek,mt8196-jpgenc-hw";
 				reg = <0 0x38030000 0 0x10000>;
 				interrupts = <GIC_SPI 488 IRQ_TYPE_LEVEL_HIGH 0>;
-				clocks = <&venc_gcon_clk CLK_VEN1_CKE2_JPGENC_JPGENC>;
-				clock-names = "jpgenc";
+				clocks = <&venc_gcon_clk CLK_VEN1_CKE2_JPGENC_JPGENC>,
+				       <&mmdvfs_mux MMDVFS_USER_JPEGENC>;
+				clock-names = "jpgenc", "mmdvfs_clk";
 				power-domains = <&hfrpsys  MT8196_POWER_DOMAIN_VEN0>;
+				mediatek,larb = <&smi_larb7>;
+				operating-points-v2 = <&opp_table_venc>;
+				interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L7_P7_JPGENC_YRD)
+					&mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L7_P8_JPGENC_CRD)
+						&mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L7_P9_JPGENC_QT)
+						&mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L7_P16_JPGENC_BS)
+						&mmqos SLAVE_COMMON(0)>;
+				interconnect-names = "path_jpegenc_y_rdma",
+					"path_jpegenc_c_rmda",
+					"path_jpegenc_q_table",
+					"path_jpegenc_bsdma";
 			};
 
 			jpgenc1: jpeg-encoder@38830000 {
@@ -5019,9 +5060,24 @@
 				reg = <0 0x38830000 0 0x10000>;
 				interrupts = <GIC_SPI 493 IRQ_TYPE_LEVEL_HIGH 0>;
 				clocks = <&venc_gcon_clk CLK_VEN1_CKE2_JPGENC>,
-					<&venc_gcon_core1_clk  CLK_VEN2_CKE2_JPGENC_JPGENC>;
-				clock-names = "jpgenc", "jpgenc_c1";
+				       <&venc_gcon_core1_clk  CLK_VEN2_CKE2_JPGENC_JPGENC>,
+				       <&mmdvfs_mux MMDVFS_USER_JPEGENC>;
+				clock-names = "jpgenc", "jpgenc_c1", "mmdvfs_clk";
 				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN1>;
+				mediatek,larb = <&smi_larb7 &smi_larb8>;
+				operating-points-v2 = <&opp_table_venc>;
+				interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L8_P7_JPGENC_YRD)
+					&mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L8_P8_JPGENC_CRD)
+						&mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L8_P9_JPGENC_QT)
+						&mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L8_P16_JPGENC_BS)
+						&mmqos SLAVE_COMMON(1)>;
+				interconnect-names = "path_jpegenc_y_rdma",
+					"path_jpegenc_c_rmda",
+					"path_jpegenc_q_table",
+					"path_jpegenc_bsdma";
 			};
 		};
 
