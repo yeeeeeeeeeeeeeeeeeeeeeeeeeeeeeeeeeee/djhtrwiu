@@ -503,6 +503,82 @@ void mtk_jpeg_dec_set_config(void __iomem *base,
 }
 EXPORT_SYMBOL_GPL(mtk_jpeg_dec_set_config);
 
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+static void jpeg_drv_hybrid_dec_prepare_dvfs(struct mtk_jpegdec_comp_dev *jpeg)
+{
+	struct dev_pm_opp *opp = 0;
+	unsigned long freq = 0;
+	int i = 0;
+	int ret;
+
+	ret = dev_pm_opp_of_add_table(jpeg->dev);
+	if (ret < 0) {
+		dev_err(jpeg->dev, "Failed to get opp table (%d)", ret);
+		return;
+	}
+
+	jpeg->jpeg_reg = devm_regulator_get_optional(jpeg->dev, "mmdvfs-dvfsrc-vcore");
+	if (IS_ERR_OR_NULL(jpeg->jpeg_reg)) {
+		dev_err(jpeg->dev, "Failed to get regulator");
+		jpeg->jpeg_reg = NULL;
+		jpeg->jpeg_mmdvfs_clk = devm_clk_get(jpeg->dev, "mmdvfs_clk");
+		if (IS_ERR_OR_NULL(jpeg->jpeg_mmdvfs_clk)) {
+			dev_err(jpeg->dev, "Failed to get mmdvfs clk");
+			jpeg->jpeg_mmdvfs_clk = NULL;
+			return;
+		}
+	}
+
+	jpeg->freq_cnt = dev_pm_opp_get_opp_count(jpeg->dev);
+	while (!IS_ERR(opp = dev_pm_opp_find_freq_ceil(jpeg->dev, &freq))) {
+		jpeg->freqs[i] = freq;
+		freq++;
+		i++;
+		dev_pm_opp_put(opp);
+	}
+}
+
+void jpeg_drv_hybrid_dec_end_dvfs(struct mtk_jpegdec_comp_dev *jpeg)
+{
+	struct dev_pm_opp *opp = 0;
+	int volt = 0;
+	int ret = 0;
+
+	if (jpeg->jpeg_reg) {
+		opp = dev_pm_opp_find_freq_ceil(jpeg->dev, jpeg->freqs[0]);
+		volt = dev_pm_opp_get_voltage(opp);
+		dev_pm_opp_put(opp);
+
+		ret = regulator_set_voltage(jpeg->jpeg_reg, volt, INT_MAX);
+		if (ret)
+			dev_err(jpeg->dev, "Failed to set voltage %d", volt);
+	} else if (jpeg->jpeg_mmdvfs_clk) {
+		ret = clk_set_rate(jpeg->jpeg_mmdvfs_clk, 0);
+		if (ret)
+			dev_err(jpeg->dev, "Failed to set freq 0");
+	}
+}
+#endif
+
+#if IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
+static void jpeg_drv_prepare_bw_request(struct mtk_jpegdec_comp_dev *jpeg)
+{
+	jpeg->jpeg_path_wdma =
+		of_mtk_icc_get(jpeg->dev, "path_jpegdec_wdma");
+	jpeg->jpeg_path_bsdma =
+		of_mtk_icc_get(jpeg->dev, "path_jpegdec_bsdma");
+	jpeg->jpeg_path_huff_offset =
+		of_mtk_icc_get(jpeg->dev, "path_jpegdec_huff_offset");
+}
+
+static void jpeg_drv_end_bw_request(struct mtk_jpegdec_comp_dev *jpeg)
+{
+	mtk_icc_set_bw(jpeg->jpeg_path_wdma, 0, 0);
+	mtk_icc_set_bw(jpeg->jpeg_path_bsdma, 0, 0);
+	mtk_icc_set_bw(jpeg->jpeg_path_huff_offset, 0, 0);
+}
+#endif
+
 static void mtk_jpegdec_put_buf(struct mtk_jpegdec_comp_dev *jpeg)
 {
 	struct mtk_jpeg_src_buf *dst_done_buf, *tmp_dst_done_buf;
@@ -568,6 +644,14 @@ static void mtk_jpegdec_timeout_work(struct work_struct *work)
 	v4l2_m2m_buf_copy_metadata(src_buf, dst_buf, true);
 
 	mtk_jpeg_dec_reset(cjpeg->reg_base);
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+	jpeg_drv_hybrid_dec_end_dvfs(cjpeg);
+#endif
+#if IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
+	jpeg_drv_end_bw_request(cjpeg);
+#endif
+
 	cjpeg->hw_state = MTK_JPEG_HW_IDLE;
 	atomic_inc(&master_jpeg->hw_rdy);
 	wake_up(&master_jpeg->hw_wq);
@@ -616,6 +700,14 @@ static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
 	v4l2_m2m_buf_done(src_buf, buf_state);
 	mtk_jpegdec_put_buf(jpeg);
 	jpeg_buf_queue_dec(ctx);
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+	jpeg_drv_hybrid_dec_end_dvfs(jpeg);
+#endif
+#if IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
+	jpeg_drv_end_bw_request(jpeg);
+#endif
+
 	jpeg->hw_state = MTK_JPEG_HW_IDLE;
 	wake_up(&master_jpeg->hw_wq);
 	atomic_inc(&master_jpeg->hw_rdy);
@@ -698,6 +790,13 @@ static int mtk_jpegdec_hw_probe(struct platform_device *pdev)
 	master_dev->dec_hw_dev[i] = dev;
 	master_dev->reg_decbase[i] = dev->reg_base;
 	dev->master_dev = master_dev;
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+	jpeg_drv_hybrid_dec_prepare_dvfs(dev);
+#endif
+#if IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
+	jpeg_drv_prepare_bw_request(dev);
+#endif
 
 	platform_set_drvdata(pdev, dev);
 	pm_runtime_enable(&pdev->dev);
