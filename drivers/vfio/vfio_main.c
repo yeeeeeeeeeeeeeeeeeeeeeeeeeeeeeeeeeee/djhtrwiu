@@ -56,6 +56,7 @@ static const struct file_operations vfio_group_fops;
 
 int vfio_assign_device_set(struct vfio_device *device, void *set_id)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	unsigned long idx = (unsigned long)set_id;
 	struct vfio_device_set *new_dev_set;
 	struct vfio_device_set *dev_set;
@@ -106,6 +107,7 @@ EXPORT_SYMBOL_GPL(vfio_assign_device_set);
 
 static void vfio_release_device_set(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device_set *dev_set = device->dev_set;
 
 	if (!dev_set)
@@ -127,6 +129,7 @@ static void vfio_release_device_set(struct vfio_device *device)
 
 unsigned int vfio_device_set_open_count(struct vfio_device_set *dev_set)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *cur;
 	unsigned int open_count = 0;
 
@@ -144,6 +147,7 @@ EXPORT_SYMBOL_GPL(vfio_device_set_open_count);
 static struct vfio_group *
 __vfio_group_get_from_iommu(struct iommu_group *iommu_group)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group;
 
 	/*
@@ -162,6 +166,7 @@ __vfio_group_get_from_iommu(struct iommu_group *iommu_group)
 static struct vfio_group *
 vfio_group_get_from_iommu(struct iommu_group *iommu_group)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group;
 
 	mutex_lock(&vfio.group_lock);
@@ -172,6 +177,7 @@ vfio_group_get_from_iommu(struct iommu_group *iommu_group)
 
 static void vfio_group_release(struct device *dev)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = container_of(dev, struct vfio_group, dev);
 
 	mutex_destroy(&group->device_lock);
@@ -184,6 +190,7 @@ static void vfio_group_release(struct device *dev)
 static struct vfio_group *vfio_group_alloc(struct iommu_group *iommu_group,
 					   enum vfio_group_type type)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group;
 	int minor;
 
@@ -220,6 +227,7 @@ static struct vfio_group *vfio_group_alloc(struct iommu_group *iommu_group,
 static struct vfio_group *vfio_create_group(struct iommu_group *iommu_group,
 		enum vfio_group_type type)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group;
 	struct vfio_group *ret;
 	int err;
@@ -263,6 +271,7 @@ err_put:
 
 static void vfio_device_remove_group(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = device->group;
 	struct iommu_group *iommu_group;
 
@@ -314,18 +323,21 @@ static void vfio_device_remove_group(struct vfio_device *device)
 /* Device reference always implies a group reference */
 static void vfio_device_put_registration(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	if (refcount_dec_and_test(&device->refcount))
 		complete(&device->comp);
 }
 
 static bool vfio_device_try_get_registration(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	return refcount_inc_not_zero(&device->refcount);
 }
 
 static struct vfio_device *vfio_group_get_device(struct vfio_group *group,
 						 struct device *dev)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device;
 
 	mutex_lock(&group->device_lock);
@@ -346,6 +358,7 @@ static struct vfio_device *vfio_group_get_device(struct vfio_group *group,
 /* Release helper called by vfio_put_device() */
 static void vfio_device_release(struct device *dev)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device =
 			container_of(dev, struct vfio_device, device);
 
@@ -376,6 +389,7 @@ static void vfio_device_release(struct device *dev)
 struct vfio_device *_vfio_alloc_device(size_t size, struct device *dev,
 				       const struct vfio_device_ops *ops)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device;
 	int ret;
 
@@ -405,6 +419,7 @@ EXPORT_SYMBOL_GPL(_vfio_alloc_device);
 int vfio_init_device(struct vfio_device *device, struct device *dev,
 		     const struct vfio_device_ops *ops)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	int ret;
 
 	ret = ida_alloc_max(&vfio.device_ida, MINORMASK, GFP_KERNEL);
@@ -444,6 +459,7 @@ EXPORT_SYMBOL_GPL(vfio_init_device);
  */
 void vfio_free_device(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	kvfree(device);
 }
 EXPORT_SYMBOL_GPL(vfio_free_device);
@@ -451,6 +467,7 @@ EXPORT_SYMBOL_GPL(vfio_free_device);
 static struct vfio_group *vfio_noiommu_group_alloc(struct device *dev,
 		enum vfio_group_type type)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct iommu_group *iommu_group;
 	struct vfio_group *group;
 	int ret;
@@ -483,11 +500,13 @@ out_put_group:
 
 static struct vfio_group *vfio_group_find_or_alloc(struct device *dev)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct iommu_group *iommu_group;
 	struct vfio_group *group;
 
 	iommu_group = iommu_group_get(dev);
 	if (!iommu_group && vfio_noiommu) {
+		printk("@@@ [vfio_main]--> iommu_group");
 		/*
 		 * With noiommu enabled, create an IOMMU group for devices that
 		 * don't already have one, implying no IOMMU hardware/driver
@@ -502,8 +521,10 @@ static struct vfio_group *vfio_group_find_or_alloc(struct device *dev)
 		return group;
 	}
 
-	if (!iommu_group)
+	if (!iommu_group){
+		printk("@@@ [vfio_main]--> !!iommu_group");
 		return ERR_PTR(-EINVAL);
+	}
 
 	/*
 	 * VFIO always sets IOMMU_CACHE because we offer no way for userspace to
@@ -511,6 +532,7 @@ static struct vfio_group *vfio_group_find_or_alloc(struct device *dev)
 	 * valid for cases where we are using iommu groups.
 	 */
 	if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY)) {
+		printk("@@@ [vfio_main]--> !!IOMMU_CAP_CACHE_COHERENCY");
 		iommu_group_put(iommu_group);
 		return ERR_PTR(-EINVAL);
 	}
@@ -527,6 +549,7 @@ static struct vfio_group *vfio_group_find_or_alloc(struct device *dev)
 static int __vfio_register_dev(struct vfio_device *device,
 		struct vfio_group *group)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *existing_device;
 	int ret;
 
@@ -534,15 +557,18 @@ static int __vfio_register_dev(struct vfio_device *device,
 	 * In all cases group is the output of one of the group allocation
 	 * functions and we have group->drivers incremented for us.
 	 */
-	if (IS_ERR(group))
+	if (IS_ERR(group)){
+		printk("@@@ [vfio_main]--> %s  PTR_ERR(group) = %ld", __func__, PTR_ERR(group));
 		return PTR_ERR(group);
+	}
 
 	/*
 	 * If the driver doesn't specify a set then the device is added to a
 	 * singleton set just for itself.
 	 */
-	if (!device->dev_set)
+	if (!device->dev_set){
 		vfio_assign_device_set(device, device);
+	}
 
 	existing_device = vfio_group_get_device(group, device->dev);
 	if (existing_device) {
@@ -561,12 +587,17 @@ static int __vfio_register_dev(struct vfio_device *device,
 	device->group = group;
 
 	ret = dev_set_name(&device->device, "vfio%d", device->index);
-	if (ret)
+	if (ret){
+		printk("@@@ [vfio_main]--> ret = %d", ret);
 		goto err_out;
+	}
+		
 
 	ret = device_add(&device->device);
-	if (ret)
+	if (ret){
+		printk("@@@ [vfio_main]--> ret = %d", ret);
 		goto err_out;
+	}
 
 	/* Refcounting can't start until the driver calls register */
 	refcount_set(&device->refcount, 1);
@@ -583,6 +614,7 @@ err_out:
 
 int vfio_register_group_dev(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	return __vfio_register_dev(device,
 		vfio_group_find_or_alloc(device->dev));
 }
@@ -594,6 +626,7 @@ EXPORT_SYMBOL_GPL(vfio_register_group_dev);
  */
 int vfio_register_emulated_iommu_dev(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	return __vfio_register_dev(device,
 		vfio_noiommu_group_alloc(device->dev, VFIO_EMULATED_IOMMU));
 }
@@ -602,6 +635,7 @@ EXPORT_SYMBOL_GPL(vfio_register_emulated_iommu_dev);
 static struct vfio_device *vfio_device_get_from_name(struct vfio_group *group,
 						     char *buf)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *it, *device = ERR_PTR(-ENODEV);
 
 	mutex_lock(&group->device_lock);
@@ -633,6 +667,7 @@ static struct vfio_device *vfio_device_get_from_name(struct vfio_group *group,
  * removed.  Open file descriptors for the device... */
 void vfio_unregister_group_dev(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = device->group;
 	unsigned int i = 0;
 	bool interrupted = false;
@@ -683,6 +718,7 @@ EXPORT_SYMBOL_GPL(vfio_unregister_group_dev);
  */
 static int vfio_group_ioctl_unset_container(struct vfio_group *group)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	int ret = 0;
 
 	mutex_lock(&group->group_lock);
@@ -704,6 +740,7 @@ out_unlock:
 static int vfio_group_ioctl_set_container(struct vfio_group *group,
 					  int __user *arg)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_container *container;
 	struct fd f;
 	int ret;
@@ -744,11 +781,13 @@ static const struct file_operations vfio_device_fops;
 /* true if the vfio_device has open_device() called but not close_device() */
 bool vfio_assert_device_open(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	return !WARN_ON_ONCE(!READ_ONCE(device->open_count));
 }
 
 static struct file *vfio_device_open(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct file *filep;
 	int ret;
 
@@ -835,6 +874,7 @@ err_unassign_container:
 static int vfio_group_ioctl_get_device_fd(struct vfio_group *group,
 					  char __user *arg)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device;
 	struct file *filep;
 	char *buf;
@@ -875,6 +915,7 @@ err_put_device:
 static int vfio_group_ioctl_get_status(struct vfio_group *group,
 				       struct vfio_group_status __user *arg)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	unsigned long minsz = offsetofend(struct vfio_group_status, flags);
 	struct vfio_group_status status;
 
@@ -907,6 +948,7 @@ static int vfio_group_ioctl_get_status(struct vfio_group *group,
 static long vfio_group_fops_unl_ioctl(struct file *filep,
 				      unsigned int cmd, unsigned long arg)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = filep->private_data;
 	void __user *uarg = (void __user *)arg;
 
@@ -926,6 +968,7 @@ static long vfio_group_fops_unl_ioctl(struct file *filep,
 
 static int vfio_group_fops_open(struct inode *inode, struct file *filep)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group =
 		container_of(inode->i_cdev, struct vfio_group, cdev);
 	int ret;
@@ -963,6 +1006,7 @@ out_unlock:
 
 static int vfio_group_fops_release(struct inode *inode, struct file *filep)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = filep->private_data;
 
 	filep->private_data = NULL;
@@ -994,6 +1038,7 @@ static const struct file_operations vfio_group_fops = {
  */
 static inline int vfio_device_pm_runtime_get(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct device *dev = device->dev;
 
 	if (dev->driver && dev->driver->pm) {
@@ -1015,6 +1060,7 @@ static inline int vfio_device_pm_runtime_get(struct vfio_device *device)
  */
 static inline void vfio_device_pm_runtime_put(struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct device *dev = device->dev;
 
 	if (dev->driver && dev->driver->pm)
@@ -1026,6 +1072,7 @@ static inline void vfio_device_pm_runtime_put(struct vfio_device *device)
  */
 static int vfio_device_fops_release(struct inode *inode, struct file *filep)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device = filep->private_data;
 
 	mutex_lock(&device->dev_set->lock);
@@ -1072,6 +1119,7 @@ int vfio_mig_get_next_state(struct vfio_device *device,
 			    enum vfio_device_mig_state new_fsm,
 			    enum vfio_device_mig_state *next_fsm)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	enum { VFIO_DEVICE_NUM_STATES = VFIO_DEVICE_STATE_RUNNING_P2P + 1 };
 	/*
 	 * The coding in this table requires the driver to implement the
@@ -1198,6 +1246,7 @@ EXPORT_SYMBOL_GPL(vfio_mig_get_next_state);
 static int vfio_ioct_mig_return_fd(struct file *filp, void __user *arg,
 				   struct vfio_device_feature_mig_state *mig)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	int ret;
 	int fd;
 
@@ -1227,6 +1276,7 @@ vfio_ioctl_device_feature_mig_device_state(struct vfio_device *device,
 					   u32 flags, void __user *arg,
 					   size_t argsz)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	size_t minsz =
 		offsetofend(struct vfio_device_feature_mig_state, data_fd);
 	struct vfio_device_feature_mig_state mig;
@@ -1276,6 +1326,7 @@ static int vfio_ioctl_device_feature_migration(struct vfio_device *device,
 					       u32 flags, void __user *arg,
 					       size_t argsz)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device_feature_migration mig = {
 		.flags = device->migration_flags,
 	};
@@ -1302,6 +1353,7 @@ vfio_ioctl_device_feature_logging_start(struct vfio_device *device,
 					u32 flags, void __user *arg,
 					size_t argsz)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	size_t minsz =
 		offsetofend(struct vfio_device_feature_dma_logging_control,
 			    ranges);
@@ -1387,6 +1439,7 @@ vfio_ioctl_device_feature_logging_stop(struct vfio_device *device,
 				       u32 flags, void __user *arg,
 				       size_t argsz)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	int ret;
 
 	if (!device->log_ops)
@@ -1404,6 +1457,7 @@ static int vfio_device_log_read_and_clear(struct iova_bitmap *iter,
 					  unsigned long iova, size_t length,
 					  void *opaque)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device = opaque;
 
 	return device->log_ops->log_read_and_clear(device, iova, length, iter);
@@ -1414,6 +1468,7 @@ vfio_ioctl_device_feature_logging_report(struct vfio_device *device,
 					 u32 flags, void __user *arg,
 					 size_t argsz)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	size_t minsz =
 		offsetofend(struct vfio_device_feature_dma_logging_report,
 			    bitmap);
@@ -1457,6 +1512,7 @@ vfio_ioctl_device_feature_logging_report(struct vfio_device *device,
 static int vfio_ioctl_device_feature(struct vfio_device *device,
 				     struct vfio_device_feature __user *arg)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	size_t minsz = offsetofend(struct vfio_device_feature, flags);
 	struct vfio_device_feature feature;
 
@@ -1511,6 +1567,7 @@ static int vfio_ioctl_device_feature(struct vfio_device *device,
 static long vfio_device_fops_unl_ioctl(struct file *filep,
 				       unsigned int cmd, unsigned long arg)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device = filep->private_data;
 	int ret;
 
@@ -1538,6 +1595,7 @@ static long vfio_device_fops_unl_ioctl(struct file *filep,
 static ssize_t vfio_device_fops_read(struct file *filep, char __user *buf,
 				     size_t count, loff_t *ppos)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device = filep->private_data;
 
 	if (unlikely(!device->ops->read))
@@ -1550,6 +1608,7 @@ static ssize_t vfio_device_fops_write(struct file *filep,
 				      const char __user *buf,
 				      size_t count, loff_t *ppos)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device = filep->private_data;
 
 	if (unlikely(!device->ops->write))
@@ -1560,6 +1619,7 @@ static ssize_t vfio_device_fops_write(struct file *filep,
 
 static int vfio_device_fops_mmap(struct file *filep, struct vm_area_struct *vma)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_device *device = filep->private_data;
 
 	if (unlikely(!device->ops->mmap))
@@ -1588,6 +1648,7 @@ static const struct file_operations vfio_device_fops = {
  */
 struct iommu_group *vfio_file_iommu_group(struct file *file)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = file->private_data;
 	struct iommu_group *iommu_group = NULL;
 
@@ -1613,6 +1674,7 @@ EXPORT_SYMBOL_GPL(vfio_file_iommu_group);
  */
 bool vfio_file_is_group(struct file *file)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	return file->f_op == &vfio_group_fops;
 }
 EXPORT_SYMBOL_GPL(vfio_file_is_group);
@@ -1628,6 +1690,7 @@ EXPORT_SYMBOL_GPL(vfio_file_is_group);
  */
 bool vfio_file_enforced_coherent(struct file *file)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = file->private_data;
 	bool ret;
 
@@ -1661,6 +1724,7 @@ EXPORT_SYMBOL_GPL(vfio_file_enforced_coherent);
  */
 void vfio_file_set_kvm(struct file *file, struct kvm *kvm)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = file->private_data;
 
 	if (!vfio_file_is_group(file))
@@ -1681,6 +1745,7 @@ EXPORT_SYMBOL_GPL(vfio_file_set_kvm);
  */
 bool vfio_file_has_dev(struct file *file, struct vfio_device *device)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_group *group = file->private_data;
 
 	if (!vfio_file_is_group(file))
@@ -1705,6 +1770,7 @@ EXPORT_SYMBOL_GPL(vfio_file_has_dev);
 struct vfio_info_cap_header *vfio_info_cap_add(struct vfio_info_cap *caps,
 					       size_t size, u16 id, u16 version)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	void *buf;
 	struct vfio_info_cap_header *header, *tmp;
 
@@ -1738,6 +1804,7 @@ EXPORT_SYMBOL_GPL(vfio_info_cap_add);
 
 void vfio_info_cap_shift(struct vfio_info_cap *caps, size_t offset)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_info_cap_header *tmp;
 	void *buf = (void *)caps->buf;
 
@@ -1749,6 +1816,7 @@ EXPORT_SYMBOL(vfio_info_cap_shift);
 int vfio_info_add_capability(struct vfio_info_cap *caps,
 			     struct vfio_info_cap_header *cap, size_t size)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	struct vfio_info_cap_header *header;
 
 	header = vfio_info_cap_add(caps, size, cap->id, cap->version);
@@ -1764,6 +1832,7 @@ EXPORT_SYMBOL(vfio_info_add_capability);
 int vfio_set_irqs_validate_and_prepare(struct vfio_irq_set *hdr, int num_irqs,
 				       int max_irq_type, size_t *data_size)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	unsigned long minsz;
 	size_t size;
 
@@ -1814,11 +1883,13 @@ EXPORT_SYMBOL(vfio_set_irqs_validate_and_prepare);
  */
 static char *vfio_devnode(struct device *dev, umode_t *mode)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	return kasprintf(GFP_KERNEL, "vfio/%s", dev_name(dev));
 }
 
 static int __init vfio_init(void)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	int ret;
 
 	ida_init(&vfio.group_ida);
@@ -1866,6 +1937,7 @@ err_group_class:
 
 static void __exit vfio_cleanup(void)
 {
+	printk("@@@ [vfio_main]--> %s", __func__);
 	WARN_ON(!list_empty(&vfio.group_list));
 
 	ida_destroy(&vfio.device_ida);

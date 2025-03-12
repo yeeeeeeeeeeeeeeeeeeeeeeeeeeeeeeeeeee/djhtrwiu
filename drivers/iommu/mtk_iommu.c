@@ -1053,7 +1053,14 @@ static void mtk_iommu_get_resv_regions(struct device *dev,
 	}
 }
 
+static bool mtk_iommu_capable(struct device *dev, enum iommu_cap cap)
+{
+ printk(KERN_ERR "@@@ %s %s %d \n",__func__, dev_name(dev), cap);
+ return true;
+}
+
 static const struct iommu_ops mtk_iommu_ops = {
+	.capable = mtk_iommu_capable,
 	.domain_alloc	= mtk_iommu_domain_alloc,
 	.probe_device	= mtk_iommu_probe_device,
 	.release_device	= mtk_iommu_release_device,

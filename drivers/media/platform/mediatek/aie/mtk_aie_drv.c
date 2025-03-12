@@ -381,32 +381,38 @@ static const unsigned int fld_face_info_2[FLD_MAX_FRAME] = {
 
 static u32 aie_cmb_u16(u16 low, u16 high)
 {
+	//printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	return ((u32)high << 16) | low;
 }
 
 static u32 aie_cmb_stride(u16 low, u16 high)
 {
+	//printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	return ((u32)high << 16) | (low & 0x000F);
 }
 
 static inline u16 dif_x(const struct aie_enq_info *aie_cfg)
 {
+	//printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	return (u16)(aie_cfg->src_roi.x2 - aie_cfg->src_roi.x1);
 }
 
 static inline u16 dif_y(const struct aie_enq_info *aie_cfg)
 {
+	//printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	return (u16)(aie_cfg->src_roi.y2 - aie_cfg->src_roi.y1);
 }
 
 static inline void set_cmb_cfg(u32 *tbl, u16 index, u16 stride)
 {
+	//printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	if (!tbl)
 		tbl[index] = aie_cmb_u16(tbl[index], stride);
 }
 
 static inline void set_cmbst_cfg(u32 *tbl, u16 index, u16 stride)
 {
+	//printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	if (!tbl)
 		tbl[index] = aie_cmb_stride(tbl[index], stride);
 }
@@ -414,6 +420,7 @@ static inline void set_cmbst_cfg(u32 *tbl, u16 index, u16 stride)
 static int aie_imem_alloc(struct mtk_aie_dev *fd, u32 size,
 			  struct imem_buf_info *bufinfo)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	struct device *dev = fd->dev;
 	void *va = NULL;
 	dma_addr_t dma_handle = 0;
@@ -446,6 +453,7 @@ static int aie_imem_alloc(struct mtk_aie_dev *fd, u32 size,
 
 static void aie_imem_free(struct mtk_aie_dev *fd, struct imem_buf_info *bufinfo)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	dev_dbg(fd->dev,
 		"%s: vAddr(0x%p) pAddr(0x%pad) size(%d)\n",
 		__func__,
@@ -465,6 +473,7 @@ static void aie_imem_free(struct mtk_aie_dev *fd, struct imem_buf_info *bufinfo)
 static void aie_init_table(struct mtk_aie_dev *fd, u16 pym_width,
 			   u16 pym_height)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int i = 0;
 	struct aie_static_info *pstv = &fd->st_info;
 
@@ -588,6 +597,7 @@ static void aie_init_table(struct mtk_aie_dev *fd, u16 pym_width,
 static void aie_update_table(struct mtk_aie_dev *fd, u16 pym_width,
 			     u16 pym_height)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int i = 0;
 	struct aie_static_info *pstv = &fd->st_info;
 
@@ -687,6 +697,7 @@ static void aie_update_table(struct mtk_aie_dev *fd, u16 pym_width,
 static void aie_update_buf_params(struct mtk_aie_dev *fd, u16 max_img_width,
 			      u16 max_img_height)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	u8 i = 0, j = 0;
 	struct aie_static_info *pstv = &fd->st_info;
 
@@ -777,6 +788,7 @@ static void aie_update_buf_params(struct mtk_aie_dev *fd, u16 max_img_width,
 
 static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int ret = -EINVAL;
 	u8 i = 0;
 	u32 alloc_size = 0;
@@ -852,6 +864,7 @@ dma_alloc_fail:
 
 static int aie_alloc_output_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int ret = -EINVAL;
 	u32 alloc_size = 0;
 	int i, j, pa_off = 0, va_off = 0;
@@ -880,6 +893,7 @@ static int aie_alloc_output_buf(struct mtk_aie_dev *fd)
 
 static void aie_alloc_normal(struct mtk_aie_dev *fd, int start, int end)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int i = 0, j = 0;
 	int pi = 0, pj = 0;
 	struct aie_static_info *pstv = &fd->st_info;
@@ -906,6 +920,7 @@ static void aie_alloc_normal(struct mtk_aie_dev *fd, int start, int end)
 
 static int aie_alloc_fddma_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int ret = -EINVAL;
 	u32 alloc_size = 0;
 
@@ -944,6 +959,7 @@ dma_alloc_fail:
 
 static int aie_alloc_fld_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int ret = -EINVAL;
 	u32 alloc_size = 0;
 
@@ -968,6 +984,7 @@ fld_step:
 
 static void aie_arrange_fddma_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	void *current_va = NULL;
 	dma_addr_t current_pa = 0;
 	struct aie_static_info *pstv = &fd->st_info;
@@ -1257,6 +1274,7 @@ static void aie_arrange_fddma_buf(struct mtk_aie_dev *fd)
 
 static void aie_arrange_kernel_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	void *current_va = NULL;
 	dma_addr_t current_pa = 0;
 	u8 i = 0, j = 0;
@@ -1294,6 +1312,7 @@ static void aie_arrange_kernel_buf(struct mtk_aie_dev *fd)
 
 static void aie_arrange_attrdma_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	void *current_va = NULL;
 	dma_addr_t current_pa = 0;
 	u8 i = 0, j = 0;
@@ -1323,6 +1342,7 @@ static void aie_arrange_attrdma_buf(struct mtk_aie_dev *fd)
 
 static void aie_arrange_result_dma_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	void *currentresult_va = NULL;
 	dma_addr_t currentresult_pa = 0;
 	u8 i = 0;
@@ -1410,6 +1430,7 @@ static void aie_arrange_result_dma_buf(struct mtk_aie_dev *fd)
 
 static void aie_arrange_fld_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	u8 i = 0, j = 0;
 	unsigned int offset = 0;
 
@@ -1432,6 +1453,7 @@ static void aie_arrange_fld_buf(struct mtk_aie_dev *fd)
 
 static void aie_update_fddma_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	struct aie_static_info *pstv = &fd->st_info;
 	u8 i = 0, j = 0;
 
@@ -1676,6 +1698,7 @@ static void aie_update_fddma_buf(struct mtk_aie_dev *fd)
 
 static void aie_free_dram_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	aie_imem_free(fd, &fd->rs_cfg_data);
 	aie_imem_free(fd, &fd->fd_cfg_data);
 	aie_imem_free(fd, &fd->yuv2rgb_cfg_data);
@@ -1683,11 +1706,13 @@ static void aie_free_dram_buf(struct mtk_aie_dev *fd)
 
 static void aie_free_output_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	aie_imem_free(fd, &fd->rs_output_hw);
 }
 
 static void aie_free_fddma_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	aie_imem_free(fd, &fd->fd_dma_hw);
 	aie_imem_free(fd, &fd->fd_kernel_hw);
 	aie_imem_free(fd, &fd->fd_attr_dma_hw);
@@ -1696,6 +1721,7 @@ static void aie_free_fddma_buf(struct mtk_aie_dev *fd)
 
 static void aie_free_fld_buf(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	aie_imem_free(fd, &fd->fd_fld_step_data);
 	aie_imem_free(fd, &fd->fd_fld_out_hw);
 }
@@ -1703,6 +1729,7 @@ static void aie_free_fld_buf(struct mtk_aie_dev *fd)
 static int aie_copy_fw(struct mtk_aie_dev *fd, const char *name, void *buf,
 		       unsigned int size)
 {
+	//printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int ret = -EINVAL;
 	const struct firmware *fw = NULL;
 
@@ -1721,6 +1748,7 @@ static int aie_copy_fw(struct mtk_aie_dev *fd, const char *name, void *buf,
 
 static int aie_load_fw(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	u8 i = 0, j = 0;
 	int ret = -EINVAL;
 	char name[128] = {};
@@ -1955,6 +1983,7 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
 static void aie_reset_output_buf(struct mtk_aie_dev *fd,
 				 struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	if (aie_cfg->sel_mode == FDMODE) {
 		memset(fd->rs_output_hw.va, 0, fd->rs_output_hw.size);
 		memset(fd->dma_para->fd_out_hw_va[RPN0_LOOP_NUM][0], 0,
@@ -1979,6 +2008,7 @@ static void aie_reset_output_buf(struct mtk_aie_dev *fd,
 
 static int aie_update_cfg(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int crop_width = 0;
 	int crop_height = 0;
 
@@ -2037,6 +2067,7 @@ static int aie_update_cfg(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 static int aie_config_y2r(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
 			  int mode)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	u32 img_addr = 0;
 	u32 img_addr_UV = 0;
 	u32 img_off = 0;
@@ -2306,6 +2337,7 @@ static int aie_config_y2r(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
 
 static int aie_config_rs(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	u32 *rs_cfg = NULL;
 	u32 *rs_tbl[2] = { NULL, NULL };
 	u16 xmag_0 = 0, ymag_0 = 0;
@@ -2402,6 +2434,7 @@ static int aie_config_rs(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 static int aie_config_network(struct mtk_aie_dev *fd,
 			      struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	u16 conv_width = 0;
 	u16 conv_height = 0;
 	u8 i = 0;
@@ -2653,6 +2686,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 static int aie_config_attr_network(struct mtk_aie_dev *fd,
 				   struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	bool is_regression_loop = false;
 	void *fd_cfg = NULL;
 	u32 *fd_cur_cfg = NULL;
@@ -2797,6 +2831,7 @@ static int aie_config_attr_network(struct mtk_aie_dev *fd,
 
 static int aie_config_dram(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int ret = -EINVAL;
 
 	if (aie_cfg->sel_mode == FDMODE) {
@@ -2827,12 +2862,14 @@ static int aie_config_dram(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 
 void aie_reset(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	writel(0x30000, fd->fd_base + AIE_START_REG);
 	writel(0x0, fd->fd_base + AIE_START_REG);
 }
 
 int aie_init(struct mtk_aie_dev *fd, struct user_init *user_init)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int ret = -ENOMEM;
 	int i = 0, j = 0;
 
@@ -2947,6 +2984,7 @@ kmalloc_fail:
 
 void aie_uninit(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	fd->fd_state &= ~STATE_INIT;
 
 	aie_free_dram_buf(fd);
@@ -2964,6 +3002,7 @@ void aie_uninit(struct mtk_aie_dev *fd)
 
 int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int ret = -EINVAL;
 
 	if (fd->variant->fld_enable) {
@@ -3075,6 +3114,7 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 
 void aie_execute(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	unsigned int loop_num = 0;
 	unsigned int loop_reg_val = 0;
 	unsigned int i = 0;
@@ -3408,6 +3448,7 @@ void aie_execute(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 
 void aie_irqhandle(struct mtk_aie_dev *fd)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	writel(0x0, fd->fd_base + AIE_START_REG);
 
 	/* interrupt read clear */
@@ -3416,16 +3457,19 @@ void aie_irqhandle(struct mtk_aie_dev *fd)
 
 static u16 aie_get_hi16(unsigned int value)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	return (value & 0xFFFF0000) >> 16;
 }
 
 static u16 aie_get_lo16(unsigned int value)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	return value & 0xFFFF;
 }
 
 static signed short aie_refine_s16_value(signed short value)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	s16 result = 0;
 
 	if ((value & 0x200) >> 9)
@@ -3439,6 +3483,7 @@ static signed short aie_refine_s16_value(signed short value)
 /* return aie_cfg to user space */
 void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	void *fd_pym_result[PYM_NUM] = { NULL, NULL, NULL };
 	unsigned int *pto12 = NULL;
 	unsigned int i = 0, j = 0;
@@ -3580,6 +3625,7 @@ nothing_out:
 
 void aie_get_attr_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	u32 *attr_race_result = NULL, *attr_gender_result = NULL;
 	u32 *attr_age_result = NULL, *attr_is_indian_result = NULL;
 
@@ -3636,6 +3682,7 @@ void aie_get_attr_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 
 void aie_get_fld_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+	printk("@@@ [mtk_aid_drv]--> %s", __func__);
 	int i = 0, j = 0;
 	u16 *out_parsing = NULL;
 	u8 fld_rlt[FLD_MAX_FRAME][FLD_OUTPUT_SIZE];

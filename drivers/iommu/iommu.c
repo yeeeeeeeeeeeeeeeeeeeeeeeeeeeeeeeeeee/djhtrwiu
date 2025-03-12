@@ -1865,14 +1865,23 @@ EXPORT_SYMBOL_GPL(iommu_present);
  */
 bool device_iommu_capable(struct device *dev, enum iommu_cap cap)
 {
+	printk("@@@ [iommu]--> %s", __func__);
 	const struct iommu_ops *ops;
 
-	if (!dev->iommu || !dev->iommu->iommu_dev)
+	if (!dev->iommu || !dev->iommu->iommu_dev){
+		if (dev->iommu){
+			printk("@@@ [iommu]--> dev->iommu->iommu_dev");
+		}
+		printk("@@@ [iommu]--> !dev->iommu ");
 		return false;
+	}
 
 	ops = dev_iommu_ops(dev);
-	if (!ops->capable)
+	if (!ops->capable){
+		printk(KERN_ERR "@@@ %s\n", dev_name(dev));
+		printk(KERN_ERR "@@@ [iommu]--> !ops->capable ");
 		return false;
+	}
 
 	return ops->capable(dev, cap);
 }

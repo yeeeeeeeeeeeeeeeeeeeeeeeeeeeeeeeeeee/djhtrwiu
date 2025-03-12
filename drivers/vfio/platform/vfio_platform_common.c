@@ -31,11 +31,13 @@ static DEFINE_MUTEX(driver_lock);
 static vfio_platform_reset_fn_t vfio_platform_lookup_reset(const char *compat,
 					struct module **module)
 {
+	printk("@@@ [vfio_platform_common]--> %s [%s]", __func__, compat);
 	struct vfio_platform_reset_node *iter;
 	vfio_platform_reset_fn_t reset_fn = NULL;
 
 	mutex_lock(&driver_lock);
 	list_for_each_entry(iter, &reset_list, link) {
+		printk("@@@ [vfio_platform_common]--> [%s] [%s]",iter->compat, compat);
 		if (!strcmp(iter->compat, compat) &&
 			try_module_get(iter->owner)) {
 			*module = iter->owner;
@@ -50,6 +52,7 @@ static vfio_platform_reset_fn_t vfio_platform_lookup_reset(const char *compat,
 static int vfio_platform_acpi_probe(struct vfio_platform_device *vdev,
 				    struct device *dev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	struct acpi_device *adev;
 
 	if (acpi_disabled)
@@ -71,6 +74,7 @@ static int vfio_platform_acpi_probe(struct vfio_platform_device *vdev,
 static int vfio_platform_acpi_call_reset(struct vfio_platform_device *vdev,
 				  const char **extra_dbg)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 #ifdef CONFIG_ACPI
 	struct device *dev = vdev->device;
 	acpi_handle handle = ACPI_HANDLE(dev);
@@ -91,6 +95,7 @@ static int vfio_platform_acpi_call_reset(struct vfio_platform_device *vdev,
 
 static bool vfio_platform_acpi_has_reset(struct vfio_platform_device *vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 #ifdef CONFIG_ACPI
 	struct device *dev = vdev->device;
 	acpi_handle handle = ACPI_HANDLE(dev);
@@ -103,6 +108,7 @@ static bool vfio_platform_acpi_has_reset(struct vfio_platform_device *vdev)
 
 static bool vfio_platform_has_reset(struct vfio_platform_device *vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	if (VFIO_PLATFORM_IS_ACPI(vdev))
 		return vfio_platform_acpi_has_reset(vdev);
 
@@ -111,22 +117,27 @@ static bool vfio_platform_has_reset(struct vfio_platform_device *vdev)
 
 static int vfio_platform_get_reset(struct vfio_platform_device *vdev)
 {
+	printk("@@@ [vfio_platform_get_reset]--> %s", __func__);
 	if (VFIO_PLATFORM_IS_ACPI(vdev))
 		return vfio_platform_acpi_has_reset(vdev) ? 0 : -ENOENT;
 
 	vdev->of_reset = vfio_platform_lookup_reset(vdev->compat,
 						    &vdev->reset_module);
 	if (!vdev->of_reset) {
+		printk("@@@ of_reset--> %s", __func__);
 		request_module("vfio-reset:%s", vdev->compat);
 		vdev->of_reset = vfio_platform_lookup_reset(vdev->compat,
 							&vdev->reset_module);
 	}
-
+	if (! vdev->of_reset){
+		printk("@@@ of_reset = null --> %s", __func__);
+	}
 	return vdev->of_reset ? 0 : -ENOENT;
 }
 
 static void vfio_platform_put_reset(struct vfio_platform_device *vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	if (VFIO_PLATFORM_IS_ACPI(vdev))
 		return;
 
@@ -136,6 +147,7 @@ static void vfio_platform_put_reset(struct vfio_platform_device *vdev)
 
 static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	int cnt = 0, i;
 
 	while (vdev->get_resource(vdev, cnt))
@@ -193,6 +205,7 @@ err:
 
 static void vfio_platform_regions_cleanup(struct vfio_platform_device *vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	int i;
 
 	for (i = 0; i < vdev->num_regions; i++)
@@ -205,6 +218,7 @@ static void vfio_platform_regions_cleanup(struct vfio_platform_device *vdev)
 static int vfio_platform_call_reset(struct vfio_platform_device *vdev,
 				    const char **extra_dbg)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	if (VFIO_PLATFORM_IS_ACPI(vdev)) {
 		dev_info(vdev->device, "reset\n");
 		return vfio_platform_acpi_call_reset(vdev, extra_dbg);
@@ -219,6 +233,7 @@ static int vfio_platform_call_reset(struct vfio_platform_device *vdev,
 
 void vfio_platform_close_device(struct vfio_device *core_vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	const char *extra_dbg = NULL;
@@ -239,6 +254,7 @@ EXPORT_SYMBOL_GPL(vfio_platform_close_device);
 
 int vfio_platform_open_device(struct vfio_device *core_vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	const char *extra_dbg = NULL;
@@ -278,6 +294,7 @@ EXPORT_SYMBOL_GPL(vfio_platform_open_device);
 long vfio_platform_ioctl(struct vfio_device *core_vdev,
 			 unsigned int cmd, unsigned long arg)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 
@@ -389,6 +406,7 @@ static ssize_t vfio_platform_read_mmio(struct vfio_platform_region *reg,
 				       char __user *buf, size_t count,
 				       loff_t off)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	unsigned int done = 0;
 
 	if (!reg->ioaddr) {
@@ -443,6 +461,7 @@ err:
 ssize_t vfio_platform_read(struct vfio_device *core_vdev,
 			   char __user *buf, size_t count, loff_t *ppos)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	unsigned int index = VFIO_PLATFORM_OFFSET_TO_INDEX(*ppos);
@@ -468,6 +487,7 @@ static ssize_t vfio_platform_write_mmio(struct vfio_platform_region *reg,
 					const char __user *buf, size_t count,
 					loff_t off)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	unsigned int done = 0;
 
 	if (!reg->ioaddr) {
@@ -521,6 +541,7 @@ err:
 ssize_t vfio_platform_write(struct vfio_device *core_vdev, const char __user *buf,
 			    size_t count, loff_t *ppos)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	unsigned int index = VFIO_PLATFORM_OFFSET_TO_INDEX(*ppos);
@@ -545,6 +566,7 @@ EXPORT_SYMBOL_GPL(vfio_platform_write);
 static int vfio_platform_mmap_mmio(struct vfio_platform_region region,
 				   struct vm_area_struct *vma)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	u64 req_len, pgoff, req_start;
 
 	req_len = vma->vm_end - vma->vm_start;
@@ -564,6 +586,7 @@ static int vfio_platform_mmap_mmio(struct vfio_platform_region region,
 
 int vfio_platform_mmap(struct vfio_device *core_vdev, struct vm_area_struct *vma)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	unsigned int index;
@@ -607,6 +630,7 @@ EXPORT_SYMBOL_GPL(vfio_platform_mmap);
 static int vfio_platform_of_probe(struct vfio_platform_device *vdev,
 			   struct device *dev)
 {
+	printk("@@@ [vfio_platform_common]  %s --> %s",vdev->name, __func__);
 	int ret;
 
 	ret = device_property_read_string(dev, "compatible",
@@ -636,6 +660,7 @@ static int vfio_platform_of_probe(struct vfio_platform_device *vdev,
  */
 int vfio_platform_init_common(struct vfio_platform_device *vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	int ret;
 	struct device *dev = vdev->vdev.dev;
 
@@ -659,12 +684,14 @@ EXPORT_SYMBOL_GPL(vfio_platform_init_common);
 
 void vfio_platform_release_common(struct vfio_platform_device *vdev)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	vfio_platform_put_reset(vdev);
 }
 EXPORT_SYMBOL_GPL(vfio_platform_release_common);
 
 void __vfio_platform_register_reset(struct vfio_platform_reset_node *node)
 {
+	printk("@@@ [vfio_platform_common]--> %s %s", __func__, node->compat);
 	mutex_lock(&driver_lock);
 	list_add(&node->link, &reset_list);
 	mutex_unlock(&driver_lock);
@@ -674,6 +701,7 @@ EXPORT_SYMBOL_GPL(__vfio_platform_register_reset);
 void vfio_platform_unregister_reset(const char *compat,
 				    vfio_platform_reset_fn_t fn)
 {
+	printk("@@@ [vfio_platform_common]--> %s", __func__);
 	struct vfio_platform_reset_node *iter, *temp;
 
 	mutex_lock(&driver_lock);
