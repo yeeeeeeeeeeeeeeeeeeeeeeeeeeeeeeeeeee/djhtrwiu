@@ -1028,8 +1028,8 @@ static void mtk_dp_set_swing_pre_emphasis(struct mtk_dp *mtk_dp, int lane_num,
 	u32 lane_shift = lane_num * DP_TX1_VOLT_SWING_SHIFT;
 
 	dev_dbg(mtk_dp->dev,
-		"link training: swing_val = 0x%x, pre-emphasis = 0x%x\n",
-		swing_val, preemphasis);
+		"link training: swing_val = 0x%x, pre-emphasis = 0x%x lane_num = %d\n",
+		swing_val, preemphasis, lane_num);
 
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_SWING_EMP,
 			   swing_val << (DP_TX0_VOLT_SWING_SHIFT + lane_shift),
@@ -1037,6 +1037,45 @@ static void mtk_dp_set_swing_pre_emphasis(struct mtk_dp *mtk_dp, int lane_num,
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_SWING_EMP,
 			   preemphasis << (DP_TX0_PRE_EMPH_SHIFT + lane_shift),
 			   DP_TX0_PRE_EMPH_MASK << lane_shift);
+	if (mtk_dp->data->edp_ver && mtk_dp->phy_regs) {
+		/* set swing and pre */
+		switch (lane_num) {
+		case 0:
+			regmap_update_bits(mtk_dp->phy_regs,
+				PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,
+				EDP_TX_LN_VOLT_SWING_VAL_FLDMASK |
+				EDP_TX_LN_PRE_EMPH_VAL_FLDMASK,
+				swing_val << 1 |
+				preemphasis << 3);
+			break;
+		case 1:
+			regmap_update_bits(mtk_dp->phy_regs,
+				PHYD_DIG_LAN1_OFFSET + DRIVING_FORCE,
+				EDP_TX_LN_VOLT_SWING_VAL_FLDMASK |
+				EDP_TX_LN_PRE_EMPH_VAL_FLDMASK,
+				swing_val << 1 |
+				preemphasis << 3);
+			break;
+		case 2:
+			regmap_update_bits(mtk_dp->phy_regs,
+				PHYD_DIG_LAN2_OFFSET + DRIVING_FORCE,
+				EDP_TX_LN_VOLT_SWING_VAL_FLDMASK |
+				EDP_TX_LN_PRE_EMPH_VAL_FLDMASK,
+				swing_val << 1 |
+				preemphasis << 3);
+			break;
+		case 3:
+			regmap_update_bits(mtk_dp->phy_regs,
+				PHYD_DIG_LAN3_OFFSET + DRIVING_FORCE,
+				EDP_TX_LN_VOLT_SWING_VAL_FLDMASK |
+				EDP_TX_LN_PRE_EMPH_VAL_FLDMASK,
+				swing_val << 1 |
+				preemphasis << 3);
+			break;
+		default:
+			break;
+		}
+	}
 }
 
 static void mtk_dp_reset_swing_pre_emphasis(struct mtk_dp *mtk_dp)
@@ -2547,7 +2586,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 					     to_access, &msg->reply);
 
 		if (ret) {
-			dev_info(mtk_dp->dev,
+			dev_dbg(mtk_dp->dev,
 				 "Failed to do AUX transfer: %d\n", ret);
 			goto err;
 		}
@@ -3075,7 +3114,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 
 	mtk_dp->power_clk = devm_clk_get_optional(dev, NULL);
 	if (IS_ERR(mtk_dp->power_clk)) {
-		dev_info(dev, "Failed to get optional clock power_clk\n");
+		dev_dbg(dev, "Failed to get optional clock power_clk\n");
 		mtk_dp->power_clk = NULL;
 	}
 
