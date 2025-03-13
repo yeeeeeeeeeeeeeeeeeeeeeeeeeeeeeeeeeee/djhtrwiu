@@ -477,4 +477,18 @@
 #define DISP_EDPTX_PWR_RST_B				(1 << 0)
 #define DISP_EDPTX_PWR_CLK_DIS				(1 << 4)
 
+#define PHYD_DIG_LAN0_OFFSET		0x1000
+#define PHYD_DIG_LAN1_OFFSET		0x1100
+#define PHYD_DIG_LAN2_OFFSET		0x1200
+#define PHYD_DIG_LAN3_OFFSET		0x1300
+#define PHYD_DIG_GLB_OFFSET		0x1400
+#define DRIVING_FORCE 			0x30
+#define EDP_TX_LN_VOLT_SWING_VAL_FLDMASK	0x6
+#define EDP_TX_LN_VOLT_SWING_VAL_FLDMASK_POS	1
+#define EDP_TX_LN_PRE_EMPH_VAL_FLDMASK		0x18
+#define EDP_TX_LN_PRE_EMPH_VAL_FLDMASK_POS	3
+
+#define RG_DSI_DEM_EN			                            0x500
+#define DSI_DE_EMPHASIS_ENABLE	                            BIT(1)
+
 #endif /*_MTK_DP_REG_H_*/
