@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f712e33_31db8a50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-13T14:10:43Z",
+      "side": 1,
+      "message": "MR for M135 : https://b.corp.google.com/issues/396117735#comment76",
+      "revId": "1d7cbbd9e7f5b90ebc083acd85abbf3cfce8d21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
