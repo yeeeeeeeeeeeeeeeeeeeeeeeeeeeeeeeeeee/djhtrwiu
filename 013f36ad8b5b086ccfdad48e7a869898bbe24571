@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2be440_8e44e47e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-03-13T04:48:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these patches come with a .config update CL?",
+      "revId": "013f36ad8b5b086ccfdad48e7a869898bbe24571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
