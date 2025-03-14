@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacd8a20_1f7054c1",
+        "filename": "drivers/misc/mei/pxp/mei_pxp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2025-03-14T20:10:08Z",
+      "side": 1,
+      "message": "Move the vtag comment here after size so its in order",
+      "revId": "33e621e8fa09be1ccf4ae3240f044c429eab6e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e488ab_24ee6433",
+        "filename": "drivers/misc/mei/pxp/mei_pxp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2025-03-14T20:10:08Z",
+      "side": 1,
+      "message": "Drop this comment line for Return, its from the old diff and has been superceded by the existing comments for return above in v6.12",
+      "revId": "33e621e8fa09be1ccf4ae3240f044c429eab6e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
