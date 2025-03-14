@@ -1696,8 +1696,10 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	int ai, aj;
 
 	mmqos = devm_kzalloc(&pdev->dev, sizeof(*mmqos), GFP_KERNEL);
-	if (!mmqos)
+	if (!mmqos) {
+		dev_err(&pdev->dev, "alloc mmqos(%lu) fail.\n", sizeof(*mmqos));
 		return -ENOMEM;
+	}
 
 	mmqos->pdev = pdev;
 	mmqos->dev = &pdev->dev;
@@ -1705,18 +1707,25 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	for (i = 0; i < MTK_LARB_NR_MAX; i++) {
 		larb_imu[i] = devm_kzalloc(&pdev->dev, sizeof(struct mtk_smi_larb_iommu),
 					   GFP_KERNEL);
-		if (!larb_imu[i])
+		if (!larb_imu[i]) {
+			mmqos_err(&pdev->dev, "alloc larb_imu[%d](%lu) fail.\n",
+				  i, sizeof(struct mtk_smi_larb_iommu));
+			ret = -ENOMEM;
 			goto err;
+		}
 	}
 
 	mmqos->last_rec = devm_kzalloc(&pdev->dev, sizeof(struct last_record), GFP_KERNEL);
 	if (!mmqos->last_rec) {
+		mmqos_err(&pdev->dev, "alloc last_rec(%lu) fail.\n", sizeof(struct last_record));
 		ret = -ENOMEM;
 		goto err;
 	}
 
 	mmqos->chn_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct chn_bw_record), GFP_KERNEL);
 	if (!mmqos->chn_bw_rec) {
+		mmqos_err(&pdev->dev, "alloc chn_bw_rec(%lu) fail.\n",
+			  sizeof(struct chn_bw_record));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -1724,6 +1733,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	mmqos->comm_port_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct comm_port_bw_record),
 					       GFP_KERNEL);
 	if (!mmqos->comm_port_bw_rec) {
+		mmqos_err(&pdev->dev, "alloc comm_port_bw_record(%lu) fail.\n",
+			  sizeof(struct comm_port_bw_record));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -1731,18 +1742,22 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	mmqos->larb_port_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct larb_port_bw_record),
 					       GFP_KERNEL);
 	if (!mmqos->larb_port_bw_rec) {
+		mmqos_err(&pdev->dev, "alloc larb_port_bw_record(%lu) fail.\n",
+			  sizeof(struct larb_port_bw_record));
 		ret = -ENOMEM;
 		goto err;
 	}
 
 	mmqos->disp_bw = devm_kzalloc(&pdev->dev, sizeof(struct disp_bw), GFP_KERNEL);
 	if (!mmqos->disp_bw) {
+		mmqos_err(&pdev->dev, "alloc disp_bw(%lu) fail.\n", sizeof(struct disp_bw));
 		ret = -ENOMEM;
 		goto err;
 	}
 
 	mmqos->chn_bw = devm_kzalloc(&pdev->dev, sizeof(struct chn_bw), GFP_KERNEL);
 	if (!mmqos->chn_bw) {
+		mmqos_err(&pdev->dev, "alloc chn_bw(%lu) fail.\n", sizeof(struct chn_bw));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -1780,8 +1795,9 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 
 	ret = mtk_icc_provider_add(&mmqos->prov);
 	if (ret) {
-		dev_notice(&pdev->dev, "mtk_icc_provider_add failed:%d\n", ret);
-		return ret;
+		mmqos_err(&pdev->dev, "mtk_icc_provider_add failed:%d\n", ret);
+		ret = -EINVAL;
+		goto err;
 	}
 
 	mmqos_desc = (struct mtk_mmqos_desc *)of_device_get_match_data(&pdev->dev);
@@ -1796,6 +1812,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	data = devm_kzalloc(&pdev->dev, sizeof(*data) + mmqos_desc->num_nodes * sizeof(node),
 			    GFP_KERNEL);
 	if (!data) {
+		mmqos_err(&pdev->dev, "alloc data(%lu) fail.\n",
+			  sizeof(*data) + mmqos_desc->num_nodes * sizeof(node));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -1804,6 +1822,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		node_desc = &mmqos_desc->nodes[i];
 		node = mtk_icc_node_create(node_desc->id);
 		if (IS_ERR(node)) {
+			mmqos_err(&pdev->dev, "mtk_icc_node_create failed\n");
 			ret = PTR_ERR(node);
 			goto err;
 		}
@@ -1811,8 +1830,10 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		mtk_icc_node_add(node, &mmqos->prov);
 		if (node_desc->link != MMQOS_NO_LINK) {
 			ret = mtk_icc_link_create(node, node_desc->link);
-			if (ret)
+			if (ret) {
+				mmqos_err(&pdev->dev, "mtk_icc_link_create failed:%d\n", ret);
 				goto err;
+			}
 		}
 
 		node->name = node_desc->name;
@@ -1827,6 +1848,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		case MTK_MMQOS_NODE_COMMON:
 			comm_node = devm_kzalloc(&pdev->dev, sizeof(*comm_node), GFP_KERNEL);
 			if (!comm_node) {
+				mmqos_err(&pdev->dev, "alloc comm_node(%lu) fail.\n",
+					  sizeof(*comm_node));
 				ret = -ENOMEM;
 				goto err;
 			}
@@ -1834,8 +1857,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			comm_node->clk = devm_clk_get(&pdev->dev,
 						      mmqos_desc->comm_muxes[MASK_8(node->id)]);
 			if (IS_ERR(comm_node->clk)) {
-				dev_notice(&pdev->dev, "get clk fail:%s\n",
-					   mmqos_desc->comm_muxes[MASK_8(node->id)]);
+				mmqos_err(&pdev->dev, "get clk fail:%s\n",
+					  mmqos_desc->comm_muxes[MASK_8(node->id)]);
 				ret = -EINVAL;
 				goto err;
 			}
@@ -1849,8 +1872,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 				of_icc_get(&pdev->dev,
 					   mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
 			if (IS_ERR_OR_NULL(comm_node->icc_path)) {
-				dev_notice(&pdev->dev, "get icc_path fail:%s\n",
-					   mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
+				mmqos_err(&pdev->dev, "get icc_path fail:%s\n",
+					  mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
 				ret = -EINVAL;
 				goto err;
 			}
@@ -1859,8 +1882,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 				of_icc_get(&pdev->dev,
 					   mmqos_desc->comm_icc_hrt_path_names[MASK_8(node->id)]);
 			if (IS_ERR_OR_NULL(comm_node->icc_hrt_path)) {
-				dev_notice(&pdev->dev, "get icc_hrt_path fail:%s\n",
-					   mmqos_desc->comm_icc_hrt_path_names[MASK_8(node->id)]);
+				mmqos_err(&pdev->dev, "get icc_hrt_path fail:%s\n",
+					  mmqos_desc->comm_icc_hrt_path_names[MASK_8(node->id)]);
 				ret = -EINVAL;
 				goto err;
 			}
@@ -1868,8 +1891,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			np = of_parse_phandle(pdev->dev.of_node, "mediatek,commons-supply",
 					      MASK_8(node->id));
 			if (!of_device_is_available(np)) {
-				dev_notice(&pdev->dev, "get common(%d) dev fail\n",
-					   MASK_8(node->id));
+				mmqos_err(&pdev->dev, "get common(%d) dev fail\n",
+					  MASK_8(node->id));
 				break;
 			}
 
@@ -1877,7 +1900,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			if (comm_pdev)
 				comm_node->comm_dev = &comm_pdev->dev;
 			else
-				dev_notice(&pdev->dev, "comm(%d) pdev is null\n", MASK_8(node->id));
+				mmqos_err(&pdev->dev, "comm(%d) pdev is null\n", MASK_8(node->id));
 
 			comm_node->comm_reg =
 				devm_regulator_get_optional(comm_node->comm_dev,
@@ -1896,6 +1919,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			comm_port_node = devm_kzalloc(&pdev->dev, sizeof(*comm_port_node),
 						      GFP_KERNEL);
 			if (!comm_port_node) {
+				mmqos_err(&pdev->dev, "alloc comm_port_node(%lu) fail.\n",
+					  sizeof(*comm_port_node));
 				ret = -ENOMEM;
 				goto err;
 			}
@@ -1916,6 +1941,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		case MTK_MMQOS_NODE_LARB:
 			larb_node = devm_kzalloc(&pdev->dev, sizeof(*larb_node), GFP_KERNEL);
 			if (!larb_node) {
+				mmqos_err(&pdev->dev, "alloc larb_node(%lu) fail.\n",
+					  sizeof(*larb_node));
 				ret = -ENOMEM;
 				goto err;
 			}
@@ -1951,6 +1978,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			larb_port_node = devm_kzalloc(&pdev->dev, sizeof(*larb_port_node),
 						      GFP_KERNEL);
 			if (!larb_port_node) {
+				mmqos_err(&pdev->dev, "alloc larb_port_node(%lu) fail.\n",
+					  sizeof(*larb_port_node));
 				ret = -ENOMEM;
 				goto err;
 			}
@@ -1962,7 +1991,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			node->data = (void *)larb_port_node;
 			break;
 		default:
-			dev_notice(&pdev->dev, "invalid node id:%#x\n", node->id);
+			mmqos_err(&pdev->dev, "invalid node id:%#x\n", node->id);
 			ret = -EINVAL;
 			goto err;
 		}
@@ -1999,6 +2028,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 
 	mmqos->hrt = devm_kzalloc(&pdev->dev, sizeof(struct mmqos_hrt), GFP_KERNEL);
 	if (!mmqos->hrt) {
+		mmqos_err(&pdev->dev, "alloc mmqos_hrt(%lu) fail.\n", sizeof(struct mmqos_hrt));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -2051,9 +2081,12 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	else
 		mmqos->last_proc = last_proc;
 
+	mmqos_err(&pdev->dev, "mmqos probe done.\n");
+
 	return 0;
 
 err:
+	mmqos_err(&pdev->dev, "mmqos probe fail:%d.\n", ret);
 	list_for_each_entry_safe(node, temp, &mmqos->prov.nodes, node_list) {
 		mtk_icc_node_del(node);
 		mtk_icc_node_destroy(node->id);

@@ -142,9 +142,11 @@ ipi_send_end:
 		mmqos_err(mmqos->dev, "ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
 			  ret, retry, mmqos->mmqos_vcp_cb_ready, *(u64 *)&slot,
 			  mmqos->vcp_power, val);
-
-	mmqos_dbg(mmqos->dev, log_ipi, "ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
-		  ret, retry, mmqos->mmqos_vcp_cb_ready, *(u64 *)&slot, mmqos->vcp_power, val);
+	else
+		mmqos_dbg(mmqos->dev, log_ipi,
+			  "ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
+			  ret, retry, mmqos->mmqos_vcp_cb_ready,
+			  *(u64 *)&slot, mmqos->vcp_power, val);
 
 	mmqos->mmqos_ipi_status = ret;
 
@@ -189,9 +191,10 @@ enable_vcp_end:
 	if (ret)
 		mmqos_err(mmqos->dev, "ret:%d enable:%d vcp_power:%d",
 			  ret, enable, mmqos->vcp_power);
+	else
+		mmqos_dbg(mmqos->dev, log_vcp_pwr, "ret:%d enable:%d vcp_power:%d",
+			  ret, enable, mmqos->vcp_power);
 
-	mmqos_dbg(mmqos->dev, log_vcp_pwr, "ret:%d enable:%d vcp_power:%d",
-		  ret, enable, mmqos->vcp_power);
 	mutex_unlock(&mmqos_vcp_pwr_mutex);
 
 	return ret;
