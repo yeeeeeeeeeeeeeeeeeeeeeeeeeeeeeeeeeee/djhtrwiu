@@ -15,6 +15,14 @@
 	compatible = "mediatek,mt8189-evb", "mediatek,mt8189";
 
 	chosen: chosen {
+		bootargs = "console=tty0 \
+			nosoftlockup \
+			initcall_debug=1 \
+			loglevel=9 \
+			nr_cpus=1 \
+			clk_ignore_unused \
+			pd_ignore_unused \
+			rdinit=/linuxrc";
 		stdout-path = "serial0:115200n8";
 	};
 
