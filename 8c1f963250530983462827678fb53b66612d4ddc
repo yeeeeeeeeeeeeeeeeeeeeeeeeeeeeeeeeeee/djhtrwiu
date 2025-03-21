@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece113ec_9c7d0583",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T03:18:30Z",
+      "side": 1,
+      "message": "We can land this to ToT for now, but if we ended up landing it with CHROMIUM, it\u0027s better to:\n- Merge usb-dp-selector into mtk_dp_v2.c\n- Include a `struct mtk_dp *` in `struct uds_port_data` for the `.mux_set()` callback",
+      "range": {
+        "startLine": 847,
+        "startChar": 1,
+        "endLine": 852,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5a579754_907cee60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cdrm/display/drm_dp_usb_dp_selector.h\u003e\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+              "range": {
+                "startLine": 845,
+                "startChar": 0,
+                "endLine": 881,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+              "range": {
+                "startLine": 884,
+                "startChar": 0,
+                "endLine": 885,
+                "endChar": 0
+              },
+              "replacement": "\t\tdrm_dp_aux_swap_enable(mtk_dp);\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+              "range": {
+                "startLine": 886,
+                "startChar": 0,
+                "endLine": 887,
+                "endChar": 0
+              },
+              "replacement": "\t\tdrm_dp_aux_swap_disable(mtk_dp);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c1f963250530983462827678fb53b66612d4ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e892fd_199d20dc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T03:18:30Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 3
+      },
+      "revId": "8c1f963250530983462827678fb53b66612d4ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956fc853_60c66b14",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T03:18:30Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 4
+      },
+      "revId": "8c1f963250530983462827678fb53b66612d4ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
