@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c65fb27_80f9e754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2025-03-24T09:35:27Z",
+      "side": 1,
+      "message": "Thanks to Shawn for review, waiting for Knox to review-enforcement",
+      "revId": "9dc2e34c818606c7fe7cb8e0e89ac90c3f1f00a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
