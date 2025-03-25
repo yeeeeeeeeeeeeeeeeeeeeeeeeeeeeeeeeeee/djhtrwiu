@@ -827,6 +827,13 @@ ap_i2c_tchpad: &i2c7 {
 		};
 	};
 
+	bt_pins: bt-pins {
+		pin-bt-kill {
+			pinmux = <PINMUX_GPIO145__FUNC_GPIO145>;
+			output-high;
+		};
+	};
+
 	uart0_pins: uart0-pins {
 		pins-bus {
 			pinmux = <PINMUX_GPIO31__FUNC_UTXD0>,
@@ -1080,6 +1087,13 @@ ap_i2c_tchpad: &i2c7 {
 			pinmux = <PINMUX_GPIO125__FUNC_GPIO125>;
 			input-enable;
 			bias-disable;
+		};
+	};
+
+	wifi_pins: wifi-pins {
+		pins-wifi-kill {
+			pinmux = <PINMUX_GPIO146__FUNC_GPIO146>;
+			output-high;
 		};
 	};
 };
