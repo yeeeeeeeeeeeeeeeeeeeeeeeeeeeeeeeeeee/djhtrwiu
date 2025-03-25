@@ -3117,13 +3117,13 @@ static int mtk_dp_probe(struct platform_device *pdev)
 		if (ret) {
 			dev_err(dev, "Failed to register audio driver: %d\n",
 				ret);
-			return ret;
+			goto err_platform_device_unregister;
 		}
 	}
 
 	ret = mtk_dp_register_phy(mtk_dp);
 	if (ret)
-		return ret;
+		goto err_platform_device_unregister;
 
 	mtk_dp->bridge.funcs = &mtk_dp_bridge_funcs;
 	mtk_dp->bridge.of_node = dev->of_node;
@@ -3161,13 +3161,13 @@ static int mtk_dp_probe(struct platform_device *pdev)
 			if (ret == -ENODEV) {
 				ret = mtk_dp_edp_link_panel(&mtk_dp->aux);
 				if (ret)
-					return ret;
+					goto err_platform_device_unregister;
 			} else {
 				mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
 						   DP_PWR_STATE_BANDGAP_TPLL,
 						   DP_PWR_STATE_MASK);
 				mtk_dp_power_disable(mtk_dp);
-				return ret;
+				goto err_platform_device_unregister;
 			}
 		}
 	} else {
@@ -3175,13 +3175,25 @@ static int mtk_dp_probe(struct platform_device *pdev)
 				     DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
 		ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
 		if (ret)
-			return dev_err_probe(dev, ret, "Failed to add bridge\n");
+			goto err_platform_device_unregister;
 	}
 
 	dev_dbg(dev, "%s power.usage_count %d\n",
 		__func__, atomic_read(&dev->power.usage_count));
 
 	return 0;
+
+err_platform_device_unregister:
+	pm_runtime_put(&pdev->dev);
+	pm_runtime_disable(&pdev->dev);
+
+	if (mtk_dp->data->bridge_type != DRM_MODE_CONNECTOR_eDP)
+		del_timer_sync(&mtk_dp->debounce_timer);
+	platform_device_unregister(mtk_dp->phy_dev);
+	if (mtk_dp->audio_pdev)
+		platform_device_unregister(mtk_dp->audio_pdev);
+
+	return dev_err_probe(dev, ret, "Failed to probe mtk_dp!\n");
 }
 
 static void mtk_dp_remove(struct platform_device *pdev)
