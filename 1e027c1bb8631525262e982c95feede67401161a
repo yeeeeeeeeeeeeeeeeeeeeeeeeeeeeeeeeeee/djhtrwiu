@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "341ebe63_89151b3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-25T02:55:01Z",
+      "side": 1,
+      "message": "nit\n```suggestion\nHACK: pci: mediatek-gen3: Bypass SYS_CLK_RDY signal\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "1e027c1bb8631525262e982c95feede67401161a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eeec95da_8be3f20a",
@@ -14,6 +37,24 @@
       "writtenOn": "2025-03-25T02:33:49Z",
       "side": 1,
       "message": "Hi,Pinyen, \n  Can we add this HACK to TOT?",
+      "revId": "1e027c1bb8631525262e982c95feede67401161a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028ce220_4764476e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-25T02:55:01Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "eeec95da_8be3f20a",
       "revId": "1e027c1bb8631525262e982c95feede67401161a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
