@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74bf03b_70e87105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2025-03-25T02:21:27Z",
+      "side": 1,
+      "message": "Dear Google experts,\n\nCould you kindly to help CQ+2 for loading those patches to be merged? thanks",
+      "revId": "66cfff8b2e33d5bae54f4a3f9051517edc563ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
