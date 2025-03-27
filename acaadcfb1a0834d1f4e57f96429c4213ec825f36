@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85aa7cd4_2581d04b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-27T02:04:16Z",
+      "side": 1,
+      "message": "hi,\n\nThis CL is to add navi device SKUs equipped with Elan FP sensor.\n\nRelated boxster CLs are:\nhttps://chrome-internal-review.googlesource.com/c/chromeos/program/rauru/+/8140008\nhttps://chrome-internal-review.googlesource.com/c/chromeos/project/rauru/navi/+/8143708\n\nplease review, thanks.",
+      "revId": "acaadcfb1a0834d1f4e57f96429c4213ec825f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
