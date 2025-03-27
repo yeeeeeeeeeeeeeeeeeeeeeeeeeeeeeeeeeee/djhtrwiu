@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12fce7b_efa6f7c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-03-27T04:44:25Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8719282710470376049) is being automatically retried for the following reasons:\n- Some child builders are now retryable:arm-generic-kernel-v6_1-buildtest-cq\n- Some tests are now retryable:strongbad-cq.hw.cq-minimal, zork-cq.hw.cq-minimal, zork-cq.hw.crostini-slow-cq, zork-cq.hw.cq-medium, zork-cq.morphius.hw.bluetooth_floss_cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "6bb491422c0bd8f27989a2dd1681d8e9806178c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
