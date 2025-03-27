@@ -13,11 +13,9 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/rtc.h>
-
+#include <linux/sched.h>
 #include <linux/module.h>
-
 #include <linux/trace_events.h>
-
 #include "ged_base.h"
 #include "ged_log.h"
 #ifdef GED_DEBUG_FS

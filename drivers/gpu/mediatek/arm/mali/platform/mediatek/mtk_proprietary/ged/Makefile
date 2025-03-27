@@ -13,7 +13,7 @@
 
 GED_TOP = $(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/ged
 MTK_TOP = $(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary
-GPU_TOP = $(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary
+GPU_TOP = $(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali
 
 subdir-ccflags-y += -Wno-error
 
@@ -55,14 +55,13 @@ ccflags-y += -DGED_DCS_POLICY
 
 ccflags-y += \
 		-I$(DEVICE_MODULES_PATH)/include/ \
-		-I$(MTK_TOP)/include/ \
+		-I$(MTK_TOP)/ \
 		-I$(GED_TOP)/include/ \
 		-I$(GPU_TOP)/hal/ \
 		-I$(GPU_TOP)/ \
 		-I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/lcm/inc/ \
 		-I$(GPU_TOP)/gpufreq/ \
-		-I$(GPU_TOP)/gpufreq/v1/include/ \
-		-I$(GPU_TOP)/gpufreq/v2/include/ \
+		-I$(MTK_TOP)/gpufreq/v2/include/ \
 		-I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/performance/fpsgo_v3 \
 		-I$(VIDEOX_TOP)/ \
 		-I$(DEVICE_MODULES_PATH)/drivers/gpu/drm/mediatek/mediatek_v2/ \
@@ -115,4 +114,4 @@ ged-y += \
 
 ged-$(CONFIG_SYNC_FILE) += src/ged_sync.o
 
-obj-y += ged.o
+obj-$(CONFIG_MALI_MTK) += ged.o

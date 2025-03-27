@@ -275,6 +275,7 @@ check_current:
 	unsigned long length;
 
 	tmp_info.flags |= VM_UNMAPPED_AREA_TOPDOWN;
+
 	if (!(is_shader_code || is_same_4gb_page))
 		return vm_unmapped_area(&tmp_info);
 
