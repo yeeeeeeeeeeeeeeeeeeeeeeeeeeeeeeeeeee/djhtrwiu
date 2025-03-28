@@ -1,0 +1,491 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460dd824_16738f7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "roughly went through mmqos-mtk.c",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71734569_ad8760de",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "1. `mmqos_log_hrt_level_t` to avoid having the exact same symbol as the u32 one above.\n2. this looks useless as there\u0027s only one member",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050c105b_a602d58b",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "idx \u0026 pre_idx are u32, use `(idx + RECORD_NUM - 1) % RECORD_NUM`",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79c5e75_464a61a9",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "just `mmqos \u003d mtk_mmqos_get_drv_data();` like the others?",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff01d1f_68163d5f",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "`if (type \u003e\u003d HRT_TYPE_NUM)` to align with others",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f5fff0_9537c954",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "why not just expand this in `mtk_mmqos_probe()`? there\u0027s only one mutex_init()",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3513e00_96f820bf",
+        "filename": "drivers/interconnect/mediatek/mmqos-mt8196.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "drop this? not sure what this means, and it should be in `/* */` anyway",
+      "range": {
+        "startLine": 110,
+        "startChar": 83,
+        "endLine": 110,
+        "endChar": 88
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e69fc60_2700ebc5",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "macros should be all uppercase",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbbf953_9c13d164",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "if you have to use global variables, make them static at least",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 16
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5ac45e_0601a0a8",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "`value \u003d 0;` and drop the else branch below",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 11
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7bf49f_003bb238",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 4
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18724e86_96897529",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 4
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d9c2dd_360766b3",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "static, same for other helper functions that are only used in this file",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 3
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c30a6bd_d13ce387",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "just use memset() to clear",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4f9a04_051fcb32",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "Until this point the list head is initialized, but any `goto err` above this line will likely get invalid access when looping through the list.\n\nConsider init some static and independent mmqos-\u003e* stuff earlier so the error path can handle things properly, or use more `goto aaa; goto bbb; ...` for find-grain control on error exit.",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a2b72e4_41b1a850",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "kfree in non-error path..?\n\nIf all you used here is `larb_imu[id]-\u003edev`, then why not just use a static array of `struct device *`?",
+      "range": {
+        "startLine": 2114,
+        "startChar": 3,
+        "endLine": 2114,
+        "endChar": 13
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28d1303_142108ee",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "this can be initialized earlier with other static members.",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871bfe39_acd7c848",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "it\u0027s not an error. use mmqos_dbg or dev_info",
+      "range": {
+        "startLine": 2135,
+        "startChar": 1,
+        "endLine": 2135,
+        "endChar": 10
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81418ff6_adc97886",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "these resource are dev-managed, so just leave it to the system to free them.",
+      "range": {
+        "startLine": 2148,
+        "startChar": 3,
+        "endLine": 2148,
+        "endChar": 13
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6982e4f_c30bcc68",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "`-EPROBE_DEFER`?",
+      "range": {
+        "startLine": 2185,
+        "startChar": 9,
+        "endLine": 2185,
+        "endChar": 10
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da323f0_9be8ddc5",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "just use normal `reg` property in DT for both the base and range and use `devm_platform_ioremap_resource()`\n\nApplies to the other ioremap() calls here",
+      "range": {
+        "startLine": 2195,
+        "startChar": 2,
+        "endLine": 2195,
+        "endChar": 47
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ab451b_b3d85972",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2273,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "same, no need to manually free dev-managed resources",
+      "range": {
+        "startLine": 2273,
+        "startChar": 2,
+        "endLine": 2273,
+        "endChar": 12
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bec1ac1_1320a792",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2566,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T11:51:50Z",
+      "side": 1,
+      "message": "shouldn\u0027t be 0, return an error code",
+      "range": {
+        "startLine": 2566,
+        "startChar": 9,
+        "endLine": 2566,
+        "endChar": 10
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
