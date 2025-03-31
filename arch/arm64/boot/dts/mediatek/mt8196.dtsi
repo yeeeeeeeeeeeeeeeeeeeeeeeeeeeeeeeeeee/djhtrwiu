@@ -4383,6 +4383,11 @@
 
 		gpu: gpu@48000000 {
 			compatible = "mediatek,mali-mt8196", "mediatek,mali";
+
+			clocks = <&mfgpll_pll_ctrl_clk CLK_MFG_AO_MFGPLL>;
+			clock-names = "mfgpll";
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_AUDIO>;
+
 			reg = <0 0x48000000 0 0x480000>;
 			interrupts = <GIC_SPI 606 IRQ_TYPE_LEVEL_HIGH 0>,
 				     <GIC_SPI 605 IRQ_TYPE_LEVEL_HIGH 0>,
