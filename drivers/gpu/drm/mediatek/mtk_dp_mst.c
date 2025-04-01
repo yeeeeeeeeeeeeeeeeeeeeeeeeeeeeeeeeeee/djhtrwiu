@@ -742,6 +742,11 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 		return ret;
 	}
 
+	/* This is for temporarily removing the timing. */
+	if ((mode->hdisplay < mtk_dp->data->min_hdisplay) ||
+		 (mode->vdisplay < mtk_dp->data->min_vdisplay))
+		 return MODE_BAD;
+
 	*dsc = false;
 
 	/* divide the total equally for one stream */
