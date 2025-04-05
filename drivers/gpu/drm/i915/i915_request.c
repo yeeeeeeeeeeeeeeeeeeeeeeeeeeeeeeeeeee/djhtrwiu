@@ -275,6 +275,7 @@ bool i915_request_retire(struct i915_request *rq)
 	remove_from_engine(rq);
 
 	spin_lock_irq(&rq->lock);
+	i915_lock_acquire(rq);
 	i915_request_mark_complete(rq);
 	if (!i915_request_signaled(rq))
 		dma_fence_signal_locked(&rq->fence);
@@ -289,6 +290,7 @@ bool i915_request_retire(struct i915_request *rq)
 		__notify_execute_cb(rq);
 	}
 	GEM_BUG_ON(!list_empty(&rq->execute_cb));
+	i915_lock_release(rq);
 	spin_unlock_irq(&rq->lock);
 
 	remove_from_client(rq);
@@ -471,7 +473,7 @@ bool __i915_request_submit(struct i915_request *request)
 	result = true;
 
 xfer:	/* We may be recursing from the signal callback of another i915 fence */
-	spin_lock_nested(&request->lock, SINGLE_DEPTH_NESTING);
+	i915_request_nested_lock(request);
 
 	if (!test_and_set_bit(I915_FENCE_FLAG_ACTIVE, &request->fence.flags)) {
 		list_move_tail(&request->sched.link, &engine->active.requests);
@@ -485,7 +487,7 @@ xfer:	/* We may be recursing from the signal callback of another i915 fence */
 
 	__notify_execute_cb(request);
 
-	spin_unlock(&request->lock);
+	i915_request_nested_unlock(request);
 
 	return result;
 }
@@ -518,7 +520,7 @@ void __i915_request_unsubmit(struct i915_request *request)
 	 */
 
 	/* We may be recursing from the signal callback of another i915 fence */
-	spin_lock_nested(&request->lock, SINGLE_DEPTH_NESTING);
+	i915_request_nested_lock(request);
 
 	if (test_bit(DMA_FENCE_FLAG_ENABLE_SIGNAL_BIT, &request->fence.flags))
 		i915_request_cancel_breadcrumb(request);
@@ -526,7 +528,7 @@ void __i915_request_unsubmit(struct i915_request *request)
 	GEM_BUG_ON(!test_bit(I915_FENCE_FLAG_ACTIVE, &request->fence.flags));
 	clear_bit(I915_FENCE_FLAG_ACTIVE, &request->fence.flags);
 
-	spin_unlock(&request->lock);
+	i915_request_nested_unlock(request);
 
 	/* We've already spun, don't charge on resubmitting. */
 	if (request->sched.semaphores && i915_request_started(request)) {
@@ -666,6 +668,8 @@ static void __i915_request_ctor(void *arg)
 	struct i915_request *rq = arg;
 
 	spin_lock_init(&rq->lock);
+	rq->lock_owner = NULL;
+	rq->lock_flags = I915_LOCK_FLAGS_CLEARED;
 	i915_sched_node_init(&rq->sched);
 	i915_sw_fence_init(&rq->submit, submit_notify);
 	i915_sw_fence_init(&rq->semaphore, semaphore_notify);
@@ -1672,7 +1676,7 @@ long i915_request_wait(struct i915_request *rq,
 	 */
 	if (IS_ACTIVE(CONFIG_DRM_I915_MAX_REQUEST_BUSYWAIT) &&
 	    __i915_spin_request(rq, state)) {
-		dma_fence_signal(&rq->fence);
+		i915_request_fence_signal(rq);
 		goto out;
 	}
 
@@ -1703,7 +1707,7 @@ long i915_request_wait(struct i915_request *rq,
 		set_current_state(state);
 
 		if (i915_request_completed(rq)) {
-			dma_fence_signal(&rq->fence);
+			i915_request_fence_signal(rq);
 			break;
 		}
 

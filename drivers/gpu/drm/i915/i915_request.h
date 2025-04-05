@@ -138,6 +138,11 @@ enum {
 	I915_FENCE_FLAG_BOOST,
 };
 
+enum i915_lock_flags {
+	I915_LOCK_FLAGS_CLEARED,
+	I915_LOCK_FLAGS_REQ_RECURSION,
+};
+
 /**
  * Request queue structure.
  *
@@ -161,6 +166,8 @@ enum {
 struct i915_request {
 	struct dma_fence fence;
 	spinlock_t lock;
+	struct task_struct *lock_owner;
+	u32 lock_flags;
 
 	/**
 	 * Context and ring buffer related to this request
@@ -294,6 +301,64 @@ struct i915_request {
 		unsigned long delay;
 	} mock;)
 };
+
+static inline void i915_lock_acquire(struct i915_request *req)
+{
+	lockdep_assert_held(&req->lock);
+	WARN_ON_ONCE(req->lock_owner != NULL);
+	req->lock_owner = current;
+}
+
+static inline void i915_lock_release(struct i915_request *req)
+{
+	lockdep_assert_held(&req->lock);
+	req->lock_owner = NULL;
+}
+
+static inline void i915_request_nested_lock(struct i915_request *req)
+{
+	/*
+	 * This looks racy, but in fact it's totally fine.  Under no
+	 * circumstances current can concurrently become an owner of
+	 * this lock, nor can current unlock this req on some other
+	 * CPU.  And we only need to know if current is already owns
+	 * this lock (which would require i915_lock_acquire()) or
+	 * not.
+	 */
+	if (req->lock_owner == current) {
+		req->lock_flags |= I915_LOCK_FLAGS_REQ_RECURSION;
+		return;
+	}
+
+	spin_lock_nested(&req->lock, SINGLE_DEPTH_NESTING);
+}
+
+static inline void i915_request_nested_unlock(struct i915_request *req)
+{
+	if (req->lock_flags & I915_LOCK_FLAGS_REQ_RECURSION) {
+		req->lock_flags &= ~I915_LOCK_FLAGS_REQ_RECURSION;
+		return;
+	}
+
+	spin_unlock(&req->lock);
+}
+
+static inline void i915_request_fence_signal(struct i915_request *req)
+{
+	unsigned long flags;
+
+	/*
+	 * We cannot let dma code lock fence->lock internally because
+	 * fence->lock is basically request->lock, which we need to
+	 * track ownership of.  Workaround by locking (the same)
+	 * lock via request and mark our ownership.
+	 */
+	spin_lock_irqsave(&req->lock, flags);
+	i915_lock_acquire(req);
+	dma_fence_signal_locked(&req->fence);
+	i915_lock_release(req);
+	spin_unlock_irqrestore(&req->lock, flags);
+}
 
 #define I915_FENCE_GFP (GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_NOWARN)
 
