@@ -34,6 +34,24 @@
       "parentUuid": "d709e77a_b29be1e2",
       "revId": "4dd7eb77027cc5fa5dc9c5b1e9a977baeb58fc1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c45fa7_d59377b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-08T01:29:03Z",
+      "side": 1,
+      "message": "Thank you for bringing this issue to our attention. We take copyright and intellectual property very seriously and apologize for any inconvenience this may have caused. We will promptly make the necessary modifications to the code and include the appropriate copyright notices and attributions.\nThank you again for your understanding and support.",
+      "parentUuid": "eb9c4aba_8f64e003",
+      "revId": "4dd7eb77027cc5fa5dc9c5b1e9a977baeb58fc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
