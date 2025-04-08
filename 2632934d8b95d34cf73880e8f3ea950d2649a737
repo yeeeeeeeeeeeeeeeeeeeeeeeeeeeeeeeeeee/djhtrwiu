@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72740c1d_c2d45b1e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-08T14:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248eafa3_5d7f5f23",
+      "revId": "2632934d8b95d34cf73880e8f3ea950d2649a737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6daa30db_6c48f239",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "262843a7_c5842195",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-08T14:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6daa30db_6c48f239",
+      "revId": "2632934d8b95d34cf73880e8f3ea950d2649a737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec35303e_9e0a170b",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-14T08:01:44Z",
       "side": 1,
       "message": "Add empty line between child nodes.",
+      "revId": "2632934d8b95d34cf73880e8f3ea950d2649a737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7919d4_a6e5fa6c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-08T14:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec35303e_9e0a170b",
       "revId": "2632934d8b95d34cf73880e8f3ea950d2649a737",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
