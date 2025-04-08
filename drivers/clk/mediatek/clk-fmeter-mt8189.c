@@ -204,6 +204,12 @@ static const struct fmeter_clk fclks[] = {
 	FMCLK2(VLPCK, FM_CAMTG2_CK, "fm_camtg2_ck", 0x0044, 15, 1),
 	FMCLK2(VLPCK, FM_AUD_ADC_CK, "fm_aud_adc_ck", 0x0044, 23, 1),
 	FMCLK2(VLPCK, FM_KP_IRQ_GEN_CK, "fm_kp_irq_gen_ck", 0x0044, 31, 1),
+	/* ABIST_2 Part */
+	FMCLK(ABIST_2, 6, "AD_MMPLL_D9_CK", 1),
+	FMCLK(ABIST_2, 12, "AD_UNIV_416_CK", 1),
+	FMCLK(ABIST_2, 17, "AD_MAIN_H312_CK", 1),
+	FMCLK(ABIST_2, 25, "hf_faud_tdmout_b_ck", 1),
+	FMCLK(ABIST_2, 26, "hf_faud_tdmout_m_ck", 1),
 	/* SUBSYS Part */
 	{},
 };
@@ -320,6 +326,10 @@ static int __mt_get_freq(unsigned int ID, int type)
 		clk_dbg_cfg = clk_readl(dbg_addr);
 		clk_writel(dbg_addr,
 			(clk_dbg_cfg & 0xFF80FFFC) | (ID << 16));
+	} else if (type == ABIST_2) {
+		clk_dbg_cfg = clk_readl(dbg_addr);
+		clk_writel(dbg_addr,
+			(clk_dbg_cfg & 0xE0FFFFFC) | (ID << 24) | (0x2));
 	} else {
 		fmeter_unlock(flags);
 		return 0;
@@ -451,6 +461,8 @@ static unsigned int mt8189_get_fmeter_freq(unsigned int id,
 		return mt8189_get_ckgen_freq(id);
 	else if (type == ABIST)
 		return mt8189_get_abist_freq(id);
+	else if (type == ABIST_2)
+		return __mt_get_freq(id, ABIST_2);
 	else if (type == VLPCK)
 		return mt8189_get_vlpck_freq(id);
 
