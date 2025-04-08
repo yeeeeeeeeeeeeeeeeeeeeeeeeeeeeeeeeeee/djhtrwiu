@@ -179,8 +179,8 @@ obj-$(CONFIG_COMMON_CLK_MT8189_UFS) += clk-mt8189-ufs.o
 obj-$(CONFIG_COMMON_CLK_MT8189_VCODEC) += clk-mt8189-vcodec.o
 
 ifneq ($(wildcard $(srctree)/$(src)/clk-mt8189.c),)
-#obj-$(CONFIG_COMMON_CLK_MT8189) += clk-chk-mt8189.o
-#clk-chk-mt8189-$(CONFIG_COMMON_CLK_MT8189) += clkchk-mt8189.o
+obj-$(CONFIG_COMMON_CLK_MT8189) += clk-chk-mt8189.o
+clk-chk-mt8189-$(CONFIG_COMMON_CLK_MT8189) += clkchk-mt8189.o
 obj-$(CONFIG_COMMON_CLK_MT8189) += clk-fmeter-mt8189.o clk-fmeter.o clkchk.o clkdbg.o mtk-pd-chk.o
 #obj-$(CONFIG_COMMON_CLK_MT8189) += pd-chk-mt8189.o
 #pd-chk-mt8189-$(CONFIG_COMMON_CLK_MT8189) += mtk-pd-chk-mt8189.o
