@@ -51,6 +51,24 @@
       "parentUuid": "b528a6dc_90e3c4f0",
       "revId": "d517ca96d1fde339c4b2837ddba54678a77ca702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857479aa_52a835bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-09T08:35:30Z",
+      "side": 1,
+      "message": "\u003e That will not fix the fundamental problem that a thread is stuck for 2 minutes in the kernel.\n\ngwendal@, is that a problem, though? If the thread has some real work to do (and in this case it needs to ensure some I/O runs until completion), what else could it do?\n\nI think the key factor here is being able to determine if the thread is really stuck or it\u0027s been making progress, although very slowly, but I don\u0027t know if the I/O subsystem has any facilities to let us know about it.\n\nFor now I\u0027d argue that letting the I/O complete the write back would be far safer than forcefully rebooting the system and probably causing a data loss.",
+      "parentUuid": "ab6d87f6_5c350eb0",
+      "revId": "d517ca96d1fde339c4b2837ddba54678a77ca702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
