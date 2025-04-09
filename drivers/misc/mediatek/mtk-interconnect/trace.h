@@ -13,8 +13,9 @@
 #if !defined(_TRACE_MTK_INTERCONNECT_H) || defined(TRACE_HEADER_MULTI_READ)
 #define _TRACE_MTK_INTERCONNECT_H
 
-#include <linux/tracepoint.h>
+
 #include "mtk-interconnect.h"
+#include <linux/tracepoint.h>
 
 TRACE_EVENT(mtk_icc_set_bw,
 	    TP_PROTO(struct icc_path *p, struct icc_node *n, int i,

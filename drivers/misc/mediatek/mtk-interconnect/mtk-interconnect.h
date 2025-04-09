@@ -9,9 +9,9 @@
 #ifndef __MTK_INTERCONNECT_H__
 #define __MTK_INTERCONNECT_H__
 
-#include <linux/kernel.h>
 #include <linux/mutex.h>
 #include <linux/types.h>
+#include <linux/kernel.h>
 
 /* macros for converting to icc units */
 #define Bps_to_icc(x)	((x) / 1000)
