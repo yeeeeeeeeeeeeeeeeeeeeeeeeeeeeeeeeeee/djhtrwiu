@@ -862,8 +862,7 @@ static void mtk_dp_mst_encoder_update_slots(struct mtk_dp *mtk_dp, struct drm_at
 {
 	struct drm_dp_mst_atomic_payload *payload = NULL;
 	struct drm_dp_mst_topology_state *mst_state = NULL;
-	u8 encoder_id;
-	int con_id;
+	u8 con_id;
 
 	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
 	if (IS_ERR_OR_NULL(mst_state)) {
@@ -871,12 +870,11 @@ static void mtk_dp_mst_encoder_update_slots(struct mtk_dp *mtk_dp, struct drm_at
 		return;
 	}
 
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
-		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-		if (con_id < 0)
-			continue;
-
-		if (mtk_dp->mtk_con[con_id]->video_enable) {
+	for (con_id = 0; con_id < ARRAY_SIZE(mtk_dp->mtk_con); con_id++) {
+		if (mtk_dp->mtk_con[con_id] &&
+			mtk_dp->mtk_con[con_id]->encoder &&
+			mtk_dp->mtk_con[con_id]->dp_mode == DRM_DP_MST &&
+			mtk_dp->mtk_con[con_id]->video_enable) {
 			payload = drm_atomic_get_mst_payload_state(mst_state, mtk_dp->mtk_con[con_id]->port);
 			if (IS_ERR_OR_NULL(payload)) {
 				dev_err(mtk_dp->dev, "[DPTX] Failed to get payload!\n");
@@ -897,9 +895,7 @@ static void mtk_dp_mst_encoder_atomic_disable(struct drm_encoder *encoder, struc
 {
 	struct mtk_dp_con *mtk_con;
 	struct mtk_dp *mtk_dp;
-	bool all_video_disable = true;
-	int con_id;
-	u8 i;
+	bool need_hdcp = false;
 
 	mtk_con = encoder_to_mtk_con(encoder, DRM_DP_MST);
 	if (!mtk_con)
@@ -918,17 +914,11 @@ static void mtk_dp_mst_encoder_atomic_disable(struct drm_encoder *encoder, struc
 
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 
-	for (i = 0; i < DP_ENCODER_NUM; i++) {
-		con_id = encoder_id_to_con_id(mtk_dp, i, DRM_DP_MST);
-		if (con_id >= 0 && mtk_dp->mtk_con[con_id]->video_enable) {
-			all_video_disable = false;
-			break;
-		}
-	}
+	if (mtk_dp->hdcp_info.auth_status != AUTH_ZERO)
+		mtk_dp_hdcp_disable(mtk_dp);
 
-	mtk_dp_hdcp_disable(mtk_dp);
-
-	if (!all_video_disable)
+	need_hdcp = mtk_dp_hdcp_need_hdcp(mtk_dp);
+	if (need_hdcp)
 		mtk_dp_hdcp_enable(mtk_dp);
 }
 

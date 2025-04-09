@@ -2458,32 +2458,33 @@ bool mtk_dp_parse_audio_cap_v2(struct mtk_dp *mtk_dp, struct mtk_dp_audio_cfg *c
 void mtk_dp_audio_update_plugged_status_v2(struct mtk_dp *mtk_dp)
 {
 	bool plugged = false;
-	u8 encoder_id;
-	int con_id;
+	u8 encoder_id, con_id;
 
 	mutex_lock(&mtk_dp->update_plugged_status_lock);
-	if (!mtk_dp->mst_enable && mtk_dp->mtk_con[DP_FIRST_CON]) {
-		plugged = mtk_dp->mtk_con[DP_FIRST_CON]->video_enable &
-			mtk_dp->info[DP_SST_ENCODER_PORT].audio_cur_cfg.detect_monitor;
-		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] SST, video enable:%d, detect monitor:%d\n",
-			    mtk_dp->mtk_con[DP_FIRST_CON]->video_enable,
-			    mtk_dp->info[DP_SST_ENCODER_PORT].audio_cur_cfg.detect_monitor);
+	if (!mtk_dp->mst_enable) {
+		if (mtk_dp->mtk_con[DP_FIRST_CON]) {
+			plugged = mtk_dp->mtk_con[DP_FIRST_CON]->video_enable &
+				mtk_dp->info[DP_SST_ENCODER_PORT].audio_cur_cfg.detect_monitor;
+			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] SST, video enable:%d, detect monitor:%d\n",
+				    mtk_dp->mtk_con[DP_FIRST_CON]->video_enable,
+				    mtk_dp->info[DP_SST_ENCODER_PORT].audio_cur_cfg.detect_monitor);
+		}
 	} else {
-		for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
-			con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-			if (con_id < 0)
-				continue;
+		for (con_id = 0; con_id < ARRAY_SIZE(mtk_dp->mtk_con); con_id++) {
+			if (mtk_dp->mtk_con[con_id] &&
+				mtk_dp->mtk_con[con_id]->encoder &&
+				mtk_dp->mtk_con[con_id]->dp_mode == DRM_DP_MST) {
+				encoder_id = mtk_dp->mtk_con[con_id]->encoder_id;
+				plugged = mtk_dp->mtk_con[con_id]->video_enable &&
+					mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor;
+				drm_dbg_kms(mtk_dp->drm_dev,
+						"[DPTX] MST, enc[%d] con[%d], video enable:%d, detect monitor:%d\n",
+						encoder_id, con_id, mtk_dp->mtk_con[con_id]->video_enable,
+						mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor);
 
-			plugged = mtk_dp->mtk_con[con_id]->video_enable &&
-				mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor;
-
-			drm_dbg_kms(mtk_dp->drm_dev,
-				    "[DPTX] MST, enc[%d] con[%d], video enable:%d, detect monitor:%d\n",
-				    encoder_id, con_id, mtk_dp->mtk_con[con_id]->video_enable,
-				    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor);
-
-			if (plugged)
-				break;
+				if (plugged)
+					break;
+			}
 		}
 	}
 
@@ -4227,10 +4228,9 @@ static void mtk_dp_hdcp_check_work(struct work_struct *work)
 	}
 }
 
-static bool mtk_dp_hdcp_need_hdcp(struct mtk_dp *mtk_dp)
+bool mtk_dp_hdcp_need_hdcp(struct mtk_dp *mtk_dp)
 {
 	bool need_hdcp = false;
-	int con_id;
 	u8 i;
 
 	if (!mtk_dp->mst_enable) {
@@ -4238,10 +4238,13 @@ static bool mtk_dp_hdcp_need_hdcp(struct mtk_dp *mtk_dp)
 			need_hdcp = mtk_dp->con_state[DP_SST_ENCODER_PORT].content_protection !=
 				DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
 	} else {
-		for (i = 0; i < DP_ENCODER_NUM; i++) {
-			con_id = encoder_id_to_con_id(mtk_dp, i, DRM_DP_MST);
-			if (con_id >= 0 && mtk_dp->mtk_con[con_id]->video_enable &&
-			    mtk_dp->con_state[i].content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
+		for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
+			if (mtk_dp->mtk_con[i] &&
+				mtk_dp->mtk_con[i]->encoder &&
+				mtk_dp->mtk_con[i]->dp_mode == DRM_DP_MST &&
+				mtk_dp->mtk_con[i]->video_enable &&
+				mtk_dp->con_state[mtk_dp->mtk_con[i]->encoder_id].content_protection !=
+				DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
 				need_hdcp = true;
 				break;
 			}
@@ -4254,7 +4257,6 @@ static bool mtk_dp_hdcp_need_hdcp(struct mtk_dp *mtk_dp)
 static bool mtk_dp_hdcp_need_content_type1(struct mtk_dp *mtk_dp)
 {
 	bool need_type1 = false;
-	int con_id;
 	u8 i;
 
 	if (!mtk_dp->mst_enable) {
@@ -4262,10 +4264,13 @@ static bool mtk_dp_hdcp_need_content_type1(struct mtk_dp *mtk_dp)
 			need_type1 = mtk_dp->con_state[DP_SST_ENCODER_PORT].hdcp_content_type ==
 				DRM_MODE_HDCP_CONTENT_TYPE1;
 	} else {
-		for (i = 0; i < DP_ENCODER_NUM; i++) {
-			con_id = encoder_id_to_con_id(mtk_dp, i, DRM_DP_MST);
-			if (con_id >= 0 && mtk_dp->mtk_con[con_id]->video_enable &&
-			    mtk_dp->con_state[i].hdcp_content_type == DRM_MODE_HDCP_CONTENT_TYPE1) {
+		for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
+			if (mtk_dp->mtk_con[i] &&
+				mtk_dp->mtk_con[i]->encoder &&
+				mtk_dp->mtk_con[i]->dp_mode == DRM_DP_MST &&
+				mtk_dp->mtk_con[i]->video_enable &&
+				mtk_dp->con_state[mtk_dp->mtk_con[i]->encoder_id].hdcp_content_type ==
+				DRM_MODE_HDCP_CONTENT_TYPE1) {
 				need_type1 = true;
 				break;
 			}
@@ -4327,50 +4332,53 @@ void mtk_dp_hdcp_enable(struct mtk_dp *mtk_dp)
 	queue_work(mtk_dp->hdcp_workqueue, &mtk_dp->hdcp_enable_work);
 }
 
-static void mtk_dp_hdcp_prop_work(struct work_struct *work)
+static void mtk_dp_hdcp_update_content_protection(struct mtk_dp *mtk_dp, u8 con_id, u8 encoder_id)
 {
-	struct mtk_dp *mtk_dp;
 	struct drm_device *drm_dev;
 	u8 update_cp;
-	int con_id;
-	u8 encoder_id;
-
-	mtk_dp = container_of(work, struct mtk_dp, prop_work);
 
 	update_cp = mtk_dp->hdcp_info.auth_status == AUTH_PASS ?
 				DRM_MODE_CONTENT_PROTECTION_ENABLED :
 				DRM_MODE_CONTENT_PROTECTION_DESIRED;
 
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
-		con_id = -ENODEV;
-		if (!mtk_dp->mst_enable) {
-			if (encoder_id == DP_SST_ENCODER_PORT)
-				con_id = DP_FIRST_CON;
-		} else {
-			con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+	drm_dev = mtk_dp->mtk_con[con_id]->connector.dev;
+
+	drm_modeset_lock(&drm_dev->mode_config.connection_mutex, NULL);
+
+	/* only update between ENABLED/DESIRED */
+	if (mtk_dp->con_state[encoder_id].content_protection !=
+		DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
+		drm_dbg_kms(mtk_dp->drm_dev,
+			    "[DPTX] [HDCP][%d] con:%d, cp:%d, ct:%d, status:%d, version:%d\n",
+			    encoder_id, con_id,
+			    mtk_dp->con_state[encoder_id].content_protection,
+			    mtk_dp->con_state[encoder_id].content_protection,
+			    mtk_dp->hdcp_info.auth_status, mtk_dp->hdcp_info.auth_version);
+
+		drm_hdcp_update_content_protection(&mtk_dp->mtk_con[con_id]->connector, update_cp);
+	}
+
+	drm_modeset_unlock(&drm_dev->mode_config.connection_mutex);
+}
+
+static void mtk_dp_hdcp_prop_work(struct work_struct *work)
+{
+	struct mtk_dp *mtk_dp;
+	u8 i;
+
+	mtk_dp = container_of(work, struct mtk_dp, prop_work);
+
+	if (!mtk_dp->mst_enable) {
+		mtk_dp_hdcp_update_content_protection(mtk_dp, DP_FIRST_CON, DP_SST_ENCODER_PORT);
+		return;
+	}
+	
+	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
+		if (mtk_dp->mtk_con[i] &&
+			mtk_dp->mtk_con[i]->encoder &&
+			mtk_dp->mtk_con[i]->dp_mode == DRM_DP_MST) {
+			mtk_dp_hdcp_update_content_protection(mtk_dp, i, mtk_dp->mtk_con[i]->encoder_id);
 		}
-
-		if (con_id < 0)
-			continue;
-
-		drm_dev = mtk_dp->mtk_con[con_id]->connector.dev;
-
-		drm_modeset_lock(&drm_dev->mode_config.connection_mutex, NULL);
-
-		/* only update between ENABLED/DESIRED */
-		if (mtk_dp->con_state[encoder_id].content_protection !=
-			DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
-			drm_dbg_kms(mtk_dp->drm_dev,
-				    "[DPTX] [HDCP][%d] con:%d, cp:%d, ct:%d, status:%d, version:%d\n",
-				    encoder_id, con_id,
-				    mtk_dp->con_state[encoder_id].content_protection,
-				    mtk_dp->con_state[encoder_id].content_protection,
-				    mtk_dp->hdcp_info.auth_status, mtk_dp->hdcp_info.auth_version);
-
-			drm_hdcp_update_content_protection(&mtk_dp->mtk_con[con_id]->connector, update_cp);
-		}
-
-		drm_modeset_unlock(&drm_dev->mode_config.connection_mutex);
 	}
 }
 
@@ -5473,26 +5481,26 @@ static int mtk_dp_audio_get_eld_v2(struct device *dev, void *data, uint8_t *buf,
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	int con_id = -ENODEV;
-	u8 encoder_id;
-	int i;
+	u8 i, encoder_id;
 
 	if (!mtk_dp->mst_enable) {
 		con_id = DP_FIRST_CON;
 	} else {
-		for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
-			i = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-			if (i < 0)
-				continue;
+		for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
+			if (mtk_dp->mtk_con[i] &&
+				mtk_dp->mtk_con[i]->encoder &&
+				mtk_dp->mtk_con[i]->dp_mode == DRM_DP_MST) {
+				encoder_id = mtk_dp->mtk_con[i]->encoder_id;
+				drm_dbg_kms(mtk_dp->drm_dev,
+					    "[DPTX] MST, enc[%d] con[%d], video enable:%d, detect monitor:%d\n",
+					    encoder_id, i, mtk_dp->mtk_con[i]->video_enable,
+					    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor);
 
-			drm_dbg_kms(mtk_dp->drm_dev,
-				    "[DPTX] MST, enc[%d] con[%d], video enable:%d, detect monitor:%d\n",
-				    encoder_id, i, mtk_dp->mtk_con[i]->video_enable,
-				    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor);
-
-			if (mtk_dp->mtk_con[i]->video_enable &&
-			    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor) {
-				con_id = i;
-				break;
+				if (mtk_dp->mtk_con[i]->video_enable &&
+				    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor) {
+					con_id = i;
+					break;
+				}
 			}
 		}
 	}

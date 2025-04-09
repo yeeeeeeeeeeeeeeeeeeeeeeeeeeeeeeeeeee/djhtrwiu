@@ -29,6 +29,7 @@ void mtk_dp_hdcp_update_value(struct mtk_dp *mtk_dp);
 void mtk_dp_hdcp_enable(struct mtk_dp *mtk_dp);
 void mtk_dp_hdcp_disable(struct mtk_dp *mtk_dp);
 void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id, struct drm_connector_state *state);
+bool mtk_dp_hdcp_need_hdcp(struct mtk_dp *mtk_dp);
 u32 mtk_dp_dsc_cal_clock_v2(struct drm_display_mode *mode);
 void mtk_dp_dsc_check_prepare_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
 
