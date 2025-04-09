@@ -16,6 +16,24 @@
       "message": "why dropping the dependencies in kconfig? them seem valid.",
       "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14f7ea0_cb399394",
+        "filename": "drivers/interconnect/mediatek/Kconfig",
+        "patchSetId": 41
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-09T08:12:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ff057971_d04ef45f",
+      "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
