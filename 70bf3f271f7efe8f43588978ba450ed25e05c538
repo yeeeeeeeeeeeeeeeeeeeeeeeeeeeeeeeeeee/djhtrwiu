@@ -1280,6 +1280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61631b2b_0090ecff",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-10T10:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e988db3_45451805",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f1a44a3_fc2c02ad",
@@ -1930,6 +1948,24 @@
       "side": 1,
       "message": "In kernel-6.6/include/dt-bindings/interconnect, GENMASK can\u0027t be directly used. because device tree binding files need to be self-contained and independent of kernel headers to ensure compatibility and avoid compilation issues.\nMaybe we can define a QOS_GENMASK to use.",
       "parentUuid": "d1d0109a_23919a42",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "534b9857_54aa5302",
+        "filename": "include/dt-bindings/interconnect/mtk,mmqos.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-10T10:00:11Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t notice this is dt-bindings",
+      "parentUuid": "9ece1fa0_09ccabf7",
       "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
