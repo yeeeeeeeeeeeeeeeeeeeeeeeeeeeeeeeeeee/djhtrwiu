@@ -830,8 +830,11 @@ int gpuppm_init(enum gpufreq_target target, unsigned int gpueb_support)
 
 	g_gpueb_support = gpueb_support;
 
-	if (g_gpueb_support)
+	if (g_gpueb_support) {
+		min_oppidx = gpufreq_get_opp_num(TARGET_STACK) - 1;
+		ret = gpufreq_dual_commit(min_oppidx, min_oppidx);
 		gpufreq_register_gpuppm_fp(&platform_eb_fp);
+	}
 	/* init only in AP mode */
 	else {
 		if (target == TARGET_STACK)

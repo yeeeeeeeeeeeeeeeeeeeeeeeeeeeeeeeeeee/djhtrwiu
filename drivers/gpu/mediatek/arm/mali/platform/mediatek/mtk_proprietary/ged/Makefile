@@ -51,7 +51,7 @@ ifeq ($(CONFIG_MTK_FTRACE_DEFAULT_ENABLE),y)
 ccflags-y += -DENABLE_GED_SYSTRACE_UTIL
 endif
 
-ccflags-y += -DGED_DCS_POLICY
+#ccflags-y += -DGED_DCS_POLICY
 
 ccflags-y += \
 		-I$(DEVICE_MODULES_PATH)/include/ \
