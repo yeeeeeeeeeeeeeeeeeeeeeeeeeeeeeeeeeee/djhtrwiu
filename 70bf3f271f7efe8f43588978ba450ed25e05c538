@@ -1264,6 +1264,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e988db3_45451805",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-10T09:35:24Z",
+      "side": 1,
+      "message": "done, remove unused ENABLE_INTERCONNECT_V1",
+      "parentUuid": "156afdaa_19d91909",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f1a44a3_fc2c02ad",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 41
