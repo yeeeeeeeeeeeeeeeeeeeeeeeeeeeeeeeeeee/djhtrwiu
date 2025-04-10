@@ -1859,6 +1859,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f735f3e8_60064c88",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-10T12:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28fac690_d3d55aca",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f686f8d_432040a4",
@@ -1890,6 +1908,24 @@
       "side": 1,
       "message": "remove unused api, and move wrapper to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6446473",
       "parentUuid": "8f686f8d_432040a4",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e4e0a3_23fa3b15",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-10T12:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdad7878_2b30895b",
       "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1931,6 +1967,30 @@
       "side": 1,
       "message": "resolved, and move wrapper to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6446473",
       "parentUuid": "7eba95e1_71dfb440",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 36
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acee309_f2547f83",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-10T12:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a9d0683_fad5d751",
       "range": {
         "startLine": 236,
         "startChar": 0,
