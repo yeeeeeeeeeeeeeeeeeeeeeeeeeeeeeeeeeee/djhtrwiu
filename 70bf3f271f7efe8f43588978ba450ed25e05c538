@@ -1666,6 +1666,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bf05694_e90ae8ff",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-10T12:17:14Z",
+      "side": 1,
+      "message": "No, this is not -1. This is a u32 type and is a special value used to indicate NO_LINK for Path.",
+      "parentUuid": "8e566939_2031edd0",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3f79e2e_c740f004",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
         "patchSetId": 41
