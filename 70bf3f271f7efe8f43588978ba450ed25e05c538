@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89e528be_2745620d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "Done, move mmqos_wrapper to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6446473/6",
+      "parentUuid": "df454bab_6d97be15",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b99c2c3_90bb1808",
         "filename": "drivers/interconnect/mediatek/mmqos-global.h",
         "patchSetId": 41
@@ -820,6 +838,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "646a865a_a3d89a1b",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebbbf953_9c13d164",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 16
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df5ac45e_0601a0a8",
@@ -1183,6 +1225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "356f0490_ad8b7c90",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "returning 0 means error or get return value 0, both 2 cases just write the value as new bw, set to hw. not need special error handler.",
+      "parentUuid": "718d19d4_79542dfc",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 1
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c30a6bd_d13ce387",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 41
@@ -1380,6 +1446,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86dbbbac_cbeda556",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e4f9a04_051fcb32",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a2b72e4_41b1a850",
@@ -1405,6 +1489,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4909fbc6_55b825c3",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "kfree in non-error path-\u003e yes, just need point to larb[id]-\u003edev.\nUsing `larb_imu[id]-\u003edev` allows for more flexible control and future extensibility of device attributes and functionality.",
+      "parentUuid": "6a2b72e4_41b1a850",
+      "range": {
+        "startLine": 2114,
+        "startChar": 3,
+        "endLine": 2114,
+        "endChar": 13
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b28d1303_142108ee",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 41
@@ -1416,6 +1524,24 @@
       "writtenOn": "2025-03-28T11:51:50Z",
       "side": 1,
       "message": "this can be initialized earlier with other static members.",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013c1f2e_6d9fd890",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b28d1303_142108ee",
       "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1537,6 +1663,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1c4db2_3b6b1644",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6982e4f_c30bcc68",
+      "range": {
+        "startLine": 2185,
+        "startChar": 9,
+        "endLine": 2185,
+        "endChar": 10
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8da323f0_9be8ddc5",
@@ -1550,6 +1700,30 @@
       "writtenOn": "2025-03-28T11:51:50Z",
       "side": 1,
       "message": "just use normal `reg` property in DT for both the base and range and use `devm_platform_ioremap_resource()`\n\nApplies to the other ioremap() calls here",
+      "range": {
+        "startLine": 2195,
+        "startChar": 2,
+        "endLine": 2195,
+        "endChar": 47
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1122511c_0b5aa1ca",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8da323f0_9be8ddc5",
       "range": {
         "startLine": 2195,
         "startChar": 2,
@@ -1655,6 +1829,30 @@
       "writtenOn": "2025-03-28T11:51:50Z",
       "side": 1,
       "message": "shouldn\u0027t be 0, return an error code",
+      "range": {
+        "startLine": 2566,
+        "startChar": 9,
+        "endLine": 2566,
+        "endChar": 10
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f6bdef_28cc2089",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2566,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bec1ac1_1320a792",
       "range": {
         "startLine": 2566,
         "startChar": 9,
@@ -2157,6 +2355,24 @@
       "writtenOn": "2025-03-28T12:06:25Z",
       "side": 1,
       "message": "```suggestion\n#define MTK_M4U_TO_LARB(id)\t\t(((id) \u003e\u003e 5) \u0026 GENMASK(5,0))\n```",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a827e5_a1d13eae",
+        "filename": "include/dt-bindings/memory/mtk-smi-larb-port.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:09:04Z",
+      "side": 1,
+      "message": "in include/dt-bindings, not use GENMASK",
+      "parentUuid": "9d911dec_2012169d",
       "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
