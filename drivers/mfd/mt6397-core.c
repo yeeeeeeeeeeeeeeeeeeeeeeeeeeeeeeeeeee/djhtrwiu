@@ -191,6 +191,10 @@ static const struct mfd_cell mt6358_devs[] = {
 };
 
 static const struct mfd_cell mt6359_devs[] = {
+	{
+		.name = "mt-pmic",
+		.of_compatible = "mediatek,mt63xx-debug",
+	},
 	{ .name = "mt6359-regulator", },
 	{
 		.name = "mt6359-rtc",

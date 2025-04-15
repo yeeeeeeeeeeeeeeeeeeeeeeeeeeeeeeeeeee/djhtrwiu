@@ -17,6 +17,10 @@
 		mt6359codec: mt6359codec {
 		};
 
+		mt63xx_debug {
+			compatible = "mediatek,mt63xx-debug";
+		};
+
 		regulators {
 			compatible = "mediatek,mt6359-regulator";
 
