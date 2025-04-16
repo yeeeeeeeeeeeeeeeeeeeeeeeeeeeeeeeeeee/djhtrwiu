@@ -355,6 +355,7 @@ struct dp_training_info {
 	u8 dpcd_rev;
 	u8 sink_count;
 	u8 check_cap_times;
+	u8 ssc_delta;
 };
 
 struct dp_phy_parameter {
@@ -384,6 +385,93 @@ struct mtk_dp_bridge {
 	struct mtk_dp *mtk_dp;
 	struct drm_bridge bridge;
 	enum dp_encoder_id encoder_id;
+};
+
+struct dp_cts_auto_dptx_timing {
+	u16 Htt;
+	u16 Hde;
+	u16 Hbk;
+	u16 Hfp;
+	u16 Hsw;
+
+	bool bHsp;
+	u16 Hbp;
+	u16 Vtt;
+	u16 Vde;
+	u16 Vbk;
+	u16 Vfp;
+	u16 Vsw;
+
+	bool bVsp;
+	u16 Vbp;
+	u8 FrameRate;
+	u32 PixRateKhz;
+	int Video_ip_mode;
+};
+
+typedef enum {
+	DPTX_STATE_INITIAL	 = 0,
+	DPTX_STATE_IDLE		 = 1,
+	DPTX_STATE_AUTH		 = 2,
+	DPTX_STATE_PREPARE	 = 3,
+	DPTX_STATE_NORMAL	 = 4,
+} DPTX_VIDEO_STATE;
+
+struct dp_cts_auto_req {
+	u32 base;
+	struct drm_dp_aux *aux;
+	struct dp_training_info training_info;
+	void __iomem *regs;
+	void __iomem *phyd_regs;
+	u8 has_fec:1;
+	DPTX_VIDEO_STATE video_state;
+	DPTX_VIDEO_STATE video_state_pre;
+	u8 swap_enable: 1;
+
+	struct edid *edid;
+	u8 rx_cap[16];
+	u8 input_src;
+	bool is_edp;
+	int training_state;
+	bool bDPTxAutoTest_EN;
+	bool bSinkEXTCAP_En;
+	u8 ubLinkRate;
+	u8 ubLinkLaneCount;
+	u8 ubSysMaxLinkRate;
+	u8 ubSinkCountNum;
+	bool bSinkSSC_En;
+	bool cr_done;
+	bool eq_done;
+	bool bTPS3;
+	bool bTPS4;
+	unsigned int test_link_training;
+	unsigned int test_pattern_req;
+	unsigned int test_edid_read;
+	unsigned int test_link_rate;	//06h:1.62Gbps, 0Ah:2.7Gbps
+	unsigned int test_lane_count;
+	//01h:color ramps,02h:black&white vertical,03h:color square
+	unsigned int test_pattern;
+	unsigned int test_h_total;
+	unsigned int test_v_total;
+	unsigned int test_h_start;
+	unsigned int test_v_start;
+	unsigned int test_hsync_width;
+	unsigned int test_hsync_polarity;
+	unsigned int test_vsync_width;
+	unsigned int test_vsync_polarity;
+	unsigned int test_h_width;
+	unsigned int test_v_height;
+	unsigned int test_sync_clk;
+	unsigned int test_color_fmt;
+	unsigned int test_dynamic_range;
+	unsigned int test_YCbCr_coefficient;
+	unsigned int test_bit_depth;
+	unsigned int test_refresh_denominator;
+	unsigned int test_interlaced;
+	unsigned int test_refresh_rate_numerator;
+	unsigned int test_aduio_channel_count;
+	unsigned int test_aduio_samling_rate;
+	struct dp_cts_auto_dptx_timing dp_cts_outbl;
 };
 
 struct mtk_dp {
@@ -466,5 +554,7 @@ struct mtk_dp {
 	struct mutex update_plugged_status_lock;
 
 	struct gpio_desc *phy_flip_pin;
+
+	struct dp_cts_auto_req cts_req;
 };
 #endif

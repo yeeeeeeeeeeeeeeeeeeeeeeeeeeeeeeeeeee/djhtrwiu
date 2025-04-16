@@ -27,7 +27,8 @@ mediatek-drm-y := mtk_crtc.o \
 		  mtk_gem.o \
 		  mtk_mdp_rdma.o \
 		  mtk_padding.o \
-		  mtk_plane.o
+		  mtk_plane.o \
+		  mtk_drm_dp_autotest.o
 
 mediatek-drm-y += mtk_drm_debug.o
 

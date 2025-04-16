@@ -14,6 +14,7 @@
 
 extern const struct drm_encoder_helper_funcs mtk_dp_encoder_helper_funcs;
 
+#define DP_AUTO_TEST_ENABLE		0x1
 u32 mtk_dp_read_v2(struct mtk_dp *mtk_dp, u32 offset);
 void mtk_dp_mask_v2(struct mtk_dp *mtk_dp, u32 offset, u32 val, u32 mask);
 void mtk_dp_write_byte_v2(struct mtk_dp *mtk_dp, u32 addr, u8 val, u32 mask);

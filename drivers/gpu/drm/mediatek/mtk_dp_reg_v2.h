@@ -7,7 +7,7 @@
 #define __MTK_DP_REG_V2_H__
 
 #define DPTX_BASE									0x3ec00000
-#define DPTX_PHY_BASE								0x128b0000
+//#define DPTX_PHY_BASE								0x128b0000
 #define DP_TX_SECURE_BASE							0x3ec14000
 #define DP_INTF_BASE								0x32430000
 
@@ -21,10 +21,13 @@
 #define DPCD_00201									0x00201
 #define DPCD_00202									0x00202
 #define DPCD_00206									0x00206
+#define DPCD_00600									0x00600
 #define DPCD_02002									0x02002
 #define DPCD_02003									0x02003
 #define DPCD_0200C									0x0200c
 #define DPCD_02200									0x02200
+#define DPCD_00248									0x00248
+
 
 #define TOP_OFFSET											0x2000
 
@@ -209,6 +212,14 @@
 #define REG_3540_DP_TRANS_P0								(0x3540)
 #define REG_3580_DP_TRANS_P0								(0x3580)
 #define REG_35F0_DP_TRANS_P0								(0x35f0)
+
+#define REG_3428_DP_TRANS_P0								(0x3428)
+#define REG_3440_DP_TRANS_P0								(0x3440)
+#define REG_3444_DP_TRANS_P0								(0x3444)
+#define REG_3478_DP_TRANS_P0								(0x3478)
+#define REG_3448_DP_TRANS_P0								(0x3448)
+#define REG_344C_DP_TRANS_P0								(0x344c)
+#define REG_3450_DP_TRANS_P0								(0x3450)
 
 #define REG_3608_AUX_TX_P0									(0x3608)
 #define REG_360C_AUX_TX_P0									(0x360c)
