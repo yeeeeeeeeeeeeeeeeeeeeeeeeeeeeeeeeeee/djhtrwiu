@@ -1924,7 +1924,7 @@ int mtk_mmqos_v2_probe(struct platform_device *pdev)
 	    if (!res)
 		return -EINVAL;
 
-	mmqos->vmmrc_base = devm_platform_ioremap_resource(pdev, 0);
+	mmqos->vmmrc_base = devm_ioremap(&pdev->dev, res->start, resource_size(res));
 	if (IS_ERR(mmqos->vmmrc_base)) {
 		dev_info(mmqos->dev, "[mmqos dbg]vmmrc_base ioremap not success.\n");
 		mmqos->vmmrc_base = NULL;
