@@ -51,6 +51,23 @@
       "parentUuid": "d911e767_dce795f3",
       "revId": "a7bafdbd0f97c1668313295fcecc23a89ecfa723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f42204_86afc1b8",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2906,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-16T02:08:58Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tif (!cdptr) {\n\t\t\tarm_smmu_rpm_put(smmu);\n\t\t\treturn -ENOMEM;\n\t\t}\n```",
+      "revId": "a7bafdbd0f97c1668313295fcecc23a89ecfa723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
