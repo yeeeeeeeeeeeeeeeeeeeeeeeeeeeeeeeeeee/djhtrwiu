@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84eef12_4b0676d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2025-04-17T11:58:05Z",
+      "side": 1,
+      "message": "I will remove WIP flag as WIP CL doesn\u0027t send any notification.",
+      "revId": "8892b19795ec0a66ba22687ec05a8a0706e778cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

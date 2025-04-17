@@ -68,6 +68,60 @@
       "message": "```suggestion\n\t\tif (!cdptr) {\n\t\t\tarm_smmu_rpm_put(smmu);\n\t\t\treturn -ENOMEM;\n\t\t}\n```",
       "revId": "a7bafdbd0f97c1668313295fcecc23a89ecfa723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dadae9f_ee8cf49b",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2906,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2025-04-17T11:58:05Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "73f42204_86afc1b8",
+      "revId": "a7bafdbd0f97c1668313295fcecc23a89ecfa723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28bd629c_7a066dcd",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2906,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2025-04-17T11:58:05Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "73f42204_86afc1b8",
+      "fixSuggestions": [
+        {
+          "fixId": "c97a361e_1f6fa6cf",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c",
+              "range": {
+                "startLine": 2906,
+                "startChar": 0,
+                "endLine": 2906,
+                "endChar": 13
+              },
+              "replacement": "\t\tif (!cdptr) {\n\t\t\tarm_smmu_rpm_put(smmu);\n\t\t\treturn -ENOMEM;\n\t\t}"
+            }
+          ]
+        }
+      ],
+      "revId": "a7bafdbd0f97c1668313295fcecc23a89ecfa723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
