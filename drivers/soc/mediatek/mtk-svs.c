@@ -1107,15 +1107,17 @@ static void svs_set_bank_freq_pct_v3(struct svs_platform *svsp, struct svs_bank 
 			 * freq_pct[0] +
 			 * freq_pct[turn_pt - 7] ~ freq_pct[turn_pt - 1]
 			 */
-			freq_pct30 = svsb->freq_pct[0];
-			shift_byte++;
-			j = turn_pt - 7;
-			for (i = j; i < turn_pt; i++) {
-				b_sft = BITS8 * (shift_byte % REG_BYTES);
-				freq_pct = (shift_byte < REG_BYTES) ?
-					   &freq_pct30 : &freq_pct74;
-				*freq_pct |= (svsb->freq_pct[i] << b_sft);
+			if (turn_pt >= 7) {
+				freq_pct30 = svsb->freq_pct[0];
 				shift_byte++;
+				j = turn_pt - 7;
+				for (i = j; i < turn_pt; i++) {
+					b_sft = BITS8 * (shift_byte % REG_BYTES);
+					freq_pct = (shift_byte < REG_BYTES) ?
+						   &freq_pct30 : &freq_pct74;
+					*freq_pct |= (svsb->freq_pct[i] << b_sft);
+					shift_byte++;
+				}
 			}
 		} else if (bdata->type == SVSB_TYPE_LOW) {
 			/* freq_pct[turn_pt] ~ freq_pct[opp_count - 1] */
@@ -1390,7 +1392,8 @@ static irqreturn_t svs_isr(int irq, void *data)
 
 		/* Find out which svs bank fires interrupt */
 		if (bdata->int_st & svs_readl_relaxed(svsp, INTST)) {
-			spin_unlock_irqrestore(&svs_lock, flags);
+			if (spin_is_locked(&svs_lock))
+				spin_unlock_irqrestore(&svs_lock, flags);
 			continue;
 		}
 
@@ -1408,8 +1411,8 @@ static irqreturn_t svs_isr(int irq, void *data)
 			svs_mon_mode_isr_handler(svsp, idx);
 		else
 			svs_error_isr_handler(svsp, idx);
-
-		spin_unlock_irqrestore(&svs_lock, flags);
+		if (spin_is_locked(&svs_lock))
+			spin_unlock_irqrestore(&svs_lock, flags);
 		break;
 	}
 
@@ -1626,9 +1629,13 @@ static int svs_init02(struct svs_platform *svsp)
 			continue;
 
 		reinit_completion(&svsb->init_completion);
-		spin_lock_irqsave(&svs_lock, flags);
-		svs_set_bank_phase(svsp, idx, SVSB_PHASE_INIT02);
-		spin_unlock_irqrestore(&svs_lock, flags);
+		if (!spin_is_locked(&svs_lock)) {
+			spin_lock_irqsave(&svs_lock, flags);
+			svs_set_bank_phase(svsp, idx, SVSB_PHASE_INIT02);
+			spin_unlock_irqrestore(&svs_lock, flags);
+		} else {
+			svs_set_bank_phase(svsp, idx, SVSB_PHASE_INIT02);
+		}
 
 		time_left = wait_for_completion_timeout(&svsb->init_completion,
 							msecs_to_jiffies(5000));
@@ -1677,16 +1684,19 @@ static void svs_mon_mode(struct svs_platform *svsp)
 	unsigned long flags;
 	u32 idx;
 
+	spin_lock_irqsave(&svs_lock, flags);
+
 	for (idx = 0; idx < svsp->bank_max; idx++) {
 		svsb = &svsp->banks[idx];
 
 		if (!(svsb->mode_support & SVSB_MODE_MON))
 			continue;
 
-		spin_lock_irqsave(&svs_lock, flags);
 		svs_set_bank_phase(svsp, idx, SVSB_PHASE_MON);
-		spin_unlock_irqrestore(&svs_lock, flags);
 	}
+
+	spin_unlock_irqrestore(&svs_lock, flags);
+
 }
 
 static int svs_start(struct svs_platform *svsp)
@@ -1800,18 +1810,22 @@ static int svs_bank_resource_setup(struct svs_platform *svsp)
 
 		dev_set_drvdata(svsb->dev, svsp);
 
+		mutex_init(&svsb->lock);
+		init_completion(&svsb->init_completion);
+
+		mutex_lock(&svsb->lock);
 		ret = devm_pm_opp_of_add_table(svsb->opp_dev);
+		mutex_unlock(&svsb->lock);
 		if (ret) {
 			dev_err(svsb->dev, "add opp table fail: %d\n", ret);
 			return ret;
 		}
 
-		mutex_init(&svsb->lock);
-		init_completion(&svsb->init_completion);
-
 		if (svsb->mode_support & SVSB_MODE_INIT01) {
+			mutex_lock(&svsb->lock);
 			svsb->buck = devm_regulator_get_optional(svsb->opp_dev,
 								 bdata->buck_name);
+			mutex_unlock(&svsb->lock);
 			if (IS_ERR(svsb->buck)) {
 				dev_err(svsb->dev, "cannot get \"%s-supply\"\n",
 					bdata->buck_name);
@@ -1930,8 +1944,8 @@ static bool svs_common_parse_efuse(struct svs_platform *svsp,
 	golden_temp = val ? val : 50;
 
 	/* Parse fused SVS calibration */
-	ft_pgm = svs_get_fuse_val(svsp->efuse, &gfmap[GLB_FT_PGM], 8);
-	vmin = svs_get_fuse_val(svsp->efuse, &gfmap[GLB_VMIN], 2);
+	ft_pgm = (u8)svs_get_fuse_val(svsp->efuse, &gfmap[GLB_FT_PGM], 8);
+	vmin = (u8)svs_get_fuse_val(svsp->efuse, &gfmap[GLB_VMIN], 2);
 
 	for (i = 0; i < svsp->bank_max; i++) {
 		struct svs_bank *svsb = &svsp->banks[i];
@@ -1944,11 +1958,11 @@ static bool svs_common_parse_efuse(struct svs_platform *svsp,
 		if (ft_pgm == 0)
 			svsb->volt_flags |= SVSB_INIT01_VOLT_IGNORE;
 
-		svsb->mtdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MTDES], 8);
-		svsb->bdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_BDES], 8);
-		svsb->mdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MDES], 8);
-		svsb->dcbdet = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCBDET], 8);
-		svsb->dcmdet = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCMDET], 8);
+		svsb->mtdes = (u8)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MTDES], 8);
+		svsb->bdes = (u8)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_BDES], 8);
+		svsb->mdes = (u8)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MDES], 8);
+		svsb->dcbdet = (u8)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCBDET], 8);
+		svsb->dcmdet = (u8)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCMDET], 8);
 		svsb->vmax += svsb->dvt_fixed;
 
 		svsb->mts = (svsp->ts_coeff * 2) / 1000;
@@ -1989,11 +2003,11 @@ static bool svs_mt8183_efuse_parsing(struct svs_platform *svsp,
 		if (ft_pgm <= 1)
 			svsb->volt_flags |= SVSB_INIT01_VOLT_IGNORE;
 
-		svsb->mtdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MTDES], 8);
-		svsb->bdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_BDES], 8);
-		svsb->mdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MDES], 8);
-		svsb->dcbdet = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCBDET], 8);
-		svsb->dcmdet = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCMDET], 8);
+		svsb->mtdes = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MTDES], 8);
+		svsb->bdes = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_BDES], 8);
+		svsb->mdes = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MDES], 8);
+		svsb->dcbdet = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCBDET], 8);
+		svsb->dcmdet = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCMDET], 8);
 
 		switch (bdata->sw_id) {
 		case SVSB_SWID_CPU_LITTLE:
