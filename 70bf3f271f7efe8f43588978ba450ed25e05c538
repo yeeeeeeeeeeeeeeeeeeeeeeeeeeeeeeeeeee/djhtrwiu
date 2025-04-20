@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf1daa1_cfa3e51e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89e528be_2745620d",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b99c2c3_90bb1808",
@@ -2373,6 +2391,24 @@
       "side": 1,
       "message": "in include/dt-bindings, not use GENMASK",
       "parentUuid": "9d911dec_2012169d",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf175546_320aa942",
+        "filename": "include/dt-bindings/memory/mtk-smi-larb-port.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a827e5_a1d13eae",
       "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
