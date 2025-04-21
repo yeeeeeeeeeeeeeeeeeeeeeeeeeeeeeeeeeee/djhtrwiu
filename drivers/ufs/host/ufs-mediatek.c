@@ -319,6 +319,7 @@ static int ufs_mtk_setup_ref_clk(struct ufs_hba *hba, bool on)
 
 	if (host->ref_clk_enabled == on)
 		return 0;
+	dev_err(hba->dev, "%d %s on = %d\n", __LINE__, __func__, on);
 
 	ufs_mtk_ref_clk_notify(on, PRE_CHANGE, res);
 
@@ -343,6 +344,29 @@ static int ufs_mtk_setup_ref_clk(struct ufs_hba *hba, bool on)
 	} while (ktime_before(time_checked, timeout));
 
 	dev_err(hba->dev, "missing ack of refclk req, reg: 0x%x\n", value);
+	u32 val;
+	val = ufshcd_readl(hba, 0x22f0);
+	val &= ~(0xf0);
+	val |= 0x50;
+	ufshcd_writel(hba, val, 0x22f0);
+
+	val = ufshcd_readl(hba, REG_UFS_DEBUG_SEL);
+	val &= ~(0xfff0);
+	val |= 0x820;
+	ufshcd_writel(hba, val, REG_UFS_DEBUG_SEL);
+
+	val = ufshcd_readl(hba, REG_UFS_DEBUG_SEL_B0);
+	val &= ~(0xc);
+	val |= 0x0;
+	ufshcd_writel(hba, val, REG_UFS_DEBUG_SEL_B0);
+
+	val = ufshcd_readl(hba, REG_UFS_DEBUG_SEL_B1);
+	val &= ~(0xc);
+	val |= 0x4;
+	ufshcd_writel(hba, val, REG_UFS_DEBUG_SEL_B1);
+
+
+	dev_err(hba->dev, "REG_UFS_PROBE: 0x%x\n", ufshcd_readl(hba, REG_UFS_PROBE));
 
 	ufs_mtk_ref_clk_notify(host->ref_clk_enabled, POST_CHANGE, res);
 
@@ -1882,6 +1906,7 @@ static int ufs_mtk_system_suspend(struct device *dev)
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
 	int ret;
+	dev_err(hba->dev, "%d %s start\n", __LINE__, __func__);
 
 	ret = ufshcd_system_suspend(dev);
 	if (ret)
@@ -1891,7 +1916,7 @@ static int ufs_mtk_system_suspend(struct device *dev)
 
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(false, res);
-
+	
 	return 0;
 }
 
@@ -1899,6 +1924,7 @@ static int ufs_mtk_system_resume(struct device *dev)
 {
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
+	dev_err(hba->dev, "%d %s start\n", __LINE__, __func__);
 
 	ufs_mtk_dev_vreg_set_lpm(hba, false);
 
