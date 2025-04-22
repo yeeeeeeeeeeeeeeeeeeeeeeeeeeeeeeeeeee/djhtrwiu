@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a41cda5_c6fc23f9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4755,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-22T09:32:52Z",
+      "side": 1,
+      "message": "Prefer a time/jiffies based wait loop. See example in CL:6449237",
+      "revId": "03dc7ce0784373134a30440f0e7d47fcc25a1076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
