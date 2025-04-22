@@ -18,9 +18,6 @@
 
 #include "tlc_dp_hdcp.h"
 
-#define DP_SUPPORT_MAX_LINKRATE		DP_LINK_RATE_HBR3
-#define DP_SUPPORT_MAX_LANECOUNT	DP_2LANE
-#define DP_SUPPORT_DSC		1
 #define SUPPORT_YUV422		1
 
 #define DP_ENCODER_NUM		2
@@ -256,21 +253,6 @@ struct mtk_dp_efuse_fmt {
 	unsigned short default_val;
 };
 
-struct mtk_dp_data {
-	int bridge_type;
-	unsigned int smc_cmd;
-	const struct mtk_dp_efuse_fmt *efuse_fmt;
-	bool audio_supported;
-	bool audio_pkt_in_hblank_area;
-	u16 audio_m_div2_bit;
-	bool dsc_support;
-	bool mst_support;
-	u16 max_hdisplay;
-	u16 max_vdisplay;
-	u16 min_hdisplay;
-	u16 min_vdisplay;
-};
-
 struct dp_timing_parameter {
 	u16 htt;
 	u16 hde;
@@ -435,5 +417,39 @@ struct mtk_dp {
 	struct device *vdisp_ao_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
+};
+
+struct mtk_dp_data {
+	int bridge_type;
+	unsigned int smc_cmd;
+	const struct mtk_dp_efuse_fmt *efuse_fmt;
+	bool audio_supported;
+	bool audio_pkt_in_hblank_area;
+	u16 audio_m_div2_bit;
+	bool dsc_support;
+	bool mst_support;
+	u16 max_hdisplay;
+	u16 max_vdisplay;
+	u16 min_hdisplay;
+	u16 min_vdisplay;
+	void (*mac_power)(struct mtk_dp *mtk_dp);
+	void (*phy_patch)(struct mtk_dp *mtk_dp);
+	u32 phyd_dig_glb_offset;
+	u32 phyd_dig_lan0_offset;
+	u32 phyd_dig_lan1_offset;
+	u32 phyd_dig_lan2_offset;
+	u32 phyd_dig_lan3_offset;
+	u32 phyd_ana_glb_offset;
+	u32 phyd_ana_lan0_offset;
+	u32 phyd_ana_lan1_offset;
+	u32 phyd_ana_lan2_offset;
+	u32 phyd_ana_lan3_offset;
+	u8 support_max_linkrate;
+	u8 support_max_lanecount;
+	u8 encoder_num;
+	bool need_phy_lane_enable_set;
+	bool need_phy_flip_set;
+	u32 phy_4lane_ctrl_bit;
+	u32 phy_flip_ctrl_bit;
 };
 #endif
