@@ -94,6 +94,7 @@
 		regulator-min-microvolt = <1000000>;
 		regulator-max-microvolt = <1000000>;
 		enable-active-high;
+		regulator-enable-ramp-delay = <2000>;
 		gpio = <&pio 135 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&hdmi_pwr_pins>;
@@ -502,33 +503,27 @@ ap_i2c_hdmi: &i2c6 {
 	hdmibrdg: ite61620@58 {
 		compatible = "ite,it61620";
 		reg = <0x58>;
-		/* TODO(treapking): Make sure the driver works with this IRQ */
+		#sound-dai-cells = <0>;
 		interrupts-extended = <&pio 128 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&it61620_pins>;
-
 		reset-gpios = <&pio 127 GPIO_ACTIVE_LOW>;
-
-		/* TODO(treapking): Make sure the driver works with these supplies*/
 		ivdd-supply = <&pp1000_hdmi_x>;
 		ovdd-supply = <&pp3300_vio28_x>;
 		pwr18-supply = <&pp1800_vcamio_x>;
-
 		dsi-lanes = <4>;
-		status = "disabled";
+		status = "okay";
 
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
 
-			/* TODO(treapking): Uncomment this after DSI is ready.
 			port@0 {
 				reg = <0>;
 				it61620_dsi_in: endpoint {
 					remote-endpoint = <&dsi_out>;
 				};
 			};
-			*/
 
 			port@1 {
 				reg = <1>;
@@ -538,6 +533,14 @@ ap_i2c_hdmi: &i2c6 {
 			};
 		};
 	};
+};
+
+&dsi_out {
+	remote-endpoint = <&it61620_dsi_in>;
+};
+
+&mipi_tx_config0 {
+	status = "okay";
 };
 
 ap_i2c_tchpad: &i2c7 {
@@ -1129,7 +1132,7 @@ ap_i2c_tchpad: &i2c7 {
 		pins-int {
 			pinmux = <PINMUX_GPIO128__FUNC_GPIO128>;
 			input-enable;
-			bias-pull-up;
+			bias-disable;
 		};
 
 		pins-reset {
@@ -1532,8 +1535,20 @@ ap_i2c_tchpad: &i2c7 {
 			sound-dai = <&dp_tx>;
 		};
 	};
+
+	dai-link-4 {
+		link-name = "PCM_0_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&hdmibrdg>;
+		};
+	};
 };
 
+&dsi0 {
+	status = "okay";
+};
 
 &xhci0 {
 	status = "okay";
