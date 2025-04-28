@@ -1,5 +1,6 @@
 ccflags-y += -DCONFIG_GPU_$(shell echo $(MTK_PLATFORM) | tr a-z A-Z)
 ccflags-y += -DMALI_MTK_COMMON
+ccflags-y += -DMALI_MTK_COREMASK_CONDCHECK_ENABLE
 ccflags-y += -DMALI_MTK_DEBUG_FS
 ccflags-y += -DMALI_MTK_DEVFREQ_ENABLE
 ccflags-y += -DMALI_MTK_DEVFREQ_GOVERNOR
