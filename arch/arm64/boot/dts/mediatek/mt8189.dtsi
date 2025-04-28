@@ -1435,6 +1435,11 @@
 				 <&dispsys_config_clk CLK_MMSYS_1_DISP_DSI0>,
 				 <&mipi_tx_config0>;
 			clock-names = "engine", "digital", "hs";
+			status = "disabled";
+
+			port {
+				dsi_out: endpoint { };
+			};
 		};
 
 		disp_dvo0: disp-dvo0@14017000 {

@@ -104,14 +104,10 @@
 			};
 		};
 	};
+};
 
-	ports {
-		port {
-			dsi_out: endpoint {
-				remote-endpoint = <&panel_in1>;
-			};
-		};
-	};
+&dsi_out {
+	remote-endpoint = <&panel_in1>;
 };
 
 &mipi_tx_config0 {
