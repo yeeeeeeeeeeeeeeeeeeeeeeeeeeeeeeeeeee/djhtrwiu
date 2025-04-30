@@ -151,4 +151,6 @@ static inline void mtk_iommu_unbind(struct device *dev)
 	component_unbind_all(dev, &data->larb_imu);
 }
 
+int mtk_iommu_release_group_for_pcie(struct device *dev);
+
 #endif

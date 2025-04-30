@@ -735,14 +735,48 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 	mutex_lock(&data->mutex);
 	group = data->m4u_group[groupid];
 	if (!group) {
+		dev_info(dev, "iommu group is NULL\n");
 		group = iommu_group_alloc();
 		if (!IS_ERR(group))
 			data->m4u_group[groupid] = group;
 	} else {
+		dev_info(dev, "iommu group not NULL\n");
 		iommu_group_ref_get(group);
 	}
 	mutex_unlock(&data->mutex);
 	return group;
+}
+
+int mtk_iommu_release_group_for_pcie(struct device *dev)
+{
+	struct mtk_iommu_data *c_data = dev_iommu_priv_get(dev), *data;
+	struct list_head *hw_list = c_data->hw_list;
+	struct iommu_group *group;
+	unsigned int bankid, groupid;
+	int regionid;
+
+	data = mtk_iommu_get_frst_data(hw_list);
+	if (!data)
+		return -ENODEV;
+
+	regionid = mtk_iommu_get_iova_region_id(dev, data->plat_data);
+	if (regionid < 0)
+		return regionid;
+	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
+
+	groupid = bankid ? bankid : regionid;
+	mutex_lock(&data->mutex);
+	group = data->m4u_group[groupid];
+	if (!group) {
+		dev_info(dev, "iommu group is NULL\n");
+	} else {
+		dev_info(dev, "iommu group not NULL\n");
+		iommu_group_put(data->m4u_group[groupid]);
+		data->m4u_group[groupid] = NULL;
+	}
+	mutex_unlock(&data->mutex);
+
+	return 0;
 }
 
 static int mtk_iommu_of_xlate(struct device *dev, struct of_phandle_args *args)

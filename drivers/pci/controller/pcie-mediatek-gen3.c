@@ -928,6 +928,7 @@ static int mtk_pcie_remove(struct platform_device *pdev)
 {
 	struct mtk_gen3_pcie *pcie = platform_get_drvdata(pdev);
 	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
+	struct device *dev = &pdev->dev;
 
 	pci_lock_rescan_remove();
 	pci_stop_root_bus(host->bus);
@@ -936,6 +937,7 @@ static int mtk_pcie_remove(struct platform_device *pdev)
 
 	mtk_pcie_irq_teardown(pcie);
 	mtk_pcie_power_down(pcie);
+	mtk_iommu_release_group_for_pcie(dev);
 
 	return 0;
 }
