@@ -183,6 +183,8 @@ void MTKGPUQoS_mode(int seg_flag)
 
 	if (!gpu_bm_idx_inited) {
 		gpu_opp_num = gpufreq_get_opp_num(TARGET_DEFAULT);
+		WARN_ON(gpu_opp_num <= 0);
+
 		min_idx = gpu_opp_num - 1;
 		if (gpu_opp_high != -1)
 			high_idx = gpu_opp_high;
