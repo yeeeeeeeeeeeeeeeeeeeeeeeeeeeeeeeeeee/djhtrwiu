@@ -3112,8 +3112,8 @@ static bool ged_dvfs_policy(
 
 		/* Back to frame base when uncomplete time is smller than fb_timeout */
 		if (g_ged_frame_base_optimize &&
-				ged_get_policy_state() == POLICY_STATE_FB_FALLBACK &&
-				((u64)t_gpu_uncomplete * 1000) < fb_timeout) {
+		    ged_get_policy_state() == POLICY_STATE_FB_FALLBACK &&
+		    (t_gpu_uncomplete != -1) && ((u64)t_gpu_uncomplete * 1000) < fb_timeout) {
 			u64 fb_tmp_timer = fb_timeout - ((u64)t_gpu_uncomplete * 1000);
 			// consider workqueue latency
 			if (fb_tmp_timer > TIMER_LATENCY)
