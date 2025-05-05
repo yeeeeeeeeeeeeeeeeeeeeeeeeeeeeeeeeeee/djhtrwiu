@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a685fb_e676f4b9",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-05T08:59:35Z",
+      "side": 1,
+      "message": "Please add binding document for mt8189 part. file: Documentation/devicetree/bindings/remoteproc/mtk,scp.yaml",
+      "revId": "f784ee78a4ebb83d565071c581a78f762fa057ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
