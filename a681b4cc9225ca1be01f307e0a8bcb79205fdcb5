@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a2ed3f_be363d51",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-05-06T01:57:58Z",
+      "side": 1,
+      "message": "nit: update to one of below:\n\n1. one line comment, or\n2. use multiline comments along with the `SPDX-License...` line.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 3
+      },
+      "revId": "a681b4cc9225ca1be01f307e0a8bcb79205fdcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
