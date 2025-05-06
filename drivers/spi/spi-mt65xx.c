@@ -270,15 +270,9 @@ static const struct of_device_id mtk_spi_of_match[] = {
 	{ .compatible = "mediatek,mt6893-spi",
 		.data = (void *)&mt6893_compat,
 	},
-<<<<<<< HEAD
-=======
-	{ .compatible = "mediatek,mt8196-spi",
-		.data = (void *)&mt8196_compat,
-	},
 	{ .compatible = "mediatek,mt8189-spi",
 		.data = (void *)&mt8189_compat,
 	},
->>>>>>> 489a2de8934b36 (WIP: spi: Add spi compatible for mt8189 in spi-mt65xx.c)
 	{}
 };
 MODULE_DEVICE_TABLE(of, mtk_spi_of_match);

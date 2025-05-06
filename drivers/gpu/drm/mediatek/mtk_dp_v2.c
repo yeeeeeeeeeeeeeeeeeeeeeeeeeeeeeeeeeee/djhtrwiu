@@ -4340,7 +4340,7 @@ end:
 	mutex_unlock(&mtk_dp->hdcp_mutex);
 }
 
-static void mtk_dp_hdcp_enable(struct mtk_dp *mtk_dp)
+void mtk_dp_hdcp_enable(struct mtk_dp *mtk_dp)
 {
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
 		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] [HDCP] cable_plug_in:%d, dp_ready:%d",

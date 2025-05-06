@@ -1374,7 +1374,7 @@ static const struct mtk_dsi_driver_data mt8189_dsi_driver_data = {
 	.has_size_ctl = true,
 	.cmdq_long_packet_ctl = true,
 	.support_per_frame_lp = true,
-	.dsi_vm_cmd_con = 0x200,
+	.reg_vm_cmd_off = 0x200,
 	.max_linkrate_kbps = 1500000,
 };
 

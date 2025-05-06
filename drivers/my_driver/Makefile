@@ -1,1 +1,1 @@
-obj-y += my_driver.o
+#obj-y += my_driver.o

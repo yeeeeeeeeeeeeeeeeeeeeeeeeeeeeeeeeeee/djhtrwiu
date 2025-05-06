@@ -900,14 +900,11 @@ static void mtk_drm_dbg_gen_gamma_lut(void)
 static void mtk_drm_dbg_set_gamma_enable(u32 gamma_en)
 {
 	struct mtk_drm_dbg_table *table;
-	void __iomem *reg_va;
 	struct drm_color_lut *lut_data = NULL;
 
 	table = mtk_drm_dbg_find_comp("disp_gamma0");
 	if (!table || !table->reg_va)
 		return;
-
-	reg_va = table->reg_va;
 
 	mtk_drm_dbg("set gamma enable 0x%X\n", gamma_en);
 
@@ -989,7 +986,6 @@ ssize_t mtk_drm_dbg_write_file(char *file_name, char *buff, uint32_t len)
 {
 	struct file *fp = NULL;
 	ssize_t file_size;
-	int ret;
 
 	fp = filp_open(file_name, O_RDWR | O_CREAT | O_TRUNC, 0644);
 
@@ -1002,7 +998,6 @@ ssize_t mtk_drm_dbg_write_file(char *file_name, char *buff, uint32_t len)
 	file_size = kernel_write(fp, buff, len, &fp->f_pos);
 	mtk_drm_dbg("dump %s len[%u %zd] va:%px\n",
 		    file_name, len, file_size, buff);
-	ret = filp_close(fp, NULL);
 
 	return file_size;
 }

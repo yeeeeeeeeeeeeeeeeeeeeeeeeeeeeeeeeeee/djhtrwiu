@@ -8,6 +8,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/delay.h>
 #include <linux/init.h>
@@ -245,14 +246,13 @@ static int usb_dp_selector_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int usb_dp_selector_remove(struct platform_device *pdev)
+static void usb_dp_selector_remove(struct platform_device *pdev)
 {
 	struct usb_dp_selector *uds = platform_get_drvdata(pdev);
 
 	typec_mux_unregister(uds->mux);
 	typec_switch_unregister(uds->sw);
 	dev_dbg(&pdev->dev, " usb_dp_selector remove done\n");
-	return 0;
 }
 
 static const struct of_device_id usb_dp_selector_ids[] = {
