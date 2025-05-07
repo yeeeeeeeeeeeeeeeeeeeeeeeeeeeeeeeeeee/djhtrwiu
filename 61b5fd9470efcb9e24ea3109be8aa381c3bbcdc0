@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c6bfae_1c413c6c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T08:44:17Z",
+      "side": 1,
+      "message": "By making this change, this should no longer be assigned with a register space. Use a phandle to link to the device that can validly manipulate these registers to do so.",
+      "revId": "61b5fd9470efcb9e24ea3109be8aa381c3bbcdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
