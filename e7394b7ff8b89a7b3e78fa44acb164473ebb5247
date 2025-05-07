@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5949a53e_c5307460",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2025-05-07T13:54:20Z",
+      "side": 1,
+      "message": "I guess this shouldn\u0027t be here",
+      "fixSuggestions": [
+        {
+          "fixId": "a2be4723_93d37d77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c",
+              "range": {
+                "startLine": 2910,
+                "startChar": 0,
+                "endLine": 2911,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c",
+              "range": {
+                "startLine": 2952,
+                "startChar": 0,
+                "endLine": 2952,
+                "endChar": 0
+              },
+              "replacement": "\tif (smmu_domain-\u003estage \u003d\u003d ARM_SMMU_DOMAIN_S1)\n\t\tarm_smmu_free_cd_ptr(master, cdptr);\n"
+            },
+            {
+              "path": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c",
+              "range": {
+                "startLine": 3058,
+                "startChar": 0,
+                "endLine": 3058,
+                "endChar": 0
+              },
+              "replacement": "\tarm_smmu_free_cd_ptr(master, cdptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e7394b7ff8b89a7b3e78fa44acb164473ebb5247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
