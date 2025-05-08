@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2097695e_eb14a815",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-08T06:11:15Z",
+      "side": 1,
+      "message": "This should go in the CL that adds the PMIC.",
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3feb8c_9b1b709d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-08T06:11:15Z",
+      "side": 1,
+      "message": "There\u0027s no description of this in the bindings, nor is there any support for this in the driver.\n\nWhat are these nodes for?",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 5
+      },
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1774c5c0_81abe500",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-08T06:11:15Z",
+      "side": 1,
+      "message": "Add empty line before this for separation.",
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a046d90_a82a0da7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-08T06:11:15Z",
+      "side": 1,
+      "message": "It is not disabled in `mt6359.dtsi`, so I don\u0027t see why this is needed.",
+      "range": {
+        "startLine": 1845,
+        "startChar": 0,
+        "endLine": 1847,
+        "endChar": 2
+      },
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
