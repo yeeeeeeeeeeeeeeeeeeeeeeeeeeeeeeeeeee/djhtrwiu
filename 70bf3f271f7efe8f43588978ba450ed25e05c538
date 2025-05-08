@@ -1971,6 +1971,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d53e09cc_394e6a39",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-08T11:38:54Z",
+      "side": 1,
+      "message": "The more legit solution is adding something like `mtk,interconnect\u003d\u003c\u0026interconnect\u003e` in every caller\u0027s device tree node and using `of_find_node_by_phandle` to get this device.However, since this function has multiple caller, I\u0027m not sure how hard it would be at the first glance. If we really want to land this in short term, I would suggest to switch to `find_node_by_compatible`. At least, compatible string is more reliable than node name.",
+      "parentUuid": "a38e6cfc_fac25568",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5abeafc0_d245fa90",
         "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
         "patchSetId": 41
