@@ -1953,6 +1953,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a38e6cfc_fac25568",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-08T07:08:35Z",
+      "side": 1,
+      "message": "np \u003d of_find_node_by_name(NULL, \"interconnect\") is going to find \ndevice node: mmqos: interconnect,  then get pdev and driver data. no phandle can get.\nCould you please give an explicit example for how to use phandle, thank you.",
+      "parentUuid": "c3f79e2e_c740f004",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5abeafc0_d245fa90",
         "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
         "patchSetId": 41
