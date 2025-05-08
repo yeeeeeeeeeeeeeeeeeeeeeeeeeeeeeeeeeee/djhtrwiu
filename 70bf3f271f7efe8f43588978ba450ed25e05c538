@@ -1989,6 +1989,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d908a772_8d75254b",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-08T11:50:18Z",
+      "side": 1,
+      "message": "Yes, `of_find_node_by_compatible()` is better than `of_find_node_by_name()` when searching the whole device tree. Device node names are meant to be as generic as possible, so there could be multiple nodes called `interconnect`.",
+      "parentUuid": "d53e09cc_394e6a39",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5abeafc0_d245fa90",
         "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
         "patchSetId": 41
