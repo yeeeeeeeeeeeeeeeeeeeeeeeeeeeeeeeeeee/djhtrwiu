@@ -16,6 +16,24 @@
       "message": "By making this change, this should no longer be assigned with a register space. Use a phandle to link to the device that can validly manipulate these registers to do so.",
       "revId": "61b5fd9470efcb9e24ea3109be8aa381c3bbcdc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2925db_59ab46ff",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-08T02:21:40Z",
+      "side": 1,
+      "message": "Please confirm whether the following approach meets expectations. If there are no issues, it will be merged into qpu_qos. Thank you.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6520381",
+      "parentUuid": "32c6bfae_1c413c6c",
+      "revId": "61b5fd9470efcb9e24ea3109be8aa381c3bbcdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
