@@ -2005,6 +2005,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af5e4e9_a8427543",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-09T10:19:02Z",
+      "side": 1,
+      "message": "Thanks for your Suggestion，patch updated",
+      "parentUuid": "d908a772_8d75254b",
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abeafc0_d245fa90",
