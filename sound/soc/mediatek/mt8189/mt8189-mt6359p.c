@@ -5,7 +5,6 @@
  *  Copyright (c) 2025 MediaTek Inc.
  *  Author: Darren Ye <darren.ye@mediatek.com>
  */
-
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
 #include <sound/pcm_params.h>

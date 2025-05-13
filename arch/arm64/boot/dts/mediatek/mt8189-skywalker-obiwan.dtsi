@@ -27,12 +27,41 @@
 		pinctrl-0 = <&touch_pin_report>;
 		gpio = <&pio 14 GPIO_ACTIVE_LOW>;
 	};
+
+	rt1019p: audio-codec {
+		compatible = "realtek,rt1019p";
+		label = "rt1019p";
+		#sound-dai-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&audio_spk_en_pins>;
+		sdb-gpios = <&pio 5 GPIO_ACTIVE_HIGH>;
+	};
 };
 
 &spi1 {
 	status = "disabled";
 
 	/delete-node/ cros_ec_fp;
+};
+
+&i2c2 {
+	/delete-node/ audio-codec@1a;
+
+	rt5682s: rt5682s@1a {
+		compatible = "realtek,rt5682s";
+		reg = <0x1a>;
+		interrupts-extended = <&pio 4 IRQ_TYPE_EDGE_BOTH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&audio_codec_pins>;
+		#sound-dai-cells = <0>;
+
+		AVDD-supply = <&mt6359_vio18_ldo_reg>;
+		DBVDD-supply = <&mt6359_vio18_ldo_reg>;
+		LDO1-IN-supply = <&mt6359_vio18_ldo_reg>;
+		MICVDD-supply = <&pp3300_z1>;
+		realtek,jd-src = <1>;
+		status = "okay";
+	};
 };
 
 &ap_i2c_tchpad  {
@@ -277,3 +306,62 @@
 	};
 };
 
+&sound {
+	compatible = "mediatek,mt8189-rt5682s-sound";
+	model = "mt8189_1019_rt5682s";
+	status = "okay";
+
+	audio-routing = "I2SOUT1", "ETDMOUT_SPK_PIN",
+			"I2SOUT0", "ETDMIN_HP_PIN",
+			"I2SOUT0", "ETDMOUT_HP_PIN",
+			"I2SIN0", "ETDMIN_HP_PIN",
+			"I2SIN0", "ETDMOUT_HP_PIN",
+			"IN1P", "Headset Mic",
+			"PCM 0 Playback", "ETDMOUT_HDMI_PIN",
+			"AP DMIC Capture", "AP_DMIC0_PIN",
+			"AP DMIC CH34 Capture", "AP_DMIC1_PIN";
+
+	dai-link-0 {
+		link-name = "I2SOUT1_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&rt1019p>;
+		};
+	};
+
+	dai-link-1 {
+		link-name = "I2SOUT0_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&rt5682s>;
+		};
+	};
+
+	dai-link-2 {
+		link-name = "I2SIN0_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&rt5682s>;
+		};
+	};
+
+	dai-link-3 {
+		link-name = "TDM_DPTX_BE";
+
+		codec {
+			sound-dai = <&dp_tx>;
+		};
+	};
+
+	/* dai-link-4 {
+		link-name = "PCM_0_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&hdmibrdg>;
+		};
+	}; */
+};
