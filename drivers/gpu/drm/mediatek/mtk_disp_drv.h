@@ -47,7 +47,7 @@ int mtk_disp_blender_clk_enable(struct device *dev);
 void mtk_disp_blender_clk_disable(struct device *dev);
 void mtk_disp_blender_config(struct device *dev, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc, enum mtk_disp_blender_layer blender,
+			     unsigned int bpc, bool most_top, bool most_bottom,
 			     struct cmdq_pkt *cmdq_pkt);
 void mtk_disp_blender_layer_config(struct device *dev, struct mtk_plane_state *state,
 				   struct cmdq_pkt *cmdq_pkt);
@@ -56,8 +56,8 @@ int mtk_disp_exdma_clk_enable(struct device *dev);
 void mtk_disp_exdma_clk_disable(struct device *dev);
 void mtk_disp_exdma_start(struct device *dev, struct cmdq_pkt *cmdq_pkt);
 void mtk_disp_exdma_stop(struct device *dev, struct cmdq_pkt *cmdq_pkt);
-void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
-			   struct cmdq_pkt *cmdq_pkt);
+void mtk_disp_exdma_layer_config(struct device *dev, struct mtk_plane_state *state,
+				 struct cmdq_pkt *cmdq_pkt);
 const u32 *mtk_disp_exdma_get_formats(struct device *dev);
 size_t mtk_disp_exdma_get_num_formats(struct device *dev);
 
@@ -198,6 +198,8 @@ void mtk_ovlsys_adaptor_connect(struct device *dev, struct device *mmsys_dev,
 				unsigned int next);
 void mtk_ovlsys_adaptor_disconnect(struct device *dev, struct device *mmsys_dev,
 				   unsigned int next);
+int mtk_ovlsys_adaptor_power_on(struct device *dev);
+void mtk_ovlsys_adaptor_power_off(struct device *dev);
 int mtk_ovlsys_adaptor_clk_enable(struct device *dev);
 void mtk_ovlsys_adaptor_clk_disable(struct device *dev);
 void mtk_ovlsys_adaptor_config(struct device *dev, unsigned int w,

@@ -91,7 +91,6 @@ struct mtk_drm_private {
 
 struct mtk_drm_ovlsys_private {
 	struct device *mmsys_dev;
-	struct device *mutex_dev;
 	unsigned int use_path;
 };
 

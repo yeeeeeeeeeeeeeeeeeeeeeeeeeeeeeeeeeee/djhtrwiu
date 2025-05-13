@@ -679,7 +679,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 	/* Need to set sof source for all mmsys mutexes in this crtc */
 	for (j = 0; j < MAX_MMSYS; j++)
 		if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
-			mtk_mutex_write_comp_sof(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
+			mtk_mutex_add_comp_sof(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
@@ -1181,13 +1181,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 		if (mtk_crtc->exist[i])
 			mmsys_cnt++;
 
-	if (mmsys_cnt == 1) {
-		ret = mtk_ddp_comp_power_on(comp);
-		if (ret < 0) {
-			DRM_DEV_ERROR(comp->dev, "Failed to enable power domain: %d\n", ret);
-			return;
-		}
-	} else {
+	if (mmsys_cnt > 1) {
 		for (i = 0; i < MAX_MMSYS; i++) {
 			if (!mtk_crtc->exist[i])
 				continue;
@@ -1201,6 +1195,12 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 				return;
 			}
 		}
+	}
+
+	ret = mtk_ddp_comp_power_on(comp);
+	if (ret < 0) {
+		DRM_DEV_ERROR(comp->dev, "Failed to enable power domain: %d\n", ret);
+		return;
 	}
 
 	mtk_crtc_update_output(crtc, state);
@@ -1252,10 +1252,6 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 
 	mtk_crtc_disable_secure_state(crtc);
 
-	for (i = 0; i < MAX_MMSYS; i++)
-		if (mtk_crtc->exist[i])
-			mmsys_cnt++;
-
 	/* Set all pending plane state to disabled */
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
@@ -1280,18 +1276,20 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 
 	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
+	mtk_ddp_comp_power_off(comp);
 
-	if (mmsys_cnt == 1) {
-		ret = pm_runtime_put(comp->dev);
-		if (ret < 0)
-			DRM_DEV_ERROR(comp->dev, "Failed to disable power domain: %d\n", ret);
-	} else {
+	for (i = 0; i < MAX_MMSYS; i++)
+		if (mtk_crtc->exist[i])
+			mmsys_cnt++;
+
+	if (mmsys_cnt > 1) {
 		for (i = 0; i < MAX_MMSYS; i++) {
 			if (mtk_crtc->exist[i]) {
 				ret = pm_runtime_put(mtk_crtc->mmsys_dev[i]);
 				if (ret < 0)
 					DRM_DEV_ERROR(mtk_crtc->mmsys_dev[i],
-						      "Failed to disable power domain: %d\n", ret);
+						      "Failed to disable power domain: %d\n",
+						      ret);
 			}
 		}
 	}

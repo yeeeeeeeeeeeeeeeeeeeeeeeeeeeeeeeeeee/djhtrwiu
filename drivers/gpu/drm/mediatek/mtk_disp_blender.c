@@ -21,26 +21,26 @@
 #include "mtk_disp_drv.h"
 #include "mtk_drm_drv.h"
 #include "mtk_disp_blender.h"
+#include "mtk_disp_ovl.h"
 
 #define DISP_REG_OVL_BLD_DATAPATH_CON			0x010
 #define OVL_BLD_BGCLR_IN_SEL					BIT(0)
 #define OVL_BLD_BGCLR_OUT_TO_PROC				BIT(4)
 #define OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER				BIT(5)
-
 #define DISP_REG_OVL_BLD_EN				0x020
 #define OVL_BLD_EN						BIT(0)
 #define OVL_BLD_FORCE_RELAY_MODE				BIT(4)
-#define OVL_RELAY_MODE						BIT(5)
+#define OVL_BLD_RELAY_MODE					BIT(5)
 #define DISP_REG_OVL_BLD_RST				0x024
 #define OVL_BLD_RST						BIT(0)
 #define DISP_REG_OVL_BLD_SHADOW_CTRL			0x028
-#define DISP_OVL_BLD_BYPASS_SHADOW				BIT(2)
-#define DISP_OVL_BLD_BGCLR_BALCK			0xff000000
+#define OVL_BLD_BYPASS_SHADOW					BIT(2)
+#define DISP_REG_OVL_BLD_BGCLR_BALCK			0xff000000
 #define DISP_REG_OVL_BLD_ROI_SIZE			0x030
 #define DISP_REG_OVL_BLD_L_EN				0x040
 #define OVL_BLD_L_EN						BIT(0)
-#define DISP_REG_BLD_OVL_OFFSET				0x044
-#define DISP_REG_BLD_OVL_SRC_SIZE			0x048
+#define DISP_REG_OVL_BLD_OFFSET				0x044
+#define DISP_REG_OVL_BLD_SRC_SIZE			0x048
 #define DISP_REG_OVL_BLD_L0_CLRFMT			0x050
 #define OVL_BLD_CON_FLD_CLRFMT					GENMASK(3, 0)
 #define OVL_BLD_CON_CLRFMT_MAN					BIT(4)
@@ -48,33 +48,14 @@
 #define OVL_BLD_CON_CLRFMT_NB_10_BIT				BIT(8)
 #define OVL_BLD_CON_BYTE_SWAP					BIT(16)
 #define OVL_BLD_CON_RGB_SWAP					BIT(17)
-#define OVL_BLD_CON_CLRFMT_RGB565				0x000
-#define OVL_BLD_CON_CLRFMT_BGR888				0x001
-#define OVL_BLD_CON_CLRFMT_BGRA8888				0x002
-#define OVL_BLD_CON_CLRFMT_ABGRB8888				0x003
-#define OVL_BLD_CON_CLRFMT_UYVY					0x004
-#define OVL_BLD_CON_CLRFMT_YUYV					0x005
-#define OVL_BLD_CON_CLRFMT_BGR565				(0x000 | OVL_BLD_CON_BYTE_SWAP)
-#define OVL_BLD_CON_CLRFMT_RGB888				(0x001 | OVL_BLD_CON_BYTE_SWAP)
-#define OVL_BLD_CON_CLRFMT_RGBA8888				(0x002 | OVL_BLD_CON_BYTE_SWAP)
-#define OVL_BLD_CON_CLRFMT_ARGB8888				(0x003 | OVL_BLD_CON_BYTE_SWAP)
-#define OVL_BLD_CON_CLRFMT_VYUY					(0x004 | OVL_BLD_CON_BYTE_SWAP)
-#define OVL_BLD_CON_CLRFMT_YVYU					(0x005 | OVL_BLD_CON_BYTE_SWAP)
-#define OVL_BLD_CON_CLRFMT_PBGRA8888				(0x003 | OVL_BLD_CON_CLRFMT_MAN)
-#define OVL_BLD_CON_CLRFMT_PARGB8888				(OVL_BLD_CON_CLRFMT_PBGRA8888 | \
-								 OVL_BLD_CON_BYTE_SWAP)
-#define OVL_BLD_CON_CLRFMT_PRGBA8888				(OVL_BLD_CON_CLRFMT_PBGRA8888 | \
-								 OVL_BLD_CON_RGB_SWAP)
-#define OVL_BLD_CON_CLRFMT_PABGR8888				(OVL_BLD_CON_CLRFMT_PBGRA8888 | \
-								 OVL_BLD_CON_RGB_SWAP | \
-								 OVL_BLD_CON_BYTE_SWAP)
 #define DISP_REG_OVL_BLD_BGCLR_CLR			0x104
 #define DISP_REG_OVL_BLD_L_CON2				0x200
 #define OVL_BLD_L_ALPHA						GENMASK(7, 0)
 #define OVL_BLD_L_ALPHA_EN					BIT(12)
-#define DISP_REG_OVL_BLD_L0_PITCH			0x208
-#define OVL_L0_CONST_BLD					BIT(24)
+#define DISP_REG_OVL_BLD_L0_ALPHA_SEL			0x208
+#define OVL_BLD_L0_CONST					BIT(24)
 #define DISP_REG_OVL_BLD_L0_CLR				0x20c
+#define OVL_BLD_CON_CLRFMT_MAN					BIT(4)
 
 struct mtk_disp_blender {
 	void __iomem		*regs;
@@ -82,82 +63,13 @@ struct mtk_disp_blender {
 	struct cmdq_client_reg	cmdq_reg;
 };
 
-static inline bool is_10bit_rgb(u32 fmt)
-{
-	switch (fmt) {
-	case DRM_FORMAT_XRGB2101010:
-	case DRM_FORMAT_ARGB2101010:
-	case DRM_FORMAT_RGBX1010102:
-	case DRM_FORMAT_RGBA1010102:
-	case DRM_FORMAT_XBGR2101010:
-	case DRM_FORMAT_ABGR2101010:
-	case DRM_FORMAT_BGRX1010102:
-	case DRM_FORMAT_BGRA1010102:
-		return true;
-	}
-	return false;
-}
-
-static unsigned int mtk_disp_blender_fmt_convert(unsigned int fmt, unsigned int blend_mode)
-{
-	/*
-	 * DRM_FORMAT: bit 32->0, BLD_FMT: bit 0->32,
-	 * so DRM_FORMAT_RGB888 = OVL_BLD_CON_CLRFMT_BGR888
-	 */
-	switch (fmt) {
-	default:
-	case DRM_FORMAT_BGR565:
-		return OVL_BLD_CON_CLRFMT_RGB565;
-	case DRM_FORMAT_RGB565:
-		return OVL_BLD_CON_CLRFMT_BGR565;
-	case DRM_FORMAT_RGB888:
-		return OVL_BLD_CON_CLRFMT_BGR888;
-	case DRM_FORMAT_BGR888:
-		return OVL_BLD_CON_CLRFMT_RGB888;
-	case DRM_FORMAT_RGBX8888:
-	case DRM_FORMAT_RGBA8888:
-	case DRM_FORMAT_RGBX1010102:
-	case DRM_FORMAT_RGBA1010102:
-		return ((blend_mode == DRM_MODE_BLEND_PREMULTI) ?
-			OVL_BLD_CON_CLRFMT_PABGR8888 : OVL_BLD_CON_CLRFMT_ABGRB8888) |
-			(is_10bit_rgb(fmt) ? OVL_BLD_CON_CLRFMT_NB_10_BIT : 0);
-	case DRM_FORMAT_BGRX8888:
-	case DRM_FORMAT_BGRA8888:
-	case DRM_FORMAT_BGRX1010102:
-	case DRM_FORMAT_BGRA1010102:
-		return ((blend_mode == DRM_MODE_BLEND_PREMULTI) ?
-			OVL_BLD_CON_CLRFMT_PARGB8888 : OVL_BLD_CON_CLRFMT_ARGB8888) |
-			(is_10bit_rgb(fmt) ? OVL_BLD_CON_CLRFMT_NB_10_BIT : 0);
-	case DRM_FORMAT_XRGB8888:
-	case DRM_FORMAT_ARGB8888:
-	case DRM_FORMAT_XRGB2101010:
-	case DRM_FORMAT_ARGB2101010:
-		return ((blend_mode == DRM_MODE_BLEND_PREMULTI) ?
-			OVL_BLD_CON_CLRFMT_PBGRA8888 : OVL_BLD_CON_CLRFMT_BGRA8888) |
-			(is_10bit_rgb(fmt) ? OVL_BLD_CON_CLRFMT_NB_10_BIT : 0);
-	case DRM_FORMAT_XBGR8888:
-	case DRM_FORMAT_ABGR8888:
-	case DRM_FORMAT_XBGR2101010:
-	case DRM_FORMAT_ABGR2101010:
-		return ((blend_mode == DRM_MODE_BLEND_PREMULTI) ?
-			OVL_BLD_CON_CLRFMT_PRGBA8888 : OVL_BLD_CON_CLRFMT_RGBA8888) |
-			(is_10bit_rgb(fmt) ? OVL_BLD_CON_CLRFMT_NB_10_BIT : 0);
-	case DRM_FORMAT_UYVY:
-		return OVL_BLD_CON_CLRFMT_UYVY;
-	case DRM_FORMAT_YUYV:
-		return OVL_BLD_CON_CLRFMT_YUYV;
-	}
-}
-
 void mtk_disp_blender_layer_config(struct device *dev, struct mtk_plane_state *state,
 				   struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_blender *priv = dev_get_drvdata(dev);
 	struct mtk_plane_pending_state *pending = &state->pending;
-	unsigned int align_width = ALIGN_DOWN(pending->width, 2);
-	unsigned int alpha;
-	unsigned int clrfmt;
-	unsigned int blend_mode = DRM_MODE_BLEND_PIXEL_NONE;
+	u32 alpha, clrfmt, ignore_pixel_alpha = 0;
+	u32 blend_mode = mtk_ovl_get_blend_mode(state, MTK_OVL_SUPPORT_BLEND_MODES);
 
 	if (!pending->enable) {
 		mtk_ddp_write(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_L_EN);
@@ -165,82 +77,75 @@ void mtk_disp_blender_layer_config(struct device *dev, struct mtk_plane_state *s
 	}
 
 	mtk_ddp_write(cmdq_pkt, pending->y << 16 | pending->x, &priv->cmdq_reg, priv->regs,
-		      DISP_REG_BLD_OVL_OFFSET);
+		      DISP_REG_OVL_BLD_OFFSET);
+	mtk_ddp_write(cmdq_pkt, pending->height << 16 | pending->width, &priv->cmdq_reg,
+		      priv->regs, DISP_REG_OVL_BLD_SRC_SIZE);
 
-	mtk_ddp_write(cmdq_pkt, pending->height << 16 | align_width, &priv->cmdq_reg, priv->regs,
-		      DISP_REG_BLD_OVL_SRC_SIZE);
-
-	if (state->base.fb && state->base.fb->format->has_alpha)
-		blend_mode = state->base.pixel_blend_mode;
-
-	clrfmt = mtk_disp_blender_fmt_convert(pending->format, blend_mode);
-
+	clrfmt = mtk_ovl_fmt_convert(pending->format, blend_mode, true, false, 0,
+				     OVL_BLD_CON_CLRFMT_MAN, OVL_BLD_CON_BYTE_SWAP,
+				     OVL_BLD_CON_RGB_SWAP);
+	clrfmt |= mtk_ovl_is_10bit_rgb(pending->format) ? OVL_BLD_CON_CLRFMT_NB_10_BIT : 0;
 	mtk_ddp_write_mask(cmdq_pkt, clrfmt, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_BLD_L0_CLRFMT, OVL_BLD_CON_CLRFMT_MAN |
 			   OVL_BLD_CON_RGB_SWAP |  OVL_BLD_CON_BYTE_SWAP |
 			   OVL_BLD_CON_FLD_CLRFMT | OVL_BLD_CON_FLD_CLRFMT_NB);
 
-	alpha = (0xFF & (state->base.alpha >> 8)) | OVL_BLD_L_ALPHA_EN;
+	if (mtk_ovl_is_ignore_pixel_alpha(state, blend_mode))
+		ignore_pixel_alpha = OVL_BLD_L0_CONST;
+	mtk_ddp_write_mask(cmdq_pkt, ignore_pixel_alpha, &priv->cmdq_reg, priv->regs,
+			   DISP_REG_OVL_BLD_L0_ALPHA_SEL, OVL_BLD_L0_CONST);
+
+	alpha = (OVL_BLD_L_ALPHA & (state->base.alpha >> 8)) | OVL_BLD_L_ALPHA_EN;
 	mtk_ddp_write_mask(cmdq_pkt, alpha, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_BLD_L_CON2, OVL_BLD_L_ALPHA_EN | OVL_BLD_L_ALPHA);
 
 	mtk_ddp_write(cmdq_pkt, OVL_BLD_L_EN, &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_L_EN);
-
-	if (blend_mode == DRM_MODE_BLEND_PIXEL_NONE)
-		mtk_ddp_write_mask(cmdq_pkt, OVL_L0_CONST_BLD, &priv->cmdq_reg, priv->regs,
-				   DISP_REG_OVL_BLD_L0_PITCH, OVL_L0_CONST_BLD);
-	else
-		mtk_ddp_write_mask(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs,
-				   DISP_REG_OVL_BLD_L0_PITCH, OVL_L0_CONST_BLD);
 }
 
 void mtk_disp_blender_config(struct device *dev, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc, enum mtk_disp_blender_layer blender,
-			     struct cmdq_pkt *cmdq_pkt)
+			     unsigned int bpc, bool most_top,
+			     bool most_bottom, struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_blender *priv = dev_get_drvdata(dev);
-	unsigned int tmp;
+	u32 datapath;
 
 	dev_dbg(dev, "%s-w:%d, h:%d\n", __func__, w, h);
-
-	tmp = readl(priv->regs + DISP_REG_OVL_BLD_SHADOW_CTRL);
-	tmp = tmp | DISP_OVL_BLD_BYPASS_SHADOW;
-	writel(tmp, priv->regs + DISP_REG_OVL_BLD_SHADOW_CTRL);
-
 	mtk_ddp_write(cmdq_pkt, h << 16 | w, &priv->cmdq_reg, priv->regs,
 		      DISP_REG_OVL_BLD_ROI_SIZE);
-	mtk_ddp_write(cmdq_pkt, DISP_OVL_BLD_BGCLR_BALCK, &priv->cmdq_reg, priv->regs,
+	mtk_ddp_write(cmdq_pkt, DISP_REG_OVL_BLD_BGCLR_BALCK, &priv->cmdq_reg, priv->regs,
 		      DISP_REG_OVL_BLD_BGCLR_CLR);
-	mtk_ddp_write(cmdq_pkt, DISP_OVL_BLD_BGCLR_BALCK, &priv->cmdq_reg, priv->regs,
+	/*
+	 * The input source of blender layer can be EXDMA layer output or
+	 * the blender constant layer itself.
+	 * This color setting is configured for the blender constant layer.
+	 */
+	mtk_ddp_write(cmdq_pkt, DISP_REG_OVL_BLD_BGCLR_BALCK, &priv->cmdq_reg, priv->regs,
 		      DISP_REG_OVL_BLD_L0_CLR);
 
-	if (blender == FIRST_BLENDER)
-		mtk_ddp_write_mask(cmdq_pkt, OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER,
-				   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_DATAPATH_CON,
-				   OVL_BLD_BGCLR_OUT_TO_PROC | OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER |
-				   OVL_BLD_BGCLR_IN_SEL);
-	else if (blender == LAST_BLENDER)
-		mtk_ddp_write_mask(cmdq_pkt, OVL_BLD_BGCLR_OUT_TO_PROC | OVL_BLD_BGCLR_IN_SEL,
-				   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_DATAPATH_CON,
-				   OVL_BLD_BGCLR_OUT_TO_PROC | OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER |
-				   OVL_BLD_BGCLR_IN_SEL);
-	else if (blender == SINGLE_BLENDER)
-		mtk_ddp_write_mask(cmdq_pkt, OVL_BLD_BGCLR_OUT_TO_PROC,
-				   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_DATAPATH_CON,
-				   OVL_BLD_BGCLR_OUT_TO_PROC | OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER |
-				   OVL_BLD_BGCLR_IN_SEL);
+	if (most_top)
+		datapath = OVL_BLD_BGCLR_OUT_TO_PROC;
 	else
-		mtk_ddp_write_mask(cmdq_pkt, OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER | OVL_BLD_BGCLR_IN_SEL,
-				   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_DATAPATH_CON,
-				   OVL_BLD_BGCLR_OUT_TO_PROC | OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER |
-				   OVL_BLD_BGCLR_IN_SEL);
+		datapath = OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER;
+	/*
+	 * The primary input is from EXDMA and the second input
+	 * is optionally from another blender
+	 */
+	if (!most_bottom)
+		datapath |= OVL_BLD_BGCLR_IN_SEL;
+
+	mtk_ddp_write_mask(cmdq_pkt, datapath,
+			   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_DATAPATH_CON,
+			   OVL_BLD_BGCLR_OUT_TO_PROC | OVL_BLD_BGCLR_OUT_TO_NEXT_LAYER |
+			   OVL_BLD_BGCLR_IN_SEL);
 }
 
 void mtk_disp_blender_start(struct device *dev, struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_blender *priv = dev_get_drvdata(dev);
 
+	mtk_ddp_write_mask(cmdq_pkt, OVL_BLD_BYPASS_SHADOW, &priv->cmdq_reg, priv->regs,
+			   DISP_REG_OVL_BLD_SHADOW_CTRL, OVL_BLD_BYPASS_SHADOW);
 	mtk_ddp_write_mask(cmdq_pkt, OVL_BLD_EN, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_BLD_EN, OVL_BLD_EN);
 }
@@ -249,9 +154,9 @@ void mtk_disp_blender_stop(struct device *dev, struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_blender *priv = dev_get_drvdata(dev);
 
-	mtk_ddp_write(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_L_EN);
 	mtk_ddp_write_mask(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_BLD_EN, OVL_BLD_EN);
+
 	mtk_ddp_write_mask(cmdq_pkt, OVL_BLD_RST, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_BLD_RST, OVL_BLD_RST);
 	mtk_ddp_write_mask(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs,
@@ -274,9 +179,7 @@ void mtk_disp_blender_clk_disable(struct device *dev)
 
 u32 mtk_disp_blender_get_blend_modes(struct device *dev)
 {
-	return BIT(DRM_MODE_BLEND_PREMULTI) |
-	       BIT(DRM_MODE_BLEND_COVERAGE) |
-	       BIT(DRM_MODE_BLEND_PIXEL_NONE);
+	return MTK_OVL_SUPPORT_BLEND_MODES;
 }
 
 static int mtk_disp_blender_bind(struct device *dev, struct device *master,

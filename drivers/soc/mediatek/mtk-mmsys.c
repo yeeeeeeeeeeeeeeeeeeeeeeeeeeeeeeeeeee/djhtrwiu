@@ -4,6 +4,7 @@
  * Author: James Liao <jamesjj.liao@mediatek.com>
  */
 
+#include <linux/bitfield.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/device.h>
@@ -306,6 +307,7 @@ void mtk_mmsys_ddp_config(struct device *dev, enum mtk_ddp_comp_id comp_id,
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const struct mtk_mmsys_async_info *async = mmsys->data->async_info;
 	int i;
+	u32 val;
 
 	if (!mmsys->data->num_async_info)
 		return;
@@ -317,8 +319,9 @@ void mtk_mmsys_ddp_config(struct device *dev, enum mtk_ddp_comp_id comp_id,
 	if (i == mmsys->data->num_async_info)
 		return;
 
-	mtk_mmsys_update_bits(mmsys, async[i].offset, async[i].mask,
-			      height << 16 | width, cmdq_pkt);
+	val = FIELD_PREP(GENMASK(31, 16), height);
+	val |= FIELD_PREP(GENMASK(15, 0), width);
+	mtk_mmsys_update_bits(mmsys, async[i].offset, async[i].mask, val, cmdq_pkt);
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_ddp_config);
 

@@ -7,6 +7,7 @@
 #include <drm/drm_framebuffer.h>
 #include <linux/clk.h>
 #include <linux/component.h>
+#include <linux/of.h>
 #include <linux/of_device.h>
 #include <linux/of_address.h>
 #include <linux/platform_device.h>
@@ -16,19 +17,18 @@
 
 #include "mtk_crtc.h"
 #include "mtk_ddp_comp.h"
-#include <linux/of.h>
-#include "mtk_drm_drv.h"
 #include "mtk_disp_outproc.h"
+#include "mtk_drm_drv.h"
 
 #define DISP_REG_OVL_OUTPROC_INTEN				0x004
 #define OVL_OUTPROC_FME_CPL_INTEN					BIT(1)
 #define DISP_REG_OVL_OUTPROC_INTSTA				0x008
-#define DISP_REG_OVL_OUTPROC_DATAPATH_CON			0x010
-#define DATAPATH_CON_OUTPUT_CLAMP					BIT(26)
 #define DISP_REG_OVL_OUTPROC_TRIG				0x00c
 #define OVL_OUTPROC_SW_TRIG						BIT(0)
 #define OVL_OUTPROC_CRC_EN						BIT(8)
 #define OVL_OUTPROC_CRC_CLR						BIT(9)
+#define DISP_REG_OVL_OUTPROC_DATAPATH_CON			0x010
+#define OVL_OUTPROC_DATAPATH_CON_OUTPUT_CLAMP				BIT(26)
 #define DISP_REG_OVL_OUTPROC_EN					0x020
 #define OVL_OUTPROC_OVL_EN						BIT(0)
 #define DISP_REG_OVL_OUTPROC_RST				0x024
@@ -131,18 +131,14 @@ void mtk_disp_outproc_config(struct device *dev, unsigned int w,
 			     unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_outproc *priv = dev_get_drvdata(dev);
-	unsigned int tmp;
 
 	dev_dbg(dev, "%s-w:%d, h:%d\n", __func__, w, h);
-
-	tmp = readl(priv->regs + DISP_REG_OVL_OUTPROC_SHADOW_CTRL);
-	tmp = tmp | OVL_OUTPROC_BYPASS_SHADOW;
-	writel(tmp, priv->regs + DISP_REG_OVL_OUTPROC_SHADOW_CTRL);
-
-	mtk_ddp_write_mask(cmdq_pkt, h << 16 | w, &priv->cmdq_reg, priv->regs,
-			   DISP_REG_OVL_OUTPROC_ROI_SIZE, ~0);
-	mtk_ddp_write_mask(cmdq_pkt, DATAPATH_CON_OUTPUT_CLAMP, &priv->cmdq_reg, priv->regs,
-			   DISP_REG_OVL_OUTPROC_DATAPATH_CON, DATAPATH_CON_OUTPUT_CLAMP);
+	mtk_ddp_write(cmdq_pkt, h << 16 | w, &priv->cmdq_reg, priv->regs,
+		      DISP_REG_OVL_OUTPROC_ROI_SIZE);
+	mtk_ddp_write_mask(cmdq_pkt, OVL_OUTPROC_DATAPATH_CON_OUTPUT_CLAMP,
+			   &priv->cmdq_reg, priv->regs,
+			   DISP_REG_OVL_OUTPROC_DATAPATH_CON,
+			   OVL_OUTPROC_DATAPATH_CON_OUTPUT_CLAMP);
 }
 
 void mtk_disp_outproc_start(struct device *dev)
@@ -151,21 +147,20 @@ void mtk_disp_outproc_start(struct device *dev)
 	unsigned int crc_mode_en  = OVL_OUTPROC_HG_FOVL_CK_ON |
 				    OVL_OUTPROC_HF_FOVL_CK_ON |
 				    OVL_OUTPROC_OP_8BIT_MODE;
+	unsigned int tmp;
 
-	mtk_ddp_write_mask(NULL, OVL_OUTPROC_RST, &priv->cmdq_reg, priv->regs,
-			   DISP_REG_OVL_OUTPROC_RST, OVL_OUTPROC_RST);
-	mtk_ddp_write_mask(NULL, 0, &priv->cmdq_reg, priv->regs,
-			   DISP_REG_OVL_OUTPROC_RST, OVL_OUTPROC_RST);
-	mtk_ddp_write(NULL, 0, &priv->cmdq_reg, priv->regs,
-		      DISP_REG_OVL_OUTPROC_INTSTA);
-	mtk_ddp_write_mask(NULL, OVL_OUTPROC_OVL_EN, &priv->cmdq_reg, priv->regs,
-			   DISP_REG_OVL_OUTPROC_EN, OVL_OUTPROC_OVL_EN);
+	tmp = readl(priv->regs + DISP_REG_OVL_OUTPROC_SHADOW_CTRL);
+	tmp = tmp | OVL_OUTPROC_BYPASS_SHADOW;
+	writel(tmp, priv->regs + DISP_REG_OVL_OUTPROC_SHADOW_CTRL);
+
+	writel(0, priv->regs + DISP_REG_OVL_OUTPROC_INTSTA);
+	writel(OVL_OUTPROC_OVL_EN, priv->regs + DISP_REG_OVL_OUTPROC_EN);
 
 	if (priv->crc.cnt) {
-		mtk_ddp_write_mask(NULL, crc_mode_en, &priv->cmdq_reg, priv->regs,
-				 DISP_REG_OVL_OUTPROC_MODE, crc_mode_en);
-		mtk_ddp_write(NULL, OVL_OUTPROC_CRC_EN, &priv->cmdq_reg, priv->regs,
-			      DISP_REG_OVL_OUTPROC_TRIG);
+		tmp = readl(priv->regs + DISP_REG_OVL_OUTPROC_MODE);
+		tmp = tmp | crc_mode_en;
+		writel(tmp, priv->regs + DISP_REG_OVL_OUTPROC_MODE);
+		writel(OVL_OUTPROC_CRC_EN, priv->regs + DISP_REG_OVL_OUTPROC_TRIG);
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 		mtk_crtc_start_crc_cmdq(&priv->crc);
@@ -180,19 +175,22 @@ void mtk_disp_outproc_stop(struct device *dev)
 				    OVL_OUTPROC_HF_FOVL_CK_ON |
 				    OVL_OUTPROC_OP_8BIT_MODE;
 
-	mtk_ddp_write(NULL, 0, &priv->cmdq_reg, priv->regs,
-		      DISP_REG_OVL_OUTPROC_TRIG);
-	mtk_ddp_write_mask(NULL, 0, &priv->cmdq_reg, priv->regs,
-			   DISP_REG_OVL_OUTPROC_MODE, crc_mode_en);
-
-	mtk_ddp_write(NULL, 0, &priv->cmdq_reg, priv->regs,
-		      DISP_REG_OVL_OUTPROC_INTEN);
-	mtk_ddp_write_mask(NULL, 0, &priv->cmdq_reg, priv->regs,
-			   DISP_REG_OVL_OUTPROC_EN, OVL_OUTPROC_OVL_EN);
+	writel(0, priv->regs + DISP_REG_OVL_OUTPROC_INTEN);
+	writel(0, priv->regs + DISP_REG_OVL_OUTPROC_EN);
+	writel(OVL_OUTPROC_RST, priv->regs + DISP_REG_OVL_OUTPROC_RST);
+	writel(0, priv->regs + DISP_REG_OVL_OUTPROC_RST);
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (priv->crc.cnt)
+	if (priv->crc.cnt){
+		u32 tmp;
+
 		mtk_crtc_stop_crc_cmdq(&priv->crc);
+
+		writel(0, priv->regs + DISP_REG_OVL_OUTPROC_TRIG);
+		tmp = readl(priv->regs + DISP_REG_OVL_OUTPROC_MODE);
+		tmp = tmp & ~crc_mode_en;
+		writel(tmp, priv->regs + DISP_REG_OVL_OUTPROC_MODE);
+	}
 #endif
 }
 

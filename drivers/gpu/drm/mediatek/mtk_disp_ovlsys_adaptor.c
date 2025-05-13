@@ -18,12 +18,14 @@
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk-mutex.h>
 
-#include "mtk_disp_outproc.h"
-#include "mtk_disp_blender.h"
-#include "mtk_disp_drv.h"
 #include "mtk_crtc.h"
 #include "mtk_ddp_comp.h"
+#include "mtk_disp_blender.h"
+#include "mtk_disp_drv.h"
+#include "mtk_disp_outproc.h"
 #include "mtk_drm_drv.h"
+
+#define OVLSYS_ADAPTOR_DRIVER_DATA_MAX_SIZE 8191
 
 enum mtk_ovlsys_adaptor_comp_type {
 	OVLSYS_ADAPTOR_TYPE_EXDMA = 0,
@@ -101,7 +103,6 @@ struct mtk_disp_ovlsys_adaptor {
 	unsigned int path_size;
 	unsigned int layer_nr;
 	bool children_bound;
-	unsigned int max_size;
 };
 
 static const char * const private_comp_stem[OVLSYS_ADAPTOR_TYPE_NUM] = {
@@ -111,8 +112,6 @@ static const char * const private_comp_stem[OVLSYS_ADAPTOR_TYPE_NUM] = {
 };
 
 static const struct ovlsys_adaptor_comp_match comp_matches[OVLSYS_ADAPTOR_ID_MAX] = {
-	[OVLSYS_ADAPTOR_EXDMA0]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 0, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_EXDMA1]	  = { OVLSYS_ADAPTOR_TYPE_EXDMA, 1, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_EXDMA2]	  = { OVLSYS_ADAPTOR_TYPE_EXDMA, 2, DDP_COMPONENT_OVL0_EXDMA2},
 	[OVLSYS_ADAPTOR_EXDMA3]	  = { OVLSYS_ADAPTOR_TYPE_EXDMA, 3, DDP_COMPONENT_OVL0_EXDMA3},
 	[OVLSYS_ADAPTOR_EXDMA4]	  = { OVLSYS_ADAPTOR_TYPE_EXDMA, 4, DDP_COMPONENT_OVL0_EXDMA4},
@@ -121,8 +120,6 @@ static const struct ovlsys_adaptor_comp_match comp_matches[OVLSYS_ADAPTOR_ID_MAX
 	[OVLSYS_ADAPTOR_EXDMA7]	  = { OVLSYS_ADAPTOR_TYPE_EXDMA, 7, DDP_COMPONENT_OVL0_EXDMA7},
 	[OVLSYS_ADAPTOR_EXDMA8]	  = { OVLSYS_ADAPTOR_TYPE_EXDMA, 8, DDP_COMPONENT_OVL0_EXDMA8},
 	[OVLSYS_ADAPTOR_EXDMA9]	  = { OVLSYS_ADAPTOR_TYPE_EXDMA, 9, DDP_COMPONENT_OVL0_EXDMA9},
-	[OVLSYS_ADAPTOR_EXDMA10]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 10, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_EXDMA11]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 11, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_EXDMA12]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 12, DDP_COMPONENT_OVL1_EXDMA2},
 	[OVLSYS_ADAPTOR_EXDMA13]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 13, DDP_COMPONENT_OVL1_EXDMA3},
 	[OVLSYS_ADAPTOR_EXDMA14]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 14, DDP_COMPONENT_OVL1_EXDMA4},
@@ -131,7 +128,6 @@ static const struct ovlsys_adaptor_comp_match comp_matches[OVLSYS_ADAPTOR_ID_MAX
 	[OVLSYS_ADAPTOR_EXDMA17]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 17, DDP_COMPONENT_OVL1_EXDMA7},
 	[OVLSYS_ADAPTOR_EXDMA18]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 18, DDP_COMPONENT_OVL1_EXDMA8},
 	[OVLSYS_ADAPTOR_EXDMA19]   = { OVLSYS_ADAPTOR_TYPE_EXDMA, 19, DDP_COMPONENT_OVL1_EXDMA9},
-	[OVLSYS_ADAPTOR_BLENDER0] = { OVLSYS_ADAPTOR_TYPE_BLENDER, 0, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_BLENDER1] = { OVLSYS_ADAPTOR_TYPE_BLENDER, 1, DDP_COMPONENT_OVL0_BLENDER1},
 	[OVLSYS_ADAPTOR_BLENDER2] = { OVLSYS_ADAPTOR_TYPE_BLENDER, 2, DDP_COMPONENT_OVL0_BLENDER2},
 	[OVLSYS_ADAPTOR_BLENDER3] = { OVLSYS_ADAPTOR_TYPE_BLENDER, 3, DDP_COMPONENT_OVL0_BLENDER3},
@@ -141,7 +137,6 @@ static const struct ovlsys_adaptor_comp_match comp_matches[OVLSYS_ADAPTOR_ID_MAX
 	[OVLSYS_ADAPTOR_BLENDER7] = { OVLSYS_ADAPTOR_TYPE_BLENDER, 7, DDP_COMPONENT_OVL0_BLENDER7},
 	[OVLSYS_ADAPTOR_BLENDER8] = { OVLSYS_ADAPTOR_TYPE_BLENDER, 8, DDP_COMPONENT_OVL0_BLENDER8},
 	[OVLSYS_ADAPTOR_BLENDER9] = { OVLSYS_ADAPTOR_TYPE_BLENDER, 9, DDP_COMPONENT_OVL0_BLENDER9},
-	[OVLSYS_ADAPTOR_BLENDER10] = { OVLSYS_ADAPTOR_TYPE_BLENDER, 10, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_BLENDER11] = {
 		OVLSYS_ADAPTOR_TYPE_BLENDER, 11, DDP_COMPONENT_OVL1_BLENDER1},
 	[OVLSYS_ADAPTOR_BLENDER12] = {
@@ -162,16 +157,7 @@ static const struct ovlsys_adaptor_comp_match comp_matches[OVLSYS_ADAPTOR_ID_MAX
 		OVLSYS_ADAPTOR_TYPE_BLENDER, 19, DDP_COMPONENT_OVL1_BLENDER9},
 	[OVLSYS_ADAPTOR_OUTPROC0] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 0, DDP_COMPONENT_OVL0_OUTPROC0},
 	[OVLSYS_ADAPTOR_OUTPROC1] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 1, DDP_COMPONENT_OVL0_OUTPROC1},
-	[OVLSYS_ADAPTOR_OUTPROC2] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 2, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_OUTPROC3] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 3, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_OUTPROC4] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 4, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_OUTPROC5] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 5, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_OUTPROC6] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 6, DDP_COMPONENT_OVL1_OUTPROC0},
-	[OVLSYS_ADAPTOR_OUTPROC7] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 7, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_OUTPROC8] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 8, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_OUTPROC9] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 9, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_OUTPROC10] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 10, DDP_COMPONENT_ID_MAX},
-	[OVLSYS_ADAPTOR_OUTPROC11] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 11, DDP_COMPONENT_ID_MAX},
 };
 
 static const unsigned int mt8196_mtk_ovl_main[] = {
@@ -220,24 +206,6 @@ static enum mtk_ddp_comp_id get_ddp_comp_id(enum mtk_ovlsys_adaptor_comp_id id)
 	return comp_matches[id].comp_id;
 }
 
-static struct device *get_comp_by_type_idx(struct device *dev,
-					   enum mtk_ovlsys_adaptor_comp_type type,
-					   unsigned int idx)
-{
-	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
-	int i;
-	int count = 0;
-
-	for (i = 0; i < priv->path_size; i++) {
-		if (get_type(priv->path[i]) == type) {
-			if (count == idx)
-				return priv->ovl_adaptor_comp[priv->path[i]];
-			count++;
-		}
-	}
-	return NULL;
-}
-
 void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 				     struct mtk_plane_state *state,
 				     struct cmdq_pkt *cmdq_pkt)
@@ -245,7 +213,6 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 	struct mtk_plane_pending_state *pending = &state->pending;
 	struct device *exdma;
 	struct device *blender;
-	unsigned int align_width = 0;
 	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 
@@ -254,34 +221,24 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 			     &pending->addr, (pending->pitch / fmt_info->cpp[0]),
 			     pending->x, pending->y, pending->width, pending->height);
 
-	exdma = get_comp_by_type_idx(dev, OVLSYS_ADAPTOR_TYPE_EXDMA, idx);
+	exdma = priv->ovl_adaptor_comp[priv->path[idx * 2]];
 	if (!exdma) {
 		dev_err(dev, "%s: exdma%d comp not found\n", __func__, idx);
 		return;
 	}
-	blender = get_comp_by_type_idx(dev, OVLSYS_ADAPTOR_TYPE_BLENDER, idx);
+	blender = priv->ovl_adaptor_comp[priv->path[idx * 2 + 1]];
 	if (!blender) {
 		dev_err(dev, "%s: blender%d comp not found\n", __func__, idx);
 		return;
 	}
 
-	/* OVLSYS is in 1T2P domain, width needs to be 2 pixels align */
-	align_width = ALIGN_DOWN(pending->width, 2);
-
-	if (!pending->enable || pending->height == 0 || align_width == 0 ||
-	    pending->x > priv->max_size || pending->y > priv->max_size) {
+	if (pending->height == 0 || pending->width == 0 ||
+	    pending->x > OVLSYS_ADAPTOR_DRIVER_DATA_MAX_SIZE ||
+	    pending->y > OVLSYS_ADAPTOR_DRIVER_DATA_MAX_SIZE)
 		pending->enable = false;
-		mtk_disp_exdma_stop(exdma, cmdq_pkt);
-		mtk_disp_blender_layer_config(blender, state, cmdq_pkt);
-		return;
-	}
 
-	mtk_disp_exdma_config(exdma, state, cmdq_pkt);
-
+	mtk_disp_exdma_layer_config(exdma, state, cmdq_pkt);
 	mtk_disp_blender_layer_config(blender, state, cmdq_pkt);
-
-	mtk_disp_exdma_start(exdma, cmdq_pkt);
-	mtk_disp_blender_start(blender, cmdq_pkt);
 }
 
 size_t mtk_ovlsys_adaptor_crc_cnt(struct device *dev)
@@ -328,21 +285,11 @@ void mtk_ovlsys_adaptor_config(struct device *dev, unsigned int w,
 	int blender_idx = 0;
 
 	for (i = 0; i < priv->path_size; i++) {
-		enum mtk_disp_blender_layer blender;
-
 		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER) {
 			blender_idx++;
-			if (priv->layer_nr == 1)
-				blender = SINGLE_BLENDER;
-			else if (blender_idx == 1)
-				blender = FIRST_BLENDER;
-			else if (blender_idx == priv->layer_nr)
-				blender = LAST_BLENDER;
-			else
-				blender = OTHERS;
-
 			mtk_disp_blender_config(priv->ovl_adaptor_comp[priv->path[i]], w, h,
-						vrefresh, bpc, blender, cmdq_pkt);
+						vrefresh, bpc, blender_idx == priv->layer_nr,
+						blender_idx == 1, cmdq_pkt);
 		} else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_OUTPROC) {
 			mtk_disp_outproc_config(priv->ovl_adaptor_comp[priv->path[i]], w, h,
 						vrefresh, bpc, cmdq_pkt);
@@ -368,14 +315,11 @@ void mtk_ovlsys_adaptor_start(struct device *dev)
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 	int i;
 
-	for (i = 0; i < priv->path_size; i++) {
-		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_EXDMA)
-			mtk_disp_exdma_start(priv->ovl_adaptor_comp[priv->path[i]], NULL);
-		else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER)
-			mtk_disp_blender_start(priv->ovl_adaptor_comp[priv->path[i]], NULL);
-		else
-			mtk_disp_outproc_start(priv->ovl_adaptor_comp[priv->path[i]]);
+	for (i = 0; i < (priv->path_size - 1); i += 2) {
+		mtk_disp_exdma_start(priv->ovl_adaptor_comp[priv->path[i]], NULL);
+		mtk_disp_blender_start(priv->ovl_adaptor_comp[priv->path[i + 1]], NULL);
 	}
+	mtk_disp_outproc_start(priv->ovl_adaptor_comp[priv->path[i]]);
 }
 
 void mtk_ovlsys_adaptor_stop(struct device *dev)
@@ -383,13 +327,58 @@ void mtk_ovlsys_adaptor_stop(struct device *dev)
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 	int i;
 
+	for (i = 0; i < (priv->path_size - 1); i += 2) {
+		mtk_disp_exdma_start(priv->ovl_adaptor_comp[priv->path[i]], NULL);
+		mtk_disp_blender_start(priv->ovl_adaptor_comp[priv->path[i + 1]], NULL);
+	}
+	mtk_disp_outproc_start(priv->ovl_adaptor_comp[priv->path[i]]);
+}
+
+int mtk_ovlsys_adaptor_power_on(struct device *dev)
+{
+	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
+	struct device *comp;
+	int ret = 0;
+	int i;
+
 	for (i = 0; i < priv->path_size; i++) {
-		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_EXDMA)
-			mtk_disp_exdma_stop(priv->ovl_adaptor_comp[priv->path[i]], NULL);
-		else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER)
-			mtk_disp_blender_stop(priv->ovl_adaptor_comp[priv->path[i]], NULL);
-		else
-			mtk_disp_outproc_stop(priv->ovl_adaptor_comp[priv->path[i]]);
+		comp = priv->ovl_adaptor_comp[priv->path[i]];
+		if (!comp || get_type(priv->path[i]) != OVLSYS_ADAPTOR_TYPE_EXDMA)
+			continue;
+
+		ret = pm_runtime_get_sync(comp);
+		if (ret < 0) {
+			dev_err(dev, "Failed to enable power domain %d, err %d\n", i, ret);
+			goto pwr_err;
+		}
+	}
+
+	return ret;
+
+pwr_err:
+	while (--i >= 0) {
+		comp = priv->ovl_adaptor_comp[i];
+		if (!comp || get_type(priv->path[i]) != OVLSYS_ADAPTOR_TYPE_EXDMA)
+			continue;
+
+		pm_runtime_put(priv->ovl_adaptor_comp[i]);
+	}
+
+	return ret;
+}
+
+void mtk_ovlsys_adaptor_power_off(struct device *dev)
+{
+	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
+	struct device *comp;
+	int i;
+
+	for (i = 0; i < priv->path_size; i++) {
+		comp = priv->ovl_adaptor_comp[priv->path[i]];
+		if (!comp || get_type(priv->path[i]) != OVLSYS_ADAPTOR_TYPE_EXDMA)
+			continue;
+
+		pm_runtime_put(comp);
 	}
 }
 
@@ -400,31 +389,14 @@ int mtk_ovlsys_adaptor_clk_enable(struct device *dev)
 	int ret = 0;
 	int i;
 
-	for (i = 0; i < OVLSYS_ADAPTOR_ID_MAX; i++) {
-		comp = priv->ovl_adaptor_comp[i];
-
+	for (i = 0; i < priv->path_size; i++) {
+		comp = priv->ovl_adaptor_comp[priv->path[i]];
 		if (!comp)
 			continue;
 
-		if (get_type(i) != OVLSYS_ADAPTOR_TYPE_EXDMA)
-			continue;
-
-		ret = pm_runtime_get_sync(comp);
-		if (ret < 0) {
-			dev_err(dev, "Failed to enable power domain %d, err %d\n", i, ret);
-			goto pwr_err;
-		}
-	}
-
-	for (i = 0; i < OVLSYS_ADAPTOR_ID_MAX; i++) {
-		comp = priv->ovl_adaptor_comp[i];
-
-		if (!comp)
-			continue;
-
-		if (get_type(i) == OVLSYS_ADAPTOR_TYPE_EXDMA)
+		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_EXDMA)
 			ret = mtk_disp_exdma_clk_enable(comp);
-		else if (get_type(i) == OVLSYS_ADAPTOR_TYPE_BLENDER)
+		else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER)
 			ret = mtk_disp_blender_clk_enable(comp);
 		else
 			ret = mtk_disp_outproc_clk_enable(comp);
@@ -439,26 +411,16 @@ int mtk_ovlsys_adaptor_clk_enable(struct device *dev)
 
 clk_err:
 	while (--i >= 0) {
-		comp = priv->ovl_adaptor_comp[i];
+		comp = priv->ovl_adaptor_comp[priv->path[i]];
 		if (!comp)
 			continue;
-		if (get_type(i) == OVLSYS_ADAPTOR_TYPE_EXDMA)
+
+		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_EXDMA)
 			mtk_disp_exdma_clk_disable(comp);
-		else if (get_type(i) == OVLSYS_ADAPTOR_TYPE_BLENDER)
+		else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER)
 			mtk_disp_blender_clk_disable(comp);
 		else
 			mtk_disp_outproc_clk_disable(comp);
-	}
-	i = OVLSYS_ADAPTOR_ID_MAX;
-
-pwr_err:
-	while (--i >= 0) {
-		comp = priv->ovl_adaptor_comp[i];
-		if (!comp)
-			continue;
-		if (get_type(i) != OVLSYS_ADAPTOR_TYPE_EXDMA)
-			continue;
-		pm_runtime_put(priv->ovl_adaptor_comp[i]);
 	}
 
 	return ret;
@@ -470,20 +432,17 @@ void mtk_ovlsys_adaptor_clk_disable(struct device *dev)
 	struct device *comp;
 	int i;
 
-	for (i = 0; i < OVLSYS_ADAPTOR_ID_MAX; i++) {
-		comp = priv->ovl_adaptor_comp[i];
-
+	for (i = 0; i < priv->path_size; i++) {
+		comp = priv->ovl_adaptor_comp[priv->path[i]];
 		if (!comp)
 			continue;
 
-		if (get_type(i) == OVLSYS_ADAPTOR_TYPE_EXDMA) {
+		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_EXDMA)
 			mtk_disp_exdma_clk_disable(comp);
-			pm_runtime_put(comp);
-		} else if (get_type(i) == OVLSYS_ADAPTOR_TYPE_BLENDER) {
+		else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER)
 			mtk_disp_blender_clk_disable(comp);
-		} else {
+		else
 			mtk_disp_outproc_clk_disable(comp);
-		}
 	}
 }
 
@@ -607,18 +566,16 @@ void mtk_ovlsys_adaptor_disconnect(struct device *dev, struct device *mmsys_dev,
 }
 
 static int ovlsys_adaptor_comp_get_id(struct device *dev, struct device_node *node,
-				      enum mtk_ovlsys_adaptor_comp_type type,
-				      enum mtk_ddp_comp_id *comp_id)
+				      enum mtk_ovlsys_adaptor_comp_type type)
 {
 	int alias_id = of_alias_get_id(node, private_comp_stem[type]);
 	int i;
 
 	for (i = 0; i < ARRAY_SIZE(comp_matches); i++)
 		if (comp_matches[i].type == type &&
-		    comp_matches[i].alias_id == alias_id) {
-			*comp_id = comp_matches[i].comp_id;
+		    comp_matches[i].alias_id == alias_id)
 			return i;
-		}
+
 	dev_warn(dev, "Failed to get id. type: %d, alias: %d\n", type, alias_id);
 	return -EINVAL;
 }
@@ -640,16 +597,15 @@ static const struct of_device_id mtk_ovlsys_adaptor_comp_dt_ids[] = {
 static int ovlsys_adaptor_comp_init(struct device *dev, struct component_match **match)
 {
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
-	struct device_node *node, *parent;
+	struct device_node *parent;
 	struct platform_device *comp_pdev;
 	int i;
 
 	parent = dev->parent->parent->of_node->parent;
 
-	for_each_child_of_node(parent, node) {
+	for_each_child_of_node_scoped(parent, node) {
 		const struct of_device_id *of_id;
 		enum mtk_ovlsys_adaptor_comp_type type;
-		enum mtk_ddp_comp_id comp_id;
 		int id;
 		bool found = false;
 
@@ -664,7 +620,7 @@ static int ovlsys_adaptor_comp_init(struct device *dev, struct component_match *
 		}
 
 		type = (enum mtk_ovlsys_adaptor_comp_type)(uintptr_t)of_id->data;
-		id = ovlsys_adaptor_comp_get_id(dev, node, type, &comp_id);
+		id = ovlsys_adaptor_comp_get_id(dev, node, type);
 		if (id < 0) {
 			dev_warn(dev, "Skipping unknown component %pOF\n",
 				 node);
@@ -721,18 +677,17 @@ static int mtk_disp_ovlsys_adaptor_master_bind(struct device *dev)
 {
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 	int ret, i;
-	unsigned int layer_nr = 0;
 
 	ret = component_bind_all(dev, priv->mmsys_dev);
 	if (ret)
 		return dev_err_probe(dev, ret, "component_bind_all failed!\n");
 
 	priv->children_bound = true;
+	priv->layer_nr = 0;
 
 	for (i = 0; i < priv->path_size; i++)
 		if (comp_matches[priv->path[i]].type == OVLSYS_ADAPTOR_TYPE_BLENDER)
-			layer_nr++;
-	priv->layer_nr = layer_nr;
+			priv->layer_nr++;
 
 	return 0;
 }
@@ -747,10 +702,6 @@ static void mtk_disp_ovlsys_adaptor_master_unbind(struct device *dev)
 static const struct component_master_ops mtk_disp_ovlsys_adaptor_master_ops = {
 	.bind		= mtk_disp_ovlsys_adaptor_master_bind,
 	.unbind		= mtk_disp_ovlsys_adaptor_master_unbind,
-};
-
-static const struct mtk_disp_ovlsys_adaptor mt8196_ovlsys_adaptor_driver_data = {
-	.max_size = 8191,
 };
 
 static int mtk_disp_ovlsys_adaptor_probe(struct platform_device *pdev)
@@ -769,7 +720,6 @@ static int mtk_disp_ovlsys_adaptor_probe(struct platform_device *pdev)
 
 	ovlsys_priv = pdev->dev.platform_data;
 	priv->mmsys_dev = ovlsys_priv->mmsys_dev;
-	priv->max_size = mt8196_ovlsys_adaptor_driver_data.max_size;
 
 	if (ovlsys_priv->use_path == CRTC_MAIN) {
 		priv->path = mt8196_mtk_ovl_main;
