@@ -397,6 +397,7 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 };
 
 &scp {
+	firmware-name = "mediatek/mt8189/scp.img";
 	status = "okay";
 	memory-region = <&scp_mem_reserved>;
 };
