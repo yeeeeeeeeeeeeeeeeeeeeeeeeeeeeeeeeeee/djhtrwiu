@@ -21,12 +21,7 @@
 #include <soc/mediatek/mmdvfs_v3.h>
 #include <soc/mediatek/mmdvfs_v3_memory.h>
 
-#include "clk-mtk.h"
-
-#include "mtk-mmdebug-vcp.h"
 #include "mtk-mmdvfs-debug.h"
-#include "mtk-mmdvfs-ftrace.h"
-#include "mtk-mmdvfs-v3.h"
 
 #define MTK_MMDEBUG_MAX_OPP		(8)
 
@@ -88,9 +83,6 @@ struct mtk_mmdebug_dev {
 
 	/* user & power id mapping*/
 	u8 user_pwr[USER_NUM];
-
-	bool ftrace_v3_ena;
-	bool mmdvfs_met_freerun;
 	bool mmdvfs_v3_debug_init_done;
 };
 
@@ -129,7 +121,6 @@ EXPORT_SYMBOL_GPL(mtk_mmdvfs_debug_release_step0);
 
 static int mmdvfs_debug_set_force_step(const char *val, const struct kernel_param *kp)
 {
-	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	struct mtk_mmdebug_dev *mmdebug_dev = mtk_mmdebug_get_drv_data();
 	u8 idx = 0;
 	s8 opp = 0;
@@ -147,7 +138,7 @@ static int mmdvfs_debug_set_force_step(const char *val, const struct kernel_para
 	mtk_mmdebug_dbg(mmdebug_dev->dev, "idx:%x mmdebug_dev->debug_version:%d opp:%d",
 			idx, mmdebug_dev->debug_version, opp);
 	if (mmdebug_dev->debug_version & MMDVFS_DBG_VER3)
-		mtk_mmdvfs_v3_set_force_step(mmdvfs_dev, idx, opp, true);
+		mtk_mmdvfs_v3_set_force_step(idx, opp, true);
 
 	return 0;
 }
@@ -578,7 +569,6 @@ EXPORT_SYMBOL_GPL(mtk_is_mmdvfs_v3_debug_init_done);
 
 static int mmdvfs_v3_debug_thread(void *data)
 {
-	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	struct mtk_mmdebug_dev *mmdebug_dev = data;
 	int retry = 0, i;
 
@@ -614,7 +604,7 @@ static int mmdvfs_v3_debug_thread(void *data)
 
 	if (mmdebug_dev->force_step != 0xff)
 		for (i = 0; i < PWR_MMDVFS_NUM; i++) {
-			mtk_mmdvfs_v3_set_force_step(mmdvfs_dev, mmdebug_dev->force_step >> 4 & 0xf,
+			mtk_mmdvfs_v3_set_force_step(mmdebug_dev->force_step >> 4 & 0xf,
 						     mmdebug_dev->force_step & 0xf, false);
 			mmdebug_dev->force_step = mmdebug_dev->force_step >> 8;
 		}
@@ -623,128 +613,6 @@ init_done:
 	mmdebug_dev->mmdvfs_v3_debug_init_done = true;
 	return 0;
 }
-
-static int mmdvfs_v3_dbg_ftrace_thread(void *data)
-{
-	struct mtk_mmdebug_dev *mmdebug_dev = data;
-	unsigned long temp;
-	s32 i;
-
-	if (!mmdebug_dev || !mmdvfs_is_init_done()) {
-		mmdebug_dev->ftrace_v3_ena = false;
-		return 0;
-	}
-
-	if (!MEM_BASE) {
-		mtk_mmdebug_err(mmdebug_dev->dev, "mmdvfs_v3 MEM_BASE not ready");
-		mmdebug_dev->ftrace_v3_ena = false;
-		return 0;
-	}
-
-	mtk_mmdebug_dbg(mmdebug_dev->dev, "mmdvfs_v3 init & MEM_BASE ready");
-	mmdebug_dev->ftrace_v3_ena = true;
-	while (!kthread_should_stop()) {
-		mdelay(1);
-		if (!mmdvfs_is_mux_version()) {
-			/* mmdvfs v3.0 */
-			for (i = 0; i <= PWR_MMDVFS_VMM; i++)
-				ftrace_pwr_opp_v3(i, readl(MEM_VOTE_OPP_PWR(i)));
-
-			/* user opp */
-			for (i = 0; i < USER_NUM; i++) {
-				if (mmdebug_dev->user_pwr[i] == PWR_MMDVFS_VCORE)
-					ftrace_user_opp_v3_vcore(i, readl(MEM_VOTE_OPP_USR(i)));
-				if (mmdebug_dev->user_pwr[i] == PWR_MMDVFS_VMM)
-					ftrace_user_opp_v3_vmm(i, readl(MEM_VOTE_OPP_USR(i)));
-			}
-			continue;
-		}
-
-		/* power opp mmdvfs v3.5 */
-		for (i = 0; i < PWR_MMDVFS_NUM; i++) {
-			if (!mmdvfs_get_mmup_sram_enable()) {
-				ftrace_pwr_opp_v3(i, readl(MEM_PWR_OPP(i)));
-			} else {
-				temp = readl(SRAM_REC_CNT_PWR(i)) + SRAM_REC_CNT - 1;
-				ftrace_pwr_opp_v3(i, readl(SRAM_PWR_VAL(i, temp % SRAM_REC_CNT)));
-			}
-		}
-
-		/* user opp */
-		for (i = 0; i < MMDVFS_USER_NUM; i++) {
-			if (!mmdvfs_get_mmup_sram_enable() ||
-			    (i != MMDVFS_USER_DISP && i != MMDVFS_USER_SMI)) {
-				temp = readl(MEM_USR_OPP(i, true));
-				temp = readl(MEM_USR_OPP(i, temp != MTK_MMDEBUG_MAX_OPP));
-				ftrace_user_opp_v3(i, temp);
-			} else if (i == MMDVFS_USER_DISP) {
-				temp = readl(SRAM_REC_CNT_USR(SRAM_USR_DPC)) + SRAM_REC_CNT - 1;
-				temp = SRAM_USR_VAL(SRAM_USR_DPC, temp % SRAM_REC_CNT);
-				ftrace_user_opp_v3(SRAM_USR_DPC, readl(temp));
-			} else if (i == MMDVFS_USER_SMI) {
-				temp = readl(SRAM_REC_CNT_USR(SRAM_USR_SMI)) + SRAM_REC_CNT - 1;
-				temp = SRAM_USR_VAL(SRAM_USR_SMI, temp % SRAM_REC_CNT);
-				ftrace_user_opp_v3(SRAM_USR_SMI, readl(temp));
-			}
-		}
-	}
-
-	mmdebug_dev->ftrace_v3_ena = false;
-	mtk_mmdebug_dbg(mmdebug_dev->dev, "kthread mmdvfs-dbg-ftrace-v3 end");
-
-	return 0;
-}
-
-static int mmdvfs_debug_set_ftrace(const char *val, const struct kernel_param *kp)
-{
-	struct mtk_mmdebug_dev *mmdebug_dev = mtk_mmdebug_get_drv_data();
-	static struct task_struct *kthr_v3;
-	u32 ver = 0, ena = 0;
-	int ret;
-
-	ret = sscanf(val, "%u %u", &ver, &ena);
-	if (ret != 2) {
-		mtk_mmdebug_dbg(mmdebug_dev->dev, "failed:%d ver:%u ena:%u", ret, ver, ena);
-		return -EINVAL;
-	}
-
-	if (!mmdebug_dev->mmdvfs_met_freerun) {
-		mtk_mmdebug_err(mmdebug_dev->dev, "mmdvfs met not freerun");
-		return 0;
-	}
-
-	if (!(ver & MMDVFS_DBG_VER3))
-		return 0;
-
-	if (ena) {
-		if (mmdebug_dev->ftrace_v3_ena) {
-			mtk_mmdebug_dbg(mmdebug_dev->dev, "kthread ftrace already created");
-		} else {
-			kthr_v3 = kthread_run(mmdvfs_v3_dbg_ftrace_thread, mmdebug_dev,
-					      "mmdvfs-dbg-ftrace-v3");
-			if (IS_ERR(kthr_v3)) {
-				mtk_mmdebug_err(mmdebug_dev->dev, "create trace kthread failed");
-				return -EINVAL;
-			}
-		}
-	} else {
-		if (mmdebug_dev->ftrace_v3_ena) {
-			ret = kthread_stop(kthr_v3);
-			if (!ret) {
-				mtk_mmdebug_dbg(mmdebug_dev->dev, "stop trace kthread");
-				mmdebug_dev->ftrace_v3_ena = false;
-			}
-		}
-	}
-
-	return 0;
-}
-
-static const struct kernel_param_ops mmdvfs_debug_set_ftrace_ops = {
-	.set = mmdvfs_debug_set_ftrace,
-};
-module_param_cb(ftrace, &mmdvfs_debug_set_ftrace_ops, NULL, 0644);
-MODULE_PARM_DESC(ftrace, "mmdvfs ftrace log");
 
 static int mmdvfs_debug_mmdebug_cb(struct notifier_block *nb, unsigned long action, void *data)
 {
@@ -899,9 +767,6 @@ static int mmdvfs_debug_probe(struct platform_device *pdev)
 				   &mmdebug_dev->debug_version);
 	if (ret)
 		mtk_mmdebug_err(dev, "debug_version:%u failed:%d", mmdebug_dev->debug_version, ret);
-
-	mmdebug_dev->mmdvfs_met_freerun = of_property_read_bool(mmdebug_dev->dev->of_node,
-								"mediatek,met-freerun");
 
 	spin_lock_init(&mmdebug_dev->lock);
 	/* MMDVFS_DBG_VER3 */
