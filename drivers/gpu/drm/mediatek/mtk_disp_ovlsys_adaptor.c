@@ -183,14 +183,14 @@ static const u8 chan_id[OVLSYS_ADAPTOR_ID_MAX] = {
 	[OVLSYS_ADAPTOR_EXDMA7]	  = 0,
 	[OVLSYS_ADAPTOR_EXDMA8]	  = 2,
 	[OVLSYS_ADAPTOR_EXDMA9]	  = 3,
-	[OVLSYS_ADAPTOR_EXDMA12]   = 2,
-	[OVLSYS_ADAPTOR_EXDMA13]   = 3,
-	[OVLSYS_ADAPTOR_EXDMA14]   = 1,
-	[OVLSYS_ADAPTOR_EXDMA15]   = 0,
-	[OVLSYS_ADAPTOR_EXDMA16]   = 3,
-	[OVLSYS_ADAPTOR_EXDMA17]   = 2,
-	[OVLSYS_ADAPTOR_EXDMA18]   = 0,
-	[OVLSYS_ADAPTOR_EXDMA19]   = 1,
+	[OVLSYS_ADAPTOR_EXDMA12]  = 2,
+	[OVLSYS_ADAPTOR_EXDMA13]  = 3,
+	[OVLSYS_ADAPTOR_EXDMA14]  = 1,
+	[OVLSYS_ADAPTOR_EXDMA15]  = 0,
+	[OVLSYS_ADAPTOR_EXDMA16]  = 3,
+	[OVLSYS_ADAPTOR_EXDMA17]  = 2,
+	[OVLSYS_ADAPTOR_EXDMA18]  = 0,
+	[OVLSYS_ADAPTOR_EXDMA19]  = 1,
 };
 
 static const unsigned int mt8196_mtk_ovl_main[] = {
@@ -601,9 +601,10 @@ void mtk_ovlsys_adaptor_fifo_sel(struct device *dev, struct device *mmsys_dev, u
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 	int i;
 
-	for (i = 0; i < priv->path_size - 1; i++)
+	for (i = 0; i < priv->path_size - 1; i++) {
 		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_EXDMA)
 			mtk_mmsys_ddp_fifo_sel(mmsys_dev, get_ddp_comp_id(priv->path[i]), id);
+	}
 }
 
 void mtk_ovlsys_adaptor_get_channel_id(struct device *dev, unsigned int idx,

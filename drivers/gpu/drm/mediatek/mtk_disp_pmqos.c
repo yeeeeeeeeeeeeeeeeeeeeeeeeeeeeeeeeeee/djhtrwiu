@@ -144,12 +144,14 @@ void mtk_disp_pmqos_mmdvfs_init(struct device *dev, struct device *dpc_dev)
 
 	priv->dpc = dpc_dev;
 	priv->step_size = dpc_get_freq_step(priv->dpc);
-	if (priv->step_size > 0)
+	if (priv->step_size > 0) {
 		priv->freq_steps = kcalloc(priv->step_size, sizeof(unsigned long), GFP_KERNEL);
+		if (!priv->freq_steps)
+			return;
 
-	if (priv->freq_steps)
 		for (i = 0; i < priv->step_size; i++)
 			priv->freq_steps[i] = dpc_get_freq_by_idx(priv->dpc, i);
+	}
 #endif
 }
 

@@ -96,7 +96,7 @@ struct mtk_dpc {
 	u32			ref_cnt[DPC_SUBSYS_CNT];
 	struct mtk_dpc_dvfs_bw	dvfs_bw;
 	unsigned long		*freq_steps;
-	u32			step_size;
+	int			step_size;
 	int			dvfs_level;
 };
 
@@ -250,10 +250,10 @@ void dpc_channel_bw_set_by_idx(struct device *dev, const enum mtk_dpc_subsys sub
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
 	u32 ch_bw = bw_in_mb;
-	u32 cur_ch_bw = 0;
+	u32 cur_ch_bw;
 	u32 max_ch_bw = 0;
 	u8 index;
-	int i = 0;
+	int i;
 
 	if (type == CHANNEL_HRT_READ)
 		index = idx * 4 + 2;
@@ -326,9 +326,10 @@ void dpc_disable(struct device *dev, const enum mtk_dpc_subsys subsys)
 	if (--priv->ref_cnt[subsys] != 0)
 		return;
 
-	for (i = 0; i < DPC_SUBSYS_CNT; i++)
+	for (i = 0; i < DPC_SUBSYS_CNT; i++) {
 		if (priv->ref_cnt[i] != 0)
 			return;
+	}
 
 	dpc_disp_group_disable(dev);
 
@@ -382,12 +383,18 @@ static int dpc_mmdvfs_get_avail_freq(struct device *dev)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
 	int i = 0;
+	int ret;
 	struct dev_pm_opp *opp;
 	unsigned long freq;
 
-	dev_pm_opp_of_add_table(dev);
+	ret = dev_pm_opp_of_add_table(dev);
+	if (ret) {
+		dev_err(dev, "Failed to add OPP table");
+		return ret;
+	}
+
 	priv->step_size = dev_pm_opp_get_opp_count(dev);
-	if (!priv->step_size) {
+	if (priv->step_size <= 0) {
 		dev_err(dev, "can't find opp table");
 		return -EINVAL;
 	}

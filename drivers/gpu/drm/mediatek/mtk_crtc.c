@@ -1943,10 +1943,11 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	mutex_init(&mtk_crtc->hw_lock);
 	spin_lock_init(&mtk_crtc->config_lock);
 
-	if (mtk_crtc->layer_nr)
+	if (mtk_crtc->layer_nr) {
 		for (i = 0; i < mtk_crtc->layer_nr; i++)
 			mtk_ddp_comp_channel_id_get(&priv->ddp_comp[path[0].comp_id], i,
 						    &mtk_crtc->qos_ctx->plane_channel_id[i]);
+	}
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	mtk_crtc->cmdq_client.client.dev = mtk_crtc->mmsys_dev[priv->data->mmsys_id];
@@ -1962,7 +1963,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	}
 
 	if (mtk_crtc->cmdq_client.chan) {
-		char name[30] = {0};
+		char name[30];
 
 		ret = of_property_read_u32_index(priv->mutex_node,
 						 "mediatek,gce-events",

@@ -827,8 +827,8 @@ static int mtk_drm_bind(struct device *dev)
 	if (!pdev) {
 		dev_err(dev, "Waiting for disp-mutex device %pOF\n",
 			private->mutex_node);
-		of_node_put(private->mutex_node);
-		return -EPROBE_DEFER;
+		ret = -EPROBE_DEFER;
+		goto defer_node_put;
 	}
 
 	private->mutex_dev = &pdev->dev;
@@ -838,9 +838,8 @@ static int mtk_drm_bind(struct device *dev)
 		if (!pdev) {
 			dev_err(dev, "Waiting for vdisp_ao device %pOF\n",
 				private->vdisp_ao_node);
-			of_node_put(private->mutex_node);
-			of_node_put(private->vdisp_ao_node);
-			return -EPROBE_DEFER;
+			ret = -EPROBE_DEFER;
+			goto defer_node_put;
 		}
 		private->vdisp_ao_dev = &pdev->dev;
 	}
@@ -850,10 +849,8 @@ static int mtk_drm_bind(struct device *dev)
 		if (!pdev) {
 			dev_err(dev, "Waiting for dpc device %pOF\n",
 				private->dpc_node);
-			of_node_put(private->mutex_node);
-			of_node_put(private->vdisp_ao_node);
-			of_node_put(private->dpc_node);
-			return -EPROBE_DEFER;
+			ret = -EPROBE_DEFER;
+			goto defer_node_put;
 		}
 		private->dpc_dev = &pdev->dev;
 	}
@@ -877,9 +874,10 @@ static int mtk_drm_bind(struct device *dev)
 	pdev_pmqos = platform_device_register_data(dev, "mediatek-disp-pmqos",
 						   PLATFORM_DEVID_AUTO, 0, 0);
 	if (!IS_ERR(pdev_pmqos)) {
-		for (i = 0; i < MAX_MMSYS; i++)
+		for (i = 0; i < MAX_MMSYS; i++) {
 			if (private->all_drm_private[i])
 				private->all_drm_private[i]->pmqos_dev = &pdev_pmqos->dev;
+		}
 		mtk_disp_pmqos_mmdvfs_init(&pdev_pmqos->dev, private->dpc_dev);
 	}
 
@@ -902,6 +900,13 @@ err_free:
 	drm_dev_put(drm);
 	for (i = 0; i < private->data->mmsys_dev_num; i++)
 		private->all_drm_private[i]->drm = NULL;
+defer_node_put:
+	if (private->mutex_node)
+		of_node_put(private->mutex_node);
+	if (private->vdisp_ao_node)
+		of_node_put(private->vdisp_ao_node);
+	if (private->dpc_node)
+		of_node_put(private->dpc_node);
 	return ret;
 }
 
