@@ -142,17 +142,4 @@ struct mtk_mmdvfs_dev {
 	struct mtk_mux_user mmdvfs_user[MMDVFS_USER_NUM];
 	struct clk *mmdvfs_user_clk[MMDVFS_USER_NUM];
 };
-
-#if IS_ENABLED(CONFIG_MTK_MMDVFS) && IS_ENABLED(CONFIG_MTK_VCP_RPROC)
-int mtk_mmdvfs_v3_set_force_step(struct mtk_mmdvfs_dev *mmdvfs_dev, const u16 pwr_idx,
-				 const s16 opp, const bool cmd);
-#else
-static inline
-int mtk_mmdvfs_v3_set_force_step(struct mtk_mmdvfs_dev *mmdvfs_dev, const u16 pwr_idx,
-				 const s16 opp, const bool cmd)
-{
-	return 0;
-}
-#endif
-
 #endif

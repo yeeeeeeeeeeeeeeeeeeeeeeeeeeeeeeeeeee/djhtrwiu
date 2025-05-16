@@ -1026,9 +1026,10 @@ static int mtk_mmdvfs_v3_set_force_step_ipi(const u16 pwr_idx, const s16 opp)
 	return ret;
 }
 
-int mtk_mmdvfs_v3_set_force_step(struct mtk_mmdvfs_dev *mmdvfs_dev, const u16 pwr_idx,
+int mtk_mmdvfs_v3_set_force_step(const u16 pwr_idx,
 				 const s16 opp, const bool cmd)
 {
+	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	int *last, ret;
 
 	if (pwr_idx >= PWR_MMDVFS_NUM || opp >= MAX_OPP) {
@@ -1077,7 +1078,7 @@ static int mmdvfs_set_force_step(const char *val, const struct kernel_param *kp)
 		return -EINVAL;
 	}
 
-	ret = mtk_mmdvfs_v3_set_force_step(mmdvfs_dev, idx, opp, true);
+	ret = mtk_mmdvfs_v3_set_force_step(idx, opp, true);
 	if (ret)
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "failed:%d idx:%u opp:%d", ret, idx, opp);
 	return ret;
