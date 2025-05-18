@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b97afb_9f69e13f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 77
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-18T10:28:05Z",
+      "side": 1,
+      "message": "mtk-interconnect move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6561113",
+      "revId": "1cf1625642f82ee941d8507c93ac4e0f4fe23596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
