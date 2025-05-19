@@ -1555,6 +1555,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b588b47_237fc3be",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-19T09:37:25Z",
+      "side": 1,
+      "message": "I would also prefer to replace with static array of device* to reduce the need of dynamically allocating redundant structures, unless there\u0027s an actual need of it.\n(Even in this case, it looks like a static `struct mtk_smi_larb_iommu` array is enough.)",
+      "parentUuid": "4909fbc6_55b825c3",
+      "range": {
+        "startLine": 2114,
+        "startChar": 3,
+        "endLine": 2114,
+        "endChar": 13
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b28d1303_142108ee",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 41
