@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6c996e_6bba8526",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "Can we store this into `struct mmqos`?",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1a05e4_478ab148",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to expose the probe and removal callback. Both of them should be okay to be static",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af9885a_21869ac0",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "Do we need these functions? I don\u0027t find any caller.",
+      "range": {
+        "startLine": 2251,
+        "startChar": 0,
+        "endLine": 2277,
+        "endChar": 35
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b754641_ec4bd458",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 51
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb8e56b_65e84a27",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "Remove if unused.",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d0c0c0_f7d5a84b",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "No external caller. Remove from header and make this static in .c",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfdd4257_738870c4",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "Remove if unused",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 26
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bdffb0_69281abc",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp-memory.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "```suggestion\n#define MEM_IPI_SYNC_FUNC\t\t(MEM_BASE + 0xc)\n```",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9896e6a5_36906469",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "Just like what I mentioned in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004/comment/012f9fb2_1d6a0215/, can we call vcp_is_ready to check the status and call vcp_register_feature only after vcp is ready?\n\nMy point here is let `feature_table[id].enable` handle ref count.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 40
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862c09d1_16536226",
+        "filename": "include/soc/mediatek/mmqos.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T09:33:57Z",
+      "side": 1,
+      "message": "Either remove this or make it a Kconfig.",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
