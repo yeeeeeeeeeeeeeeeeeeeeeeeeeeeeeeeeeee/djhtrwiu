@@ -3603,12 +3603,30 @@ void mtk_dp_video_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id enco
 static void mtk_dp_stop_sent_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
 void mtk_dp_video_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
+	int con_id;
+
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Output Video[%d] disable\n", encoder_id);
 
 	mtk_dp_stop_sent_sdp_v2(mtk_dp, encoder_id);
 	mtk_dp_sdp_path_reset_v2(mtk_dp, encoder_id);
 
 	mtk_dp_dsc_disable_v2(mtk_dp, encoder_id);
+
+	if (mtk_dp->training_info.cable_plug_in) {
+		if (mtk_dp->mst_enable) {
+			con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+			if (con_id < 0)
+				return;
+
+			if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
+				set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
+ 							      DP_DECOMPRESSION_EN, false);
+		} else {
+			if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+				set_dsc_decompression_flag_v2(&mtk_dp->aux,
+							      DP_DECOMPRESSION_EN, false);
+		}
+	}
 }
 
 static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
@@ -3691,17 +3709,22 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	} else {
 		mtk_dp_dsc_pps_send_v2(mtk_dp, encoder_id);
 		mtk_dp_dsc_enable_v2(mtk_dp, encoder_id);
+	}
 
-		if (mtk_dp->mst_enable) {
-			con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-			if (con_id < 0)
-				return;
+	if (mtk_dp->mst_enable) {
+		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+		if (con_id < 0)
+			return;
 
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
 			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
-						      DP_DECOMPRESSION_EN, true);
-		} else {
-			set_dsc_decompression_flag_v2(&mtk_dp->aux, DP_DECOMPRESSION_EN, true);
-		}
+						      DP_DECOMPRESSION_EN,
+						      mtk_dp->dsc_enable[encoder_id]);
+	} else {
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+						      DP_DECOMPRESSION_EN,
+						      mtk_dp->dsc_enable[encoder_id]);
 	}
 }
 
