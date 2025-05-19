@@ -320,7 +320,7 @@ static void mtk_dvo_sodi_setting(struct mtk_dvo *dvo, struct drm_display_mode *m
 				(u64)32 * MTK_DISP_BUF_SRAM_UNIT_SIZE, &fill_rate_rem);
 
 	data_rate = (u64)mode->hdisplay * mode->vdisplay *
-				((u64)mode->clock * 1000 / ((u64)mode->htotal * mode->vtotal));
+				div64_u64((u64)mode->clock * 1000, ((u64)mode->htotal * mode->vtotal));
 	consume_rate = div64_u64_rem(((data_rate * 30 * 5) / 4),
 					(u64)(8 * 32 * 1000000), &consume_rate_rem);
 	total_bit = (u64)MTK_DVO_EDP_MAX_CLK * MTK_DVO_OUTPUT_MODE * 30 *
