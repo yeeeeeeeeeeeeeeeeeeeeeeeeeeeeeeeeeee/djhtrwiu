@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a498ef75_44a6b8d3",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T02:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6c996e_6bba8526",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec1a05e4_478ab148",
