@@ -366,6 +366,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7546ab9f_e524bb2d",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-20T08:58:29Z",
+      "side": 1,
+      "message": "vcp_register_feature also handle lock. I don\u0027t think we need `mtk_mmqos_enable_vcp`. Can you call `vcp_register_feature` directly? If so, please ignore other comments related to this function.",
+      "parentUuid": "503363b0_574aa2a8",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 40
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "862c09d1_16536226",
         "filename": "include/soc/mediatek/mmqos.h",
         "patchSetId": 80
