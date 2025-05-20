@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc22de08_6d31736e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 130
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T20:51:58Z",
+      "side": 1,
+      "message": "Just a reminder that you may consider drop some functions or sysnodes not relating to management, tuning, or providing basic information, which we will definitely not needed during either production or normal testing (e.g. register dumps, which we even don\u0027t know what they means), if you feel it\u0027s easier to drop them compared to resolving the reviews.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed0635bd_0c170fe0",
         "filename": "drivers/misc/dvfsrc/Makefile",
         "patchSetId": 130
@@ -805,6 +822,24 @@
           ]
         }
       ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cec560_e8e164d0",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T20:51:58Z",
+      "side": 1,
+      "message": "It looks like there\u0027s no other usage of these global callback registration functions (which is a bad practice), you should move these callbacks to the driver data.",
+      "parentUuid": "03713c02_57662931",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
