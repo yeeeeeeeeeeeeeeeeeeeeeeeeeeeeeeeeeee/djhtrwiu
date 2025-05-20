@@ -602,37 +602,44 @@ static int mmdvfs_debug_mmdebug_cb(struct notifier_block *nb, unsigned long acti
 static int mmdvfs_debug_parse_fmeter(struct mtk_mmdebug_dev *mmdebug_dev)
 {
 	struct device *dev = mmdebug_dev->dev;
+	int fmeter_count;
 	int ret;
 
-	ret = of_property_count_u8_elems(mmdebug_dev->dev->of_node, "fmeter-id");
-	if (ret < 0) {
-		mtk_mmdebug_err(dev, "count_elems fmeter-id failed:%d", ret);
+	fmeter_count = of_property_count_u8_elems(mmdebug_dev->dev->of_node, "fmeter-id");
+	if (fmeter_count < 0) {
+		mtk_mmdebug_err(dev, "count_elems fmeter-id failed:%d", fmeter_count);
 		return 0;
 	}
-	mmdebug_dev->fmeter_count = ret;
+	mmdebug_dev->fmeter_count = fmeter_count;
 
 	mmdebug_dev->fmeter_id = kcalloc(mmdebug_dev->fmeter_count,
 					 sizeof(*mmdebug_dev->fmeter_id), GFP_KERNEL);
-	if (!mmdebug_dev->fmeter_id)
+	if (!mmdebug_dev->fmeter_id) {
+		mtk_mmdebug_err(dev, "kcalloc fmeter-id failed.");
 		goto err;
+	}
 
 	ret = of_property_read_u8_array(mmdebug_dev->dev->of_node, "fmeter-id",
 					mmdebug_dev->fmeter_id,
 					mmdebug_dev->fmeter_count);
 	if (ret) {
 		mtk_mmdebug_err(dev, "read_array fmeter-id failed:%d", ret);
-		return ret;
+		goto err;
 	}
 
 	mmdebug_dev->fmeter_type = kcalloc(mmdebug_dev->fmeter_count,
 					   sizeof(*mmdebug_dev->fmeter_type), GFP_KERNEL);
-	if (!mmdebug_dev->fmeter_type)
+	if (!mmdebug_dev->fmeter_type) {
+		mtk_mmdebug_err(dev, "kcalloc fmeter-type failed");
 		goto err;
+	}
 
 	ret = of_property_read_u8_array(mmdebug_dev->dev->of_node, "fmeter-type",
 					mmdebug_dev->fmeter_type, mmdebug_dev->fmeter_count);
-	if (ret)
+	if (ret) {
 		mtk_mmdebug_err(dev, "read_array fmeter-type failed:%d", ret);
+		goto err;
+	}
 
 	return ret;
 
