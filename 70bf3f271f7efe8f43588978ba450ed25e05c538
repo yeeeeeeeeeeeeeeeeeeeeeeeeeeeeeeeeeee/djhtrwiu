@@ -1603,6 +1603,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3a3dbf8_4bc5e08f",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T09:26:38Z",
+      "side": 1,
+      "message": "I see. But I would still prefer to simply use `struct device*` instead of `struct mtk_smi_larb_iommu*` unless there\u0027s clear usage.",
+      "parentUuid": "5b83b065_46d43611",
+      "range": {
+        "startLine": 2114,
+        "startChar": 3,
+        "endLine": 2114,
+        "endChar": 13
+      },
+      "revId": "70bf3f271f7efe8f43588978ba450ed25e05c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b28d1303_142108ee",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 41
