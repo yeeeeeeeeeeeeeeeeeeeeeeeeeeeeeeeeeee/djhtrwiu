@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f9677b_c6a4cfe7",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T11:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b91a7f_c89e5322",
+      "revId": "831a4b0593f2e4d6b830e398c8ae327eb99f96ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd486e2_814631ca",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d325d6_60618b76",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T11:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd486e2_814631ca",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 23
+      },
+      "revId": "831a4b0593f2e4d6b830e398c8ae327eb99f96ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86b693fc_20cee84e",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-05-20T08:58:29Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "831a4b0593f2e4d6b830e398c8ae327eb99f96ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da0913c_f137c316",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T11:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86b693fc_20cee84e",
       "range": {
         "startLine": 199,
         "startChar": 2,
