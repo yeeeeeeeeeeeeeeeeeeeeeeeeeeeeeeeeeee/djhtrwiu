@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d518e1_f5b60ffa",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec1a05e4_478ab148",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af9885a_21869ac0",
@@ -66,6 +84,30 @@
       "writtenOn": "2025-05-19T09:33:57Z",
       "side": 1,
       "message": "Do we need these functions? I don\u0027t find any caller.",
+      "range": {
+        "startLine": 2251,
+        "startChar": 0,
+        "endLine": 2277,
+        "endChar": 35
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76aa63f0_20c3861a",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af9885a_21869ac0",
       "range": {
         "startLine": 2251,
         "startChar": 0,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2180f13b_a7eb63ce",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "mtk_mmqos_probe removed\nint mtk_mmqos_v2_probe(struct platform_device *pdev);\nint mtk_mmqos_remove(struct platform_device *pdev);\nused in mmqos-mt8196.c, can not remove here",
+      "parentUuid": "3b754641_ec4bd458",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 51
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fb8e56b_65e84a27",
@@ -116,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9caed23e_87e83f71",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fb8e56b_65e84a27",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6d0c0c0_f7d5a84b",
@@ -129,6 +213,24 @@
       "writtenOn": "2025-05-19T09:33:57Z",
       "side": 1,
       "message": "No external caller. Remove from header and make this static in .c",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7240065e_df4d82eb",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d0c0c0_f7d5a84b",
       "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fd7227_b14c77e9",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfdd4257_738870c4",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 26
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52bdffb0_69281abc",
@@ -169,6 +295,24 @@
       "writtenOn": "2025-05-19T09:33:57Z",
       "side": 1,
       "message": "```suggestion\n#define MEM_IPI_SYNC_FUNC\t\t(MEM_BASE + 0xc)\n```",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1abcad7_53b11d8d",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp-memory.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52bdffb0_69281abc",
       "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "503363b0_574aa2a8",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9896e6a5_36906469",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 40
+      },
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "862c09d1_16536226",
@@ -209,6 +377,24 @@
       "writtenOn": "2025-05-19T09:33:57Z",
       "side": 1,
       "message": "Either remove this or make it a Kconfig.",
+      "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a111d1_ff80d1be",
+        "filename": "include/soc/mediatek/mmqos.h",
+        "patchSetId": 80
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T07:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "862c09d1_16536226",
       "revId": "9ddd4f4f72fad9c5ffceec7ced7f0d6fd3143b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
