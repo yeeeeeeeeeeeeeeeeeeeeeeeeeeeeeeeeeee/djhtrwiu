@@ -1,0 +1,1878 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5616e12_9ed29200",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 130
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "`CHROMIUM: dvfsrc: `",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be92577_d2ef08ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 130
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "`b:390277728`",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28206922_e3ce8a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 130
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Please run `cros format` on all new files as there are many format issues.\nBesides, perhaps move the `dvfsrc` folder under `drivers/misc/mediatek`?",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0635bd_0c170fe0",
+        "filename": "drivers/misc/dvfsrc/Makefile",
+        "patchSetId": 130
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Unused. Drop.",
+      "fixSuggestions": [
+        {
+          "fixId": "a704529f_b112f56f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/Makefile",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 5,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a188a2c_03c109f2",
+        "filename": "drivers/misc/dvfsrc/Makefile",
+        "patchSetId": 130
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Remove redundant empty line",
+      "fixSuggestions": [
+        {
+          "fixId": "6a294c5e_4cff108c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/Makefile",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a0e62e_c687350a",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Replace these macros with `enum` (as well as SIP command below)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361f033b_ef2d1c4a",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Replace all magic version number with `enum`",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c69d3d_7d5d0567",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Replace all `snprintf` with `scnprintf`",
+      "fixSuggestions": [
+        {
+          "fixId": "a86f2511_853d304b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 395,
+                "startChar": 0,
+                "endLine": 396,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 404,
+                "startChar": 0,
+                "endLine": 405,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 413,
+                "startChar": 0,
+                "endLine": 414,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 422,
+                "startChar": 0,
+                "endLine": 423,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"\\n\");\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 431,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 435,
+                "startChar": 0,
+                "endLine": 436,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 439,
+                "startChar": 0,
+                "endLine": 440,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 443,
+                "startChar": 0,
+                "endLine": 444,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 451,
+                "startChar": 0,
+                "endLine": 452,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 459,
+                "startChar": 0,
+                "endLine": 460,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 471,
+                "startChar": 0,
+                "endLine": 472,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 479,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 483,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 488,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 491,
+                "startChar": 0,
+                "endLine": 492,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 499,
+                "startChar": 0,
+                "endLine": 500,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 507,
+                "startChar": 0,
+                "endLine": 508,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 514,
+                "startChar": 0,
+                "endLine": 515,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 523,
+                "startChar": 0,
+                "endLine": 524,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 527,
+                "startChar": 0,
+                "endLine": 528,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 531,
+                "startChar": 0,
+                "endLine": 532,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 535,
+                "startChar": 0,
+                "endLine": 536,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 539,
+                "startChar": 0,
+                "endLine": 540,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 543,
+                "startChar": 0,
+                "endLine": 544,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 547,
+                "startChar": 0,
+                "endLine": 548,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-12s: %d, %x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 552,
+                "startChar": 0,
+                "endLine": 553,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"\\n\");\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 565,
+                "startChar": 0,
+                "endLine": 566,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 568,
+                "startChar": 0,
+                "endLine": 569,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 571,
+                "startChar": 0,
+                "endLine": 572,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 574,
+                "startChar": 0,
+                "endLine": 575,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 577,
+                "startChar": 0,
+                "endLine": 578,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 580,
+                "startChar": 0,
+                "endLine": 581,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 586,
+                "startChar": 0,
+                "endLine": 587,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 596,
+                "startChar": 0,
+                "endLine": 597,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 599,
+                "startChar": 0,
+                "endLine": 600,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 602,
+                "startChar": 0,
+                "endLine": 603,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p, \"%-24s: 0x%08x\\n\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc8e1f1_9e52aaef",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Use `enum` instead of `u32`",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32277267_dbebd861",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Drop `\u003d 0` and add a default case in `switch` (and perhaps set a proper return value if it should be considered as error)",
+      "fixSuggestions": [
+        {
+          "fixId": "448353b8_3be40dc7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 815,
+                "startChar": 0,
+                "endLine": 816,
+                "endChar": 0
+              },
+              "replacement": "\tint ret;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 842,
+                "startChar": 0,
+                "endLine": 842,
+                "endChar": 0
+              },
+              "replacement": "\tdefault:\n\t\tret \u003d -EINVAL;\n\t\tbreak;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef77a07e_a1bd2fc2",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Move these global variables to driver data",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848ca8c5_11c63c36",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "typo?",
+      "fixSuggestions": [
+        {
+          "fixId": "0df275ce_18629def",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "static struct mtk_dvfsrc_dbgfs *dvfsrc_global;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\treturn readl(dvfsrc_global-\u003edvfsrc_base + dvfsrc_global-\u003edvd-\u003eregs[offset]);\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\twritel(val, dvfsrc_global-\u003edvfsrc_base + dvfsrc_global-\u003edvd-\u003eregs[offset]);\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "\tdvfsrc_global \u003d dvfsrc;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50dc530_d9edbccc",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Drop ` \u003d 0`",
+      "fixSuggestions": [
+        {
+          "fixId": "35790b6b_4e8e9592",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\tint ret,val;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62cec65f_d9b2e9e0",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "ditto, don\u0027t directly map the register space of other devices.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5534243_3e75588f",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this debugfs node?\nIf this is not necessary and is independent to what we needed now, feel free to drop this driver. (Please still briefly describe what it is for us to confirm though.)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03713c02_57662931",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Both `dvfsrc_query_opp_info` can be `static`",
+      "fixSuggestions": [
+        {
+          "fixId": "aa586eab_ad03415c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "static int (*dvfsrc_query_opp_info)(u32 id);\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "static int (*query_debug_info_handle)(u32 id);\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 318,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "static int (*set_ceiling_opp_handle)(u8 user, u8 freq_opp);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a2b97d_55db8f59",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Drop `\u003d 0`",
+      "fixSuggestions": [
+        {
+          "fixId": "60ee05fa_5d9d1cd2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "\tint sw_req;\n\tint scp_req;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cabee17_85493e51",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Change to use `enum` type",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd7e122_10362ab7",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Drop `\u003d 0` of both `ret` and `level`",
+      "fixSuggestions": [
+        {
+          "fixId": "1260ee57_f950546f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "\tint ret;\n\tint level;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2759392_51e8ed07",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Is it possible to get negative `level`?",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa66fe15_adbad5f5",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Move all declarations/definitions to the top of the file.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c46b625_20213ecc",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "It looks like function static variable should be enough, instead of global variable.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d6c5a7_9aef997f",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Move macros to the top of the file. And it seems like it should be `enum` instead of macros.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17e27c6_d821c4b5",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Use `scnprintf` instead of `snprintf`",
+      "fixSuggestions": [
+        {
+          "fixId": "00cb35dd_90252106",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-10s: %-8u uv\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 412,
+                "startChar": 0,
+                "endLine": 413,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-15s: %d, %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 416,
+                "startChar": 0,
+                "endLine": 417,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-15s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 419,
+                "startChar": 0,
+                "endLine": 420,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-15s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 422,
+                "startChar": 0,
+                "endLine": 423,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-15s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p, \"%-15s: %d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 431,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1aa7dc_0f4f6584",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Drop `\u003d 0`",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4622692a_1ead97e6",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "`\u003e\u003d`(?)",
+      "fixSuggestions": [
+        {
+          "fixId": "54553e25_678c404b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 488,
+                "startChar": 0,
+                "endLine": 489,
+                "endChar": 0
+              },
+              "replacement": "\tif (vcore_level \u003e\u003d dvfsrc-\u003eopp_desc-\u003enum_vcore_opp) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113016cf_97fc03b1",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Use `dev_info`",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d8e8fa_d8ab7587",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "ditto, don\u0027t directly access regmap of other device, and it\u0027s unreasonable to register a driver to do so.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50da5d6_9044f531",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "This looks unused on MT8196? Perhaps you can simply remove it.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde7a023_7e4a59ae",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "If there\u0027s no error propagation in this function, perhaps just change it to return `void`.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540fd732_8c51b603",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Just move to the driver data of `dvfsrc-helper` instead of matching its parent node.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd70bf23_f51cd51b",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "ditto, create APIs in `dvfsrc` driver instead of remap the register space here.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08527f74_5d1949d2",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Check the return value",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc04375_e18d9c45",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Why are these needed? Aren\u0027t they already set as `__init` functions?",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45816206_e9b72e34",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "`static`",
+      "fixSuggestions": [
+        {
+          "fixId": "d933b485_308b8845",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "static void dvfsrc_mt8196_get_data(struct mtk_dvfsrc_header *header)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a24ac97_7a7dac4a",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "What is `MB system` this driver for?\nIf this is unused on ChromeOS and is independent to what we needed now, feel free to drop this driver. (Please still briefly describe what it is for us to confirm though.)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d553e708_3cdda3bf",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Do not remap the register space of other devices. You should add an API to help access the register space in that target device, and use the APIs here.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf83f93_2ff90cfc",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Looks strange. Why not move to the match data of this (`mediatek,dvfsrc-mb(-mt8196)`) driver?",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84ea10e_4fe58cf3",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Unused lock?",
+      "fixSuggestions": [
+        {
+          "fixId": "e1b04307_0b29da95",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1aabca_43476f8d",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Drop unnecessary `\u003d 0` (and `vcore_uV` below)",
+      "fixSuggestions": [
+        {
+          "fixId": "5f707981_fef3f4d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "\tu32 val;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\tu32 val;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\tu32 val;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\tu32 val;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\tint vcore_uV;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\tu32 val;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned int mode;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 315,
+                "startChar": 0,
+                "endLine": 316,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned int mode;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned int magic, ceil_ddr_opp;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 388,
+                "endChar": 0
+              },
+              "replacement": "\tu32 val;\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 414,
+                "startChar": 0,
+                "endLine": 415,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned int magic, emi_opp, val;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085e4563_0207f571",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Maybe return invalid otherwise(?)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243eb5e7_48ed60b6",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Replace `snprintf` with `scnprintf`",
+      "fixSuggestions": [
+        {
+          "fixId": "742c896c_6a065ecb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tp +\u003d scnprintf(p, buff_end - p,\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"\\n\");\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 358,
+                "startChar": 0,
+                "endLine": 359,
+                "endChar": 0
+              },
+              "replacement": "\t\tp +\u003d scnprintf(p, buff_end - p, \"[%d] : %d\\n\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7a9c7a_f4cab1b0",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Perhaps revert the condition so that the `else` branch is not needed",
+      "fixSuggestions": [
+        {
+          "fixId": "2e45957e_59475ddf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "\tif (!config-\u003equery_dvfs_time)\n"
+            },
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": "\tdvfs_time_us \u003d config-\u003equery_dvfs_time(dvfsrc);\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7281420c_f51d9e76",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Would you need to check the input value range?",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57741ca5_c0dffcc9",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "`ceil_ddr_opp` is unsigned",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d521f42a_7737123e",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Replace magic number with macro",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5115ebce_0fd650e8",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f3d70f_7608a31d",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "`dev_info`",
+      "fixSuggestions": [
+        {
+          "fixId": "8c15b5dd_cec693b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 404,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tdev_info(dvfsrc-\u003edev, \"dvfsrc_force ddr_opp\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e25ea27_d47255de",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "`emi_opp` is unsigned",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a671258e_278f53fb",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24183010_ac42f74a",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Just curious, what does `helio` mean?",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de182aa_c3afb31b",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "I think the previous path is enough and no need to create a link in `/sys/kernel/`(?)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdcc17e_3c0b4e3d",
+        "filename": "include/soc/mediatek/dvfsrc-exp.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Use `enum` instead of macros",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a839ef1_d74f75d1",
+        "filename": "include/soc/mediatek/dvfsrc-exp.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Fix indentation (Perhaps just run `cros format` on these files to fix all formatting issues.)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

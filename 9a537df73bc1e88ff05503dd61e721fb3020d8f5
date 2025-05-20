@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8319fb3_c3c517ce",
+        "filename": "drivers/misc/dvfsrc/Kconfig",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Agree, `MTK_DVFSRC_MT6873_IP`, `MTK_DVFSRC_LEGACY`, and all `MET_*` variant are unused. There are also no implementations for `MTK_DVFSRC_MET` functions so these configs should be removed.",
+      "parentUuid": "2fe0964e_18d60471",
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "669efe36_90e81d3d",
         "filename": "drivers/misc/dvfsrc/Makefile",
         "patchSetId": 66
@@ -84,6 +102,30 @@
       "writtenOn": "2025-01-23T13:31:08Z",
       "side": 1,
       "message": "Do these files really related to this patch?",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36a958b_c4a0e86f",
+        "filename": "drivers/misc/dvfsrc/Makefile",
+        "patchSetId": 66
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Seems unrelated and can be removed?",
+      "parentUuid": "669efe36_90e81d3d",
       "range": {
         "startLine": 5,
         "startChar": 1,
@@ -182,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24b910a9_a3d4131c",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "Yes. Please change them to `enum`",
+      "parentUuid": "fb2bce08_a54e6455",
+      "range": {
+        "startLine": 606,
+        "startChar": 6,
+        "endLine": 606,
+        "endChar": 12
+      },
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6dc9aab_31f7b8c1",
         "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
         "patchSetId": 66
@@ -193,6 +259,30 @@
       "writtenOn": "2025-01-23T13:31:08Z",
       "side": 1,
       "message": "Why sysfs? Shouldn\u0027t we register debugfs for debugging information?",
+      "range": {
+        "startLine": 457,
+        "startChar": 4,
+        "endLine": 457,
+        "endChar": 25
+      },
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c942bc1_d69ee22b",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T14:55:57Z",
+      "side": 1,
+      "message": "These interface will be used for performance tuning in production.",
+      "parentUuid": "b6dc9aab_31f7b8c1",
       "range": {
         "startLine": 457,
         "startChar": 4,
