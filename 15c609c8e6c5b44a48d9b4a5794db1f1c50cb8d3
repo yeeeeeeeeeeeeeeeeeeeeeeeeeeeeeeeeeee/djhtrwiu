@@ -176,6 +176,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8737fbc6_a2f58610",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T06:43:35Z",
+      "side": 1,
+      "message": "According to the usage, they should be grouped by enum instead of independent macros. Using enums would be more readable and easier to maintain, so enums should be preferred for related items.",
+      "parentUuid": "a032eea0_011d744b",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "361f033b_ef2d1c4a",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
         "patchSetId": 130
