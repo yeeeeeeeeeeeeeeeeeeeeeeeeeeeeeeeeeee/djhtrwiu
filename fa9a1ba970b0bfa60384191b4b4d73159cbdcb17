@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbb7745_a55f12f4",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T23:18:39Z",
+      "side": 1,
+      "message": "`%zu` for `size_t` (there are similar mistakes below)",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
