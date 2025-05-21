@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c7efd6a_f09808c7",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 132
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T08:42:17Z",
+      "side": 1,
+      "message": "Why there\u0027s an additional `offset` parameter?\nIf they are array-like and you really need the offset, you can use macro with offset parameter to locate the address.",
+      "revId": "c503098b8728bd380954cfa4585b93e25e5f6b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e09f2ae_12b81b71",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 132
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T08:42:17Z",
+      "side": 1,
+      "message": "Replace all reg offsets with macros, instead of magic numbers in the codes. (Please check all `dvfsrc_read` and `dvfsrc_write` in all files.",
+      "revId": "c503098b8728bd380954cfa4585b93e25e5f6b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be37858_22b12d43",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 132
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T08:42:17Z",
+      "side": 1,
+      "message": "Create macros to help extract the bit fields. (Applied to all similar cases below)",
+      "revId": "c503098b8728bd380954cfa4585b93e25e5f6b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
