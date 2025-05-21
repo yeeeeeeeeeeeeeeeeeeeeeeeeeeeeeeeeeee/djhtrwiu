@@ -158,6 +158,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a032eea0_011d744b",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T06:11:15Z",
+      "side": 1,
+      "message": "can not use macro?",
+      "parentUuid": "81a0e62e_c687350a",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "361f033b_ef2d1c4a",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
         "patchSetId": 130
