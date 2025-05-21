@@ -687,7 +687,7 @@ static struct clk_hw *mtk_clk_mux_register_user(const struct mtk_mux_user *user,
 	return &clk_user->hw;
 }
 
-int mtk_clk_mux_register_user_clks(const struct mtk_mux_user *clks, int num,
+int mtk_clk_mux_register_user_clks(const struct mtk_mux_user *users, int num,
 		spinlock_t *lock, struct clk_hw_onecell_data *clk_data, struct device *dev)
 {
 	struct clk *clk_t;
@@ -696,7 +696,7 @@ int mtk_clk_mux_register_user_clks(const struct mtk_mux_user *clks, int num,
 	int i;
 
 	for (i = 0; i < num; i++) {
-		const struct mtk_mux_user *user = &clks[i];
+		const struct mtk_mux_user *user = &users[i];
 
 		if (IS_ERR_OR_NULL(clk_data->hws[user->id])) {
 			clk_t = devm_clk_get(dev, user->target_name);
