@@ -791,7 +791,7 @@ static int mtk_hwv_is_done(struct scp_domain *scpd)
 
 static int mtk_hwv_is_enable_done(struct scp_domain *scpd)
 {
-	u32 done, en, set_sta, mask, ack;
+	u32 done = 0, en = 0, set_sta = 0, mask, ack = 0;
 
 	regmap_read(scpd->hwv_regmap, scpd->data->hwv_done_ofs, &done);
 	regmap_read(scpd->hwv_regmap, scpd->data->hwv_en_ofs, &en);
