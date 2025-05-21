@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75419fac_d76618ed",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 138
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T14:05:46Z",
+      "side": 1,
+      "message": "`DVFSRC_OPP_COUNT` and `DVFSRC_OPP_GEAR_INFO` are not in the same group. Move them out of the enum and just leave them as macros.",
+      "revId": "8be7c3f3278efc313c9bee0068c0062021333a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
