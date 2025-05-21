@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5325613c_6572fca4",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 132
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T14:17:09Z",
+      "side": 1,
+      "message": "Close.",
+      "parentUuid": "1e09f2ae_12b81b71",
+      "revId": "c503098b8728bd380954cfa4585b93e25e5f6b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2be37858_22b12d43",
@@ -84,6 +102,24 @@
       "writtenOn": "2025-05-21T08:42:17Z",
       "side": 1,
       "message": "Create macros to help extract the bit fields. (Applied to all similar cases below)",
+      "revId": "c503098b8728bd380954cfa4585b93e25e5f6b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac7cdbb_0ac3d18d",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 132
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T14:17:09Z",
+      "side": 1,
+      "message": "Close. The bit fields are not the same across different versions and might be troublesome to to define helper macros.",
+      "parentUuid": "2be37858_22b12d43",
       "revId": "c503098b8728bd380954cfa4585b93e25e5f6b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
