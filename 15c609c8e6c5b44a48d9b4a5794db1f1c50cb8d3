@@ -194,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "949ca26a_f72fc52d",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T06:45:55Z",
+      "side": 1,
+      "message": "or must use enum?",
+      "parentUuid": "a032eea0_011d744b",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "361f033b_ef2d1c4a",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
         "patchSetId": 130
@@ -775,6 +793,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f46aa75_76710efe",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T06:45:55Z",
+      "side": 1,
+      "message": "no need default value?",
+      "parentUuid": "f50dc530_d9edbccc",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62cec65f_d9b2e9e0",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
         "patchSetId": 130
@@ -792,6 +828,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8496fcd3_1a4fd4ee",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T06:45:55Z",
+      "side": 1,
+      "message": "emmm.., could you please give some suggestion ?",
+      "parentUuid": "62cec65f_d9b2e9e0",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5534243_3e75588f",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
         "patchSetId": 130
@@ -803,6 +857,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "What\u0027s the purpose of this debugfs node?\nIf this is not necessary and is independent to what we needed now, feel free to drop this driver. (Please still briefly describe what it is for us to confirm though.)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667fe6c7_d614ea07",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T06:45:55Z",
+      "side": 1,
+      "message": "fake request for dvfsrc hw",
+      "parentUuid": "d5534243_3e75588f",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -882,6 +954,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6da779c7_5eb51c68",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T06:45:55Z",
+      "side": 1,
+      "message": "will be used by other driver, but the driver has been drop, so we can keep the current situation to avoid future use?",
+      "parentUuid": "d5cec560_e8e164d0",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66a2b97d_55db8f59",
         "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
         "patchSetId": 130
@@ -911,6 +1001,24 @@
           ]
         }
       ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c560b3b9_6639f61c",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T06:45:55Z",
+      "side": 1,
+      "message": "no need dafult value?",
+      "parentUuid": "66a2b97d_55db8f59",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -980,6 +1088,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "Is it possible to get negative `level`?",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815af6d6_37539041",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T06:45:55Z",
+      "side": 1,
+      "message": "no",
+      "parentUuid": "a2759392_51e8ed07",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
