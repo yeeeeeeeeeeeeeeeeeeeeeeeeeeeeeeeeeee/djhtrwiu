@@ -1240,6 +1240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e9932e_cc0b559e",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31cf2980_7630a8ad",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66a2b97d_55db8f59",
@@ -1450,6 +1468,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1684c8_e1c33906",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa66fe15_adbad5f5",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c46b625_20213ecc",
@@ -1467,6 +1503,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d955b207_06903e13",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c46b625_20213ecc",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d6c5a7_9aef997f",
@@ -1480,6 +1534,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "Move macros to the top of the file. And it seems like it should be `enum` instead of macros.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ee3500_29f9a55f",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40d6c5a7_9aef997f",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1579,6 +1651,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86454d23_6c87c7c2",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c17e27c6_d821c4b5",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea1aa7dc_0f4f6584",
@@ -1592,6 +1682,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "Drop `\u003d 0`",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f029aea3_ebf98338",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea1aa7dc_0f4f6584",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1648,6 +1756,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e841a00_f436260f",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "113016cf_97fc03b1",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5d8e8fa_d8ab7587",
@@ -1665,6 +1791,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d4bd13_ab8c0574",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5d8e8fa_d8ab7587",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c50da5d6_9044f531",
@@ -1678,6 +1822,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "This looks unused on MT8196? Perhaps you can simply remove it.",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91722d74_be9de022",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c50da5d6_9044f531",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

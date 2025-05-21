@@ -248,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f037226_92a71a72",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:21:26Z",
+      "side": 1,
+      "message": "remove",
+      "parentUuid": "24b910a9_a3d4131c",
+      "range": {
+        "startLine": 606,
+        "startChar": 6,
+        "endLine": 606,
+        "endChar": 12
+      },
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6dc9aab_31f7b8c1",
         "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
         "patchSetId": 66
