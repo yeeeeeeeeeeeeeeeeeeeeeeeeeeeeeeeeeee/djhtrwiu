@@ -5582,7 +5582,8 @@ static void virtual_submit_request(struct i915_request *rq)
 
 	GEM_BUG_ON(ve->base.submit_request != virtual_submit_request);
 
-	spin_lock_irqsave(&ve->base.active.lock, flags);
+	if (!i915_request_engine_locked(rq))
+		spin_lock_irqsave(&ve->base.active.lock, flags);
 
 	old = ve->request;
 	if (old) { /* background completion event from preempt-to-busy */
@@ -5606,7 +5607,8 @@ static void virtual_submit_request(struct i915_request *rq)
 		tasklet_schedule(&ve->base.execlists.tasklet);
 	}
 
-	spin_unlock_irqrestore(&ve->base.active.lock, flags);
+	if (!i915_request_engine_locked(rq))
+		spin_unlock_irqrestore(&ve->base.active.lock, flags);
 }
 
 static struct ve_bond *

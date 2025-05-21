@@ -139,6 +139,7 @@ enum {
 };
 
 #define I915_LOCK_FLAGS_REQ_RECURSION	BIT(0)
+#define I915_LOCK_FLAGS_ENGINE_LOCKED	BIT(1)
 
 /**
  * Request queue structure.
@@ -392,24 +393,40 @@ static inline void i915_request_unlock_irq(struct i915_request *rq)
 
 static inline void i915_request_fence_signal(struct i915_request *rq)
 {
+	struct virtual_engine *ve = to_virtual_engine(rq->engine);
 	unsigned long flags;
 
+	/*
+	 * Do not violate lock ordering: we need to lock engine before
+	 * request.
+	 */
+	spin_lock_irqsave(&ve->base.active.lock, flags);
 	/*
 	 * We cannot let dma code lock fence->lock internally because
 	 * fence->lock is basically request->lock, which we need to
 	 * track ownership of.  Workaround by locking (the same)
 	 * lock via request and mark our ownership.
 	 */
-	i915_request_lock_irqsave(rq, flags);
+	i915_request_lock(rq);
+
+	rq->lock_flags |= I915_LOCK_FLAGS_ENGINE_LOCKED;
 	dma_fence_signal_locked(&rq->fence);
-	i915_request_unlock_irqrestore(rq, flags);
+	rq->lock_flags &= ~I915_LOCK_FLAGS_ENGINE_LOCKED;
+
+	i915_request_unlock(rq);
+	spin_unlock_irqrestore(&ve->base.active.lock, flags);
 }
 
 static inline bool i915_request_fence_is_signaled(struct i915_request *rq)
 {
+	struct virtual_engine *ve = to_virtual_engine(rq->engine);
 	unsigned long flags;
 	bool signaled;
 
+	/*
+	 * Ditto, keep the lock ordering: engine before request.
+	 */
+	spin_lock_irqsave(&ve->base.active.lock, flags);
 	/*
 	 * Same as above:
 	 *
@@ -417,11 +434,21 @@ static inline bool i915_request_fence_is_signaled(struct i915_request *rq)
 	 * dma_fence_is_signaled() handle locking internally because then
 	 * we can re-enter i915 and deadlock on spin-lock recursion.
 	 */
-	i915_request_lock_irqsave(rq, flags);
+	i915_request_lock(rq);
+
+	rq->lock_flags |= I915_LOCK_FLAGS_ENGINE_LOCKED;
 	signaled = dma_fence_is_signaled_locked(&rq->fence);
-	i915_request_unlock_irqrestore(rq, flags);
+	rq->lock_flags &= ~I915_LOCK_FLAGS_ENGINE_LOCKED;
+
+	i915_request_unlock(rq);
+	spin_unlock_irqrestore(&ve->base.active.lock, flags);
 
 	return signaled;
+}
+
+static inline bool i915_request_engine_locked(struct i915_request *rq)
+{
+	return rq->lock_flags & I915_LOCK_FLAGS_ENGINE_LOCKED;
 }
 
 #define I915_FENCE_GFP (GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_NOWARN)
