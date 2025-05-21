@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "202373ef_b34e9469",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 130
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T08:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5616e12_9ed29200",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7be92577_d2ef08ed",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "`b:390277728`",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475b4fb4_88f3c1db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 130
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T08:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7be92577_d2ef08ed",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "we porting the patch not only for debug user but all debug function, so I prefer to keep the driver",
       "parentUuid": "fc22de08_6d31736e",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc37d9a_267f01c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 130
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T08:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28206922_e3ce8a6c",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
