@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6add32ad_56eb2063",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 132
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T09:26:26Z",
+      "side": 1,
+      "message": "different project has different offset, \nand this reg is one group base",
+      "parentUuid": "0c7efd6a_f09808c7",
+      "revId": "c503098b8728bd380954cfa4585b93e25e5f6b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e09f2ae_12b81b71",
         "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
         "patchSetId": 132
