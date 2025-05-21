@@ -92,9 +92,8 @@ void mtk_venc_prepare_dvfs(struct mtk_vcodec_enc_dev *dev)
 	venc_dvfs->venc_freq_cnt = min(ret, MAX_CODEC_FREQ_STEP);
 	while (i < venc_dvfs->venc_freq_cnt) {
 		opp = dev_pm_opp_find_freq_ceil(&dev->plat_dev->dev, &freq);
-		if (IS_ERR(opp)) {
+		if (IS_ERR(opp))
 			break;
-		}
 		venc_dvfs->venc_freqs[i] = freq;
 		dev_info(&dev->plat_dev->dev, "%s: get venc_freqs: %lu MHz\n",
 			 __func__, venc_dvfs->venc_freqs[i]);
