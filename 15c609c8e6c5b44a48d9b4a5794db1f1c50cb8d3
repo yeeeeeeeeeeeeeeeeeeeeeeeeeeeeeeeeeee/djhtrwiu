@@ -230,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96686292_3fc6b7e5",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T07:31:37Z",
+      "side": 1,
+      "message": "Yes, and it shouldn\u0027t requires much effort to do so.",
+      "parentUuid": "949ca26a_f72fc52d",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "361f033b_ef2d1c4a",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
         "patchSetId": 130
@@ -829,6 +847,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8420bc89_0056f531",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T07:31:37Z",
+      "side": 1,
+      "message": "No. The value will be set by `kstrtoint`, unless error occurs, in which case it will bail out instead of using the default value.",
+      "parentUuid": "8f46aa75_76710efe",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62cec65f_d9b2e9e0",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
         "patchSetId": 130
@@ -858,6 +894,24 @@
       "side": 1,
       "message": "emmm.., could you please give some suggestion ?",
       "parentUuid": "62cec65f_d9b2e9e0",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8785506_d836f4a2",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T07:31:37Z",
+      "side": 1,
+      "message": "Something like create an API in `dvfsrc` driver to help do `writel(val, dvfsrc_golbal-\u003edvfsrc_base + dvfsrc_golbal-\u003edvd-\u003eregs[offset]);` to access the register space.\nIn this driver, it looks like you only need to read and write `DVFSRC_FAKE_TEMP`, so perhaps you can create APIs to read and write `DVFSRC_FAKE_TEMP` respectively.\n\nHowever, given that it looks like there are much more usage in the other files, I\u0027m okay with just adding general `dvfsrc_read/write` APIs with arbitrary offset (and remember to guard by locks). The main concern that you should never map other\u0027s register space is to avoid race condition.\n\nFor example, maybe something like this (just a simple generic example as I don\u0027t know the use case here). Note that you can get the `device` of `dvfsrc` by `dev-\u003eparent` here.\n\n```\nvoid mtk_dvfsrc_write(struct device *dev, u32 offset, u32 val)\n{\n\tstruct mtk_dvfsrc *dvfsrc \u003d dev_get_drvdata(dev);\n\tspin_lock(\u0026dvfsrc-\u003ereq_lock);\n\twritel(val, dvfs-\u003eregs + dvfs-\u003edvd-\u003eregs[offset]);\n\tspin_unlock(\u0026dvfsrc-\u003ereq_lock);\n}\n```",
+      "parentUuid": "8496fcd3_1a4fd4ee",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -990,6 +1044,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31cf2980_7630a8ad",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T07:31:37Z",
+      "side": 1,
+      "message": "It\u0027s not recommended since setting callbacks in this way is quite hacky and should be refine to a better method if needed.\nBesides, the callbacks can still be moved to driver data in any cases since `dvfsrc_drv` is already an global variable (although it\u0027s not a good practice).",
+      "parentUuid": "6da779c7_5eb51c68",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66a2b97d_55db8f59",
         "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
         "patchSetId": 130
@@ -1037,6 +1109,41 @@
       "side": 1,
       "message": "no need dafult value?",
       "parentUuid": "66a2b97d_55db8f59",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e513969c_1e1b8c0c",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T07:31:37Z",
+      "side": 1,
+      "message": "No. Instead of depending on default value, you should check the return value of `mtk_dvfsrc_query_info` and handle errors.",
+      "parentUuid": "c560b3b9_6639f61c",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ff36a0_4ff20018",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T07:31:37Z",
+      "side": 1,
+      "message": "Check the return value",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1124,6 +1231,24 @@
       "side": 1,
       "message": "no",
       "parentUuid": "a2759392_51e8ed07",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4e9cff_a88ea556",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T07:31:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "815af6d6_37539041",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
