@@ -16,6 +16,23 @@
       "message": "`DVFSRC_OPP_COUNT` and `DVFSRC_OPP_GEAR_INFO` are not in the same group. Move them out of the enum and just leave them as macros.",
       "revId": "8be7c3f3278efc313c9bee0068c0062021333a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf05b18_ccec6cea",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T14:12:36Z",
+      "side": 1,
+      "message": "`DVFSRC_DEBUG_*` and `DVFSRC_AEE_*` should also be `enum`.\nNormally the constants in the same switch cases should belong to the same group, and the compiler will provide additional checks when you use enum types.",
+      "revId": "8be7c3f3278efc313c9bee0068c0062021333a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
