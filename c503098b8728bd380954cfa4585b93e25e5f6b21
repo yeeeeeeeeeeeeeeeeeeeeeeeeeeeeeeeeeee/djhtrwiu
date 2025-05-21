@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5969526b_b2ff62ce",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 132
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T13:59:47Z",
+      "side": 1,
+      "message": "Normally, we should still avoid magic offsets in the driver codes and defined meaningful macros/helpers to calculate the reg offset.\nBut given that there are different offsets in different versions, which make it troublesome to define the macros properly, we can leave the current state now for downstream.",
+      "parentUuid": "6add32ad_56eb2063",
+      "revId": "c503098b8728bd380954cfa4585b93e25e5f6b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e09f2ae_12b81b71",
