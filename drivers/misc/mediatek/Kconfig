@@ -2,3 +2,4 @@
 
 source "drivers/misc/mediatek/cm_mgr/Kconfig"
 source "drivers/misc/mediatek/slbc/Kconfig"
+source "drivers/misc/mediatek/dvfsrc/Kconfig"
