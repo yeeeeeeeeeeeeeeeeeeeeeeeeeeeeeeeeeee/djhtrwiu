@@ -128,8 +128,6 @@ struct mtk_mmdvfs_dev {
 	u32 hqa_enable;
 
 	struct mmdvfs_mux mmdvfs_mux[MMDVFS_MUX_NUM];
-
 	struct mtk_mux_user mmdvfs_user[MMDVFS_USER_NUM];
-	struct clk *mmdvfs_user_clk[MMDVFS_USER_NUM];
 };
 #endif

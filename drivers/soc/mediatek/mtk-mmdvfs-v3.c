@@ -32,6 +32,7 @@
 #include <soc/mediatek/mmdebug.h>
 #endif
 #include "mtk-mmdvfs-v3.h"
+#include "mtk-mmdvfs-v3-user.h"
 
 static bool mmdvfs_rst_clk_high_rate;
 
@@ -1242,7 +1243,7 @@ static int mmdvfs_vote_step_by_vcp_ipi(const u8 pwr_idx, const s8 opp)
 	if (mmdvfs_dev->dpsw_thr && mux->id >= MMDVFS_MUX_VDE && mux->id <= MMDVFS_MUX_CAM &&
 	    opp >= 0 && opp < mmdvfs_dev->dpsw_thr && (*last < 0 || *last >= mmdvfs_dev->dpsw_thr))
 		mtk_mmdvfs_enable_vmm(true);
-	ret = clk_set_rate(mmdvfs_dev->mmdvfs_user_clk[idx], mux->freq[level]);
+	ret = mmdvfs_user_set_rate(idx, mux->freq[level]);
 	if (mmdvfs_dev->dpsw_thr && mux->id >= MMDVFS_MUX_VDE && mux->id <= MMDVFS_MUX_CAM &&
 	    (opp < 0 || opp >= mmdvfs_dev->dpsw_thr) && *last >= 0 && *last < mmdvfs_dev->dpsw_thr)
 		mtk_mmdvfs_enable_vmm(false);
@@ -2145,86 +2146,9 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mmdvfs_user_probe(struct platform_device *pdev)
-{
-	struct device_node *node = pdev->dev.of_node;
-	struct mtk_mmdvfs_dev *mmdvfs_dev;
-	struct platform_device *mux_pdev;
-	struct device *dev = &pdev->dev;
-	struct device_node *mux_node;
-	struct clk_bulk_data *clks;
-	int i, j, clk_num, ret;
-	const char *clk_name;
-
-	mux_node = of_parse_phandle(dev->of_node, "mediatek,mmdvfs-mux", 0);
-	if (!mux_node) {
-		dev_err(dev, "can't get mmdvfs mux node.\n");
-		return -EINVAL;
-	}
-
-	mux_pdev = of_find_device_by_node(mux_node);
-	of_node_put(mux_node);
-	if (WARN_ON(!mux_pdev)) {
-		dev_err(dev, "mux pdev failed\n");
-		return -EINVAL;
-	}
-
-	mmdvfs_dev = platform_get_drvdata(mux_pdev);
-	if (!mmdvfs_dev) {
-		dev_err(dev, "can't get mmdvfs mux device data.\n");
-		return -EPROBE_DEFER;
-	}
-
-	clk_num = of_property_count_strings(node, "clock-names");
-	if (clk_num <= 0) {
-		dev_err(dev, "clock-names invalid:%d", clk_num);
-		return -EINVAL;
-	}
-
-	clks = devm_kcalloc(&pdev->dev, clk_num, sizeof(*clks), GFP_KERNEL);
-	if (!clks)
-		return -ENOMEM;
-
-
-	for (i = 0; i < clk_num; i++) {
-		ret = of_property_read_string_index(node, "clock-names", i, &clk_name);
-		if (ret) {
-			dev_err(dev, "failed to read clock name at index %d: %d", i, ret);
-			return ret;
-		}
-		clks[i].id = clk_name;
-	}
-
-	ret = devm_clk_bulk_get(&pdev->dev, clk_num, clks);
-	if (ret) {
-		dev_err(&pdev->dev, "devm_clk_get (%d)%s fail", i, clk_name);
-		return ret;
-	}
-
-	for (i = 0; i < clk_num; i++) {
-		clk_name = clks[i].id;
-		for (j = 0; j < MMDVFS_USER_NUM; j++) {
-			if (!strncmp(mmdvfs_dev->mmdvfs_user[j].name, clk_name, 16)) {
-				mmdvfs_dev->mmdvfs_user_clk[j] = clks[i].clk;
-				dev_dbg(&pdev->dev, "user: %d name: %12s", j, clk_name);
-				break;
-			}
-		}
-	}
-
-	return 0;
-}
-
 static const struct of_device_id of_match_mmdvfs_mux[] = {
 	{
 		.compatible = "mediatek,mtk-mmdvfs-mux",
-	},
-	{}
-};
-
-static const struct of_device_id of_match_mmdvfs_user[] = {
-	{
-		.compatible = "mediatek,mtk-mmdvfs-user",
 	},
 	{}
 };
@@ -2237,31 +2161,7 @@ static struct platform_driver mmdvfs_mux_drv = {
 	},
 };
 
-static struct platform_driver mmdvfs_user_drv = {
-	.probe = mmdvfs_user_probe,
-	.driver = {
-		.name = "mtk-mmdvfs-user",
-		.of_match_table = of_match_mmdvfs_user,
-	},
-};
-
-static struct platform_driver *const mmdvfs_drv[] = {
-	&mmdvfs_mux_drv,
-	&mmdvfs_user_drv,
-};
-
-static int __init clk_mmdvfs_init(void)
-{
-	return platform_register_drivers(mmdvfs_drv, ARRAY_SIZE(mmdvfs_drv));
-}
-
-static void __exit clk_mmdvfs_exit(void)
-{
-	platform_unregister_drivers(mmdvfs_drv, ARRAY_SIZE(mmdvfs_drv));
-}
-
-module_init(clk_mmdvfs_init);
-module_exit(clk_mmdvfs_exit);
+module_platform_driver(mmdvfs_mux_drv)
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("MediaTek MMDVFS");
