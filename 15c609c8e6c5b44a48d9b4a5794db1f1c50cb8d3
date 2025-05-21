@@ -281,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a906570_503d3b51",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T08:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "361f033b_ef2d1c4a",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1c69d3d_7d5d0567",
@@ -666,6 +684,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea700d88_1a8c1827",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T08:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1c69d3d_7d5d0567",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcc8e1f1_9e52aaef",
@@ -724,6 +760,24 @@
           ]
         }
       ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815083d9_e5f721e4",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T08:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32277267_dbebd861",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -810,6 +864,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3eee2f_3b44475d",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T08:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848ca8c5_11c63c36",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f50dc530_d9edbccc",
@@ -877,6 +949,24 @@
       "side": 1,
       "message": "No. The value will be set by `kstrtoint`, unless error occurs, in which case it will bail out instead of using the default value.",
       "parentUuid": "8f46aa75_76710efe",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5235be_ba7ec5aa",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T08:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8420bc89_0056f531",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
