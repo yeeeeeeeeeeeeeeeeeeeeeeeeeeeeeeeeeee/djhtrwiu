@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "785fb0fd_624a52b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 130
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-21T07:02:25Z",
+      "side": 1,
+      "message": "we porting the patch not only for debug user but all debug function, so I prefer to keep the driver",
+      "parentUuid": "fc22de08_6d31736e",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed0635bd_0c170fe0",
         "filename": "drivers/misc/dvfsrc/Makefile",
         "patchSetId": 130
