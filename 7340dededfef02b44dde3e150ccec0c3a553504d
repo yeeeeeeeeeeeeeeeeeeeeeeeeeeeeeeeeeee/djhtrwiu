@@ -285,6 +285,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1a67dc3_3eb2497e",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:26:01Z",
+      "side": 1,
+      "message": "If you choose to remove them instead of adding the config in the end, remember to remove `aee_type` as it\u0027s not used anymore.",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30b1d77c_a6b0507b",
         "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-mb.c",
         "patchSetId": 144
