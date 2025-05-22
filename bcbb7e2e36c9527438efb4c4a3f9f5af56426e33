@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d576c5f8_c96ef760",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-22T02:59:34Z",
+      "side": 1,
+      "message": "Is there a related upstream task?\n\nThis issue has been around for some time, so I expect there is some attempt to upstream a fix?",
+      "revId": "bcbb7e2e36c9527438efb4c4a3f9f5af56426e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5364e2d1_412f9f75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-22T02:59:34Z",
+      "side": 1,
+      "message": "```suggestion\nTEST\u003demerge-rauru sys-kernel/chromeos-kernel-6_6\n```",
+      "revId": "bcbb7e2e36c9527438efb4c4a3f9f5af56426e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
