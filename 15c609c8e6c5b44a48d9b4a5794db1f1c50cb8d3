@@ -2508,6 +2508,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25650ac1_52d30b3b",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:30:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "085e4563_0207f571",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "243eb5e7_48ed60b6",
@@ -2994,6 +3012,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f613af2_0416e6a4",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:30:52Z",
+      "side": 1,
+      "message": "some historical name",
+      "parentUuid": "24183010_ac42f74a",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1de182aa_c3afb31b",
         "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
         "patchSetId": 130
@@ -3005,6 +3041,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "I think the previous path is enough and no need to create a link in `/sys/kernel/`(?)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0f32e1_cfdb50f1",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:30:52Z",
+      "side": 1,
+      "message": "/sys/devices/platform/soc/1c013000.dvfsrc/helio-dvfsrc\n/sys/kernel/helio-dvfsrc\nwe usually use the \"/sys/kernel/helio-dvfsrc\",becase different project may have differnt \"/sys/devices/platform/soc/1cxxxxxxx.dvfsrc/helio-dvfsrc\"",
+      "parentUuid": "1de182aa_c3afb31b",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -3093,6 +3147,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "Fix indentation (Perhaps just run `cros format` on these files to fix all formatting issues.)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28f8a8f_0dc52bfd",
+        "filename": "include/soc/mediatek/dvfsrc-exp.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:30:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7a839ef1_d74f75d1",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
