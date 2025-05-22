@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c705ac43_13acb339",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 142
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T03:47:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95ee2c61_e6e4627e",
+      "revId": "8bb9da5e16ab1d9aaab70a16506ac8a1cd1a37d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a5e8578_a68c4a65",
@@ -77,6 +95,24 @@
           ]
         }
       ],
+      "revId": "8bb9da5e16ab1d9aaab70a16506ac8a1cd1a37d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4726a30d_48d43dfc",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 142
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T03:47:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a5e8578_a68c4a65",
       "revId": "8bb9da5e16ab1d9aaab70a16506ac8a1cd1a37d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

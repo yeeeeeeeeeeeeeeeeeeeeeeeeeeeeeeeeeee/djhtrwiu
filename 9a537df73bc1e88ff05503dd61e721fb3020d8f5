@@ -301,6 +301,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a50bd01_c3c48139",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T03:47:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5ae44bb_657f6318",
+      "range": {
+        "startLine": 437,
+        "startChar": 15,
+        "endLine": 437,
+        "endChar": 37
+      },
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2bce08_a54e6455",
