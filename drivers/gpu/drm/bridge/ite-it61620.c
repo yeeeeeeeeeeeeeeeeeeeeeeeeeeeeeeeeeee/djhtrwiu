@@ -33,6 +33,9 @@
 #include <crypto/hash.h>
 #include <drm/display/drm_hdcp_helper.h>
 
+
+#define POWERON_TRIES_CNT_MAX	5
+
 #define ITE61620_DEBUG_ON
 
 #ifdef ITE61620_DEBUG_ON
@@ -2700,8 +2703,21 @@ static int it61620_pm_bridge_suspend(struct device *dev)
 static int it61620_pm_bridge_resume(struct device *dev)
 {
 	struct it61620 *it61620 = dev_get_drvdata(dev);
+	int ret, tries;
 
-	return it61620_poweron(it61620);
+	for (tries = 0; tries < POWERON_TRIES_CNT_MAX; tries ++){
+		ret = it61620_poweron(it61620);
+		if (ret < 0)
+			it61620->powered = false;
+		else {
+			ITE61620_DEBUG("it61620 poweron OK! tries = %d", tries);
+			break;
+		}
+	}
+	if (tries >= POWERON_TRIES_CNT_MAX)
+		ITE61620_DEBUG("it61620 poweron failed!");
+
+	return ret;
 }
 
 static const struct dev_pm_ops it61620_bridge_pm_ops = {
