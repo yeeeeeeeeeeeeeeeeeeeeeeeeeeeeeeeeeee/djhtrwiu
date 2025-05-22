@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b7f9bc_91d4d90f",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T08:21:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf493cd7_fc1ce8a5",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42bb1c9b_ce67303e",
@@ -423,6 +441,24 @@
       "writtenOn": "2025-05-22T04:10:38Z",
       "side": 1,
       "message": "If no special actions are needed, can you just use `module_platform_driver` macro to declare the driver (and remember to add `MODULE_AUTHOR`, `MODULE_DESCRIPTION`, and `MODULE_LICENSE`).\n(as well as `dvfsrc-mb`)",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c728fcf4_4e137d40",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T08:21:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "798c1f67_1a5c89cf",
       "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
