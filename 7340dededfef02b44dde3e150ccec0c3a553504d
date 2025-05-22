@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d910a9e_ef9cceaf",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ece2b360_6fa83455",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67f1d335_ead33511",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-05-22T04:10:38Z",
       "side": 1,
       "message": "`DVFSRC_IP_VERSION_V0` instead of `0` (fix similar cases below)",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f184e671_aca33b20",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "67f1d335_ead33511",
       "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "writtenOn": "2025-05-22T04:10:38Z",
       "side": 1,
       "message": "Braces not needed for single statement",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25007a94_9148ea30",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "42bb1c9b_ce67303e",
       "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f822011_e0ba2bdb",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7f8407ba_ea20b197",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47ff0c0_ae75a8af",
@@ -163,6 +235,24 @@
           ]
         }
       ],
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350f26be_b79237bb",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b47ff0c0_ae75a8af",
       "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -232,6 +322,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9c7213_c4a4fd32",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1c9afec3_86d9529f",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8a1371_b43d1328",
@@ -296,6 +404,24 @@
       "writtenOn": "2025-05-22T04:26:01Z",
       "side": 1,
       "message": "If you choose to remove them instead of adding the config in the end, remember to remove `aee_type` as it\u0027s not used anymore.",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8142e98a_ebb91047",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d1a67dc3_3eb2497e",
       "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
