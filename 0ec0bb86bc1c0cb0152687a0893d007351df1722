@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f081cb03_4940ee35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 150
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T11:28:49Z",
+      "side": 1,
+      "message": "Besides, could you please help add a DT interface to configure the base BW on boot? For example, something like CL:6526646. Thanks.",
+      "revId": "0ec0bb86bc1c0cb0152687a0893d007351df1722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1833eec6_01f319f9",
+        "filename": "drivers/misc/mediatek/dvfsrc/Kconfig",
+        "patchSetId": 150
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T11:28:49Z",
+      "side": 1,
+      "message": "Remove the kconfig if you decided to remove the `dvfsrc-mb` driver.\n`MTK_DVFSRC_LEGACY` is also totally unused and can be removed",
+      "fixSuggestions": [
+        {
+          "fixId": "442aae48_981507d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/Kconfig",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0ec0bb86bc1c0cb0152687a0893d007351df1722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
