@@ -194,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad13d077_22eecf9f",
+        "filename": "drivers/misc/dvfsrc/Makefile",
+        "patchSetId": 130
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ed0635bd_0c170fe0",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a188a2c_03c109f2",
@@ -225,6 +243,24 @@
           ]
         }
       ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb99f470_018f3b19",
+        "filename": "drivers/misc/dvfsrc/Makefile",
+        "patchSetId": 130
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a188a2c_03c109f2",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -350,6 +386,24 @@
       "side": 1,
       "message": "Please refer to the kernel coding style: `Enums are preferred when defining several related constants.`\nAs mentioned above, enums are more readable, easier to maintain, and even reduce the possibility of making mistakes, compared to macros.",
       "parentUuid": "4940c4d4_73712202",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a331607d_c3d0fa3e",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4fcf3d39_f85de34c",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -907,6 +961,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5db83e1_8ddef3be",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef77a07e_a1bd2fc2",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "848ca8c5_11c63c36",
@@ -1414,6 +1486,24 @@
       "writtenOn": "2025-05-21T07:31:37Z",
       "side": 1,
       "message": "Check the return value",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0ce7c1_667b638c",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0ff36a0_4ff20018",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2158,6 +2248,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40206736_77fce946",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c84ea10e_4fe58cf3",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c1aabca_43476f8d",
@@ -2293,6 +2401,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c088c712_e5d00172",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c1aabca_43476f8d",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "085e4563_0207f571",
@@ -2415,6 +2541,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0bccdb_05b2940b",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "243eb5e7_48ed60b6",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e7a9c7a_f4cab1b0",
@@ -2456,6 +2600,24 @@
           ]
         }
       ],
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388c3492_c33e85b8",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e7a9c7a_f4cab1b0",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2653,6 +2815,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6d1a14_2c3a84bf",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5f3d70f_7608a31d",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e25ea27_d47255de",
@@ -2770,6 +2950,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "Use `enum` instead of macros",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261d1282_b17516af",
+        "filename": "include/soc/mediatek/dvfsrc-exp.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0fdcc17e_3c0b4e3d",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

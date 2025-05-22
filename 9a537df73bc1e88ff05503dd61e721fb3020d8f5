@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "969f7aae_6ccc3856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01f0a7df_c22a244b",
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fe0964e_18d60471",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Agree, `MTK_DVFSRC_MT6873_IP`, `MTK_DVFSRC_LEGACY`, and all `MET_*` variant are unused. There are also no implementations for `MTK_DVFSRC_MET` functions so these configs should be removed.",
       "parentUuid": "2fe0964e_18d60471",
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78ea755_7f6cb6cd",
+        "filename": "drivers/misc/dvfsrc/Kconfig",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8319fb3_c3c517ce",
       "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -136,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ab32fd_68af8958",
+        "filename": "drivers/misc/dvfsrc/Makefile",
+        "patchSetId": 66
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c36a958b_c4a0e86f",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91bedac_abd9fb5e",
@@ -149,6 +209,24 @@
       "writtenOn": "2025-01-23T13:31:08Z",
       "side": 1,
       "message": "Move this define to the beginning of the file.",
+      "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e2443c_d9c9d785",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d91bedac_abd9fb5e",
       "revId": "9a537df73bc1e88ff05503dd61e721fb3020d8f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da792276_ba9a2a6c",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 138
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "75419fac_d76618ed",
+      "revId": "8be7c3f3278efc313c9bee0068c0062021333a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcf05b18_ccec6cea",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-21T14:12:36Z",
       "side": 1,
       "message": "`DVFSRC_DEBUG_*` and `DVFSRC_AEE_*` should also be `enum`.\nNormally the constants in the same switch cases should belong to the same group, and the compiler will provide additional checks when you use enum types.",
+      "revId": "8be7c3f3278efc313c9bee0068c0062021333a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62cb08b6_fb911b5a",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T02:59:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fcf05b18_ccec6cea",
       "revId": "8be7c3f3278efc313c9bee0068c0062021333a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
