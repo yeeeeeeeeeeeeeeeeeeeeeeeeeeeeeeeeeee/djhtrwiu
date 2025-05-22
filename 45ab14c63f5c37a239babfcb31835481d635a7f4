@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91be6173_9a9eb465",
+        "filename": "drivers/interconnect/mediatek/Kconfig",
+        "patchSetId": 92
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T16:19:35Z",
+      "side": 1,
+      "message": "To confirm, do you just want to depend on ARM64 arch, or if there\u0027s other reason to choose to depend on `ARCH_DMA_ADDR_T_64BIT` (as it\u0027s not very common)?",
+      "revId": "45ab14c63f5c37a239babfcb31835481d635a7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
