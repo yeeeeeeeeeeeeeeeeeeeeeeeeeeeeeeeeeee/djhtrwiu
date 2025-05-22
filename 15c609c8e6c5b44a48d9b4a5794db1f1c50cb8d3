@@ -2234,6 +2234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd8e4b6_c59127a8",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:50:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "45816206_e9b72e34",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a24ac97_7a7dac4a",
@@ -2247,6 +2265,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "What is `MB system` this driver for?\nIf this is unused on ChromeOS and is independent to what we needed now, feel free to drop this driver. (Please still briefly describe what it is for us to confirm though.)",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5939ccc_4be77f9d",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:50:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a24ac97_7a7dac4a",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2268,6 +2304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb005cf8_50dd0e7d",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:50:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d553e708_3cdda3bf",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf83f93_2ff90cfc",
@@ -2281,6 +2335,24 @@
       "writtenOn": "2025-05-20T14:55:57Z",
       "side": 1,
       "message": "Looks strange. Why not move to the match data of this (`mediatek,dvfsrc-mb(-mt8196)`) driver?",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71afab01_694373b8",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:50:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ccf83f93_2ff90cfc",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

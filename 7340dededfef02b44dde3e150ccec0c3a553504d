@@ -392,6 +392,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28158eec_ed049701",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:50:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b573fe6_997c7890",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798c1f67_1a5c89cf",
@@ -457,6 +475,24 @@
       "writtenOn": "2025-05-22T04:10:38Z",
       "side": 1,
       "message": "`dev_dbg` seems more suitable as there\u0027s no normal information but debug data here",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fc01d4_d389e31b",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:50:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "30b1d77c_a6b0507b",
       "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
