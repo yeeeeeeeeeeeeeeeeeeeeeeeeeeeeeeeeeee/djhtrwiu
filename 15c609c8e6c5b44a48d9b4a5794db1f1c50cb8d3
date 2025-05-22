@@ -2183,6 +2183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7656398b_22deb009",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "Seems like they\u0027re not declared to initcall. Is there any reason to do so, rather than just use `module_platform_driver` for all of them?",
+      "parentUuid": "0bc04375_e18d9c45",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45816206_e9b72e34",
         "filename": "drivers/misc/dvfsrc/dvfsrc-mb.c",
         "patchSetId": 130

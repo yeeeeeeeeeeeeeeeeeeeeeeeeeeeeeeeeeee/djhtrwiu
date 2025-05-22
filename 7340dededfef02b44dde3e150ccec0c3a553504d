@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece2b360_6fa83455",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "Still use `scnprintf` as the `size` is unknown",
+      "fixSuggestions": [
+        {
+          "fixId": "90209433_f108462f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "\tp +\u003d scnprintf(p, buff_end - p, \"%-11s: %d\\n\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f1d335_ead33511",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "`DVFSRC_IP_VERSION_V0` instead of `0` (fix similar cases below)",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf493cd7_fc1ce8a5",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "Use macro instead of magic number in the code",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bb1c9b_ce67303e",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "Braces not needed for single statement",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8407ba_ea20b197",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "Add braces since the other block contains multiple statements",
+      "fixSuggestions": [
+        {
+          "fixId": "27a0a85b_f8cb0b1d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 801,
+                "startChar": 0,
+                "endLine": 802,
+                "endChar": 0
+              },
+              "replacement": "\tif (gear \u003d\u003d 0xFF) {\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 803,
+                "startChar": 0,
+                "endLine": 804,
+                "endChar": 0
+              },
+              "replacement": "\t} else {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47ff0c0_ae75a8af",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "Drop unnecessary `\u003d 0`",
+      "fixSuggestions": [
+        {
+          "fixId": "ed958d37_815e6e9a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+              "range": {
+                "startLine": 824,
+                "startChar": 0,
+                "endLine": 825,
+                "endChar": 0
+              },
+              "replacement": "\tint ret;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c9afec3_86d9529f",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "`dev_info` -\u003e `dev_err` in error paths.",
+      "fixSuggestions": [
+        {
+          "fixId": "9c99c3a0_df2837cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"dvfsrc debug resource not found\\n\");\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"fail to mkdir /sys/kernel/debug/mtk_dvfsrc_debugfs\\n\");\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"Unable to create dvfsrc_fake_temp_ops\\n\");\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "\t\tpr_err(\"Failed to register dvfsrc debugfs driver(%d)\\n\", status);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8a1371_b43d1328",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "These debugfs interfaces will not return NULL on error.\nCheck with `IS_ERR(dvfsrc-\u003edvfsrc_dir)` and return `PTR_ERR(dvfsrc-\u003edvfsrc_dir)` error code. Same for `debugfs_create_file`",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b573fe6_997c7890",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "Add `MODULE_DEVICE_TABLE` (also in `dvfsrc-mb`)",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798c1f67_1a5c89cf",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "If no special actions are needed, can you just use `module_platform_driver` macro to declare the driver (and remember to add `MODULE_AUTHOR`, `MODULE_DESCRIPTION`, and `MODULE_LICENSE`).\n(as well as `dvfsrc-mb`)",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b1d77c_a6b0507b",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-mb.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T04:10:38Z",
+      "side": 1,
+      "message": "`dev_dbg` seems more suitable as there\u0027s no normal information but debug data here",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
