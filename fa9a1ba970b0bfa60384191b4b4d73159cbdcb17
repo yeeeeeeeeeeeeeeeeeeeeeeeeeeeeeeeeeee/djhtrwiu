@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3edd06_49e78ce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-22T02:28:01Z",
+      "side": 1,
+      "message": "Thank you for your attention. MTK_MMDVFS cannot be set to \u0027m\u0027 because other modules that are set to \u0027y\u0027 depend on it. Setting it to \u0027m\u0027 would affect the boot process",
+      "parentUuid": "a97dac91_4f02f24c",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cbb7745_a55f12f4",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-21T23:18:39Z",
       "side": 1,
       "message": "`%zu` for `size_t` (there are similar mistakes below)",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8f13a9_2d7d4e61",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-22T02:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbb7745_a55f12f4",
       "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
