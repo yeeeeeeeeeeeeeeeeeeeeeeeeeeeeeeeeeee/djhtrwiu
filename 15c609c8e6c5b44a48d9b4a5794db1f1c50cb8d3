@@ -3028,6 +3028,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "007e2285_7cae6ed1",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:40:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f613af2_0416e6a4",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de182aa_c3afb31b",
@@ -3059,6 +3077,24 @@
       "side": 1,
       "message": "/sys/devices/platform/soc/1c013000.dvfsrc/helio-dvfsrc\n/sys/kernel/helio-dvfsrc\nwe usually use the \"/sys/kernel/helio-dvfsrc\",becase different project may have differnt \"/sys/devices/platform/soc/1cxxxxxxx.dvfsrc/helio-dvfsrc\"",
       "parentUuid": "1de182aa_c3afb31b",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005ab1bd_d63c05a3",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T06:40:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d0f32e1_cfdb50f1",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
