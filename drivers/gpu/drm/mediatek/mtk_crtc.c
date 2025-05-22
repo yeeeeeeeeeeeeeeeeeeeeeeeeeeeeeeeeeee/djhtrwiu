@@ -679,7 +679,7 @@ static void mtk_crtc_update_srt_state(struct drm_crtc *crtc)
 			const struct drm_format_info *info =
 				drm_format_info(plane_state->pending.format);
 			int bpp;
-			unsigned int bw;
+			uint64_t bw;
 
 			/* SRT BW = w * h * bpp * vrefresh * blanking_ratio */
 			bpp = drm_format_info_bpp(info, 0);
