@@ -2495,6 +2495,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c711e021_136a05db",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-sysfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-22T01:49:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e4c1ed3a_12784e56",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57741ca5_c0dffcc9",
