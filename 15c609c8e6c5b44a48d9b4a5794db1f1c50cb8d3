@@ -2150,6 +2150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bb95e47_b107f642",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T09:28:02Z",
+      "side": 1,
+      "message": "Correct",
+      "parentUuid": "0c4b6a52_ac6b5792",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd70bf23_f51cd51b",
         "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
         "patchSetId": 130
@@ -3309,6 +3327,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "7a839ef1_d74f75d1",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8c6ebe_a807a765",
+        "filename": "include/soc/mediatek/dvfsrc-exp.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T09:28:02Z",
+      "side": 1,
+      "message": "Indentation is still incorrect. Please run `cros format` on all new files. There are also format issues in other places.",
+      "parentUuid": "b28f8a8f_0dc52bfd",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

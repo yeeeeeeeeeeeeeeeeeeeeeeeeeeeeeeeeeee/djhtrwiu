@@ -395,6 +395,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64c3df96_033b4bd0",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T09:28:02Z",
+      "side": 1,
+      "message": "Same for `debugfs_create_file`. And you should also propagate the error code instead of returning ENOMEM in this case.",
+      "parentUuid": "10382080_31615688",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b573fe6_997c7890",
         "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
         "patchSetId": 144
@@ -459,6 +477,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "798c1f67_1a5c89cf",
+      "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012e236a_fb59c4c5",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T09:28:02Z",
+      "side": 1,
+      "message": "`late_initcall_sync` is in fact just `module_init` for modules, so why not just use `module_platform_driver`? If you are considering these drivers should be probed after someone else, you should add proper checks and return `-EPROBE_DEFER` if needed. `late_initcall_sync` won\u0027t help make sure the probe order is correct.",
+      "parentUuid": "c728fcf4_4e137d40",
       "revId": "7340dededfef02b44dde3e150ccec0c3a553504d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
