@@ -445,6 +445,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b43399c1_31d5efad",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T03:17:31Z",
+      "side": 1,
+      "message": "Remember to also update the type of `ip_version` member to the corresponding enum type",
+      "parentUuid": "3a906570_503d3b51",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1c69d3d_7d5d0567",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
         "patchSetId": 130
@@ -2968,6 +2986,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "0fdcc17e_3c0b4e3d",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fba47cf_21128059",
+        "filename": "include/soc/mediatek/dvfsrc-exp.h",
+        "patchSetId": 130
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T03:17:31Z",
+      "side": 1,
+      "message": "Hasn\u0027t done yet",
+      "parentUuid": "261d1282_b17516af",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

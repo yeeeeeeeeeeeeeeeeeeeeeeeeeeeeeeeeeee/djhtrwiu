@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ee2c61_e6e4627e",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 142
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T03:17:31Z",
+      "side": 1,
+      "message": "This variable is only used by `mtk_dvfsrc_ceiling_opp` single function so you can move it to the static variable in the function.",
+      "fixSuggestions": [
+        {
+          "fixId": "6dee2942_2d2910aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": "\tstatic DEFINE_MUTEX(ddr_ceil_mutex);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8bb9da5e16ab1d9aaab70a16506ac8a1cd1a37d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5e8578_a68c4a65",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 142
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T03:17:31Z",
+      "side": 1,
+      "message": "This will break the meaning of the error code. Just add a check to bail out.",
+      "fixSuggestions": [
+        {
+          "fixId": "18be10b5_604397a0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (ret)\n\t\t\tgoto error;\n\t\tret \u003d mtk_dvfsrc_query_info(dvfsrc-\u003edev-\u003eparent,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8bb9da5e16ab1d9aaab70a16506ac8a1cd1a37d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
