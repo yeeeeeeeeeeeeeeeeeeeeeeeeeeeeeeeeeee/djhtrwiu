@@ -1419,21 +1419,41 @@ static int clk_mt8196_ck_probe(struct platform_device *pdev)
 	}
 
 	clk_data = mtk_alloc_clk_data(CLK_CK_NR_CLK);
+	if (!clk_data)
+		return -ENOMEM;
 
-	mtk_clk_register_factors(ck_divs, ARRAY_SIZE(ck_divs),
+	r = mtk_clk_register_factors(ck_divs, ARRAY_SIZE(ck_divs),
 			clk_data);
+	if (r)
+		goto free_clk_data;
 
-	mtk_clk_register_muxes(&pdev->dev, ck_muxes, ARRAY_SIZE(ck_muxes), node,
+	r = mtk_clk_register_muxes(&pdev->dev, ck_muxes, ARRAY_SIZE(ck_muxes), node,
 			&mt8196_clk_ck_lock, clk_data);
+	if (r)
+		goto unregister_factors;
 
-	mtk_clk_register_composites(&pdev->dev, ck_composites, ARRAY_SIZE(ck_composites),
+	r = mtk_clk_register_composites(&pdev->dev, ck_composites, ARRAY_SIZE(ck_composites),
 			base, &mt8196_clk_ck_lock, clk_data);
+	if (r)
+		goto unregister_muxes;
 
 	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
-	if (r)
+	if (r) {
 		pr_err("%s(): could not register clock provider: %d\n",
 			__func__, r);
+		goto unregister_composites;
+	}
 
+	return 0;
+
+unregister_composites:
+	mtk_clk_unregister_composites(ck_composites, ARRAY_SIZE(ck_composites), clk_data);
+unregister_muxes:
+	mtk_clk_unregister_muxes(ck_muxes, ARRAY_SIZE(ck_muxes), clk_data);
+unregister_factors:
+	mtk_clk_unregister_factors(ck_divs, ARRAY_SIZE(ck_divs), clk_data);
+free_clk_data:
+	mtk_free_clk_data(clk_data);
 
 	return r;
 }

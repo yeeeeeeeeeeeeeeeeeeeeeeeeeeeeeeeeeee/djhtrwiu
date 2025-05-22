@@ -800,17 +800,34 @@ static int clk_mt8196_ck2_probe(struct platform_device *pdev)
 	struct device_node *node = pdev->dev.of_node;
 
 	clk_data = mtk_alloc_clk_data(CLK_CK2_NR_CLK);
+	if (!clk_data)
+		return -ENOMEM;
 
-	mtk_clk_register_factors(ck2_divs, ARRAY_SIZE(ck2_divs),
+	r = mtk_clk_register_factors(ck2_divs, ARRAY_SIZE(ck2_divs),
 			clk_data);
+	if (r)
+		goto free_clk_data;
 
-	mtk_clk_register_muxes(&pdev->dev, ck2_muxes, ARRAY_SIZE(ck2_muxes), node,
+	r = mtk_clk_register_muxes(&pdev->dev, ck2_muxes, ARRAY_SIZE(ck2_muxes), node,
 			&mt8196_clk_ck2_lock, clk_data);
+	if (r)
+		goto unregister_factors;
 
 	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
-	if (r)
+	if (r) {
 		pr_err("%s(): could not register clock provider: %d\n",
 			__func__, r);
+		goto unregister_muxes;
+	}
+
+	return 0;
+
+unregister_muxes:
+	mtk_clk_unregister_muxes(ck2_muxes, ARRAY_SIZE(ck2_muxes), clk_data);
+unregister_factors:
+	mtk_clk_unregister_factors(ck2_divs, ARRAY_SIZE(ck2_divs), clk_data);
+free_clk_data:
+	mtk_free_clk_data(clk_data);
 
 	return r;
 }
