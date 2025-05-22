@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70995287_70bbb002",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T08:54:44Z",
+      "side": 1,
+      "message": "Yes, I just send it:\nhttps://lore.kernel.org/all/20250522085149.3361598-1-jason-jh.lin@mediatek.com/",
+      "parentUuid": "d576c5f8_c96ef760",
+      "revId": "bcbb7e2e36c9527438efb4c4a3f9f5af56426e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5364e2d1_412f9f75",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-22T02:59:34Z",
       "side": 1,
       "message": "```suggestion\nTEST\u003demerge-rauru sys-kernel/chromeos-kernel-6_6\n```",
+      "revId": "bcbb7e2e36c9527438efb4c4a3f9f5af56426e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9755dc14_a28d7d82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T08:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5364e2d1_412f9f75",
       "revId": "bcbb7e2e36c9527438efb4c4a3f9f5af56426e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
