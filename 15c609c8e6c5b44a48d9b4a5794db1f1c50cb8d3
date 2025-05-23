@@ -2204,6 +2204,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f475c586_8a5da6f7",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-23T01:55:47Z",
+      "side": 1,
+      "message": "dvfsrc: dvfsrc@1c013000 {\n\tcompatible \u003d \"mediatek,mt8196-dvfsrc\";\n        ....\n        dvfsrc_helper: dvfsrc-helper {\n\t\t\t\tcompatible \u003d \"mediatek,dvfsrc-helper\";\n\nthe driver woulde like to use the \"mediatek,mt8196-dvfsrc\" to identify all different project setting, and \"mediatek,dvfsrc-helper\" as a child and a common device for debug.\n\nI perfer to use the flow if it does not violate the rules; \nof course we can change the flow if you insist the \"mediatek,dvfsrc-helper-8196\" is better",
+      "parentUuid": "766d0321_1a20c8c7",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd70bf23_f51cd51b",
         "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
         "patchSetId": 130
