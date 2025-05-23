@@ -2275,6 +2275,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47ef0661_29e6b66a",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-23T06:13:31Z",
+      "side": 1,
+      "message": "emmm, we would change many flow for the regs and spm_regs, maybe we should change the arch for the rule",
+      "parentUuid": "dd70bf23_f51cd51b",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08527f74_5d1949d2",
         "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
         "patchSetId": 130
