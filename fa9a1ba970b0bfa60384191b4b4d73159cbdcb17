@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddb03a7a_88dd8621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T08:10:32Z",
+      "side": 1,
+      "message": "Hi @echo.zhang@mediatek.corp-partner.google.com, could you please help rebase the patches on top of the latest m/main?\nCQ failed due to merge conflict",
+      "parentUuid": "2003bc68_50087a03",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbb7745_a55f12f4",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 90

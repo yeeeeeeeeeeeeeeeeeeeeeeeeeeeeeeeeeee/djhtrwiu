@@ -34,6 +34,24 @@
       "parentUuid": "91be6173_9a9eb465",
       "revId": "45ab14c63f5c37a239babfcb31835481d635a7f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e293ee8e_07f19157",
+        "filename": "drivers/interconnect/mediatek/Kconfig",
+        "patchSetId": 92
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T08:10:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "db6c9bd3_b99d894c",
+      "revId": "45ab14c63f5c37a239babfcb31835481d635a7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
