@@ -2220,6 +2220,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77b78b0_b87fc91d",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-23T03:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f475c586_8a5da6f7",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd70bf23_f51cd51b",
