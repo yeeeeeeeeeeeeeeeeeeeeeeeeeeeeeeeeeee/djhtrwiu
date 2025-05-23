@@ -1,0 +1,168 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f429318_3d4adade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2025-05-23T21:11:47Z",
+      "side": 1,
+      "message": "In the case where the FPMCU is completely unresponsive for some reason (i.e., it reboots, but never comes back; or is in the middle of rebooting), will this driver just keep returning an error for reads/writes to `/dev/cros_fp`?",
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfbb6e1_479f3a72",
+        "filename": "drivers/platform/chrome/cros_ec_usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2025-05-23T21:11:47Z",
+      "side": 1,
+      "message": "nit: when I see `pid`, I think of \"process id\", but this is actually the \"USB product id\".",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e8a02bd_925c42f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/platform/chrome/cros_ec_usb.c",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "\t__u16 usb_product_id;\n"
+            },
+            {
+              "path": "drivers/platform/chrome/cros_ec_usb.c",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "static void cros_ec_usb_register(__u16 usb_product_id,\n\t\t\t\t struct cros_ec_usb *ec_usb)\n"
+            },
+            {
+              "path": "drivers/platform/chrome/cros_ec_usb.c",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "\tec-\u003eusb_product_id \u003d usb_product_id;\n"
+            },
+            {
+              "path": "drivers/platform/chrome/cros_ec_usb.c",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "static struct cros_ec_usb* cros_ec_usb_get_registered(__u16 usb_product_id) {\n"
+            },
+            {
+              "path": "drivers/platform/chrome/cros_ec_usb.c",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (ec-\u003eusb_product_id \u003d\u003d usb_product_id)\n"
+            },
+            {
+              "path": "drivers/platform/chrome/cros_ec_usb.c",
+              "range": {
+                "startLine": 364,
+                "startChar": 0,
+                "endLine": 366,
+                "endChar": 0
+              },
+              "replacement": "\tconst __u16 usb_product_id \u003d usb_dev-\u003edescriptor.idProduct;\n\tstruct cros_ec_usb *ec_usb \u003d cros_ec_usb_get_registered(usb_product_id);\n"
+            },
+            {
+              "path": "drivers/platform/chrome/cros_ec_usb.c",
+              "range": {
+                "startLine": 498,
+                "startChar": 0,
+                "endLine": 499,
+                "endChar": 0
+              },
+              "replacement": "\t\tcros_ec_usb_register(usb_product_id, ec_usb);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f763be9c_1ef84ee0",
+        "filename": "drivers/platform/chrome/cros_ec_usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2025-05-23T21:11:47Z",
+      "side": 1,
+      "message": "I see there is no unregister, so we will never clean this up. I think that\u0027s fine given that we know we will always have only one right now. I wonder if we should log an error if we add more than one?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 1
+      },
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9657cd87_520d6b70",
+        "filename": "drivers/platform/chrome/cros_ec_usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2025-05-23T21:11:47Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with how this code can be called, but does there need to be any synchronization when accessing the list?",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
