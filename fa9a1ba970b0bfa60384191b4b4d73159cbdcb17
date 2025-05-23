@@ -236,6 +236,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9de11c65_acfbf1c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T14:42:41Z",
+      "side": 1,
+      "message": "I don\u0027t have permission to `mtk-optee-os` repo... Should it be merged with MMDVFS at the same time? Or if the OPTEE patch can be landed first?",
+      "parentUuid": "6896fce4_8e09557f",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbb7745_a55f12f4",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 90
