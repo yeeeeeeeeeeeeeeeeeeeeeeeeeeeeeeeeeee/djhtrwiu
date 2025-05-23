@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1167c923_9916e130",
+        "filename": "drivers/misc/mediatek/dvfsrc/Kconfig",
+        "patchSetId": 151
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T04:12:52Z",
+      "side": 1,
+      "message": "I guess there are missing dependencies here (at least `MTK_INTERCONNECT`(?)).\nPlease make sure both `USE\u003dbuildtest emerge-arm64-generic chromeos-kernel-6_6` and `USE\u003dbuildtest emerge-arm-generic chromeos-kernel-6_6` can pass",
+      "revId": "7eee15a6cae44220ccc83c3255343a081ca3de0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
