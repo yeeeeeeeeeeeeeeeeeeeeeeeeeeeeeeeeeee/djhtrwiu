@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "745b6302_bcb4e704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2025-05-23T21:13:03Z",
+      "side": 1,
+      "message": "From a high-level, it seems reasonable to me. I did not to through it in too much detail though, so let me know if you want me to do so.",
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cfbb6e1_479f3a72",
         "filename": "drivers/platform/chrome/cros_ec_usb.c",
         "patchSetId": 1
