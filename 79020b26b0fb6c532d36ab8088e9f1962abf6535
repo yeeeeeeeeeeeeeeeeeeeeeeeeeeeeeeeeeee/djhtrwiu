@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e19dfe3_1a4d4d4f",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 152
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T13:35:31Z",
+      "side": 1,
+      "message": "Replace all hex numbers to use lowercase letters instead of upper case.",
+      "revId": "79020b26b0fb6c532d36ab8088e9f1962abf6535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9734d817_3bdccf67",
         "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
         "patchSetId": 152
