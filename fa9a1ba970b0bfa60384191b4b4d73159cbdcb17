@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20de3111_1f511dc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-23T08:44:11Z",
+      "side": 1,
+      "message": "\"Please trigger this CL and its dependencies at the same time.\" -\u003e Seems All the patches need trigger at the same time.",
+      "parentUuid": "ddb03a7a_88dd8621",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbb7745_a55f12f4",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 90
