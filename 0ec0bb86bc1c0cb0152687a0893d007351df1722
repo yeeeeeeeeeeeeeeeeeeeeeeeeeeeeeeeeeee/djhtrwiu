@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d21e03b_816eadaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 150
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-23T01:48:14Z",
+      "side": 1,
+      "message": "no, we will not add the setting for base bw, you can send a request at the kernel init.rc or other setting by user.",
+      "parentUuid": "f081cb03_4940ee35",
+      "revId": "0ec0bb86bc1c0cb0152687a0893d007351df1722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1833eec6_01f319f9",
         "filename": "drivers/misc/mediatek/dvfsrc/Kconfig",
         "patchSetId": 150
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "0ec0bb86bc1c0cb0152687a0893d007351df1722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7b934a_0cdb92e5",
+        "filename": "drivers/misc/mediatek/dvfsrc/Kconfig",
+        "patchSetId": 150
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-23T01:48:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1833eec6_01f319f9",
       "revId": "0ec0bb86bc1c0cb0152687a0893d007351df1722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
