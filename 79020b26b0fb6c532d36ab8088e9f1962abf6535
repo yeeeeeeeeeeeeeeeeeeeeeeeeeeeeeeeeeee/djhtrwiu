@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9734d817_3bdccf67",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 152
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T07:46:33Z",
+      "side": 1,
+      "message": "`module_platform_driver` should be enough",
+      "fixSuggestions": [
+        {
+          "fixId": "5e8f6f15_c8d4619e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "module_platform_driver(dvfsrc_debugfs_drv);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79020b26b0fb6c532d36ab8088e9f1962abf6535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705c5e88_c8fd0f57",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 152
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T07:46:33Z",
+      "side": 1,
+      "message": "Not needed.",
+      "fixSuggestions": [
+        {
+          "fixId": "e79f251f_8de373b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 621,
+                "startChar": 0,
+                "endLine": 622,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "79020b26b0fb6c532d36ab8088e9f1962abf6535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b114ae2_6c91f3e7",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 152
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T07:46:33Z",
+      "side": 1,
+      "message": "`module_platform_driver` should be enough",
+      "fixSuggestions": [
+        {
+          "fixId": "86f081f5_02655997",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+              "range": {
+                "startLine": 741,
+                "startChar": 0,
+                "endLine": 758,
+                "endChar": 0
+              },
+              "replacement": "module_platform_driver(mtk_dvfsrc_helper_driver);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79020b26b0fb6c532d36ab8088e9f1962abf6535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
