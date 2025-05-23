@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5f985c1_329bfa8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T08:52:34Z",
+      "side": 1,
+      "message": "There\u0027s indeed merge conflict in CL:6320379 (due to CL:6508265 yesterday), so you\u0027ll need to re-fetch the latest main branch and rebase MMDVFS on top of it",
+      "parentUuid": "20de3111_1f511dc9",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbb7745_a55f12f4",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 90
