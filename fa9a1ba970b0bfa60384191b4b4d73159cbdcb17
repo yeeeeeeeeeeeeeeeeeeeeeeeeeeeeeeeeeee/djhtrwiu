@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2003bc68_50087a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-23T07:30:17Z",
+      "side": 1,
+      "message": "USE\u003dbuildtest emerge-arm64-generic chromeos-kernel-6_6 Pass\nUSE\u003dbuildtest emerge-amd64-generic chromeos-kernel-6_6 Pass\nUSE\u003dbuildtest emerge-arm-generic chromeos-kernel-6_6 Pass",
+      "parentUuid": "8c033ee0_ff7cb072",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbb7745_a55f12f4",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 90
