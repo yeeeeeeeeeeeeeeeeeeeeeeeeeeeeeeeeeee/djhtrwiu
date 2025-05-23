@@ -218,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6896fce4_8e09557f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-23T11:11:21Z",
+      "side": 1,
+      "message": "Remember to merge the OPTEE patch together with the MMDVFS patch to ensure proper system functionality.\nhttps://chrome-internal-review.googlesource.com/c/chromeos/vendor/mtk-optee-os/+/8265396",
+      "parentUuid": "67bffdd2_33ce46e2",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbb7745_a55f12f4",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 90
