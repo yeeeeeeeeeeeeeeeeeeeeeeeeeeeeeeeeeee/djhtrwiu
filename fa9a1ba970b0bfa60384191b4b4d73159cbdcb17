@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "051752e0_3b6f55d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-23T10:49:05Z",
+      "side": 1,
+      "message": "Thanks. CQ is running now.\nThe last thing: Could you move CL:6275269 (enable runtime vcore dvfs) to the top of MMDVFS ToT (i.e. on top of CL:6320819)? If everything looks good, we can start landing these MMDVFS/MMQoS patches except CL:6275269 (i.e. without enabling it).",
+      "parentUuid": "e382622b_114e068d",
+      "revId": "fa9a1ba970b0bfa60384191b4b4d73159cbdcb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbb7745_a55f12f4",
         "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
         "patchSetId": 90
