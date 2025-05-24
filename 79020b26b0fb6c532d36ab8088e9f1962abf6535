@@ -107,6 +107,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8861400e_9e03da9e",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 152
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-24T19:04:11Z",
+      "side": 1,
+      "message": "`register_dvfsrc_debug_notifier` and `unregister_dvfsrc_debug_notifier` are not defined in this commit and will result in compilation failure.\nYou should either squash the definition into this commit, or move these usage (and function declaration) to the patch that defines these functions.",
+      "revId": "79020b26b0fb6c532d36ab8088e9f1962abf6535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "705c5e88_c8fd0f57",
         "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
         "patchSetId": 152
