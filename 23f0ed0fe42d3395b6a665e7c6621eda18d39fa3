@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c9509d_5c353d73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2025-05-26T07:12:23Z",
+      "side": 1,
+      "message": "Thanks! I needed high-level view first. I squashed changes into previous commit, let\u0027s do more detailed review there if you have any comments",
+      "parentUuid": "745b6302_bcb4e704",
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cfbb6e1_479f3a72",
@@ -136,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3cc2a8_cd21add2",
+        "filename": "drivers/platform/chrome/cros_ec_usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2025-05-26T07:12:23Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "3cfbb6e1_479f3a72",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f763be9c_1ef84ee0",
@@ -159,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "118148df_48633afd",
+        "filename": "drivers/platform/chrome/cros_ec_usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2025-05-26T07:12:23Z",
+      "side": 1,
+      "message": "I think that the driver itself can not assume that. Maybe one day even another EC device switches USB.",
+      "parentUuid": "f763be9c_1ef84ee0",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 1
+      },
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9657cd87_520d6b70",
@@ -172,6 +238,30 @@
       "writtenOn": "2025-05-23T21:11:47Z",
       "side": 1,
       "message": "I\u0027m not familiar with how this code can be called, but does there need to be any synchronization when accessing the list?",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "23f0ed0fe42d3395b6a665e7c6621eda18d39fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ff6b71_43ee66ca",
+        "filename": "drivers/platform/chrome/cros_ec_usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2025-05-26T07:12:23Z",
+      "side": 1,
+      "message": "Yes, good point.",
+      "parentUuid": "9657cd87_520d6b70",
       "range": {
         "startLine": 124,
         "startChar": 1,
