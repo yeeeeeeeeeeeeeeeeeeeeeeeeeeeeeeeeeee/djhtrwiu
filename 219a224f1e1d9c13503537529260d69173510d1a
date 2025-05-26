@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ff7041_7b056555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T04:29:56Z",
+      "side": 1,
+      "message": "Hi @yuanhsinte, I create a new CL from CL:6073969 while dropping most of unnecessary changes for now. Please help review, thanks.",
+      "revId": "219a224f1e1d9c13503537529260d69173510d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
