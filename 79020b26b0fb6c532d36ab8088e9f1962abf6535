@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291928d8_324bf215",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 152
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-26T07:31:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8861400e_9e03da9e",
+      "revId": "79020b26b0fb6c532d36ab8088e9f1962abf6535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "705c5e88_c8fd0f57",
