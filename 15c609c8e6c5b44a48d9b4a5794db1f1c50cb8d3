@@ -1240,6 +1240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7022f31_ec645d43",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-26T07:29:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a8785506_d836f4a2",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5534243_3e75588f",
@@ -2323,6 +2341,24 @@
       "side": 1,
       "message": "No.",
       "parentUuid": "29ee9dbb_32285ca6",
+      "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e7a916_ed7ea92a",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-05-26T07:29:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "96c32762_c5954434",
       "revId": "15c609c8e6c5b44a48d9b4a5794db1f1c50cb8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
