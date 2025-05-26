@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e148670b_f40d2f05",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-helper.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T06:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0995ba43_0dbc23ac",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "4d9142b22463f2fc82e06bae7949c97508ef488e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa7874f8_1825a4ba",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c608e6dd_a2c945fd",
+        "filename": "include/soc/mediatek/dvfsrc-exp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T06:42:43Z",
+      "side": 1,
+      "message": "Dropped.",
+      "parentUuid": "aa7874f8_1825a4ba",
+      "revId": "4d9142b22463f2fc82e06bae7949c97508ef488e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58fbe562_f5f14d63",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-05-26T06:37:27Z",
       "side": 1,
       "message": "indent",
+      "revId": "4d9142b22463f2fc82e06bae7949c97508ef488e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "073524a7_93277646",
+        "filename": "include/soc/mediatek/dvfsrc-exp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T06:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58fbe562_f5f14d63",
       "revId": "4d9142b22463f2fc82e06bae7949c97508ef488e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
