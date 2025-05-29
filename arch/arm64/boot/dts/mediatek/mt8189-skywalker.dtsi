@@ -1546,10 +1546,11 @@ ap_i2c_tchpad: &i2c7 {
 	};
 
 	dai-link-4 {
-		link-name = "AP_DMIC_BE";
+		link-name = "PCM_0_BE";
+		mediatek,clk-provider = "cpu";
 
 		codec {
-			sound-dai = <&dmic_codec>;
+			sound-dai = <&hdmibrdg>;
 		};
 	};
 
@@ -1558,6 +1559,15 @@ ap_i2c_tchpad: &i2c7 {
 
 		codec {
 			sound-dai = <&dmic_codec>;
+		};
+	};
+
+	dai-link-6 {
+		link-name = "PCM_0_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&hdmibrdg>;
 		};
 	};
 };

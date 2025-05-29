@@ -441,6 +441,15 @@
 			sound-dai = <&dp_tx>;
 		};
 	};
+
+	dai-link-4 {
+		link-name = "PCM_0_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&hdmibrdg>;
+		};
+	};
 };
 
 &spi1 {

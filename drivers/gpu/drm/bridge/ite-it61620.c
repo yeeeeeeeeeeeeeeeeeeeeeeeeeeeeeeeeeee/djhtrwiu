@@ -33,6 +33,14 @@
 #include <crypto/hash.h>
 #include <drm/display/drm_hdcp_helper.h>
 
+#define ITE61620_DEBUG_ON
+
+#ifdef ITE61620_DEBUG_ON
+        #define ITE61620_DEBUG(fmt, args...)        printk("HDMI_TEST <ITE61620> [%d] [%s]"fmt"\n",__LINE__, __func__, ##args)
+#else
+        #define ITE61620_DEBUG(fmt, ...)
+#endif
+
 #define EDID_R_BURST_NUM 16
 #define DDC_FIFO_DEPTH 32
 
@@ -2246,14 +2254,20 @@ static irqreturn_t it61620_int_threaded_handler(int unused, void *data)
 	return IRQ_HANDLED;
 }
 
+
+
 static void it61620_audio_update_connector_status(struct it61620 *it61620)
 {
 	enum drm_connector_status status;
 
 	status = it61620->connector_status;
-	if (it61620->plugged_cb && it61620->codec_dev)
+	if (it61620->plugged_cb && it61620->codec_dev) {
 		it61620->plugged_cb(it61620->codec_dev,
 				    status == connector_status_connected);
+		ITE61620_DEBUG("%x", (status == connector_status_connected));
+	} else {
+		ITE61620_DEBUG("NONE");
+	}
 }
 
 static int it61620_audio_update_hw_params(struct it61620 *it61620,
@@ -2334,6 +2348,9 @@ static int it61620_hdmi_hw_params(struct device *dev, void *data,
 {
 	struct it61620 *it61620 = dev_get_drvdata(dev);
 
+	ITE61620_DEBUG("start! sample_rate = %d, sample_width = %d, fmt = %d",
+			hparms->sample_rate, hparms->sample_width, fmt->fmt);
+
 	switch (hparms->sample_rate) {
 	case 32000:
 	case 44100:
@@ -2375,6 +2392,7 @@ static int it61620_hdmi_audio_startup(struct device *dev, void *data)
 {
 	struct it61620 *it61620 = dev_get_drvdata(dev);
 
+	ITE61620_DEBUG("start!");
 	it61620_enable_audio(it61620);
 
 	return 0;
@@ -2383,6 +2401,8 @@ static int it61620_hdmi_audio_startup(struct device *dev, void *data)
 static void it61620_hdmi_audio_shutdown(struct device *dev, void *data)
 {
 	struct it61620 *it61620 = dev_get_drvdata(dev);
+
+	ITE61620_DEBUG("start!");
 
 	it61620_disable_audio(it61620);
 }
@@ -2396,6 +2416,8 @@ static int it61620_hdmi_audio_hook_plugged_cb(struct device *dev,
 
 	it61620->plugged_cb = fn;
 	it61620->codec_dev = codec_dev;
+
+	ITE61620_DEBUG("start!");
 	it61620_audio_update_connector_status(it61620);
 
 	return 0;
@@ -2671,6 +2693,8 @@ static int it61620_pm_bridge_suspend(struct device *dev)
 {
 	struct it61620 *it61620 = dev_get_drvdata(dev);
 
+	ITE61620_DEBUG("end!");
+
 	it61620_poweroff(it61620);
 
 	return 0;
@@ -2679,6 +2703,8 @@ static int it61620_pm_bridge_suspend(struct device *dev)
 static int it61620_pm_bridge_resume(struct device *dev)
 {
 	struct it61620 *it61620 = dev_get_drvdata(dev);
+
+	ITE61620_DEBUG("start!");
 
 	return it61620_poweron(it61620);
 }
@@ -2741,12 +2767,15 @@ static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
 
 	hpd = (status == connector_status_connected) ? 1 : 0;
 
+	ITE61620_DEBUG("start! hpd = %d",hpd);
+
 	if (it61620->connector_status != status) {
 		dev_dbg(dev, "GPIO hpd status change %d->%d",
 			!hpd, hpd);
 
+		ITE61620_DEBUG("GPIO hpd status change %d->%d", !hpd, hpd);
+		
 		it61620->connector_status = status;
-		it61620_audio_update_connector_status(it61620);
 		if (hpd) {
 			dev_dbg(dev, "HPD_GPIO get to wake up");
 			ret = pm_runtime_get_sync(dev);
@@ -2755,6 +2784,7 @@ static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
 					"pm_runtime_get_sync error %d", ret);
 		} else {
 			dev_dbg(dev, "HPD_GPIO put to sleep");
+			it61620_audio_update_connector_status(it61620);
 			pm_runtime_put_sync(dev);
 		}
 
@@ -2813,6 +2843,7 @@ static void it61620_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	it61620_mipi_set_d2v_video_timing(it61620);
 	it61620_hdmi_config_output(it61620);
+	it61620_audio_update_connector_status(it61620);
 }
 
 static void it61620_bridge_atomic_disable(struct drm_bridge *bridge,
