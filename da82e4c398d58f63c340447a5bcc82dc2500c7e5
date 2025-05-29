@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3ae09e_03ab8969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-05-29T01:02:22Z",
+      "side": 1,
+      "message": "This is for release branch cherry-pick task, do not merge.",
+      "revId": "da82e4c398d58f63c340447a5bcc82dc2500c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
