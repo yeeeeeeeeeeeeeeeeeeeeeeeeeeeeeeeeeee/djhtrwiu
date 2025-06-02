@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9aede2_aa61f28f",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-02T15:10:51Z",
+      "side": 1,
+      "message": "Just curious if old platforms can also use this new `voltage_range_check`? The 2 versions seems similar, except there are additional reasonable checks in the new one.",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2429612_63aad1ea",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-02T15:10:51Z",
+      "side": 1,
+      "message": "Move macros above other definitions.",
+      "fixSuggestions": [
+        {
+          "fixId": "aa36e7b6_2da1edc7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "/* volt(uv*10)/freq(MHz) to amplify slope */\n#define VOLT_INTERPOLATE(freq1, volt1, freq2, volt2, freq) \\\n\t\t\t(volt1 + \\\n\t\t\t(((volt2 - volt1) * 10) / ((freq2 - freq1) / 1000000) * \\\n\t\t\t((freq - freq1) / 1000000) / 10))\n\n/* volt should multiples of 6250uv */\n#define VOLT_NORMALIZATION(volt) \\\n\t\t\t((volt % 6250) ? (volt - (volt % 6250) + 6250) : volt)\n\n/* number of sign-off opp which avs specified */\n#define MT8189_AVS_CNT 3\n\n"
+            },
+            {
+              "path": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28cd6361_dd596cc3",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-02T15:10:51Z",
+      "side": 1,
+      "message": "Return appropriate error code instead of `-1` (applied to all similar cases below)",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382f8e82_da9f4773",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-02T15:10:51Z",
+      "side": 1,
+      "message": "Align at `struct`",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb1f976_97696bf1",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-02T15:10:51Z",
+      "side": 1,
+      "message": "I think this won\u0027t happen as you\u0027ve already checked the `volt` of `avs_table` is decreasing, and the `volt` of `opp_table` will also always be decreasing?",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a5e31f_885d42ed",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-02T15:10:51Z",
+      "side": 1,
+      "message": "Drop unnecessary `\u003d 0`",
+      "fixSuggestions": [
+        {
+          "fixId": "eff41faa_1e9093a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "\tint i, count, err;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5b57b7_94442bdc",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-02T15:10:51Z",
+      "side": 1,
+      "message": "`PTR_ERR(opp)`",
+      "fixSuggestions": [
+        {
+          "fixId": "fa68793e_38f61000",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terr \u003d PTR_ERR(opp);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e256db3_30af6292",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-02T15:10:51Z",
+      "side": 1,
+      "message": "Check the return value and perhaps print some debug/info/warn logs, as the function might return error.",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
