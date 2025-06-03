@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c325eb6_1977df9d",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-06-03T12:41:18Z",
+      "side": 1,
+      "message": "8188/8192/8195/8189:Vsram\u003dmax(Vgpu, 0.75)",
+      "parentUuid": "3a9aede2_aa61f28f",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2429612_63aad1ea",
@@ -63,6 +81,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e773dbef_c02ddc36",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-06-03T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2429612_63aad1ea",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28cd6361_dd596cc3",
@@ -76,6 +112,24 @@
       "writtenOn": "2025-06-02T15:10:51Z",
       "side": 1,
       "message": "Return appropriate error code instead of `-1` (applied to all similar cases below)",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e617fecd_8e88ff43",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-06-03T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28cd6361_dd596cc3",
       "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -97,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae2afb5_8b76a8f3",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-06-03T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382f8e82_da9f4773",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb1f976_97696bf1",
@@ -110,6 +182,24 @@
       "writtenOn": "2025-06-02T15:10:51Z",
       "side": 1,
       "message": "I think this won\u0027t happen as you\u0027ve already checked the `volt` of `avs_table` is decreasing, and the `volt` of `opp_table` will also always be decreasing?",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f495de2f_24d09d31",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-06-03T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb1f976_97696bf1",
       "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +239,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57755f4f_2a6b76d5",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-06-03T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a5e31f_885d42ed",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c5b57b7_94442bdc",
@@ -184,6 +292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a55879e_7ba11ce1",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-06-03T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5b57b7_94442bdc",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e256db3_30af6292",
@@ -197,6 +323,24 @@
       "writtenOn": "2025-06-02T15:10:51Z",
       "side": 1,
       "message": "Check the return value and perhaps print some debug/info/warn logs, as the function might return error.",
+      "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894d681b_b6ad7e97",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-06-03T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e256db3_30af6292",
       "revId": "39ab381e7334933d42acdda2fa8bc40d1354328b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
