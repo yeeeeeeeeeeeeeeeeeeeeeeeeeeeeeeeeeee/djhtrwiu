@@ -284,7 +284,6 @@ static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
 		return 0;
 	switch (dai->id) {
 	case MT8189_DAI_PCM_0:
-		pcm_con0 |= APLL << PCM0_HDEN_SFT;
 		pcm_con0 |= AUD_BCLK_OUT_INV_NO_INVERSE << PCM0_BCLK_OUT_INV_SFT;
 		pcm_con0 |= AUD_TX_LCH_RPT_NO_REPEAT << PCM0_TX_LCH_RPT_SFT;
 		pcm_con0 |= AUD_VBT_16K_MODE_DISABLE << PCM0_VBT_16K_MODE_SFT;
