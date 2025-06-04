@@ -52,7 +52,11 @@ struct aux_payload;
 #define MAX_STREAMS 6
 #define MAX_SINKS_PER_LINK 4
 #define MIN_VIEWPORT_SIZE 12
+<<<<<<< HEAD   (90e099 CHROMIUM: fanotify: don't leak group ref-count on error)
 #define MAX_NUM_EDP 2
+||||||| BASE
+=======
+>>>>>>> BRANCH (7222a9 Linux 5.10.236)
 
 /*******************************************************************************
  * Display Core Interfaces
