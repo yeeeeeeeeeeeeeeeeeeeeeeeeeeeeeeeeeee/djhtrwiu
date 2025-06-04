@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a83991_a8649a34",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-04T10:07:21Z",
+      "side": 1,
+      "message": "Should this be info or debug log?",
+      "revId": "c492d4ccf64483e1caafd65bf6b13c1157222a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173b5916_eea2d982",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-04T10:07:21Z",
+      "side": 1,
+      "message": "Also consider the case if it\u0027s 0.",
+      "revId": "c492d4ccf64483e1caafd65bf6b13c1157222a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ea875c_6960bf60",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-04T10:07:21Z",
+      "side": 1,
+      "message": "Do you need to revert the previous voltage adjustment back when error occurs? Or if it\u0027s fine to run with partially modified OPP voltages?",
+      "revId": "c492d4ccf64483e1caafd65bf6b13c1157222a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5957ca61_17631c58",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-04T10:07:21Z",
+      "side": 1,
+      "message": "Seems to be warning or info level, as no action is required.",
+      "revId": "c492d4ccf64483e1caafd65bf6b13c1157222a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
