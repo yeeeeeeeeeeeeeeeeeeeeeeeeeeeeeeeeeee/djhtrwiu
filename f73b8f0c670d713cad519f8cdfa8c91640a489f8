@@ -33,6 +33,24 @@
       "message": "yes this change is needed.",
       "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608738c4_a23ef081",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-04T17:31:40Z",
+      "side": 1,
+      "message": "Thanks for confirming!",
+      "parentUuid": "cf294ce4_886b45d0",
+      "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
