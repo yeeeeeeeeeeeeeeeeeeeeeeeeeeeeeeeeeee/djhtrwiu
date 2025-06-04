@@ -1572,13 +1572,13 @@ static void uvc_ctrl_send_events(struct uvc_fh *handle,
 {
 	struct uvc_control_mapping *mapping;
 	struct uvc_control *ctrl;
-	u32 changes = V4L2_EVENT_CTRL_CH_VALUE;
 	unsigned int i;
 	unsigned int j;
 
 	for (i = 0; i < xctrls_count; ++i) {
-		ctrl = uvc_find_control(handle->chain, xctrls[i].id, &mapping);
+		u32 changes = V4L2_EVENT_CTRL_CH_VALUE;
 
+		ctrl = uvc_find_control(handle->chain, xctrls[i].id, &mapping);
 		if (ctrl->info.flags & UVC_CTRL_FLAG_ASYNCHRONOUS)
 			/* Notification will be sent from an Interrupt event. */
 			continue;
@@ -1710,8 +1710,13 @@ int uvc_ctrl_begin(struct uvc_video_chain *chain)
 static int uvc_ctrl_commit_entity(struct uvc_device *dev,
 				  struct uvc_fh *handle,
 				  struct uvc_entity *entity,
+<<<<<<< HEAD   (90e099 CHROMIUM: fanotify: don't leak group ref-count on error)
 				  int rollback,
 				  struct uvc_control **err_ctrl)
+||||||| BASE
+=======
+				  int rollback)
+>>>>>>> BRANCH (7222a9 Linux 5.10.236)
 {
 	struct uvc_control *ctrl;
 	unsigned int i;
@@ -1757,7 +1762,11 @@ static int uvc_ctrl_commit_entity(struct uvc_device *dev,
 			if (err_ctrl)
 				*err_ctrl = ctrl;
 			return ret;
+<<<<<<< HEAD   (90e099 CHROMIUM: fanotify: don't leak group ref-count on error)
 		}
+||||||| BASE
+=======
+>>>>>>> BRANCH (7222a9 Linux 5.10.236)
 
 		if (!rollback && handle &&
 		    ctrl->info.flags & UVC_CTRL_FLAG_ASYNCHRONOUS)
@@ -1799,12 +1808,19 @@ int __uvc_ctrl_commit(struct uvc_fh *handle, int rollback,
 	/* Find the control. */
 	list_for_each_entry(entity, &chain->entities, chain) {
 		ret = uvc_ctrl_commit_entity(chain->dev, handle, entity,
+<<<<<<< HEAD   (90e099 CHROMIUM: fanotify: don't leak group ref-count on error)
 					     rollback, &err_ctrl);
 		if (ret < 0) {
 			if (ctrls)
 				ctrls->error_idx =
 					uvc_ctrl_find_ctrl_idx(entity, ctrls,
 							       err_ctrl);
+||||||| BASE
+		if (ret < 0)
+=======
+					     rollback);
+		if (ret < 0)
+>>>>>>> BRANCH (7222a9 Linux 5.10.236)
 			goto done;
 		}
 	}
@@ -2268,7 +2284,13 @@ int uvc_ctrl_restore_values(struct uvc_device *dev)
 			ctrl->dirty = 1;
 		}
 
+<<<<<<< HEAD   (90e099 CHROMIUM: fanotify: don't leak group ref-count on error)
 		ret = uvc_ctrl_commit_entity(dev, NULL, entity, 0, NULL);
+||||||| BASE
+		ret = uvc_ctrl_commit_entity(dev, entity, 0);
+=======
+		ret = uvc_ctrl_commit_entity(dev, NULL, entity, 0);
+>>>>>>> BRANCH (7222a9 Linux 5.10.236)
 		if (ret < 0)
 			return ret;
 	}
@@ -2760,6 +2782,7 @@ static int uvc_ctrl_init_chain(struct uvc_video_chain *chain)
 	return 0;
 }
 
+<<<<<<< HEAD   (90e099 CHROMIUM: fanotify: don't leak group ref-count on error)
 int uvc_ctrl_init_device(struct uvc_device *dev)
 {
 	struct uvc_video_chain *chain;
@@ -2790,6 +2813,23 @@ void uvc_ctrl_cleanup_fh(struct uvc_fh *handle)
 
 	list_for_each_entry(entity, &handle->chain->dev->entities, list) {
 		for (unsigned int i = 0; i < entity->ncontrols; ++i) {
+||||||| BASE
+=======
+void uvc_ctrl_cleanup_fh(struct uvc_fh *handle)
+{
+	struct uvc_entity *entity;
+
+	mutex_lock(&handle->chain->ctrl_mutex);
+
+	if (!handle->pending_async_ctrls) {
+		mutex_unlock(&handle->chain->ctrl_mutex);
+		return;
+	}
+
+	list_for_each_entry(entity, &handle->chain->dev->entities, list) {
+		unsigned int i;
+		for (i = 0; i < entity->ncontrols; ++i) {
+>>>>>>> BRANCH (7222a9 Linux 5.10.236)
 			if (entity->controls[i].handle != handle)
 				continue;
 			uvc_ctrl_set_handle(handle, &entity->controls[i], NULL);

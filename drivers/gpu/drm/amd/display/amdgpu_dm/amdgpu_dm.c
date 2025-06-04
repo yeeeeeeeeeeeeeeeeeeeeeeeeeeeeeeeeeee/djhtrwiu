@@ -4372,8 +4372,13 @@ static void get_min_max_dc_plane_scaling(struct drm_device *dev,
 }
 
 
+<<<<<<< HEAD   (90e099 CHROMIUM: fanotify: don't leak group ref-count on error)
 static int fill_dc_scaling_info(struct amdgpu_device *adev,
 				const struct drm_plane_state *state,
+||||||| BASE
+=======
+static int fill_dc_scaling_info(const struct drm_plane_state *state,
+>>>>>>> BRANCH (7222a9 Linux 5.10.236)
 				struct dc_scaling_info *scaling_info)
 {
 	int scale_w, scale_h, min_downscale, max_upscale;
@@ -7256,6 +7261,7 @@ static int dm_plane_helper_check_state(struct drm_plane_state *state,
 			else if (state->crtc_y + state->crtc_h > new_crtc_state->mode.crtc_vdisplay)
 				viewport_height = new_crtc_state->mode.crtc_vdisplay - state->crtc_y;
 
+<<<<<<< HEAD   (90e099 CHROMIUM: fanotify: don't leak group ref-count on error)
 			if (viewport_width < 0 || viewport_height < 0) {
 				DRM_DEBUG_ATOMIC("Plane completely outside of screen\n");
 				return -EINVAL;
@@ -7267,6 +7273,16 @@ static int dm_plane_helper_check_state(struct drm_plane_state *state,
 				return -EINVAL;
 			}
 
+||||||| BASE
+=======
+			/* If completely outside of screen, viewport_width and/or viewport_height will be negative,
+			 * which is still OK to satisfy the condition below, thereby also covering these cases
+			 * (when plane is completely outside of screen).
+			 * x2 for width is because of pipe-split.
+			 */
+			if (viewport_width < MIN_VIEWPORT_SIZE*2 || viewport_height < MIN_VIEWPORT_SIZE)
+				return -EINVAL;
+>>>>>>> BRANCH (7222a9 Linux 5.10.236)
 		}
 
 		/* Get min/max allowed scaling factors from plane caps. */
