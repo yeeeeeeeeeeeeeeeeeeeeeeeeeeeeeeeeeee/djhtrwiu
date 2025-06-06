@@ -51,6 +51,23 @@
       "parentUuid": "cf294ce4_886b45d0",
       "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcbcf99_586cda20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-06T23:02:36Z",
+      "side": 1,
+      "message": "I am nacking this commit. A proper backport needs to be made. This is being discussed here: crrev.com/c/6621126.",
+      "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
