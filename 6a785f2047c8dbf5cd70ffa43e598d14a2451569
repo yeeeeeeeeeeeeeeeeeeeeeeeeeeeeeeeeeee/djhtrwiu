@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725f4137_e281d605",
+        "filename": "drivers/platform/chrome/cros_typec_altmode.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-08T23:40:15Z",
+      "side": 1,
+      "message": "Move this to the next CL so this can be cleanly applied on linux-usb",
+      "fixSuggestions": [
+        {
+          "fixId": "4262a5ae_47fe2c4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/platform/chrome/cros_typec_altmode.c",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6a785f2047c8dbf5cd70ffa43e598d14a2451569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6941b5e6_83f9da2d",
+        "filename": "drivers/usb/typec/altmodes/thunderbolt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-08T23:40:15Z",
+      "side": 1,
+      "message": "You\u0027re using a command not actually in the spec as a sideband way to notify the alt-mode driver from the host driver.\n\nI think you\u0027ll need to create a CMD_VENDOR_DEFINED (or similar) with a CMD value outside the spec defined values for this. Attention has a meaning in the spec and TBT doesn\u0027t use it.\n\nbleung@/jthies@ might be able to provide suggestions.",
+      "revId": "6a785f2047c8dbf5cd70ffa43e598d14a2451569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
