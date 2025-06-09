@@ -33,6 +33,7 @@
 #include <linux/sched/signal.h>
 #include <linux/minmax.h>
 #include <linux/syscall_user_dispatch.h>
+#include <linux/realpath.h>
 
 #include <asm/syscall.h>	/* for syscall_get_* */
 
@@ -290,6 +291,7 @@ static int __ptrace_may_access(struct task_struct *task, unsigned int mode)
 	struct mm_struct *mm;
 	kuid_t caller_uid;
 	kgid_t caller_gid;
+	int rc;
 
 	if (!(mode & PTRACE_MODE_FSCREDS) == !(mode & PTRACE_MODE_REALCREDS)) {
 		WARN(1, "denying ptrace access check without PTRACE_MODE_*CREDS\n");
@@ -306,8 +308,11 @@ static int __ptrace_may_access(struct task_struct *task, unsigned int mode)
 	 */
 
 	/* Don't let security modules deny introspection */
-	if (same_thread_group(task, current))
+	if (same_thread_group(task, current)) {
+		PR_INFO_DEBUG("same thread_group %d=>%d\n", task->pid, current->pid);
+		if (current->debug) dump_stack();
 		return 0;
+	}
 	rcu_read_lock();
 	if (mode & PTRACE_MODE_FSCREDS) {
 		caller_uid = cred->fsuid;
@@ -354,7 +359,10 @@ ok:
 	     !ptrace_has_cap(mm->user_ns, mode)))
 	    return -EPERM;
 
-	return security_ptrace_access_check(task, mode);
+	rc = security_ptrace_access_check(task, mode);
+	PR_INFO_DEBUG("security_ptrace_access_check=%d %d=>%d\n",rc, current->pid, task->pid);
+	if (current->debug) dump_stack();
+	return rc;
 }
 
 bool ptrace_may_access(struct task_struct *task, unsigned int mode)

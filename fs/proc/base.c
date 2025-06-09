@@ -99,6 +99,7 @@
 #include <linux/cn_proc.h>
 #include <linux/ksm.h>
 #include <linux/cpufreq_times.h>
+#include <linux/realpath.h>
 #include <trace/events/oom.h>
 #include "internal.h"
 #include "fd.h"
@@ -806,18 +807,17 @@ static bool has_pid_permissions(struct proc_fs_info *fs_info,
 				 struct task_struct *task,
 				 enum proc_hidepid hide_pid_min)
 {
+	PR_INFO_DEBUG("has_pid_permissions:%d => %d",current->pid, task->pid);
 	/*
 	 * If 'hidpid' mount option is set force a ptrace check,
 	 * we indicate that we are using a filesystem syscall
 	 * by passing PTRACE_MODE_READ_FSCREDS
 	 */
-	if (fs_info->hide_pid == HIDEPID_NOT_PTRACEABLE)
-		return ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS);
-
-	if (fs_info->hide_pid < hide_pid_min)
+	if (in_group_p(fs_info->pid_gid)) {
+		PR_INFO_DEBUG("has_pid_permissions: matching gid %d => %d",
+				current->pid, task->pid);
 		return true;
-	if (in_group_p(fs_info->pid_gid))
-		return true;
+	}
 	return ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS);
 }
 
@@ -1035,6 +1035,7 @@ static bool proc_mem_foll_force(struct file *file, struct mm_struct *mm)
 
 	switch (proc_mem_force_override) {
 	case PROC_MEM_FORCE_NEVER:
+		pr_info("proc_mem_foll_force: FORCE_NEVER pid=%d", current->pid);
 		return false;
 	case PROC_MEM_FORCE_PTRACE:
 		task = get_proc_task(file_inode(file));
@@ -1044,8 +1045,10 @@ static bool proc_mem_foll_force(struct file *file, struct mm_struct *mm)
 					READ_ONCE(task->parent) == current;
 			put_task_struct(task);
 		}
+		pr_info("proc_mem_foll_force: FORCE_PTRACE ptrace_active=%d pid=%d", (int) ptrace_active, current->pid);
 		return ptrace_active;
 	default:
+		pr_info("proc_mem_foll_force: default (PTRACE_ALWAYS) pid=%d", current->pid);
 		return true;
 	}
 }

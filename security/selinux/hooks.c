@@ -3835,7 +3835,7 @@ static int selinux_mmap_file(struct file *file,
 	rc = file_map_prot_check(file, prot,
 				   (flags & MAP_TYPE) == MAP_SHARED);
 
-	PR_INFO_FILE_DEBUG(file, "file_map_prot_check, rc=%d, prot=%lx, shared=%d", rc, prot, (int) flags & MAP_TYPE);
+	PR_INFO_FILE_SPECIAL(file, "selinux_mmap_file, rc=%d, prot=%lx, shared=%d", rc, prot, (int) ((flags & MAP_TYPE) == MAP_SHARED));
 
 	return rc;
 }
