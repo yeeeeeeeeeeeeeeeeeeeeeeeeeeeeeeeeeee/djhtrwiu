@@ -141,6 +141,7 @@ struct mtk_gen3_pcie {
 	struct phy *phy;
 	struct clk_bulk_data *clks;
 	int num_clks;
+	int port_num;
 
 	int irq;
 	u32 saved_irq_state;
@@ -152,6 +153,9 @@ struct mtk_gen3_pcie {
 	struct mutex lock;
 	DECLARE_BITMAP(msi_irq_in_use, PCIE_MSI_IRQS_NUM);
 };
+
+#define MTK_PCIE_MAX_PORT	2
+static struct platform_device *pdev_list[MTK_PCIE_MAX_PORT];
 
 /**
  * mtk_pcie_config_tlp_header() - Configure a configuration TLP header
@@ -757,6 +761,15 @@ static int mtk_pcie_parse_port(struct mtk_gen3_pcie *pcie)
 
 	pcie->reg_base = regs->start;
 
+	pcie->port_num = of_get_pci_domain_nr(dev->of_node);
+	if (pcie->port_num < 0) {
+		dev_info(dev, "failed to get domain number\n");
+		return pcie->port_num;
+	}
+
+	if (pcie->port_num < MTK_PCIE_MAX_PORT)
+		pdev_list[pcie->port_num] = pdev;
+
 	pcie->phy_reset = devm_reset_control_get_optional_exclusive(dev, "phy");
 	if (IS_ERR(pcie->phy_reset)) {
 		ret = PTR_ERR(pcie->phy_reset);
@@ -1036,6 +1049,52 @@ static int __maybe_unused mtk_pcie_resume_noirq(struct device *dev)
 
 	return 0;
 }
+
+static struct platform_device *mtk_pcie_find_pdev_by_port(int port)
+{
+	struct platform_device *pdev = NULL;
+
+	if ((port >= 0) && (port < MTK_PCIE_MAX_PORT) && pdev_list[port])
+		pdev = pdev_list[port];
+
+	return pdev;
+}
+
+int mtk_pcie_probe_port(int port)
+{
+	struct platform_device *pdev;
+
+	pdev = mtk_pcie_find_pdev_by_port(port);
+	if (!pdev) {
+		pr_info("PCIe platform device not found!\n");
+		return -ENODEV;
+	}
+
+	if (device_attach(&pdev->dev) <= 0) {
+		device_release_driver(&pdev->dev);
+		pr_info("%s: PCIe probe failed!\n", __func__);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL(mtk_pcie_probe_port);
+
+int mtk_pcie_remove_port(int port)
+{
+	struct platform_device *pdev;
+
+	pdev = mtk_pcie_find_pdev_by_port(port);
+	if (!pdev) {
+		pr_info("PCIe platform device not found!\n");
+		return -ENODEV;
+	}
+
+	device_release_driver(&pdev->dev);
+
+	return 0;
+}
+EXPORT_SYMBOL(mtk_pcie_remove_port);
 
 static const struct dev_pm_ops mtk_pcie_pm_ops = {
 	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(mtk_pcie_suspend_noirq,
