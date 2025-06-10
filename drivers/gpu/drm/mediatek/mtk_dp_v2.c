@@ -91,10 +91,10 @@
 #define TRANS_IRQ_MSK				BIT(1)
 #define DP_CTS_RETRAIN_TIMES_14		12
 #define DP_CTS_RETRAIN_TIMES_DEFAULT	6
-#define DP_LT_RETRY_LIMIT			0x8
+#define DP_LT_RETRY_LIMIT			20
 #define DP_LT_MAX_LOOP				0x4
-#define DP_LT_MAX_CR_LOOP			0x9
-#define DP_LT_MAX_EQ_LOOP			0x6
+#define DP_LT_MAX_CR_LOOP			5
+#define DP_LT_MAX_EQ_LOOP			5
 #define HPD_DEBOUNCE				100
 #define ACK_ESI_RETRY_TIMES			3
 #define MAX_MAC_REG_RANG			0x8000
@@ -2914,12 +2914,26 @@ static void mtk_dp_phy_clear_lane_pwr_v2(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_phy_power_on_v2(struct mtk_dp *mtk_dp)
 {
+	u8 i;
+	u8 phyd_rdy_status;
+
 	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
 			    0x1 << FORCE_PWR_STATE_EN_FLDMASK_POS, FORCE_PWR_STATE_EN_FLDMASK);
 	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
 			    0x3 << FORCE_PWR_STATE_VAL_FLDMASK_POS, FORCE_PWR_STATE_VAL_FLDMASK);
 
-	dev_err(mtk_dp->dev, "[DPTX] DP PHYD power on\n");
+	for (i = 0; i < 100; i++) {
+		phyd_rdy_status = PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET + 0x88);
+
+		phyd_rdy_status &= 0x1;
+
+		if (phyd_rdy_status == 0x1) {
+			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DP PHYD power on\n");
+			return;
+		}
+		drm_dbg_kms(mtk_dp->drm_dev, "Polling BIAS status %x\n", phyd_rdy_status);
+	}
+	drm_dbg_kms(mtk_dp->drm_dev, "Polling BIAS status fail %x\n", phyd_rdy_status);
 }
 
 static void mtk_dp_phy_power_down_v2(struct mtk_dp *mtk_dp)
@@ -2937,6 +2951,39 @@ static void mtk_dp_phy_power_down_v2(struct mtk_dp *mtk_dp)
 			    BIT(1) | BIT(3), BIT(1) | BIT(3));
 
 	dev_err(mtk_dp->dev, "[DPTX] DP PHYD power down\n");
+}
+
+static void mtk_dp_phy_check_ready_v2(struct mtk_dp *mtk_dp, enum dp_lane_count lane_count)
+{
+	u8 i;
+	u8 phyd_rdy_status;
+	u8 phyd_rdy_bmp = (0x1 | 0x8);
+
+	switch (lane_count) {
+	case DP_4LANE:
+		phyd_rdy_bmp |= (0x40 |
+				0x20 |
+				0x10);
+		break;
+	case DP_2LANE:
+		phyd_rdy_bmp |= 0x10;
+		break;
+	default:
+		break;
+	}
+
+	for (i = 0; i < 100; i++) {
+		phyd_rdy_status = PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET +
+							0x88);
+		phyd_rdy_status &= phyd_rdy_bmp;
+
+		if (phyd_rdy_status == phyd_rdy_bmp) {
+			drm_dbg_kms(mtk_dp->drm_dev, "Polling tx_ln status pass\n");
+			return;
+		}
+		drm_dbg_kms(mtk_dp->drm_dev, "Polling tx_ln status %x\n", phyd_rdy_status);
+	}
+	drm_dbg_kms(mtk_dp->drm_dev, "Polling tx_ln status fail %x\n", phyd_rdy_status);
 }
 
 static void mtk_dp_phy_reset_swing_pre_v2(struct mtk_dp *mtk_dp)
@@ -3145,6 +3192,7 @@ static void mtk_dp_phy_training_config_v2(struct mtk_dp *mtk_dp, const u8 link_r
 
 	/* step3: phy-d enable lane */
 	mtk_dp_phy_set_lane_pwr_v2(mtk_dp, lane_count);
+	mtk_dp_phy_check_ready_v2(mtk_dp, lane_count);
 }
 
 static void mtk_dp_phy_set_idle_pattern_v2(struct mtk_dp *mtk_dp, bool enable)
@@ -3851,6 +3899,12 @@ static bool mtk_dp_check_sink_cap_v2(struct mtk_dp *mtk_dp)
 		mtk_dp->training_info.sink_ssc_en = false;
 		dev_err(mtk_dp->dev, "[DPTX] SINK NOT SUPPORT SSC\n");
 	}
+
+	// 4.2.2.7, Read 80 when DOWN_STREAM_PORT were detected
+	// DPCD 00005 or 02205: DOWN_STREAM_PORT_PRESENT
+	// DPCD 00007 or 02207: DFP_COUNT
+	if ((tmp[0x5] & BIT(0)) && ((tmp[0x7] & 0x0F) > 0x0))
+		drm_dp_dpcd_read(&mtk_dp->aux, 0x80, tmp, 0x10);
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00021, tmp, 0x1);
 	if (ret < 0)
@@ -5110,7 +5164,7 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 	mdelay(5);
 
 	do {
-		loop++;
+		retry_times++;
 
 		if (!mtk_dp->training_info.cable_plug_in) {
 			dev_err(mtk_dp->dev, "[DPTX] Training Abort, HPD is low\n");
@@ -5126,8 +5180,8 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 				control = 0x1;
 				temp[0] = 0x21;
 				drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00102, temp, 0x1);
-				drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00206, (temp + 4), 0x2);
-				loop++;
+				//drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00206, (temp + 4), 0x2);
+				cr_loop++;
 
 				/* force use SWING = 0 & PRE = 0 to start 1st link training */
 				temp[4] = 0x00;
@@ -5152,20 +5206,20 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 				mtk_dp->training_info.cr_done = true;
 
 				retry_times = 0x0;
-				loop = 0x1;
-				eq_loop = 0;
+				//loop = 0x1;
+				eq_loop = 0x1;
 			} else {
 				/* request swing & emp is the same with last time */
 				if (dpcd_206 == dpcd_202[0x4]) {
 					if ((dpcd_206 & 0x3) == 0x3) /* lane0 match max swing */
-						loop = DP_LT_MAX_LOOP;
+						cr_loop = DP_LT_MAX_CR_LOOP;
 					else
-						loop++;
+						cr_loop++;
 				} else {
 					dpcd_206 = dpcd_202[0x4];
 				}
 
-				cr_loop++;
+				//cr_loop++;
 				dev_err(mtk_dp->dev, "[DPTX] CR Training Fail\n");
 			}
 		} else if (mtk_dp->training_info.eq_done == 0x0) {
@@ -5187,7 +5241,7 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 				control = 0x2;
 				drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00206, (dpcd_202 + 4), 0x2);
 
-				loop++;
+				eq_loop++;
 				mtk_dp_training_check_swing_pre_v2(mtk_dp, lane_count, dpcd_202,
 								dpcd_buffer, true, false);
 			}
@@ -5220,9 +5274,9 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 			}
 
 			dev_err(mtk_dp->dev, "[DPTX] EQ Training Fail\n");
-			eq_loop++;
+			//eq_loop++;
 			if (dpcd_206 == dpcd_202[0x4])
-				loop++;
+				eq_loop++;
 			else
 				dpcd_206 = dpcd_202[0x4];
 		}
@@ -5230,7 +5284,7 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 		mtk_dp_training_check_swing_pre_v2(mtk_dp, lane_count, dpcd_202,
 						   dpcd_buffer, true, false);
 		dev_err(mtk_dp->dev, "[DPTX] retry_times:%d, loop:%d\n", retry_times, loop);
-	} while ((loop < DP_LT_RETRY_LIMIT) &&
+	} while ((retry_times < DP_LT_RETRY_LIMIT) &&
 		 (cr_loop < DP_LT_MAX_CR_LOOP) &&
 		 (eq_loop < DP_LT_MAX_EQ_LOOP));
 
@@ -5664,8 +5718,11 @@ static bool mtk_dp_hpd_event_handler_v2(struct mtk_dp *mtk_dp)
 	u8 sink_cnt = 0;
 	bool link_ok = true;
 	bool reprobe_needed = false;
+	u8 tmp = 0;
 
 	sink_cnt = mtk_dp_get_sink_count_v2(mtk_dp);
+
+	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, &tmp, 0x6);
 
 	if (sink_cnt != mtk_dp->training_info.sink_count) {
 		dev_err(mtk_dp->dev, "[DPTX] sink count change:%d\n", sink_cnt);
