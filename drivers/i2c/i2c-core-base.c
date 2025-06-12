@@ -487,6 +487,9 @@ static int i2c_smbus_host_notify_to_irq(const struct i2c_client *client)
 
 static int i2c_device_probe(struct device *dev)
 {
+	#ifdef CONFIG_I2C_LOG_PROBE
+	char *path;
+	#endif
 	struct i2c_client	*client = i2c_verify_client(dev);
 	struct i2c_driver	*driver;
 	int status;
@@ -602,6 +605,17 @@ static int i2c_device_probe(struct device *dev)
 	if (status)
 		goto err_release_driver_resources;
 
+	#ifdef CONFIG_I2C_LOG_PROBE
+	path = kobject_get_path(&client->dev.kobj, GFP_KERNEL);
+
+	if (path) {
+		dev_info(&client->dev,
+			"probe successful at 0x%02x (%s)\n",
+			client->addr, path);
+		kfree(path);
+	}
+	#endif
+
 	return 0;
 
 err_release_driver_resources:
@@ -614,6 +628,23 @@ err_clear_wakeup_irq:
 put_sync_adapter:
 	if (client->flags & I2C_CLIENT_HOST_NOTIFY)
 		pm_runtime_put_sync(&client->adapter->dev);
+
+	#ifdef CONFIG_I2C_LOG_PROBE
+	path = kobject_get_path(&client->dev.kobj, GFP_KERNEL);
+
+	if (path) {
+
+		dev_info(
+			&client->dev,
+			"probe failed at 0x%02x (%s), status =%d\n",
+			client->addr,
+			path,
+			status
+		);
+
+		kfree(path);
+	}
+	#endif
 
 	return status;
 }
