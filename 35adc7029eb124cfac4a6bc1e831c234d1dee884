@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3851a331_48cc164c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2025-06-13T00:50:24Z",
+      "side": 1,
+      "message": "I think we need to apply it when we use new coreboot. If not, TSP will not works before we apply new coreboot.",
+      "revId": "35adc7029eb124cfac4a6bc1e831c234d1dee884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
