@@ -16,6 +16,216 @@
       "message": "please help review again, thanks!",
       "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c3258e_6d13ea06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 154
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "Again, please run `cros format` on these new files to fix all format issues.",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09d96f3_a72affce",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-common.h",
+        "patchSetId": 154
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "`extern` keyword not needed.",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49770bec_8b81be8c",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "Declare the function prototype properly in the header and include the header here.",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b0e819_d58d00b9",
+        "filename": "drivers/misc/mediatek/dvfsrc/dvfsrc-debugfs.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have discouraged expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85af646f_935217d6",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of these macros? If it\u0027s not a tunable kernel config, it\u0027s nonsense to create these guard but define it unconditionally.",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005d9b24_cb857a4c",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "Move the changes in `mtk-dvfsrc` in a separate commit.",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4830bde_3eeb1567",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "You\u0027ll need to export these functions and declare the prototypes under `include/` headers.",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7147fe9_c324082f",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "Drop unnecessary `\u003d 0`",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3dcef12_3c7f57a6",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "Is there any reason that you cannot use `devm_platform_get_and_ioremap_resource` as before, with proper index?",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ec5b79_200e092c",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "Unnecessary line break (same below).",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97754fc9_745bfbc0",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "Add braces for `else` statement (same below).",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873912f7_ae861dbe",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 154
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-13T21:47:30Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this change? Is it going to register MMDVFS as a devfreq device?",
+      "revId": "cdd0fad200100075fc2652ecce0fd54fdcb58e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
