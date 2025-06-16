@@ -1,0 +1,2 @@
+obj-$(CONFIG_OOXX_CHAR) += my_driver.o
+ccflags-$(CONFIG_OOXX_CHAR_DEBUG) += -OOXX_FEATURE_ENABLEED

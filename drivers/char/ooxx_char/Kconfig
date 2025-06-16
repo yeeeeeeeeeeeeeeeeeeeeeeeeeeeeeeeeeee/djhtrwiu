@@ -1,0 +1,18 @@
+menuconfig OOXX_CHARDEV
+    tristate "My Project Devices"
+    default n
+
+if OOXX_CHARDEV
+
+config OOXX_CHAR
+    tristate "Main Device Driver"
+    default y
+    help
+      Core driver for OOXX_CHAR hardware
+
+config OOXX_CHAR_DEBUG
+    bool "Enable debug support"
+    depends on OOXX_CHAR
+    default n if !OOXX_CHAR
+
+endif # MY_PROJECT
