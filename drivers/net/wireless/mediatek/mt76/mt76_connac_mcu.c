@@ -1741,7 +1741,7 @@ int mt76_connac_mcu_hw_scan(struct mt76_phy *phy, struct ieee80211_vif *vif,
 	}
 
 	if (sreq->ie_len > 0) {
-		memcpy(req->ies, sreq->ie, sreq->ie_len);
+		__builtin_memcpy(req->ies, sreq->ie, sreq->ie_len);
 		req->ies_len = cpu_to_le16(sreq->ie_len);
 	}
 
