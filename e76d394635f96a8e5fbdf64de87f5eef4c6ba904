@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56715294_cb7ddd16",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-17T08:49:48Z",
+      "side": 1,
+      "message": "Maybe it makes sense to just move `mt8189_scp_before_load()` after `mt8192_scp_before_load()` (or add a forward declaration), and replace this block of code with a call to `mt8192_scp_before_load()`?",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 0
+      },
+      "revId": "e76d394635f96a8e5fbdf64de87f5eef4c6ba904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
