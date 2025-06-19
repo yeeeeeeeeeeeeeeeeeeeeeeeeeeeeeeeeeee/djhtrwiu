@@ -46,6 +46,30 @@
       },
       "revId": "a95beee0819ebd3017f1f8ffa5084a01beabe1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e853005_a324fdad",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5983,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2025-06-19T09:22:44Z",
+      "side": 1,
+      "message": "`mtk_dp.phy_flip_enable` is already a `bool` type, so you don\u0027t need this explicit conversion.",
+      "parentUuid": "e1c95120_74260c83",
+      "range": {
+        "startLine": 5983,
+        "startChar": 30,
+        "endLine": 5983,
+        "endChar": 32
+      },
+      "revId": "a95beee0819ebd3017f1f8ffa5084a01beabe1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
