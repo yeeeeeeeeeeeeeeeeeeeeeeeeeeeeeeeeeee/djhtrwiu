@@ -22,6 +22,30 @@
       },
       "revId": "a95beee0819ebd3017f1f8ffa5084a01beabe1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c95120_74260c83",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5983,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-19T05:43:49Z",
+      "side": 1,
+      "message": "To convert it to boolean",
+      "parentUuid": "7aeec5ec_af5f2969",
+      "range": {
+        "startLine": 5983,
+        "startChar": 30,
+        "endLine": 5983,
+        "endChar": 32
+      },
+      "revId": "a95beee0819ebd3017f1f8ffa5084a01beabe1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
