@@ -49,7 +49,7 @@ static const struct mtk_gate_regs ifrao2_cg_regs = {
 		.regs = &ifrao1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IS_CRITICAL,		\
 	}
 
 #define GATE_IFRAO2(_id, _name, _parent, _shift) {	\

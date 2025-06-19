@@ -371,6 +371,26 @@
 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster1>;
 	};
 
+	clk_ao: clk-ao {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	clkitg: clkitg {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	clkchk: clkchk {
+		compatible = "mediatek,mt8189-clkchk";
+	};
+
+	pdchk: pdchk {
+		compatible = "mediatek,mt8189-pdchk";
+	};
+
 	psci {
 		compatible = "arm,psci-1.0";
 		method = "smc";
