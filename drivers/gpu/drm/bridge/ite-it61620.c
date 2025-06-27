@@ -861,9 +861,10 @@ static void it61620_mipi_irq_handler(struct it61620 *it61620)
 
 static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 {
+	u8 seldckval;
 	u32 htotal, hfp, hsw, hbp, hdew;
 	u32 vtotal, vfp, vsw, vbp, vdew;
-	u32 clock, clockval;
+	u32 clock;
 	bool hpol_high = 0, vpol_high = 0, prog = true;
 	struct videomode *vm = &it61620->vm;
 
@@ -895,15 +896,15 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 		 vm->vback_porch;
 
 	if (it61620->dev_ver != DEV_VERSION_A0) {
-		if (it61620->dev_ver == DEV_VERSION_C0)
-			clockval = 180000;
-		else
-			clockval = 270000;
-
-		if (clock > clockval)
-			it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, 0x0C);
-		else
-			it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, 0x18);
+		if (it61620->dev_ver == DEV_VERSION_C0) {
+			seldckval = 0x04;
+		} else {
+			if (clock > 270000)
+				seldckval = 0x0C;
+			else
+				seldckval = 0x18;
+		}
+		it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, seldckval);
 	}
 
 	if (hdew > 2000)
