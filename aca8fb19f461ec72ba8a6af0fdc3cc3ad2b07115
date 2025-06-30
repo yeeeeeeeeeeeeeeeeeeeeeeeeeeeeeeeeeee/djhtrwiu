@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28158d92_8e38fe77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-30T08:08:59Z",
+      "side": 1,
+      "message": "This one is already being reviewed on the mailing list. I think we can wait for that one to land.",
+      "revId": "aca8fb19f461ec72ba8a6af0fdc3cc3ad2b07115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
