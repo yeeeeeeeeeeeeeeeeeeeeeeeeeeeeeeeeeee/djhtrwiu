@@ -27,6 +27,9 @@
 #include <linux/pci-ats.h>
 #include <linux/platform_device.h>
 
+#include <linux/pm_domain.h>
+#include <linux/pm_runtime.h>
+
 #include "arm-smmu-v3.h"
 #include "../../dma-iommu.h"
 #include "../../iommu-sva.h"
@@ -3562,6 +3565,8 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	/* IDR0 */
 	reg = readl_relaxed(smmu->base + ARM_SMMU_IDR0);
 
+	dev_info(smmu->dev, "@%s: reg: %#x", __func__, reg);
+
 	/* 2-level structures */
 	if (FIELD_GET(IDR0_ST_LVL, reg) == IDR0_ST_LVL_2LVL)
 		smmu->features |= ARM_SMMU_FEAT_2_LVL_STRTAB;
@@ -4035,6 +4040,26 @@ static const struct of_device_id arm_smmu_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, arm_smmu_of_match);
 
+
+static int arm_smmu_device_suspend(struct device *dev)
+{
+	pr_info("[Andy] %s", __func__);
+	pm_runtime_put_sync(dev);
+	return 0;
+}
+
+static int arm_smmu_device_resume(struct device *dev)
+{
+	pr_info("[Andy] %s", __func__);
+	pm_runtime_get_sync(dev);
+	return 0;
+}
+
+static const struct dev_pm_ops arm_smmu_pm_ops = {
+	.suspend = arm_smmu_device_suspend,
+	.resume = arm_smmu_device_resume,
+};
+
 static void arm_smmu_driver_unregister(struct platform_driver *drv)
 {
 	arm_smmu_sva_notifier_synchronize();
@@ -4046,6 +4071,7 @@ static struct platform_driver arm_smmu_driver = {
 		.name			= "arm-smmu-v3",
 		.of_match_table		= arm_smmu_of_match,
 		.suppress_bind_attrs	= true,
+		//.pm			= &arm_smmu_pm_ops,
 	},
 	.probe	= arm_smmu_device_probe,
 	.remove_new = arm_smmu_device_remove,

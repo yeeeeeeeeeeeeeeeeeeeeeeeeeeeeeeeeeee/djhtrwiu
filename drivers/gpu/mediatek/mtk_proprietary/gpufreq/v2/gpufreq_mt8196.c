@@ -1600,6 +1600,7 @@ static int __gpufreq_pdrv_probe(struct platform_device *pdev)
 	g_gpufreq_ready = true;
 	GPUFREQ_LOGI("gpufreq platform driver probe done");
 
+	platform_set_drvdata(pdev, &g_gpufreq_ready);
 done:
 	return ret;
 }

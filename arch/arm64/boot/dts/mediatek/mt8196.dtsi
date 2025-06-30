@@ -929,11 +929,6 @@
 		};
 	};
 
-	gpu_protected_memory_allocator: protected-memory-allocator {
-		compatible = "arm,protected-memory-allocator";
-		memory-region = <&mali_protected>;
-	};
-
 	gpufreq_wrapper: gpufreq-wrapper {
 		compatible = "mediatek,gpufreq-wrapper";
 		gpufreq-version = <2>;
@@ -942,8 +937,43 @@
 		ghpm-supply = <&ghpm>;
 	};
 
+	gpufreq_pm_domain: power-domain {
+		compatible = "mediatek,gpufreq-pm-domain";
+		#power-domain-cells = <0>;
+	};
+
+	gpu_smmu: iommu@48600000 {
+		compatible = "mediatek,mt8196-gpu-smmu", "arm,smmu-v3";
+		reg = <0 0x48600000 0 0x1e0000>;
+		interrupts = <GIC_SPI 616 IRQ_TYPE_LEVEL_HIGH 0>;
+		interrupt-names = "combined";
+		#iommu-cells = <1>;
+		smmu-mediatek-parents = <&gpufreq>;
+		power-domains = <&gpufreq_pm_domain>;
+	};
+
 	mgm: mgm {
 		compatible = "arm,physical-memory-group-manager";
+
+#if 0 // NG
+		iommus =
+			<&gpu_smmu 0x01>, /* SID=1 */
+			<&gpu_smmu 0x02>; /* SID=2 */
+#else
+		iommus =
+			<&gpu_smmu 0x01>; /* SID=1 */
+#endif
+	};
+
+	gpu_protected_memory_allocator: protected-memory-allocator {
+		compatible = "arm,protected-memory-allocator";
+		memory-region = <&mali_protected>;
+
+#if 1
+		iommus =
+			<&gpu_smmu 0x02>; /* SID=2 */
+#endif
+
 	};
 
 	opp_table_disp: opp-table-disp {
@@ -4981,15 +5011,6 @@
 			ringbuf-page-order = <3>;
 			config-mode = <1>;
 			hw-semaphore-bit = <1>;
-		};
-
-		gpu_smmu: iommu@48600000 {
-			#iommu-cells = <1>;
-			compatible = "mediatek,mt8196-gpu-smmu", "arm,smmu-v3";
-			reg = <0 0x48600000 0 0x1e0000>;
-			interrupts = <GIC_SPI 616 IRQ_TYPE_LEVEL_HIGH 0>;
-			interrupt-names = "combined";
-			status = "disabled";
 		};
 
 		gpueb: gpueb@4b000000 {
