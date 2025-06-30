@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b93ef9b_db3f4c02",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2025-06-30T13:34:21Z",
+      "side": 1,
+      "message": "This is wrong - the namespace should be without quotation marks (vide mtk-smi.c file where given symbols are exported).",
+      "revId": "0819fee819e3ec5611f4fb6c3c9e933ded83a0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
