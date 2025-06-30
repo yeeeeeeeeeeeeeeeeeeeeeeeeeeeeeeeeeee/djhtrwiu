@@ -22,6 +22,30 @@
       },
       "revId": "a265cedb9726a3a061cbe99ae238443b377b72f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a920ba6c_5ff32340",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 3751304
+      },
+      "writtenOn": "2025-06-30T02:03:13Z",
+      "side": 1,
+      "message": "ok\nI will take your advice and refine this code.\nThanks",
+      "parentUuid": "8389c22d_09bda389",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "a265cedb9726a3a061cbe99ae238443b377b72f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
