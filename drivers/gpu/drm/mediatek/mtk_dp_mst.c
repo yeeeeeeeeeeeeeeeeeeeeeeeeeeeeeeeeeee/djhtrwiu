@@ -562,10 +562,8 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 
 	drm_dp_send_power_updown_phy(&mtk_dp->mgr, mtk_con->port, true);
 
-	if (first_stream) {
-		mtk_dp->mgr.payload_id_table_cleared = false;
+	if (first_stream)
 		drm_dp_mst_topology_queue_probe(&mtk_dp->mgr);
-	}
 
 	ret = drm_dp_add_payload_part1(&mtk_dp->mgr, mst_state, payload);
 	if (ret < 0) {
@@ -1012,6 +1010,9 @@ void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	bool need_hdcp = false;
 	int con_id;
 	u8 i;
+	u8 payload_allc_reset[] = {0x0,0x0,0x3f};
+	u8 clear_payload_id_table[] = {0x16,0xc2,0xcf,0x14,0xac};
+	int ret;
 
 	guard(mutex)(&mtk_dp->mst_mutex);
 
@@ -1028,6 +1029,20 @@ void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			mtk_dp_mst_drv_stop(mtk_dp, state, mtk_dp->mtk_con[i]);
 		}
 	}
+
+	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_PAYLOAD_TABLE_UPDATE_STATUS,
+				DP_PAYLOAD_TABLE_UPDATED);
+
+	ret = drm_dp_dpcd_write(&mtk_dp->aux, DP_PAYLOAD_ALLOCATE_SET,
+				payload_allc_reset, 3);
+	if (ret < 0)
+		dev_err(mtk_dp->dev, "[DPTX] failed to write payload allocation reset\n");
+
+	ret = drm_dp_dpcd_write(&mtk_dp->aux, DP_SIDEBAND_MSG_DOWN_REQ_BASE,
+				clear_payload_id_table, 5);
+	if (ret < 0)
+		dev_err(mtk_dp->dev, "[DPTX] fail to send DP_SIDEBAND_MSG_DOWN_REQ!\n");
+
 
 	/*
 	 * In a multi-channel enabled scenario, if one of the
