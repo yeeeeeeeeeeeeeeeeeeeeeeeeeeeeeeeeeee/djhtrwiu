@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2e25f7_d6dc569c",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-09T07:00:38Z",
+      "side": 1,
+      "message": "We already have `mtk-regulator-coupler.c`. Why can\u0027t we merge this driver into that one?",
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce84f76_fc3b5de5",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-09T07:00:38Z",
+      "side": 1,
+      "message": "Why 750000?",
+      "range": {
+        "startLine": 69,
+        "startChar": 45,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396901f0_c3a659a2",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-09T07:00:38Z",
+      "side": 1,
+      "message": "This is not needed. You will `return ret` later anyway.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
