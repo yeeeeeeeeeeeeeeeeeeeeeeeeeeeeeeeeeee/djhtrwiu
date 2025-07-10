@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84fcfb4b_0b208250",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-10T12:34:21Z",
+      "side": 1,
+      "message": "Can we merge this driver to `mtk-regulator-coupler.c`, and control the behavior through driver data? I still see some share codes between `mtk-regulator-coupler.c` and the MT8189-specific one.",
+      "parentUuid": "578fb1a1_b39ace17",
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce84f76_fc3b5de5",
         "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
         "patchSetId": 1
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "The mt8189 gpu dvfs requires that when vgpu is less than 0.75V, vsram_gpu must be fixed at 0.75V.",
       "parentUuid": "dce84f76_fc3b5de5",
+      "range": {
+        "startLine": 69,
+        "startChar": 45,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d714bec8_6ad3aa97",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-10T12:34:21Z",
+      "side": 1,
+      "message": "I would like to see this driver to be merged to `mtk-regulator-coupler.c`, and make 0.75V a constant inside the driver data. Or, at least, make it a MACRO instead of a magic number.",
+      "parentUuid": "525af1da_c3b68cb4",
       "range": {
         "startLine": 69,
         "startChar": 45,
