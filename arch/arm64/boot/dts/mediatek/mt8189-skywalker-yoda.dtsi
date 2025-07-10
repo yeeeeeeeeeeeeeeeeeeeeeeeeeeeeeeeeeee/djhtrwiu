@@ -35,6 +35,27 @@
 		pinctrl-0 = <&touch_pin_report>;
 		gpio = <&pio 14 GPIO_ACTIVE_LOW>;
 	};
+
+	wifi_pwrseq: wifi-pwrseq {
+		compatible = "mmc-pwrseq-simple";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wifi_enable_pin>;
+		post-power-on-delay-ms = <50>;
+		reset-gpios = <&pio 49 GPIO_ACTIVE_HIGH>;
+	};
+
+	wifi_wakeup: wifi-wakeup {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wifi_pins_wakeup>;
+
+		wifi_wakeup_event {
+			label = "Wake on WiFi";
+			gpios = <&pio 48 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_WAKEUP>;
+			wakeup-source;
+		};
+	};
 };
 
 &keyboard_controller {
@@ -160,6 +181,24 @@
 		pins-touch-en {
 			pinmux = <PINMUX_GPIO14__FUNC_GPIO14>;
 			output-low;
+		};
+	};
+
+	wifi_enable_pin: wifi-enable-pins {
+		pins-wifi-enable {
+			pinmux = <PINMUX_GPIO49__FUNC_GPIO49>;
+		};
+	};
+
+	wifi_pins_wakeup: wifi-pins-wakeup {
+		pins-wifi-wakeup {
+			pinmux = <PINMUX_GPIO48__FUNC_GPIO48>;
+		};
+	};
+
+	pcie_pins: pcie-pins {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO50__FUNC_CLKREQN>;
 		};
 	};
 };
