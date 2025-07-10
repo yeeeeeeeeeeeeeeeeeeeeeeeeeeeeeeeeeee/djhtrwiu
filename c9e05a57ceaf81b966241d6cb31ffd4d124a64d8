@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "578fb1a1_b39ace17",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 3702547
+      },
+      "writtenOn": "2025-07-10T02:15:13Z",
+      "side": 1,
+      "message": "mtk-regulator-coupler.c can only be applied in situations where the GPU power is not controlled through regulator-coupler, and the voltage difference between vgpu and vsram_gpu is fixed.",
+      "parentUuid": "2c2e25f7_d6dc569c",
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce84f76_fc3b5de5",
         "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-09T07:00:38Z",
       "side": 1,
       "message": "Why 750000?",
+      "range": {
+        "startLine": 69,
+        "startChar": 45,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525af1da_c3b68cb4",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3702547
+      },
+      "writtenOn": "2025-07-10T02:15:13Z",
+      "side": 1,
+      "message": "The mt8189 gpu dvfs requires that when vgpu is less than 0.75V, vsram_gpu must be fixed at 0.75V.",
+      "parentUuid": "dce84f76_fc3b5de5",
       "range": {
         "startLine": 69,
         "startChar": 45,
