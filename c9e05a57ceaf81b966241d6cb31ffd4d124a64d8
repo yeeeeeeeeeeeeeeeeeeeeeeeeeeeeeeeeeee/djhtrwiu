@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f434f06f_0175cbec",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 3702547
+      },
+      "writtenOn": "2025-07-17T14:02:45Z",
+      "side": 1,
+      "message": "To support MT8189 gpudvfs, there are significant differences in the control logic between mtk-regulator-coupler.c and mt8189-regulator-coupler.c. In mtk-regulator-coupler.c, gpudvfs controls vgpu, while in mt8189-regulator-coupler.c, gpudvfs controls vsram_gpu. Moreover, their requirements for the voltage difference between vgpu and vsram_gpu, as well as the enable/disable logic for vgpu and vsram_gpu, are all different. Therefore, it is not recommended to merge them together.",
+      "parentUuid": "84fcfb4b_0b208250",
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce84f76_fc3b5de5",
         "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
         "patchSetId": 1
