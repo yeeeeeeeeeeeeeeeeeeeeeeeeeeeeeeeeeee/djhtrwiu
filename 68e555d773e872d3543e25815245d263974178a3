@@ -39,6 +39,76 @@
       },
       "revId": "68e555d773e872d3543e25815245d263974178a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2bdefe_16bcbb33",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-21T04:12:18Z",
+      "side": 1,
+      "message": "For this part, that\u0027s right.\n\nFor the resume callback, one cannot use `dev_err_probe()`. That can only be used in the probe path.",
+      "parentUuid": "156b2d98_845d7dcd",
+      "range": {
+        "startLine": 3109,
+        "startChar": 0,
+        "endLine": 3110,
+        "endChar": 30
+      },
+      "revId": "68e555d773e872d3543e25815245d263974178a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d37cd55f_c4b79e8b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3112,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-21T04:12:18Z",
+      "side": 1,
+      "message": "Instead of adding the complexity of error handling, please just use\n`devm_clk_get_optional_enabled()` here. This also fixes the issue where a `clk_disable_unprepare()` is missing from the .remove callback.\n\n\n```suggestion\n\tmtk_dp-\u003epower_clk \u003d devm_clk_get_optional_enabled(dev, NULL);\n\tif (IS_ERR(mtk_dp-\u003epower_clk))\n\t\treturn dev_err_probe(dev, PTR_ERR(mtk_dp-\u003epower_clk),\n\t\t\t\t     \"Failed to get or enable optional clock power_clk\\n\");\n```",
+      "range": {
+        "startLine": 3100,
+        "startChar": 0,
+        "endLine": 3112,
+        "endChar": 2
+      },
+      "revId": "68e555d773e872d3543e25815245d263974178a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19a5edb_15dd5a2c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-21T04:12:18Z",
+      "side": 1,
+      "message": "With `devm_clk_get_optional_enabled()` this is not needed.",
+      "range": {
+        "startLine": 3193,
+        "startChar": 0,
+        "endLine": 3195,
+        "endChar": 12
+      },
+      "revId": "68e555d773e872d3543e25815245d263974178a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
