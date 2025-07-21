@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98bd368_69330cb3",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 3702547
+      },
+      "writtenOn": "2025-07-21T13:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f434f06f_0175cbec",
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dce84f76_fc3b5de5",
@@ -143,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee1b8c5_641f5913",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3702547
+      },
+      "writtenOn": "2025-07-21T13:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d714bec8_6ad3aa97",
+      "range": {
+        "startLine": 69,
+        "startChar": 45,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396901f0_c3a659a2",
@@ -156,6 +198,30 @@
       "writtenOn": "2025-07-09T07:00:38Z",
       "side": 1,
       "message": "This is not needed. You will `return ret` later anyway.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec4ce05_1d65cc60",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 3702547
+      },
+      "writtenOn": "2025-07-21T13:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "396901f0_c3a659a2",
       "range": {
         "startLine": 87,
         "startChar": 0,
