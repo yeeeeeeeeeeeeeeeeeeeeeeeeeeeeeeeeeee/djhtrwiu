@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca78cde_4de56bbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-21T04:00:28Z",
+      "side": 1,
+      "message": "```suggestion\nBUG\u003db:384077322,b:404648108\n```",
+      "revId": "68e555d773e872d3543e25815245d263974178a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156b2d98_845d7dcd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-21T04:00:28Z",
+      "side": 1,
+      "message": "I think you don\u0027t need to call clk_disable_unprepare() if clk_prepare_enable() failed, as the clock will remain disabled and unprepared in that case.\n\nAlso goto is only meaningful if the other error paths also use the same pattern to undo all the stuff sequentially.\n\nAnd use dev_err_probe().\n\nEssentially, I think you only need:\n```suggestion\n\t\t\treturn dev_err_probe(dev, ret, \"Failed to enable eDP power_clk\\n\");\n```\n\nAnd the same for the other modification.",
+      "range": {
+        "startLine": 3109,
+        "startChar": 0,
+        "endLine": 3110,
+        "endChar": 30
+      },
+      "revId": "68e555d773e872d3543e25815245d263974178a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
