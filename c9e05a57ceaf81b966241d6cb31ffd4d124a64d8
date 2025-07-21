@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d3e6db6_c36544a0",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-21T13:11:47Z",
+      "side": 1,
+      "message": "Given that there seem to be some shared code between `mtk-regulator-coupler.c`, I expect that the upstream maintainers will ask you to merge to the existing driver. I guess the difference you mentioned can be resolved by per-soc behaviors controlled by the compatible strings, but I\u0027m not familiar with this driver.\nThat being said, if you believe this is the right way to proceed, you can send it to the mailing list and seek approvals from the upstream maintainers.\n+wenst to comment on this as well.",
+      "parentUuid": "f434f06f_0175cbec",
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce84f76_fc3b5de5",
         "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
         "patchSetId": 1
@@ -185,6 +203,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6359b7dc_0d59fbb4",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-21T13:11:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d714bec8_6ad3aa97",
+      "range": {
+        "startLine": 69,
+        "startChar": 45,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396901f0_c3a659a2",
@@ -221,6 +263,30 @@
       "writtenOn": "2025-07-21T13:10:18Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "396901f0_c3a659a2",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84011cca_395dc2f9",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-21T13:11:47Z",
+      "side": 1,
+      "message": "Acknowledged",
       "parentUuid": "396901f0_c3a659a2",
       "range": {
         "startLine": 87,
