@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f47479_4777af6b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3263,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-22T08:39:20Z",
+      "side": 1,
+      "message": "And drop these as well. Just directly `return ret` in the error path.",
+      "range": {
+        "startLine": 3261,
+        "startChar": 0,
+        "endLine": 3263,
+        "endChar": 12
+      },
+      "revId": "2a136621b7c46d02fa6aadc76aafa0da1767e3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
