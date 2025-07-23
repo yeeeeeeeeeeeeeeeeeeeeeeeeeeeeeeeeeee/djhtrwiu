@@ -409,7 +409,7 @@ static int panel_edp_disable(struct drm_panel *panel)
 static int panel_edp_suspend(struct device *dev)
 {
 	struct panel_edp *p = dev_get_drvdata(dev);
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	drm_dp_dpcd_set_powered(p->aux, false);
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 	regulator_disable(p->supply);
@@ -422,6 +422,7 @@ static int panel_edp_unprepare(struct drm_panel *panel)
 {
 	struct panel_edp *p = to_panel_edp(panel);
 	int ret;
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 
 	/* Unpreparing when already unprepared is a no-op */
 	if (!p->prepared)
@@ -644,7 +645,7 @@ static int panel_edp_get_modes(struct drm_panel *panel,
 		num += panel_edp_get_non_edid_modes(p, connector);
 	else if (!num)
 		dev_warn(p->base.dev, "No display modes\n");
-
+	pr_info("bincia %s %d mode=%d\n", __func__, __LINE__, num);
 	/*
 	 * TODO: Remove once all drm drivers call
 	 * drm_connector_set_orientation_from_panel()

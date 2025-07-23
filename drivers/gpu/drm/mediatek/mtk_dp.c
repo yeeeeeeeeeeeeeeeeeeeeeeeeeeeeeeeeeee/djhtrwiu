@@ -530,7 +530,9 @@ static void mtk_dp_set_msa(struct mtk_dp *mtk_dp)
 	struct videomode *vm = &mtk_dp->info.vm;
 
 	drm_display_mode_from_videomode(vm, &mode);
-
+	dev_info(mtk_dp->dev,
+		 "hactive=%d vactive=%d\n", vm->hactive, vm->vactive);
+	
 	/* horizontal */
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3010,
 			   mode.htotal, HTOTAL_SW_DP_ENC0_P0_MASK);
@@ -2496,7 +2498,7 @@ static const struct drm_edid *mtk_dp_edid_read(struct drm_bridge *bridge,
 	bool enabled = mtk_dp->enabled;
 	const struct drm_edid *drm_edid;
 	struct mtk_dp_audio_cfg *audio_caps = &mtk_dp->info.audio_cur_cfg;
-
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	if (!enabled) {
 		drm_atomic_bridge_chain_pre_enable(bridge, connector->state->state);
 		mtk_dp_aux_panel_poweron(mtk_dp, true);
@@ -2690,6 +2692,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
+	u32 m, n, Ls_clk, pix_clk;
 
 	mtk_dp->conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 								bridge->encoder);
@@ -2727,6 +2730,12 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
+	m = mtk_dp_read(mtk_dp, 0x33c8);
+	n = 0x8000;
+	Ls_clk = mtk_dp->train_info.link_rate;
+	Ls_clk *= 27;
+	pix_clk = m * Ls_clk / n;
+	pr_info("mvid = 0x%x calc pixel clock = %d MHz, dvo clock = %d MHz\n", m, pix_clk, pix_clk/4);
 
 	return;
 power_off_aux:
@@ -2769,6 +2778,8 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	u32 lane_count_min = mtk_dp->train_info.lane_count;
 	u32 rate = drm_dp_bw_code_to_link_rate(mtk_dp->train_info.link_rate) *
 		   lane_count_min;
+	dev_err(mtk_dp->dev, "hdisplay=%d vdisplay=%d clock=%d\n",
+			mode->hdisplay, mode->vdisplay, mode->clock);
 
 	/*
 	 *FEC overhead is approximately 2.4% from DP 1.4a spec 2.2.1.4.2.
