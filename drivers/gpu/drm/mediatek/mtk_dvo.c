@@ -286,9 +286,9 @@ static void mtk_dvo_sodi_setting(struct mtk_dvo *dvo, struct drm_display_mode *m
 	u64 ultra_high = 0, ultra_low = 0, urgent_high = 0, urgent_low = 0;
 
 	mmsys_clk = mode->clock / 1000;
-	dev_dbg(dvo->dev, "mode->clock = %d\n", mode->clock);
+	dev_info(dvo->dev, "mode->clock = %d\n", mode->clock);
 	if (!mmsys_clk) {
-		dev_dbg(dvo->dev, "mmclk is zero, use default value\n");
+		dev_info(dvo->dev, "mmclk is zero, use default value\n");
 		mmsys_clk = 273;
 	}
 
@@ -512,7 +512,7 @@ static void mtk_dvo_config_yuv422_disable_v2(struct mtk_dvo *dvo)
 static void mtk_dvo_config_color_format(struct mtk_dvo *dvo,
 					enum mtk_dvo_out_color_format format)
 {
-	dev_dbg(dvo->dev, "[DPTX] format:%d", format);
+	dev_info(dvo->dev, "[DPTX] format:%d", format);
 
 	if (format == MTK_DVO_COLOR_FORMAT_YCBCR_422) {
 		mtk_dvo_config_yuv422_enable_v2(dvo);
@@ -543,7 +543,7 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	}
 	pll_rate = vm.pixelclock * factor;
 
-	dev_dbg(dvo->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
+	dev_info(dvo->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
 			   pll_rate, vm.pixelclock);
 
 	clk_set_rate(dvo->tvd_clk, pll_rate);
@@ -560,7 +560,7 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 
 	vm.pixelclock = clk_get_rate(dvo->pixel_clk);
 
-	dev_dbg(dvo->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
+	dev_info(dvo->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
 			   pll_rate, vm.pixelclock);
 	/*
 	 * Depending on the IP version, we may output a different amount of
@@ -685,7 +685,7 @@ static int mtk_dvo_bridge_atomic_check(struct drm_bridge *bridge,
 		if (dvo->conf->num_output_fmts)
 			out_bus_format = dvo->conf->output_fmts[0];
 
-	dev_dbg(dvo->dev, "input format 0x%04x, output format 0x%04x\n",
+	dev_info(dvo->dev, "input format 0x%04x, output format 0x%04x\n",
 		bridge_state->input_bus_cfg.format,
 		bridge_state->output_bus_cfg.format);
 
@@ -795,7 +795,7 @@ unsigned int mtk_dvo_encoder_index(struct device *dev)
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
 	unsigned int encoder_index = drm_encoder_index(&dvo->encoder);
 
-	dev_dbg(dev, "encoder index:%d\n", encoder_index);
+	dev_info(dev, "encoder index:%d\n", encoder_index);
 	return encoder_index;
 }
 
@@ -805,7 +805,7 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 	struct drm_device *drm_dev = data;
 	struct mtk_drm_private *priv = drm_dev->dev_private;
 	int ret;
-
+	pr_info("payne 2 %s %d\n", __func__, __LINE__);
 	dvo->mmsys_dev = priv->mmsys_dev;
 	ret = drm_simple_encoder_init(drm_dev, &dvo->encoder,
 				      DRM_MODE_ENCODER_TMDS);
@@ -814,12 +814,12 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 		return ret;
 	}
 	dvo->encoder.possible_crtcs = mtk_find_possible_crtcs(drm_dev, dvo->dev);
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	ret = drm_bridge_attach(&dvo->encoder, &dvo->bridge, NULL,
 				dvo->conf->is_dp ? 0 : DRM_BRIDGE_ATTACH_NO_CONNECTOR);
 	if (ret)
 		goto err_cleanup;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	if (!dvo->conf->is_dp) {
 		dvo->connector = drm_bridge_connector_init(drm_dev, &dvo->encoder);
 		if (IS_ERR(dvo->connector)) {
@@ -829,7 +829,7 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 		}
 		drm_connector_attach_encoder(dvo->connector, &dvo->encoder);
 	}
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	return 0;
 
 err_cleanup:
@@ -916,49 +916,52 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	dvo = devm_kzalloc(dev, sizeof(*dvo), GFP_KERNEL);
 	if (!dvo)
 		return -ENOMEM;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dvo->dev = dev;
 	dvo->conf = (struct mtk_dvo_conf *)of_device_get_match_data(dev);
 	dvo->output_fmt = MEDIA_BUS_FMT_RGB888_1X24;
 
 	dvo->regs = devm_platform_ioremap_resource(pdev, 0);
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	if (IS_ERR(dvo->regs))
 		return dev_err_probe(dev, PTR_ERR(dvo->regs),
 				     "Failed to ioremap mem resource\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dvo->engine_clk = devm_clk_get(dev, "engine");
 	if (IS_ERR(dvo->engine_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->engine_clk),
 				     "Failed to get engine clock\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dvo->pixel_clk = devm_clk_get(dev, "pixel");
 	if (IS_ERR(dvo->pixel_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->pixel_clk),
 				     "Failed to get pixel clock\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dvo->tvd_clk = devm_clk_get(dev, "pll");
 	if (IS_ERR(dvo->tvd_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->tvd_clk),
 				     "Failed to get tvdpll clock\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dvo->hf_fdvo_clk = devm_clk_get(dev, "hf_fdvo_clk");
 	if (IS_ERR(dvo->hf_fdvo_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->hf_fdvo_clk),
 				     "Failed to get hf_fdvo_clk clock\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dvo->irq = platform_get_irq(pdev, 0);
 	if (dvo->irq < 0)
 		return dvo->irq;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	platform_set_drvdata(pdev, dvo);
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	if (!dvo->conf->is_dp) {
 		dvo->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
+		pr_info("payne %s %d\n", __func__, __LINE__);
 		if (IS_ERR(dvo->next_bridge))
 			return  dev_err_probe(dev, PTR_ERR(dvo->next_bridge),
 					      "Failed to get bridge node: %pOF\n", dev->of_node);
 	} else {
 		endpoint = of_graph_get_endpoint_by_regs(dev->of_node, 0, 0);
+		pr_info("payne %s %d\n", __func__, __LINE__);
 		if (!endpoint)
 			return dev_err_probe(dev, -ENODEV, "Failed to find endpoint!\n");
 
@@ -968,28 +971,29 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 		 */
 		port = of_graph_get_remote_port(endpoint);
 		of_node_put(endpoint);
+		pr_info("payne %s %d\n", __func__, __LINE__);
 		if (!port)
 			return dev_err_probe(dev, -ENODEV, "Failed to find remote port!\n");
-
+		pr_info("payne %s %d\n", __func__, __LINE__);
 		dvo->next_bridge = of_drm_find_bridge(port);
 		of_node_put(port);
 		if (!dvo->next_bridge)
 			return dev_err_probe(dev, -EPROBE_DEFER, "Failed to find next bridge!\n");
 	}
-	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
-
+	dev_info(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dvo->bridge.funcs = &mtk_dvo_bridge_funcs;
 	dvo->bridge.of_node = dev->of_node;
 	dvo->bridge.type = DRM_MODE_CONNECTOR_DPI;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	ret = devm_drm_bridge_add(dev, &dvo->bridge);
 	if (ret)
 		return ret;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	ret = component_add(dev, &mtk_dvo_component_ops);
 	if (ret)
 		return dev_err_probe(dev, ret, "Failed to add component.\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	return 0;
 }
 

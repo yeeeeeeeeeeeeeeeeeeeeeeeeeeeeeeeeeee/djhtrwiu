@@ -530,7 +530,9 @@ static void mtk_dp_set_msa(struct mtk_dp *mtk_dp)
 	struct videomode *vm = &mtk_dp->info.vm;
 
 	drm_display_mode_from_videomode(vm, &mode);
-
+	dev_info(mtk_dp->dev,
+		 "hactive=%d vactive=%d\n", vm->hactive, vm->vactive);
+	
 	/* horizontal */
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3010,
 			   mode.htotal, HTOTAL_SW_DP_ENC0_P0_MASK);
@@ -1858,12 +1860,15 @@ static void mtk_dp_pattern(struct mtk_dp *mtk_dp, bool is_tps1)
 {
 	int pattern;
 	unsigned int aux_offset;
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 
 	if (is_tps1) {
 		pattern = 1;
 		aux_offset = DP_LINK_SCRAMBLING_DISABLE | DP_TRAINING_PATTERN_1;
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	} else {
 		aux_offset = mtk_dp->train_info.channel_eq_pattern;
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 
 		switch (mtk_dp->train_info.channel_eq_pattern) {
 		case DP_TRAINING_PATTERN_4:
@@ -1880,7 +1885,7 @@ static void mtk_dp_pattern(struct mtk_dp *mtk_dp, bool is_tps1)
 			break;
 		}
 	}
-
+	dev_err(mtk_dp->dev, "pattern = %d, %s %d\n", pattern, __func__, __LINE__);
 	mtk_dp_train_set_pattern(mtk_dp, pattern);
 	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_TRAINING_PATTERN_SET, aux_offset);
 }
@@ -1915,15 +1920,17 @@ static int mtk_dp_train_cr(struct mtk_dp *mtk_dp, u8 target_lane_count)
 	int voltage_retries = 0;
 
 	mtk_dp_pattern(mtk_dp, true);
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 
 	/* In DP spec 1.4, the retry count of CR is defined as 10. */
 	do {
 		train_retries++;
 		if (!mtk_dp->train_info.cable_plugged_in) {
+			dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 			mtk_dp_train_set_pattern(mtk_dp, 0);
 			return -ENODEV;
 		}
-
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 		drm_dp_dpcd_read(&mtk_dp->aux, DP_ADJUST_REQUEST_LANE0_1,
 				 lane_adjust, sizeof(lane_adjust));
 		mtk_dp_train_update_swing_pre(mtk_dp, target_lane_count,
@@ -1934,12 +1941,13 @@ static int mtk_dp_train_cr(struct mtk_dp *mtk_dp, u8 target_lane_count)
 
 		/* check link status from sink device */
 		drm_dp_dpcd_read_link_status(&mtk_dp->aux, link_status);
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 		if (drm_dp_clock_recovery_ok(link_status,
 					     target_lane_count)) {
 			dev_dbg(mtk_dp->dev, "Link train CR pass\n");
 			return 0;
 		}
-
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 		/*
 		 * In DP spec 1.4, if current voltage level is the same
 		 * with previous voltage level, we need to retry 5 times.
@@ -1967,11 +1975,13 @@ static int mtk_dp_train_cr(struct mtk_dp *mtk_dp, u8 target_lane_count)
 			voltage_retries = 0;
 		}
 		prev_lane_adjust = link_status[4];
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	} while (train_retries < MTK_DP_TRAIN_DOWNSCALE_RETRY);
 
 	/* Failed to train CR, and disable pattern. */
 	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_TRAINING_PATTERN_SET,
 			   DP_TRAINING_PATTERN_DISABLE);
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	mtk_dp_train_set_pattern(mtk_dp, 0);
 
 	return -ETIMEDOUT;
@@ -2115,15 +2125,16 @@ static int mtk_dp_training(struct mtk_dp *mtk_dp)
 	 * use the TPS pattern generator.
 	 */
 	mtk_dp_training_set_scramble(mtk_dp, false);
-
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	for (train_limit = 6; train_limit > 0; train_limit--) {
 		mtk_dp_train_change_mode(mtk_dp);
-
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 		ret = mtk_dp_train_setting(mtk_dp, link_rate, lane_count);
 		if (ret)
 			return ret;
-
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 		ret = mtk_dp_train_cr(mtk_dp, lane_count);
+		dev_err(mtk_dp->dev, "link_rate : %d, ret : %d, %s %d\n", link_rate, ret, __func__, __LINE__);
 		if (ret == -ENODEV) {
 			return ret;
 		} else if (ret) {
@@ -2149,8 +2160,9 @@ static int mtk_dp_training(struct mtk_dp *mtk_dp)
 			}
 			continue;
 		}
-
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 		ret = mtk_dp_train_eq(mtk_dp, lane_count);
+		dev_err(mtk_dp->dev, "ret : %d, %s %d\n", ret, __func__, __LINE__);
 		if (ret == -ENODEV) {
 			return ret;
 		} else if (ret) {
@@ -2160,7 +2172,7 @@ static int mtk_dp_training(struct mtk_dp *mtk_dp)
 			lane_count /= 2;
 			continue;
 		}
-
+		dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 		/* if we can run to this, training is done. */
 		break;
 	}
@@ -2496,7 +2508,7 @@ static const struct drm_edid *mtk_dp_edid_read(struct drm_bridge *bridge,
 	bool enabled = mtk_dp->enabled;
 	const struct drm_edid *drm_edid;
 	struct mtk_dp_audio_cfg *audio_caps = &mtk_dp->info.audio_cur_cfg;
-
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	if (!enabled) {
 		drm_atomic_bridge_chain_pre_enable(bridge, connector->state->state);
 		mtk_dp_aux_panel_poweron(mtk_dp, true);
@@ -2690,6 +2702,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
+	u32 m, n, Ls_clk, pix_clk;
 
 	mtk_dp->conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 								bridge->encoder);
@@ -2702,18 +2715,19 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	mtk_dp_aux_panel_poweron(mtk_dp, true);
 
 	/* Training */
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	ret = mtk_dp_training(mtk_dp);
 	if (ret) {
 		drm_err(mtk_dp->drm_dev, "Training failed, %d\n", ret);
 		goto power_off_aux;
 	}
-
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	ret = mtk_dp_video_config(mtk_dp);
 	if (ret)
 		goto power_off_aux;
 
 	mtk_dp_video_enable(mtk_dp, true);
-
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	mtk_dp->audio_enable =
 		mtk_dp_edid_parse_audio_capabilities(mtk_dp,
 						     &mtk_dp->info.audio_cur_cfg);
@@ -2724,10 +2738,16 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 		memset(&mtk_dp->info.audio_cur_cfg, 0,
 		       sizeof(mtk_dp->info.audio_cur_cfg));
 	}
-
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
-
+	m = mtk_dp_read(mtk_dp, 0x33c8);
+	n = 0x8000;
+	Ls_clk = mtk_dp->train_info.link_rate;
+	Ls_clk *= 27;
+	pix_clk = m * Ls_clk / n;
+	pr_info("mvid = 0x%x calc pixel clock = %d MHz, dvo clock = %d MHz\n", m, pix_clk, pix_clk/4);
+	dev_err(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 	return;
 power_off_aux:
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
@@ -2769,6 +2789,8 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	u32 lane_count_min = mtk_dp->train_info.lane_count;
 	u32 rate = drm_dp_bw_code_to_link_rate(mtk_dp->train_info.link_rate) *
 		   lane_count_min;
+	dev_err(mtk_dp->dev, "hdisplay=%d vdisplay=%d clock=%d\n",
+			mode->hdisplay, mode->vdisplay, mode->clock);
 
 	/*
 	 *FEC overhead is approximately 2.4% from DP 1.4a spec 2.2.1.4.2.
