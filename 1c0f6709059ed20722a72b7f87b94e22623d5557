@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46cffa2_5f8ea1a5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-23T04:08:56Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (mtk_dp-\u003epower_clk) {\n\t\tret \u003d clk_prepare_enable(mtk_dp-\u003epower_clk);\n\t\tif (ret \u003c 0) {\n\t\t\tdev_err(dev, \"Failed to enable eDP power_clk: %d\\n\", ret);\n\t\t\treturn ret;\n\t\t}\n\t}\n```",
+      "range": {
+        "startLine": 3236,
+        "startChar": 0,
+        "endLine": 3240,
+        "endChar": 2
+      },
+      "revId": "1c0f6709059ed20722a72b7f87b94e22623d5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f712b3_b3947a74",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-23T04:08:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be changed.",
+      "revId": "1c0f6709059ed20722a72b7f87b94e22623d5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
