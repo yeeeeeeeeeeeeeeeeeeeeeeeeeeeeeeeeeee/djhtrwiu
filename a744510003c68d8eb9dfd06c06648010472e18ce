@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b93e35e_eed38680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-07-28T18:33:01Z",
+      "side": 1,
+      "message": "This was required to make understandable the merge conflicts when merging v6.12.38.",
+      "revId": "a744510003c68d8eb9dfd06c06648010472e18ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
