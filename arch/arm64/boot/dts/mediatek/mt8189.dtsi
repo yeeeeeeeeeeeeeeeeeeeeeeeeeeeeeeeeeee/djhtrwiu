@@ -1694,8 +1694,11 @@
 			reg = <0 0x14006000 0 0x1000>;
 			interrupts = <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&dispsys_config_clk CLK_MM_DISP_RDMA0>;
+			mediatek,crc-to-mminfra-out = <1>;
 			iommus = <&mm_iommu M4U_L0_P5_DISP_RDMA0>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x6000 0x1000>;
+			mediatek,gce-events = <CMDQ_EVENT_DISPSYS_DISP_RDMA0_FRAME_DONE>;
+			mboxes = <&gce 2 CMDQ_THR_PRIO_HIGHEST>;
 		};
 
 		disp_rdma1: rdma@14007000 {
@@ -1703,8 +1706,11 @@
 			reg = <0 0x14007000 0 0x1000>;
 			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&dispsys_config_clk CLK_MM_DISP_RDMA1>;
+			mediatek,crc-to-mminfra-out = <1>;
 			iommus = <&mm_iommu M4U_L1_P5_DISP_RDMA1>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x7000 0x1000>;
+			mediatek,gce-events = <CMDQ_EVENT_DISPSYS_DISP_RDMA1_FRAME_DONE>;
+			mboxes = <&gce 3 CMDQ_THR_PRIO_HIGHEST>;
 		};
 
 		disp_color0: color@14008000 {
