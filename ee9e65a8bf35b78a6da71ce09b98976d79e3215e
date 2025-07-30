@@ -66,6 +66,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b65abb15_5ed7d997",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T05:31:30Z",
+      "side": 1,
+      "message": "Question: do you also need `new_mtk_state-\u003efast_modeset \u003d false` here (just to be safe)?",
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fbf4d8f_67ae99d6",
         "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
         "patchSetId": 21
@@ -106,6 +123,23 @@
         "endLine": 512,
         "endChar": 27
       },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db38c81d_737e0654",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T05:31:30Z",
+      "side": 1,
+      "message": "nit: Add a error message in the return path.",
       "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
