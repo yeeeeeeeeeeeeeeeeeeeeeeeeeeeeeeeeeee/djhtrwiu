@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9311ed_555f3b82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:45:20Z",
+      "side": 1,
+      "message": "This should just be CHROMIUM. Same for other patches in this series.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cfdddf_9a121780",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:45:20Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK, and one blank line before the s-o-b lines.",
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68004185_050a54ee",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:45:20Z",
+      "side": 1,
+      "message": "`cmdq_handle` is initialized as NULL, so you can just do this:\n\n```suggestion\n#if IS_REACHABLE(CONFIG_MTK_CMDQ)\n\t\t\tif (mtk_crtc-\u003ecmdq_client.chan) {\n\t\t\t\tcmdq_handle \u003d \u0026mtk_crtc-\u003ecmdq_handle;\n\t\t\t\tmbox_flush(mtk_crtc-\u003ecmdq_client.chan, 2000);\n\t\t\t\tcmdq_handle-\u003ecmd_buf_size \u003d 0;\n\t\t\t\tcmdq_pkt_clear_event(cmdq_handle, mtk_crtc-\u003ecmdq_event);\n\t\t\t\tcmdq_pkt_wfe(cmdq_handle, mtk_crtc-\u003ecmdq_event, false);\n\t\t\t}\n#endif\n\n\t\t\tmtk_encoder-\u003eupdate_config(encoder, crtc_state, cmdq_handle);\n```",
+      "range": {
+        "startLine": 1619,
+        "startChar": 0,
+        "endLine": 1630,
+        "endChar": 6
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbf4d8f_67ae99d6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:45:20Z",
+      "side": 1,
+      "message": "Is `fast_modeset` true if and only if `mode_changed` is false? If so, can we just check `mode_changed` instead of introducing a new flag?",
+      "range": {
+        "startLine": 1813,
+        "startChar": 17,
+        "endLine": 1813,
+        "endChar": 29
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19dde519_264f6012",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:45:20Z",
+      "side": 1,
+      "message": "Can we do these check in mtk_dvo.c, so we don\u0027t need to introduce `struct mtk_encoder` and add new callbacks for this?",
+      "range": {
+        "startLine": 512,
+        "startChar": 11,
+        "endLine": 512,
+        "endChar": 27
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
