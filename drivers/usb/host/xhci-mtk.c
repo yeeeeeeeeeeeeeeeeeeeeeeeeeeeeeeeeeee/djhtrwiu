@@ -40,6 +40,8 @@
 #define STS1_SYS125_RST	BIT(10)
 #define STS1_REF_RST		BIT(8)
 #define STS1_SYSPLL_STABLE	BIT(0)
+#define STS1_IP_REF_CK_DIS	0x7c
+#define STS1_IP_REF_CK_EN	BIT(2)
 
 /* ip_xhci_cap register */
 #define CAP_U3_PORT_NUM(p)	((p) & 0xff)
@@ -310,7 +312,11 @@ static int xhci_mtk_host_disable(struct xhci_hcd_mtk *mtk)
 	value = readl(&ippc->ip_pw_ctr1);
 	value |= CTRL1_IP_HOST_PDN;
 	writel(value, &ippc->ip_pw_ctr1);
-
+	/* hold ref_ck */
+	value = readl((void __iomem *)((u8 __iomem *)&ippc->ip_pw_sts1 + STS1_IP_REF_CK_DIS));
+	value &= ~STS1_IP_REF_CK_EN;
+	writel(value, (void __iomem *)((u8 __iomem *)&ippc->ip_pw_sts1 + STS1_IP_REF_CK_DIS));
+	dev_err(mtk->dev, "Set REF_CK_DIS 0x3e8c: %08x\n", value);
 	/* wait for host ip to sleep */
 	ret = readl_poll_timeout(&ippc->ip_pw_sts1, value,
 			  (value & STS1_IP_SLEEP_STS), 100, 100000);
@@ -319,6 +325,8 @@ static int xhci_mtk_host_disable(struct xhci_hcd_mtk *mtk)
 	else /* workaound for platforms using low level latch */
 		usleep_range(100, 200);
 
+	value = readl(&ippc->ip_pw_sts1);
+	dev_err(mtk->dev, "ippc->ip_pw_sts1: %08x\n", value);
 	return ret;
 }
 
