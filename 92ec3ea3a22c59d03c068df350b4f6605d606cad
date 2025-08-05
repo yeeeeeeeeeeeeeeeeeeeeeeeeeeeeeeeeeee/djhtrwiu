@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b468303_460faaf5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 5365,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-05T09:29:01Z",
+      "side": 1,
+      "message": "Use a pointer and assign to `phy_settings` or `phy_settings_hbr2` depends on the link rate. In this way, you don\u0027t need to copy-paste all thest `PHY_WRITE_4BYTE()`\u0027s.",
+      "range": {
+        "startLine": 5348,
+        "startChar": 4,
+        "endLine": 5365,
+        "endChar": 35
+      },
+      "revId": "92ec3ea3a22c59d03c068df350b4f6605d606cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea129e10_d9873015",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 6336,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-05T09:29:01Z",
+      "side": 1,
+      "message": "Is this a board-specific thing? I.e., will there be another MT8189 platform that we don\u0027t want to set the phy according to the link rate?\nIf we always want to do this for all MT8189 platforms, then it should be a device data.",
+      "range": {
+        "startLine": 6336,
+        "startChar": 64,
+        "endLine": 6336,
+        "endChar": 82
+      },
+      "revId": "92ec3ea3a22c59d03c068df350b4f6605d606cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fd3560_25410d23",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 6338,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-05T09:29:01Z",
+      "side": 1,
+      "message": "I just noticed that mt8196.dtsi has a `dptx,phy-params`, but it doesn\u0027t seem to be used by any driver. Are they for the same purpose?",
+      "range": {
+        "startLine": 6338,
+        "startChar": 49,
+        "endLine": 6338,
+        "endChar": 59
+      },
+      "revId": "92ec3ea3a22c59d03c068df350b4f6605d606cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe633b14_4cb60cb1",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 7
