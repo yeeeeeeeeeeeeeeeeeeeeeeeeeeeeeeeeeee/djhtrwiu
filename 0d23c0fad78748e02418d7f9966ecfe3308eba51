@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae228af_aaff2e8c",
+        "filename": "drivers/pci/controller/pcie-mediatek-gen3.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-05T08:00:28Z",
+      "side": 1,
+      "message": "Why did we not need this on previous platforms?",
+      "revId": "0d23c0fad78748e02418d7f9966ecfe3308eba51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
