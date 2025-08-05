@@ -209,19 +209,6 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		return err;
 	}
 
-	if (ec_dev->irq > 0) {
-		err = devm_request_threaded_irq(dev, ec_dev->irq,
-						cros_ec_irq_handler,
-						cros_ec_irq_thread,
-						IRQF_TRIGGER_LOW | IRQF_ONESHOT,
-						"chromeos-ec", ec_dev);
-		if (err) {
-			dev_err(dev, "Failed to request IRQ %d: %d",
-				ec_dev->irq, err);
-			return err;
-		}
-	}
-
 	/* Register a platform device for the main EC instance */
 	ec_dev->ec = platform_device_register_data(ec_dev->dev, "cros-ec-dev",
 					PLATFORM_DEVID_AUTO, &ec_p,
@@ -280,6 +267,22 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 						      &ec_dev->notifier_ready);
 		if (err)
 			goto exit;
+	}
+
+	if (ec_dev->irq > 0) {
+		err = devm_request_threaded_irq(dev, ec_dev->irq,
+						cros_ec_irq_handler,
+						cros_ec_irq_thread,
+						IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+						"chromeos-ec", ec_dev);
+		if (err) {
+			dev_err(dev, "Failed to request IRQ %d: %d",
+				ec_dev->irq, err);
+			if (ec_dev->mkbp_event_supported)
+				blocking_notifier_chain_register(&ec_dev->event_notifier,
+								 &ec_dev->notifier_ready);
+			goto exit;
+		}
 	}
 
 	dev_info(dev, "Chrome EC device registered\n");
