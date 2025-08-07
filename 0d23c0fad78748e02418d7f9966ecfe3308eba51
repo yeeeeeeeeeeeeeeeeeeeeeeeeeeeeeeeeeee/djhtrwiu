@@ -34,6 +34,24 @@
       "parentUuid": "4ae228af_aaff2e8c",
       "revId": "0d23c0fad78748e02418d7f9966ecfe3308eba51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae994fb_f8527db0",
+        "filename": "drivers/pci/controller/pcie-mediatek-gen3.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-07T03:37:31Z",
+      "side": 1,
+      "message": "If this is for wake-on-wlan, then it\u0027s probably because it never really worked on PCIe interface...",
+      "parentUuid": "32059f3e_94d25549",
+      "revId": "0d23c0fad78748e02418d7f9966ecfe3308eba51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
