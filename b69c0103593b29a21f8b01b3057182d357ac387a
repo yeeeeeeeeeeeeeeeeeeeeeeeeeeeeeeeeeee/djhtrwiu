@@ -46,6 +46,30 @@
       },
       "revId": "b69c0103593b29a21f8b01b3057182d357ac387a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d38b09b_483a58a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 111
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-07T03:40:22Z",
+      "side": 1,
+      "message": "It\u0027s just an issue explaining why we can\u0027t upstream mali driver patches. We can use this UPSTREAM-TASK to all mali driver patches.",
+      "parentUuid": "6c767b0c_c50e1dc7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "b69c0103593b29a21f8b01b3057182d357ac387a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
