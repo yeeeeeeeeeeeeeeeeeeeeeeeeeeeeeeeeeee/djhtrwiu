@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccddb801_912d29ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 113
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-08-07T11:03:53Z",
+      "side": 1,
+      "message": "`gpu: mali: mt8189: `",
+      "revId": "a8b31114b244423a0c92d78512da550f444214b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
