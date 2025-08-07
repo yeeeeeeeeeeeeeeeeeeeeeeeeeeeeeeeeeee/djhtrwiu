@@ -16,6 +16,24 @@
       "message": "Why did we not need this on previous platforms?",
       "revId": "0d23c0fad78748e02418d7f9966ecfe3308eba51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32059f3e_94d25549",
+        "filename": "drivers/pci/controller/pcie-mediatek-gen3.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1575073
+      },
+      "writtenOn": "2025-08-07T02:23:52Z",
+      "side": 1,
+      "message": "Sorry, I am not able to confirm the differences between previous platforms and the MT8189. For MT8189, the power domain of PCIe will be turned off during kernel suspend if the \u0027pd-chk\u0027 driver is removed. Therefore, this API needs to be used to prevent the power domain from being turned off, as PCIe needs to maintain the L1.2 state during suspend.",
+      "parentUuid": "4ae228af_aaff2e8c",
+      "revId": "0d23c0fad78748e02418d7f9966ecfe3308eba51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
