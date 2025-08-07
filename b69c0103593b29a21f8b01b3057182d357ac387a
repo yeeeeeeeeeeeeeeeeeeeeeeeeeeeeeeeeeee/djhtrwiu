@@ -22,6 +22,30 @@
       },
       "revId": "b69c0103593b29a21f8b01b3057182d357ac387a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c767b0c_c50e1dc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 111
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T03:03:12Z",
+      "side": 1,
+      "message": "May I ask what this UPSTREAM-TASK\u003db:260376782 refers to?\nSince I couldn\u0027t find this ID (260376782) in the Issue Tracker website.",
+      "parentUuid": "d0f4e03f_50e3ddc8",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "b69c0103593b29a21f8b01b3057182d357ac387a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
