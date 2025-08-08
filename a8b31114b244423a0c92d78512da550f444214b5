@@ -34,6 +34,29 @@
       "parentUuid": "ccddb801_912d29ab",
       "revId": "a8b31114b244423a0c92d78512da550f444214b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4823c1_1e75848d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 113
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-08T10:08:45Z",
+      "side": 1,
+      "message": "Add this back.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "a8b31114b244423a0c92d78512da550f444214b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
