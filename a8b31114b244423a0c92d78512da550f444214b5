@@ -16,6 +16,24 @@
       "message": "`gpu: mali: mt8189: `",
       "revId": "a8b31114b244423a0c92d78512da550f444214b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36416a5c_cdafdec0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 113
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T09:08:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccddb801_912d29ab",
+      "revId": "a8b31114b244423a0c92d78512da550f444214b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
