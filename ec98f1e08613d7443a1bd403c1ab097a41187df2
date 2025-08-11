@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87f0b52_3f7bba09",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 5367,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-11T12:15:15Z",
+      "side": 1,
+      "message": "```suggestion\n\tu32* phy_settings;\n\n\tif ((link_rate \u003d\u003d DP_LINK_RATE_RBR) || (link_rate \u003d\u003d DP_LINK_RATE_HBR))\n\t\tphy_settings \u003d mtk_dp-\u003ephy_settings;\n\telse if (link_rate \u003d\u003d DP_LINK_RATE_HBR2)\n\t\tphy_settings \u003d mtk_dp-\u003ephy_settings_hbr2;\n\n\tfor (i \u003d 0; i \u003c 4; i++) {\n\t\tPHY_WRITE_4BYTE(mtk_dp,\n\t\t\t\tmtk_dp-\u003edata-\u003ephyd_dig_lan_offset[i] + DRIVING_PARAM_3,\n\t\t\t\tphy_settings[0]);\n\t\tPHY_WRITE_4BYTE(mtk_dp,\n\t\t\t\tmtk_dp-\u003edata-\u003ephyd_dig_lan_offset[i] + DRIVING_PARAM_4,\n\t\t\t\tphy_settings[1]);\n\t\tPHY_WRITE_4BYTE(mtk_dp,\n\t\t\t\tmtk_dp-\u003edata-\u003ephyd_dig_lan_offset[i] + DRIVING_PARAM_5,\n\t\t\t\tphy_settings[2]);\n\t\tPHY_WRITE_4BYTE(mtk_dp,\n\t\t\t\tmtk_dp-\u003edata-\u003ephyd_dig_lan_offset[i] + DRIVING_PARAM_6,\n\t\t\t\tphy_settings[3]);\n\t\tPHY_WRITE_4BYTE(mtk_dp,\n\t\t\t\tmtk_dp-\u003edata-\u003ephyd_dig_lan_offset[i] + DRIVING_PARAM_7,\n\t\t\t\tphy_settings[4]);\n\t\tPHY_WRITE_4BYTE(mtk_dp,\n\t\t\t\tmtk_dp-\u003edata-\u003ephyd_dig_lan_offset[i] + DRIVING_PARAM_8,\n\t\t\t\tphy_settings[5]);\n\t}\n```",
+      "range": {
+        "startLine": 5325,
+        "startChar": 1,
+        "endLine": 5367,
+        "endChar": 2
+      },
+      "revId": "ec98f1e08613d7443a1bd403c1ab097a41187df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
