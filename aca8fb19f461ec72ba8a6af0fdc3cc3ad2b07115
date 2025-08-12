@@ -16,6 +16,24 @@
       "message": "This one is already being reviewed on the mailing list. I think we can wait for that one to land.",
       "revId": "aca8fb19f461ec72ba8a6af0fdc3cc3ad2b07115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd799af8_662e6463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-12T05:16:49Z",
+      "side": 1,
+      "message": "Mark this unresolved.",
+      "parentUuid": "28158d92_8e38fe77",
+      "revId": "aca8fb19f461ec72ba8a6af0fdc3cc3ad2b07115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
