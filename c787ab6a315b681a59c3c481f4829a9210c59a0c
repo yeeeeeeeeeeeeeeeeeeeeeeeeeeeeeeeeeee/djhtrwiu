@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d043034_5145a5c4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-08-13T11:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2097695e_eb14a815",
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd3feb8c_9b1b709d",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-08T06:11:15Z",
       "side": 1,
       "message": "There\u0027s no description of this in the bindings, nor is there any support for this in the driver.\n\nWhat are these nodes for?",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 5
+      },
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab396a02_a0bf35b6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-08-13T11:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3feb8c_9b1b709d",
       "range": {
         "startLine": 304,
         "startChar": 0,
@@ -89,6 +131,30 @@
       "writtenOn": "2025-05-08T06:11:15Z",
       "side": 1,
       "message": "It is not disabled in `mt6359.dtsi`, so I don\u0027t see why this is needed.",
+      "range": {
+        "startLine": 1845,
+        "startChar": 0,
+        "endLine": 1847,
+        "endChar": 2
+      },
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a7d1a1_3e5c56fa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-08-13T11:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a046d90_a82a0da7",
       "range": {
         "startLine": 1845,
         "startChar": 0,
