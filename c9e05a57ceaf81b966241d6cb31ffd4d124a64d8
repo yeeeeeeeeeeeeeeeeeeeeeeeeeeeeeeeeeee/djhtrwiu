@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4302d94_2ac176aa",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-13T06:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d3e6db6_c36544a0",
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dce84f76_fc3b5de5",
@@ -241,6 +259,30 @@
       "side": 1,
       "message": "No. If the SRAM supply cannot go below 0.75V, then you enforce this in the device tree with the `regulator-min-microvolts` property. The coupler is only there to make one supply follow the other, and enforce the minimum voltage gap.\n\nNote that the driver itself should not contain any values. The values are all derived from the device tree.",
       "parentUuid": "6359b7dc_0d59fbb4",
+      "range": {
+        "startLine": 69,
+        "startChar": 45,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "c9e05a57ceaf81b966241d6cb31ffd4d124a64d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353382cc_9df17d0e",
+        "filename": "drivers/soc/mediatek/mt8189-regulator-coupler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-13T06:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2a6f425_b16443b9",
       "range": {
         "startLine": 69,
         "startChar": 45,
