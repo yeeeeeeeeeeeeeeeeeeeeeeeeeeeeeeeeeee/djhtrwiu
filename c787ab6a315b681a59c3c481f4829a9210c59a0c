@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "745356e6_a243963e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-13T12:57:35Z",
+      "side": 1,
+      "message": "Now this patch doesn\u0027t do anything in mt8189.dtsi. Sounds like we should rename the commit message?",
+      "parentUuid": "4d043034_5145a5c4",
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd3feb8c_9b1b709d",
         "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
         "patchSetId": 50
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "cd3feb8c_9b1b709d",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 5
+      },
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f35e2ae_b47bf5bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-13T12:57:35Z",
+      "side": 1,
+      "message": "What have been done around this comment? That\u0027s unclear to me. Do they haven\u0027t arrived at this patch?",
+      "parentUuid": "ab396a02_a0bf35b6",
       "range": {
         "startLine": 304,
         "startChar": 0,
