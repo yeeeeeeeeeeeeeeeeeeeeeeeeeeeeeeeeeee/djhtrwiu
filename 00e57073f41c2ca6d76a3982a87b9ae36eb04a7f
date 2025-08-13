@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18ac2326_e9cc9313",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 112
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T11:30:50Z",
+      "side": 1,
+      "message": "So the config is only suitable on mt8189? If so, it should be added at mt8189-skywalker.",
+      "revId": "00e57073f41c2ca6d76a3982a87b9ae36eb04a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a670de02_d2681e3f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 112
@@ -14,6 +31,23 @@
       "writtenOn": "2025-08-13T10:18:09Z",
       "side": 1,
       "message": "please add UPSTREAM ID\nUPSTREAM-TASK\u003db:387379756",
+      "revId": "00e57073f41c2ca6d76a3982a87b9ae36eb04a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6840c49f_d952fefa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 112
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T11:30:50Z",
+      "side": 1,
+      "message": "Unrelated changes.",
       "revId": "00e57073f41c2ca6d76a3982a87b9ae36eb04a7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
