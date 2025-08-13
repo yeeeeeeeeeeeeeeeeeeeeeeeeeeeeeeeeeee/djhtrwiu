@@ -108,6 +108,29 @@
       },
       "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84d8e5c_dbac570e",
+        "filename": "drivers/soc/mediatek/mtk-regulator-coupler.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-13T06:29:49Z",
+      "side": 1,
+      "message": "Please keep each line aligned",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
