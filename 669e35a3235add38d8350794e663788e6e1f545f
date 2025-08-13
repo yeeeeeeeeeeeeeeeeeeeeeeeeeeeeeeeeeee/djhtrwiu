@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0889b1b6_90fdf41b",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-13T09:39:20Z",
+      "side": 1,
+      "message": "Move this to right before `mt8192_of_data`",
+      "range": {
+        "startLine": 1021,
+        "startChar": 0,
+        "endLine": 1036,
+        "endChar": 15
+      },
+      "revId": "669e35a3235add38d8350794e663788e6e1f545f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
