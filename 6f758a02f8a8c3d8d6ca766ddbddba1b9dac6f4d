@@ -178,6 +178,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c5677a_c3886f9e",
+        "filename": "drivers/soc/mediatek/mtk-regulator-coupler.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-14T07:58:11Z",
+      "side": 1,
+      "message": "Per offine sync with MTK, the root cause is that the current design for upstreamed regulator coupler is not compatible with downstream mali driver. The upstreamed regulator coupler will violate the gpu spec when the regulators is powered on by system resume or resume from idle. Although this should be a general issue, we need more time to confirm this issue also happens on other platforms. To meet our schedule, we decide to land this as a temporary fix for mt8189. The owner will add some comments here or at commit message later.",
+      "parentUuid": "04f6976f_0091022a",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a257c8f_0cea0967",
