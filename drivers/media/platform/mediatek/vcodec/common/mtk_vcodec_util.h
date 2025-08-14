@@ -51,14 +51,14 @@ extern int mtk_vcodec_dbg;
 #define mtk_v4l2_debug(plat_dev, level, fmt, args...)                             \
 	do {                                                                      \
 		if (mtk_v4l2_dbg_level >= (level))                                \
-			dev_dbg(&(plat_dev)->dev, "[MTK_V4L2] %s, %d: " fmt "\n", \
+			dev_err(&(plat_dev)->dev, "[MTK_V4L2] %s, %d: " fmt "\n", \
 				 __func__, __LINE__, ##args);                     \
 	} while (0)
 
 #define mtk_vcodec_debug(inst_id, plat_dev, fmt, args...)                               \
 	do {                                                                            \
 		if (mtk_vcodec_dbg)                                                     \
-			dev_dbg(&(plat_dev)->dev, "[MTK_VCODEC][%d]: %s, %d " fmt "\n", \
+			dev_err(&(plat_dev)->dev, "[MTK_VCODEC][%d]: %s, %d " fmt "\n", \
 				inst_id, __func__, __LINE__, ##args);                   \
 	} while (0)
 #else

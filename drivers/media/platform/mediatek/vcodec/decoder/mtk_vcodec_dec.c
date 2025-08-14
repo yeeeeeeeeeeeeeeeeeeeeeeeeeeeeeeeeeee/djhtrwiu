@@ -7,15 +7,33 @@
 
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
-#include <media/videobuf2-dma-contig.h>
 
 #include "mtk_vcodec_dec_drv.h"
 #include "mtk_vcodec_dec.h"
 #include "vdec_drv_if.h"
 #include "mtk_vcodec_dec_pm.h"
+#include "mtk-videobuf2-dma-contig.h"
+
 
 #define DFT_CFG_WIDTH	MTK_VDEC_MIN_W
 #define DFT_CFG_HEIGHT	MTK_VDEC_MIN_H
+
+/*  Vdec Private control IDs */
+#define V4L2_CID_MTK_SET_SECURE_MODE (V4L2_CID_PRIVATE_BASE + 0)
+
+static struct v4l2_queryctrl mtk_vdec_private_ctrl[] = {
+	{
+		.id = V4L2_CID_MTK_SET_SECURE_MODE,
+		.type = V4L2_CTRL_TYPE_INTEGER,
+		.name = "SECURE MODE",
+		.minimum = 0,
+		.maximum = 1,
+		.step = 1,
+		.default_value = 0,
+	},
+};
+
+static const u32 ctrls_num = ARRAY_SIZE(mtk_vdec_private_ctrl);
 
 static const struct mtk_video_fmt *
 mtk_vdec_find_format(struct v4l2_format *f,
@@ -783,13 +801,78 @@ static int vidioc_vdec_g_fmt(struct file *file, void *priv,
 	return 0;
 }
 
+static int vidioc_vdec_s_ctrl(struct file *file, void *priv, struct v4l2_control *control)
+{
+	struct mtk_vcodec_dec_ctx *ctx = fh_to_dec_ctx(priv);
+	int i, ret = -EINVAL;
+
+	for (i = 0; i < ctrls_num; i++) {
+		if (mtk_vdec_private_ctrl[i].id == control->id) {
+			ret = 0;
+			break;
+		}
+	}
+
+	if (ret)
+		return ret;
+
+	switch (control->id) {
+	case V4L2_CID_MTK_SET_SECURE_MODE:
+		if (!ctx->is_secure_playback && control->value) {
+			ret = mtk_vcodec_dec_optee_open(ctx->dev);
+			if (ret) {
+				mtk_v4l2_vdec_err(ctx, "Failed to open decoder optee os");
+				return ret;
+			}
+			ctx->is_secure_playback = control->value;
+			mtk_v4l2_vdec_dbg(1, ctx, "open tee interface:%d", ctx->is_secure_playback);
+		}
+
+		if (control->value)
+			mtk_v4l2_vdec_dbg(1, ctx, "decoder in secure mode: %d", control->value);
+
+		break;
+	default:
+		ret = -EINVAL;
+		break;
+	}
+
+	return ret;
+}
+
+static int vidioc_vdec_queryctl(struct file *file, void *priv, struct v4l2_queryctrl *qc)
+{
+	struct mtk_vcodec_dec_ctx *ctx = fh_to_dec_ctx(priv);
+	int i, ret = -EINVAL;
+
+	if (qc->id & V4L2_CTRL_FLAG_NEXT_CTRL)
+		return ret;
+
+	for (i = 0; i < ctrls_num; i++) {
+		if (mtk_vdec_private_ctrl[i].id == qc->id) {
+			memcpy(qc, &mtk_vdec_private_ctrl[i], sizeof(struct v4l2_queryctrl));
+			qc->reserved[0] = 0;
+			ret = 0;
+			break;
+		}
+	}
+
+	if (ret != 0) {
+		qc->flags = V4L2_CTRL_FLAG_DISABLED;
+		mtk_v4l2_vdec_err(ctx, "Not supported query ctrl:0x%x", qc->id);
+	}
+
+	return ret;
+}
+
 int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 			    unsigned int *nplanes, unsigned int sizes[],
 			    struct device *alloc_devs[])
 {
 	struct mtk_vcodec_dec_ctx *ctx = vb2_get_drv_priv(vq);
 	struct mtk_q_data *q_data;
-	unsigned int i, ret;
+	unsigned int i;
+	int ret;
 
 	q_data = mtk_vdec_get_q_data(ctx, vq->type);
 
@@ -799,17 +882,6 @@ int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 	}
 
 	if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
-		if (vq->restricted_mem && !ctx->is_secure_playback) {
-			ret = mtk_vcodec_dec_optee_open(ctx->dev);
-			if (ret) {
-				mtk_v4l2_vdec_err(ctx, "Failed to open decoder optee os");
-				return ret;
-			}
-			ctx->is_secure_playback = vq->restricted_mem;
-			mtk_v4l2_vdec_dbg(1, ctx, "Getting secure decoder mode:%d",
-					  ctx->is_secure_playback);
-		}
-
 		if (ctx->state == MTK_STATE_FREE) {
 			ret = mtk_vcodec_dec_init_pic_info(ctx, vq->type);
 			if (ret) {
@@ -1057,6 +1129,9 @@ const struct v4l2_ioctl_ops mtk_vdec_ioctl_ops = {
 
 	.vidioc_decoder_cmd = vidioc_decoder_cmd,
 	.vidioc_try_decoder_cmd = vidioc_try_decoder_cmd,
+
+	.vidioc_s_ctrl = vidioc_vdec_s_ctrl,
+	.vidioc_queryctrl = vidioc_vdec_queryctl,
 };
 
 int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
@@ -1072,7 +1147,7 @@ int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
 	src_vq->drv_priv	= ctx;
 	src_vq->buf_struct_size = sizeof(struct mtk_video_dec_buf);
 	src_vq->ops		= ctx->dev->vdec_pdata->vdec_vb2_ops;
-	src_vq->mem_ops		= &vb2_dma_contig_memops;
+	src_vq->mem_ops		= &mtk_vb2_dma_contig_memops;
 	src_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	src_vq->lock		= &ctx->dev->dev_mutex;
 	src_vq->dev             = &ctx->dev->plat_dev->dev;
@@ -1089,7 +1164,7 @@ int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
 	dst_vq->drv_priv	= ctx;
 	dst_vq->buf_struct_size = sizeof(struct mtk_video_dec_buf);
 	dst_vq->ops		= ctx->dev->vdec_pdata->vdec_vb2_ops;
-	dst_vq->mem_ops		= &vb2_dma_contig_memops;
+	dst_vq->mem_ops		= &mtk_vb2_dma_contig_memops;
 	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	dst_vq->lock		= &ctx->dev->dev_mutex;
 	dst_vq->dev             = &ctx->dev->plat_dev->dev;

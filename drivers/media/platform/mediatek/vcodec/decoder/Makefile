@@ -2,7 +2,8 @@
 
 obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += mtk-vcodec-dec.o \
 				       mtk-vcodec-dec-hw.o \
-				       mtk-vcodec-dec-dvfs.o
+				       mtk-vcodec-dec-dvfs.o \
+				       mtk-videobuf2-dma-contig.o
 
 mtk-vcodec-dec-y := vdec/vdec_h264_if.o \
 		vdec/vdec_vp8_if.o \
