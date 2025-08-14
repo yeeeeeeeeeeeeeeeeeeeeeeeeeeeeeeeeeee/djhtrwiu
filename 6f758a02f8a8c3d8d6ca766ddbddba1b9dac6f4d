@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f52ddd_fc0780e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T03:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf051c7_6f9884f7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03294a11_8cc766d2",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-13T06:25:11Z",
       "side": 1,
       "message": "please add UPSTREAM-TASK\u003db:387379754",
+      "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fea9dad_3c28795b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T03:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03294a11_8cc766d2",
       "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d5cdfe_597f5bff",
+        "filename": "drivers/soc/mediatek/mtk-regulator-coupler.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T03:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1032e288_9b8ede8e",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a257c8f_0cea0967",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-08-13T06:27:55Z",
       "side": 1,
       "message": "Unrelated change",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 102
+      },
+      "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2b5863_38191bd0",
+        "filename": "drivers/soc/mediatek/mtk-regulator-coupler.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T03:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a257c8f_0cea0967",
       "range": {
         "startLine": 90,
         "startChar": 1,
@@ -123,6 +213,54 @@
       "writtenOn": "2025-08-13T06:29:49Z",
       "side": 1,
       "message": "Please keep each line aligned",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c4400b_f801338e",
+        "filename": "drivers/soc/mediatek/mtk-regulator-coupler.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T03:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b622ac8e_d289205a",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 47
+      },
+      "revId": "6f758a02f8a8c3d8d6ca766ddbddba1b9dac6f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ba74c6_9de990f5",
+        "filename": "drivers/soc/mediatek/mtk-regulator-coupler.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T03:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e84d8e5c_dbac570e",
       "range": {
         "startLine": 155,
         "startChar": 2,
