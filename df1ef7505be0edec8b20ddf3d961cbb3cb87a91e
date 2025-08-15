@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b77f33f_128d059f",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "Do you really need this 2 headers?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67833b7_c6204d2d",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "Unused. Remove",
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8099305_6b52eedd",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "Use driver data instead of global variable.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78b2046_23b7954d",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "Get timestamp just for printing  message? Isn\u0027t the timestamp added by kernel enough?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30be4e34_f0d6313f",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 10
+      },
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0bdeb5_8a37f8d6",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "There are clk_bulk_prepare and clk_bulk_enable.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9339ac57_ee3f9244",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "Do you really need to remap every time this function be called? Or you can only remap once in probe function",
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b88e14_0b9b6b55",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "This looks like a boolean?",
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ff9e66_6535f57c",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "Use devm_clk_bulk_get instead",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 2
+      },
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c409fa_8e7a2716",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "I believe this should be stored in platform data",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 0
+      },
+      "revId": "df1ef7505be0edec8b20ddf3d961cbb3cb87a91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

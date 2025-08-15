@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fd6259_86a30f9b",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T10:47:31Z",
+      "side": 1,
+      "message": "How about add a dependency instead of checking it here? e.g. probe defer if scmi is not ready.",
+      "revId": "e1daa03e9c078bc14ae236bbe49e7ee3f67c4285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
