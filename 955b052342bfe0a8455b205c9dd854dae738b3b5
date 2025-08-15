@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4de60d7_b695dfe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "Have this patch gone through MTK\u0027s internal review?",
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9a43f5_2bbbc398",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "Please avoid global variables if possible. Please take a look at usages of `dev_pm_genpd_add_notifier` and see how they avoid global variables.",
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11db313f_05a308dc",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "Why do we need this ref count?",
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3601334d_1e116295",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "All the loggings in this patch should be revised.\n- Use `dev_*` variants if possible\n- Check the verbosity. Use `dev_err` on errors, and `dev_dbg` for debugging.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b5b542_86c0180a",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "You should read and store this at probe stage instead of reading DT in a callback.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 21
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c767ff_5cf6451f",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "Wrong alignment. Same for other lines.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 4
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848d6aea_29c2dd11",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "It seems this variant is discouraged according to the comment in the header file. Do we really need this?",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ef2f31_95a9ec62",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "Just split this to two functions. You didn\u0027t remove any duplication from doing this.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 1
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4ec5a0_9aca384b",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "Use switch case for this?",
+      "range": {
+        "startLine": 155,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 29
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d3912b_d29409d5",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "Why don\u0027t you just `return` here?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093e7a3a_cb412a45",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "I don\u0027t really think these are needed.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 1
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb7108e_a2c75492",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:25:12Z",
+      "side": 1,
+      "message": "Change all these into `module_platform_driver`.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
