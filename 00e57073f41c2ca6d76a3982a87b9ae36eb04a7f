@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "044797e5_c0df6c27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 112
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-08-15T08:33:10Z",
+      "side": 1,
+      "message": "It is for mt6359 rtc, but this project is 8189 project, using mt6359 rtc； will update in next version",
+      "parentUuid": "18ac2326_e9cc9313",
+      "revId": "00e57073f41c2ca6d76a3982a87b9ae36eb04a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a670de02_d2681e3f",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-13T11:30:50Z",
       "side": 1,
       "message": "Unrelated changes.",
+      "revId": "00e57073f41c2ca6d76a3982a87b9ae36eb04a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b73df12_ff04c590",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 112
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-08-15T08:33:10Z",
+      "side": 1,
+      "message": "Acknowledged, will update in next version",
+      "parentUuid": "6840c49f_d952fefa",
       "revId": "00e57073f41c2ca6d76a3982a87b9ae36eb04a7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

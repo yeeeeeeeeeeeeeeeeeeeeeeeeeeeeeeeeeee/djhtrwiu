@@ -125,6 +125,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff348f4b_6747ed64",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6359.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-08-15T08:33:10Z",
+      "side": 1,
+      "message": "This file/kernel/v6.6/Documentation/devicetree/bindings/rtc/rtc-mt6397.txt  already has this description：mediatek,mt6358-rtc",
+      "parentUuid": "0f35e2ae_b47bf5bf",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 5
+      },
+      "revId": "c787ab6a315b681a59c3c481f4829a9210c59a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1774c5c0_81abe500",
