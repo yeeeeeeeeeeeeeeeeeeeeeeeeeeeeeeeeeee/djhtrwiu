@@ -298,7 +298,11 @@ struct clock_data {
 	unsigned long freq;
 	unsigned long vpp_freq;
 	unsigned long vsp_freq;
+<<<<<<< HEAD   (1321df513506bb46b78ac42e6c99e566a8f3cc58 CHROMIUM: config: Disable CONFIG_DEBUG_SPINLOCK)
 	unsigned long low_power_freq;
+||||||| BASE   (7222a9d1c9246944d284902fb9aed25613dd0ece Linux 5.10.236)
+=======
+>>>>>>> BRANCH (d5eca7ebcf6f64c4aebf9684c365c130a3a069b3 Linux 5.10.240)
 };
 
 #define to_venus_buffer(ptr)	container_of(ptr, struct venus_buffer, vb)

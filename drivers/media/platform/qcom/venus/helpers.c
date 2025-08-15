@@ -17,6 +17,7 @@
 #include "hfi_helper.h"
 #include "pm_helpers.h"
 #include "hfi_platform.h"
+<<<<<<< HEAD   (1321df513506bb46b78ac42e6c99e566a8f3cc58 CHROMIUM: config: Disable CONFIG_DEBUG_SPINLOCK)
 #include "hfi_parser.h"
 
 #define NUM_MBS_720P	(((ALIGN(1280, 16)) >> 4) * ((ALIGN(736, 16)) >> 4))
@@ -26,6 +27,9 @@ enum dpb_buf_owner {
 	DRIVER,
 	FIRMWARE,
 };
+||||||| BASE   (7222a9d1c9246944d284902fb9aed25613dd0ece Linux 5.10.236)
+=======
+>>>>>>> BRANCH (d5eca7ebcf6f64c4aebf9684c365c130a3a069b3 Linux 5.10.240)
 
 struct intbuf {
 	struct list_head list;
@@ -1168,6 +1172,7 @@ int venus_helper_set_work_mode(struct venus_inst *inst)
 }
 EXPORT_SYMBOL_GPL(venus_helper_set_work_mode);
 
+<<<<<<< HEAD   (1321df513506bb46b78ac42e6c99e566a8f3cc58 CHROMIUM: config: Disable CONFIG_DEBUG_SPINLOCK)
 int venus_helper_set_format_constraints(struct venus_inst *inst)
 {
 	const u32 ptype = HFI_PROPERTY_PARAM_UNCOMPRESSED_PLANE_ACTUAL_CONSTRAINTS_INFO;
@@ -1195,6 +1200,39 @@ int venus_helper_set_format_constraints(struct venus_inst *inst)
 }
 EXPORT_SYMBOL_GPL(venus_helper_set_format_constraints);
 
+||||||| BASE   (7222a9d1c9246944d284902fb9aed25613dd0ece Linux 5.10.236)
+int venus_helper_init_codec_freq_data(struct venus_inst *inst)
+{
+	const struct codec_freq_data *data;
+	unsigned int i, data_size;
+	u32 pixfmt;
+	int ret = 0;
+
+	if (!IS_V4(inst->core))
+		return 0;
+
+	data = inst->core->res->codec_freq_data;
+	data_size = inst->core->res->codec_freq_data_size;
+	pixfmt = inst->session_type == VIDC_SESSION_TYPE_DEC ?
+			inst->fmt_out->pixfmt : inst->fmt_cap->pixfmt;
+
+	for (i = 0; i < data_size; i++) {
+		if (data[i].pixfmt == pixfmt &&
+		    data[i].session_type == inst->session_type) {
+			inst->clk_data.codec_freq_data = &data[i];
+			break;
+		}
+	}
+
+	if (!inst->clk_data.codec_freq_data)
+		ret = -EINVAL;
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(venus_helper_init_codec_freq_data);
+
+=======
+>>>>>>> BRANCH (d5eca7ebcf6f64c4aebf9684c365c130a3a069b3 Linux 5.10.240)
 int venus_helper_set_num_bufs(struct venus_inst *inst, unsigned int input_bufs,
 			      unsigned int output_bufs,
 			      unsigned int output2_bufs)
@@ -1700,8 +1738,12 @@ int venus_helper_session_init(struct venus_inst *inst)
 								  session_type);
 	inst->clk_data.vsp_freq = hfi_platform_get_codec_vsp_freq(version, codec,
 								  session_type);
+<<<<<<< HEAD   (1321df513506bb46b78ac42e6c99e566a8f3cc58 CHROMIUM: config: Disable CONFIG_DEBUG_SPINLOCK)
 	inst->clk_data.low_power_freq = hfi_platform_get_codec_lp_freq(version, codec,
 								       session_type);
+||||||| BASE   (7222a9d1c9246944d284902fb9aed25613dd0ece Linux 5.10.236)
+=======
+>>>>>>> BRANCH (d5eca7ebcf6f64c4aebf9684c365c130a3a069b3 Linux 5.10.240)
 
 	return 0;
 }

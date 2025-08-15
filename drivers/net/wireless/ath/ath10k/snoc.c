@@ -936,7 +936,14 @@ static int ath10k_snoc_hif_start(struct ath10k *ar)
 	bitmap_clear(ar_snoc->pending_ce_irqs, 0, CE_COUNT_MAX);
 
 	ath10k_core_napi_enable(ar);
+<<<<<<< HEAD   (1321df513506bb46b78ac42e6c99e566a8f3cc58 CHROMIUM: config: Disable CONFIG_DEBUG_SPINLOCK)
 	ath10k_snoc_irq_enable(ar);
+||||||| BASE   (7222a9d1c9246944d284902fb9aed25613dd0ece Linux 5.10.236)
+=======
+	/* IRQs are left enabled when we restart due to a firmware crash */
+	if (!test_bit(ATH10K_SNOC_FLAG_RECOVERY, &ar_snoc->flags))
+		ath10k_snoc_irq_enable(ar);
+>>>>>>> BRANCH (d5eca7ebcf6f64c4aebf9684c365c130a3a069b3 Linux 5.10.240)
 	ath10k_snoc_rx_post(ar);
 
 	clear_bit(ATH10K_SNOC_FLAG_RECOVERY, &ar_snoc->flags);
