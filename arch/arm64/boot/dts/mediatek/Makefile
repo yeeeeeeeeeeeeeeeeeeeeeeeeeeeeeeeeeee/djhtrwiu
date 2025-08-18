@@ -113,6 +113,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048576.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048586.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku131072.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku131073.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-sku4097.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196608.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196609.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196612.dtb
