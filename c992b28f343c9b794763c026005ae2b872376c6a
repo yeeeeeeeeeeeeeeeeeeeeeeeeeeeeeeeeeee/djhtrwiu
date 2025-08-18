@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf0bc40_4e0c1023",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T03:29:02Z",
+      "side": 1,
+      "message": "This could be:\n\n```suggestion\n      - const: mediatek,tinysys_mbox\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "c992b28f343c9b794763c026005ae2b872376c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2f07f8_c3d20c08",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T03:29:02Z",
+      "side": 1,
+      "message": "Do we need `maxItems: 2` here?",
+      "revId": "c992b28f343c9b794763c026005ae2b872376c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7dccb3_f1b90aaa",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T03:29:02Z",
+      "side": 1,
+      "message": "Why do we need this? Also, if `moboxes` should not exist, why do we need a `#mbox-cells` property?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "c992b28f343c9b794763c026005ae2b872376c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
