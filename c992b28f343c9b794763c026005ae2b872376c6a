@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb1102e_02812b34",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-19T14:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf0bc40_4e0c1023",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "c992b28f343c9b794763c026005ae2b872376c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2f07f8_c3d20c08",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-18T03:29:02Z",
       "side": 1,
       "message": "Why do we need this? Also, if `moboxes` should not exist, why do we need a `#mbox-cells` property?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "c992b28f343c9b794763c026005ae2b872376c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f71d36_07d62a50",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-19T14:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7dccb3_f1b90aaa",
       "range": {
         "startLine": 44,
         "startChar": 2,
