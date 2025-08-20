@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a775f3dd_3fd33490",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9a43f5_2bbbc398",
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11db313f_05a308dc",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc391071_fdf07262",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "We use it to mark whether the corresponding clk is turned on, which is used to backup/restore certain registers",
+      "parentUuid": "11db313f_05a308dc",
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3601334d_1e116295",
@@ -65,6 +101,30 @@
       "writtenOn": "2025-08-15T03:25:12Z",
       "side": 1,
       "message": "All the loggings in this patch should be revised.\n- Use `dev_*` variants if possible\n- Check the verbosity. Use `dev_err` on errors, and `dev_dbg` for debugging.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675aa5d5_f949a714",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "It has been changed to print starting with dev, but dev_notice is used. I will modify it again.",
+      "parentUuid": "3601334d_1e116295",
       "range": {
         "startLine": 51,
         "startChar": 2,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "149b7eff_bb5fe029",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b5b542_86c0180a",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 21
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6c767ff_5cf6451f",
@@ -111,6 +195,30 @@
       "writtenOn": "2025-08-15T03:25:12Z",
       "side": 1,
       "message": "Wrong alignment. Same for other lines.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 4
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e9d2c9_bace0dc6",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c767ff_5cf6451f",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57524e2f_dba5757d",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Not required, removed.",
+      "parentUuid": "848d6aea_29c2dd11",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8ef2f31_95a9ec62",
@@ -167,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae54adef_62720a51",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ef2f31_95a9ec62",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 1
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f4ec5a0_9aca384b",
@@ -180,6 +336,30 @@
       "writtenOn": "2025-08-15T03:25:12Z",
       "side": 1,
       "message": "Use switch case for this?",
+      "range": {
+        "startLine": 155,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 29
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdef849_0b44b921",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f4ec5a0_9aca384b",
       "range": {
         "startLine": 155,
         "startChar": 14,
@@ -236,6 +416,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d91601_7d65fa91",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Changed to clk_bulk* api",
+      "parentUuid": "3bc05e09_f12a5846",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93501ede_1598a318",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Changed to clk_bulk* api",
+      "parentUuid": "e6d3912b_d29409d5",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093e7a3a_cb412a45",
@@ -259,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c95ead_59f3d5d0",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "093e7a3a_cb412a45",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 1
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb7108e_a2c75492",
@@ -272,6 +524,30 @@
       "writtenOn": "2025-08-15T03:25:12Z",
       "side": 1,
       "message": "Change all these into `module_platform_driver`.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "955b052342bfe0a8455b205c9dd854dae738b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8f9879_da056afa",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T01:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb7108e_a2c75492",
       "range": {
         "startLine": 306,
         "startChar": 0,
