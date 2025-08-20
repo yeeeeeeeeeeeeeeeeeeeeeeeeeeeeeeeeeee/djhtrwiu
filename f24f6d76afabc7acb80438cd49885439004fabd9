@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7b262f_fae5d687",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 48
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-20T11:54:27Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: soc: mediatek: mediatek-regulator-coupler: Support mt8189\n```",
+      "revId": "f24f6d76afabc7acb80438cd49885439004fabd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
