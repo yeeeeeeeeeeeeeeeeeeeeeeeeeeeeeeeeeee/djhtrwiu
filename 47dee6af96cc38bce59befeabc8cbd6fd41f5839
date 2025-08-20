@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c964caa_b284fe37",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-20T11:52:39Z",
+      "side": 1,
+      "message": "When restore fail, the only thing will happen is printing an error log?",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 4
+      },
+      "revId": "47dee6af96cc38bce59befeabc8cbd6fd41f5839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ddd66ba_8c1d37cd",
         "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
         "patchSetId": 21
