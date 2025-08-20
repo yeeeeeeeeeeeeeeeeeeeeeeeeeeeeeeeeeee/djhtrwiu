@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fca7ddf4_06005658",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-20T06:57:28Z",
+      "side": 1,
+      "message": "Do not hardcode the address. Read from device tree instead. You have `mediatek,bkrs-reg` in dt",
+      "revId": "b8578935898b1edc723502902dcb18e9b2099569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00050345_abb4d588",
         "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
         "patchSetId": 19
