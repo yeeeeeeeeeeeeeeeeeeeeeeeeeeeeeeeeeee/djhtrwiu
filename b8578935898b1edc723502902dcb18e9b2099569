@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00050345_abb4d588",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T06:55:45Z",
+      "side": 1,
+      "message": "nit\n```suggestion\nstatic void mtk_mminfra_cg_check(bool is_on, struct mtk_mminfra_data *data)\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 38,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "b8578935898b1edc723502902dcb18e9b2099569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e271d0_d9b0aba8",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T06:55:45Z",
+      "side": 1,
+      "message": "I don\u0027t think you should copy this check here. Remove the duplication by either assigning the results to variables, or merging the two `if`\u0027s in the first part and just use and single `else` for the second case.",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 2
+      },
+      "revId": "b8578935898b1edc723502902dcb18e9b2099569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888b4264_d47f2278",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T06:55:45Z",
+      "side": 1,
+      "message": "IIUC `clk_bulk_prepare_enable` does the refcount for you. So if you only need to listen to PD events and control the clocks accordingly, you can remove all your manual refcount implementations.\n\nThat also means you never really disable the clock with this implementation...",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 56
+      },
+      "revId": "b8578935898b1edc723502902dcb18e9b2099569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4480e93_03e62ac1",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T06:55:45Z",
+      "side": 1,
+      "message": "I personally think you can just put this part in the probe function instead of creating a dedicated function... but it\u0027s okay to do this.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 1
+      },
+      "revId": "b8578935898b1edc723502902dcb18e9b2099569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6196cb6a_2e8a6d28",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T06:55:45Z",
+      "side": 1,
+      "message": "nit: we usually don\u0027t indent variables like this in functions.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 34
+      },
+      "revId": "b8578935898b1edc723502902dcb18e9b2099569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ca94b4_34755514",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T06:55:45Z",
+      "side": 1,
+      "message": "Usually we retrieve the other node with a direct phandle... but, anyway, I understand this is yet another existing MT8196 downstream approach.",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 13
+      },
+      "revId": "b8578935898b1edc723502902dcb18e9b2099569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
