@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed73fadb_b1c4c1cf",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T12:37:46Z",
+      "side": 1,
+      "message": "Yes, the backup/restore is done automatically by the hardware, and SW can only do the verification.",
+      "parentUuid": "9c964caa_b284fe37",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 4
+      },
+      "revId": "47dee6af96cc38bce59befeabc8cbd6fd41f5839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ddd66ba_8c1d37cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-20T10:55:57Z",
       "side": 1,
       "message": "Could you explain why we need to read this register? Should we include this address into the `reg` property of the device tree?",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 13
+      },
+      "revId": "47dee6af96cc38bce59befeabc8cbd6fd41f5839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8821a44_324db05e",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T12:37:46Z",
+      "side": 1,
+      "message": "0x1e801100 is the bw-related setting of smi-disp-common. smi-disp-common is also located inside mminfra. It is one of the destination registers to be operated by mminfra HRE. This register will be initialized in coreboot. We only need to check this register.",
+      "parentUuid": "5ddd66ba_8c1d37cd",
       "range": {
         "startLine": 218,
         "startChar": 1,
