@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddd66ba_8c1d37cd",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T10:55:57Z",
+      "side": 1,
+      "message": "Could you explain why we need to read this register? Should we include this address into the `reg` property of the device tree?",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 13
+      },
+      "revId": "47dee6af96cc38bce59befeabc8cbd6fd41f5839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
