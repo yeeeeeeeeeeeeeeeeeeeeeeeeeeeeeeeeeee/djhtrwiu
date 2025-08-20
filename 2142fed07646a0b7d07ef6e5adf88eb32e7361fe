@@ -45,6 +45,30 @@
       },
       "revId": "2142fed07646a0b7d07ef6e5adf88eb32e7361fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a666ca03_e922efe4",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1372173
+      },
+      "writtenOn": "2025-08-20T07:43:12Z",
+      "side": 1,
+      "message": "Yes,according to the description in https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/devicetree/bindings/mailbox/mailbox.txt#n9, it is required.\n\nRequired property:\n- #mbox-cells: Must be at least 1. Number of cells in a mailbox\n\t\tspecifier.\n\nWe will update, thx.",
+      "parentUuid": "e520a5c3_9ba181e1",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "2142fed07646a0b7d07ef6e5adf88eb32e7361fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
