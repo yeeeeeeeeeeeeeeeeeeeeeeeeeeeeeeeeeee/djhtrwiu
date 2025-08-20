@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8838a476_0f0e84a3",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T02:50:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2f07f8_c3d20c08",
+      "revId": "c992b28f343c9b794763c026005ae2b872376c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a7dccb3_f1b90aaa",

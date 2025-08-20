@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b950c16_c6f81fb8",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T02:50:15Z",
+      "side": 1,
+      "message": "We used underscore instead of dash because this is already used by the existing MT8196 downstream driver. We don\u0027t need to update this now, but just leave a comment here and hope that future people won\u0027t get too confused about this.",
+      "range": {
+        "startLine": 23,
+        "startChar": 22,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "2142fed07646a0b7d07ef6e5adf88eb32e7361fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e520a5c3_9ba181e1",
+        "filename": "Documentation/devicetree/bindings/mailbox/mediatek,tinysys-mbox.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T02:50:15Z",
+      "side": 1,
+      "message": "Should this be required? Most other mailbox bindings list this as required.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "2142fed07646a0b7d07ef6e5adf88eb32e7361fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
