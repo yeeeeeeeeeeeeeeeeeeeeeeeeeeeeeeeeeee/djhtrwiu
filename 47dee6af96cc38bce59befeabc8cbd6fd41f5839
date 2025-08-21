@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "515a9670_f6aceb62",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-21T10:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ed97d4_f907c70a",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 18
+      },
+      "revId": "47dee6af96cc38bce59befeabc8cbd6fd41f5839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c964caa_b284fe37",
