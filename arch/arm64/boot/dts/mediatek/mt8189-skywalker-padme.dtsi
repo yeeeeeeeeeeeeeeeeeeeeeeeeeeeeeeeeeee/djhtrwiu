@@ -556,3 +556,19 @@
 &xhci2 {
 	/delete-property/ vbus-supply;
 };
+
+&i2c6 {
+	/delete-node/ ite61620@58;
+};
+
+/ {
+    /delete-node/ connector-hdmi;
+};
+
+&dsi_out {
+    /delete-property/ remote-endpoint;
+};
+
+&sound {
+    /delete-node/ dai-link-6;
+};
