@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a2fa57_cdf92ae9",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-25T08:18:09Z",
+      "side": 1,
+      "message": "Read other\u0027s register is weird, but we can land this version now to meet our schedule.",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "26ec2f651b0f1208e3ad6bc4af5fc162d33b13f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
