@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c2926f_3cc1a8e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-quigon-sku196617.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2025-08-25T08:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e72f13_b63611ef",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "8dd5d61ea67b192023c979014882cc5747044ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "450b99f0_bed87fce",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-25T07:50:20Z",
       "side": 1,
       "message": "From https://docs.google.com/spreadsheets/d/1TsIQS-15sY_yAZZlsEfQ8lpJIhf3JHAY/edit?gid\u003d590536699#gid\u003d590536699 sku196617 No touchpanel.  \n\n\u0026ap_i2c_tchscr {\n\tstatus \u003d \"disabled\";\n};",
+      "revId": "8dd5d61ea67b192023c979014882cc5747044ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e26242c_7b372979",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-quigon-sku196617.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2025-08-25T08:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "450b99f0_bed87fce",
       "revId": "8dd5d61ea67b192023c979014882cc5747044ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
