@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b919d64_3db58b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-26T06:54:20Z",
+      "side": 1,
+      "message": "Sorry, but have you tuned the `sustainable-power` for the obiwan board? Currently it is using `1200` and it\u0027s a bit smaller according to our previous experiments.",
+      "revId": "c28b4ed9aba837822b2ae27d59b359584ba16b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
