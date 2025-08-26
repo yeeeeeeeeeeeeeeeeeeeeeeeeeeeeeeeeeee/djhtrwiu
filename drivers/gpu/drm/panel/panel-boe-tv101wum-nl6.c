@@ -1472,7 +1472,7 @@ static int boe_panel_prepare(struct drm_panel *panel)
 {
 	struct boe_panel *boe = to_boe_panel(panel);
 	int ret;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (boe->prepared)
 		return 0;
 
@@ -1535,6 +1535,7 @@ poweroff1v8:
 
 static int boe_panel_enable(struct drm_panel *panel)
 {
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	msleep(130);
 	return 0;
 }
@@ -1767,7 +1768,8 @@ static int boe_panel_get_modes(struct drm_panel *panel,
 	struct boe_panel *boe = to_boe_panel(panel);
 	const struct drm_display_mode *m = boe->desc->modes;
 	struct drm_display_mode *mode;
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
+	dump_stack();
 	mode = drm_mode_duplicate(connector->dev, m);
 	if (!mode) {
 		dev_err(panel->dev, "failed to add mode %ux%u@%u\n",

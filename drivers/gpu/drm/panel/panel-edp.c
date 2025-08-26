@@ -545,7 +545,8 @@ static int panel_edp_prepare(struct drm_panel *panel)
 {
 	struct panel_edp *p = to_panel_edp(panel);
 	int ret;
-
+	pr_info("bincai\n");
+	dump_stack();
 	/* Preparing when already prepared is a no-op */
 	if (p->prepared)
 		return 0;

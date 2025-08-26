@@ -14,7 +14,7 @@ int mtk_mipi_tx_pll_set_rate(struct clk_hw *hw, unsigned long rate,
 			     unsigned long parent_rate)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	dev_dbg(mipi_tx->dev, "set rate: %lu Hz\n", rate);
 
 	mipi_tx->data_rate = rate;
@@ -26,7 +26,7 @@ unsigned long mtk_mipi_tx_pll_recalc_rate(struct clk_hw *hw,
 					  unsigned long parent_rate)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	return mipi_tx->data_rate;
 }
 
@@ -69,7 +69,7 @@ static void mtk_mipi_tx_get_calibration_datal(struct mtk_mipi_tx *mipi_tx)
 	struct nvmem_cell *cell;
 	size_t len;
 	u32 *buf;
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	cell = nvmem_cell_get(mipi_tx->dev, "calibration-data");
 	if (IS_ERR(cell)) {
 		dev_info(mipi_tx->dev, "can't get nvmem_cell_get, ignore it\n");
@@ -116,7 +116,7 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 	struct phy *phy;
 	struct phy_provider *phy_provider;
 	int ret;
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	mipi_tx = devm_kzalloc(dev, sizeof(*mipi_tx), GFP_KERNEL);
 	if (!mipi_tx)
 		return -ENOMEM;
@@ -147,7 +147,8 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 		mipi_tx->mipitx_drive = clamp_val(mipi_tx->mipitx_drive, 3000,
 						  6000);
 	}
-
+	mipi_tx->is_cphy = of_property_read_bool(dev->of_node, "is-cphy");
+	mipi_tx->is_cphy = true;
 	ref_clk_name = __clk_get_name(ref_clk);
 
 	ret = of_property_read_string(dev->of_node, "clock-output-names",
@@ -175,7 +176,7 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 	mipi_tx->dev = dev;
 
 	mtk_mipi_tx_get_calibration_datal(mipi_tx);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &mipi_tx->pll_hw);
 }
 

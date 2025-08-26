@@ -544,10 +544,12 @@ struct mtk_ddp_comp *mtk_ddp_comp_for_plane(struct drm_crtc *crtc,
 static unsigned int mtk_crtc_hrt_frame_bw(struct drm_crtc *crtc)
 {
 	unsigned int bw = 0;
+	return 0;
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *output_comp = mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1];
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_ddp_comp_hrt_bw_get(output_comp, &bw);
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	return bw;
 }
 
@@ -559,10 +561,10 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 	unsigned int bw = 0;
 	unsigned int count = 0;
 	int i, j;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 	bw = mtk_crtc_hrt_frame_bw(crtc);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
@@ -580,7 +582,7 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 			mtk_crtc->qos_ctx->plane_hrt_req[i] = 0;
 		}
 	}
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	bw = bw * count;
 	if (bw > mtk_crtc->qos_ctx->last_hrt_req) {
 		mtk_disp_pmqos_set_hrt_bw(mtk_crtc->pmqos_dev, crtc_id, bw);
@@ -588,7 +590,7 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 	} else if (bw < mtk_crtc->qos_ctx->last_hrt_req) {
 		state->pending_hrt_bw = bw;
 	}
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	for (i = 0; i < BW_CHANNEL_NR; i++) {
 		unsigned int channel_bw = 0;
 
@@ -604,7 +606,7 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 			state->pending_channel_bw[i] = channel_bw;
 		}
 	}
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state = to_mtk_plane_state(plane->state);
@@ -664,13 +666,13 @@ static void mtk_crtc_update_srt_state(struct drm_crtc *crtc)
 	unsigned int total_srt = 0;
 	unsigned int vdisplay, vtotal, vrefresh;
 	int i, j;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
 	vdisplay = crtc->state->adjusted_mode.vdisplay;
 	vtotal = crtc->state->adjusted_mode.vtotal;
 	vrefresh = drm_mode_vrefresh(&crtc->state->adjusted_mode);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
@@ -700,7 +702,7 @@ static void mtk_crtc_update_srt_state(struct drm_crtc *crtc)
 		mtk_crtc->qos_ctx->last_plane_srt_req[i] = mtk_crtc->qos_ctx->plane_srt_req[i];
 		total_srt += mtk_crtc->qos_ctx->plane_srt_req[i];
 	}
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_disp_pmqos_clear_channel_srt_bw(mtk_crtc->pmqos_dev, drm_crtc_index(crtc));
 	mtk_disp_pmqos_set_srt_bw(mtk_crtc->pmqos_dev, drm_crtc_index(crtc), total_srt);
 	for (i = 0; i < BW_CHANNEL_NR; i++) {
@@ -713,6 +715,7 @@ static void mtk_crtc_update_srt_state(struct drm_crtc *crtc)
 		mtk_disp_pmqos_set_channel_srt_bw(mtk_crtc->pmqos_dev, drm_crtc_index(crtc),
 						  channel_bw, i);
 	}
+pr_info("bincai %s %d\n", __func__, __LINE__);
 }
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
@@ -1124,16 +1127,18 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 	unsigned long flags;
 
 	mutex_lock(&mtk_crtc->hw_lock);
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = true;
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_crtc_pre_update_hrt_state(crtc);
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_crtc_update_srt_state(crtc);
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (needs_vblank)
 		mtk_crtc->pending_needs_vblank = true;
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
@@ -1149,11 +1154,12 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 			pending_async_planes |= BIT(i);
 		}
 	}
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (pending_planes)
 		mtk_crtc->pending_planes = true;
 	if (pending_async_planes)
 		mtk_crtc->pending_async_planes = true;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (priv->data->shadow_register) {
 		for (i = 0; i < MAX_MMSYS; i++)
 			if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
@@ -1231,7 +1237,7 @@ update_config_err:
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = false;
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 update_config_out:
 #endif
@@ -1616,23 +1622,24 @@ static void mtk_crtc_atomic_begin(struct drm_crtc *crtc,
 	struct mtk_crtc_state *mtk_crtc_state = to_mtk_crtc_state(crtc_state);
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	unsigned long flags;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (priv->data->has_secure)
 		mtk_crtc_plane_switch_sec_state(crtc, state);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (mtk_crtc->event && mtk_crtc_state->base.event)
 		DRM_ERROR("new event while there is still a pending event\n");
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (mtk_crtc_state->base.event) {
 		mtk_crtc_state->base.event->pipe = drm_crtc_index(crtc);
 		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 		spin_lock_irqsave(&crtc->dev->event_lock, flags);
 		mtk_crtc->event = mtk_crtc_state->base.event;
 		spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 		mtk_crtc_state->base.event = NULL;
 	}
+pr_info("bincai %s %d\n", __func__, __LINE__);
 }
 
 static void mtk_crtc_atomic_flush(struct drm_crtc *crtc,
