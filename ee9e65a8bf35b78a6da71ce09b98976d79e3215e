@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b453fc5_dccb241d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T07:26:55Z",
+      "side": 1,
+      "message": "OK. I will fix it.",
+      "parentUuid": "1e9311ed_555f3b82",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32cfdddf_9a121780",
         "filename": "/COMMIT_MSG",
         "patchSetId": 21
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-30T03:45:20Z",
       "side": 1,
       "message": "UPSTREAM-TASK, and one blank line before the s-o-b lines.",
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be528840_f183e4a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T07:26:55Z",
+      "side": 1,
+      "message": "OK, I will fix it.",
+      "parentUuid": "32cfdddf_9a121780",
       "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2da68d0b_333fd42b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T07:26:55Z",
+      "side": 1,
+      "message": "OK, I will fix it",
+      "parentUuid": "68004185_050a54ee",
+      "range": {
+        "startLine": 1619,
+        "startChar": 0,
+        "endLine": 1630,
+        "endChar": 6
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b65abb15_5ed7d997",
         "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
         "patchSetId": 21
@@ -83,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1650197c_d574cb5c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T07:26:55Z",
+      "side": 1,
+      "message": "the flag is initialized to false in mtk_crtc_duplicate_state function.",
+      "parentUuid": "b65abb15_5ed7d997",
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fbf4d8f_67ae99d6",
         "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
         "patchSetId": 21
@@ -94,6 +178,30 @@
       "writtenOn": "2025-07-30T03:45:20Z",
       "side": 1,
       "message": "Is `fast_modeset` true if and only if `mode_changed` is false? If so, can we just check `mode_changed` instead of introducing a new flag?",
+      "range": {
+        "startLine": 1813,
+        "startChar": 17,
+        "endLine": 1813,
+        "endChar": 29
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab1d33b_2c6fc768",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T07:26:55Z",
+      "side": 1,
+      "message": "Need to add fast_modeset flag for checking full or fast modeset flow. The mode_changed flag need to be set to false if we can switch to fastmodeset, otherwise, This flag will be used by DRM core for disabling output if set to true.",
+      "parentUuid": "5fbf4d8f_67ae99d6",
       "range": {
         "startLine": 1813,
         "startChar": 17,
@@ -129,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7e16387_5a2410d3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T07:26:55Z",
+      "side": 1,
+      "message": "No, fast modeset flow need to check in mtk_drm_mode_config_funcs-\u003eatomic_check function. We need to introduct fast_modeset flag in mtk_crtc_state struct which dvo can\u0027t analyzed this struct. Besides it may happens some case if crtc not support fast mode set. Not only consider encoder but also crtc.",
+      "parentUuid": "19dde519_264f6012",
+      "range": {
+        "startLine": 512,
+        "startChar": 11,
+        "endLine": 512,
+        "endChar": 27
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db38c81d_737e0654",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 21
@@ -140,6 +272,24 @@
       "writtenOn": "2025-07-30T05:31:30Z",
       "side": 1,
       "message": "nit: Add a error message in the return path.",
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a10756e_86a5c3e6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T07:26:55Z",
+      "side": 1,
+      "message": "OK, I will add it.",
+      "parentUuid": "db38c81d_737e0654",
       "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
