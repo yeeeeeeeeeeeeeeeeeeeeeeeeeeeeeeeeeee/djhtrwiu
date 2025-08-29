@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad37d7a6_7655afa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T09:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b453fc5_dccb241d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32cfdddf_9a121780",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "OK, I will fix it.",
       "parentUuid": "32cfdddf_9a121780",
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3888e1_7230de22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T09:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be528840_f183e4a7",
       "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "877f0c22_6c4bb32c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T09:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da68d0b_333fd42b",
+      "range": {
+        "startLine": 1619,
+        "startChar": 0,
+        "endLine": 1630,
+        "endChar": 6
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b65abb15_5ed7d997",
@@ -161,6 +227,24 @@
       "side": 1,
       "message": "the flag is initialized to false in mtk_crtc_duplicate_state function.",
       "parentUuid": "b65abb15_5ed7d997",
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8ccb52_4a307441",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T09:25:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1650197c_d574cb5c",
       "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +286,30 @@
       "side": 1,
       "message": "Need to add fast_modeset flag for checking full or fast modeset flow. The mode_changed flag need to be set to false if we can switch to fastmodeset, otherwise, This flag will be used by DRM core for disabling output if set to true.",
       "parentUuid": "5fbf4d8f_67ae99d6",
+      "range": {
+        "startLine": 1813,
+        "startChar": 17,
+        "endLine": 1813,
+        "endChar": 29
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db61914c_55a74319",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T09:25:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aab1d33b_2c6fc768",
       "range": {
         "startLine": 1813,
         "startChar": 17,
@@ -259,6 +367,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1524d4a8_66c31ad5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T09:25:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c7e16387_5a2410d3",
+      "range": {
+        "startLine": 512,
+        "startChar": 11,
+        "endLine": 512,
+        "endChar": 27
+      },
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db38c81d_737e0654",
@@ -290,6 +422,24 @@
       "side": 1,
       "message": "OK, I will add it.",
       "parentUuid": "db38c81d_737e0654",
+      "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c535b05_1c94b207",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-08-29T09:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a10756e_86a5c3e6",
       "revId": "ee9e65a8bf35b78a6da71ce09b98976d79e3215e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
