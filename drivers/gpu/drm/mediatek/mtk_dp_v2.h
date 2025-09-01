@@ -9,6 +9,9 @@
 #include <drm/drm_atomic_helper.h>
 #include "mtk_dp_common.h"
 
+#define IS_EVEN(x) (((x) & 1) == 0)
+#define IS_MULTIPLE_OF_4(x) (((x) & 3) == 0)
+
 extern const struct drm_encoder_helper_funcs mtk_dp_encoder_helper_funcs;
 
 u32 mtk_dp_read_v2(struct mtk_dp *mtk_dp, u32 offset);

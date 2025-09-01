@@ -827,6 +827,7 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 	int valid_pbn = 0;
 	enum drm_mode_status ret = MODE_CLOCK_HIGH;
 	u8 sink_count;
+	u16 hfront_porch, hsync_len, hback_porch;
 
 	if ((mtk_dp->data->max_hdisplay != 0 && mode->hdisplay > mtk_dp->data->max_hdisplay) ||
 	    (mtk_dp->data->max_vdisplay != 0 && mode->vdisplay > mtk_dp->data->max_vdisplay) ||
@@ -836,6 +837,15 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 	/* This is for temporarily removing the timing. */
 	if (mode->hdisplay < mtk_dp->data->min_hdisplay ||
 	    mode->vdisplay < mtk_dp->data->min_vdisplay)
+		return MODE_BAD;
+
+	/* check alignment on DPTx output timing */
+	hfront_porch = mode->hsync_start - mode->hdisplay;
+	hsync_len = mode->hsync_end - mode->hsync_start;
+	hback_porch = mode->htotal - mode->hsync_end;
+	if (!IS_EVEN(mode->hdisplay) || !IS_MULTIPLE_OF_4(hfront_porch) ||
+	    !IS_MULTIPLE_OF_4(hsync_len) || !IS_MULTIPLE_OF_4(hback_porch) ||
+	    !IS_MULTIPLE_OF_4(mode->htotal))
 		return MODE_BAD;
 
 	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
