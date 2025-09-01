@@ -86,10 +86,21 @@ struct hci_uart {
 };
 
 /* HCI_UART proto flag bits */
+<<<<<<< HEAD   (85b6032f3b799e287eeb1a5d552c34151f71274f Change to branch owners)
 #define HCI_UART_PROTO_SET		0
 #define HCI_UART_REGISTERED		1
 #define HCI_UART_PROTO_READY		2
 #define HCI_UART_NO_SUSPEND_NOTIFIER	3
+||||||| BASE   (1b01d9c341770d4dab5a1a04a706a8eb6c389bb1 Linux 5.4.292)
+#define HCI_UART_PROTO_SET	0
+#define HCI_UART_REGISTERED	1
+#define HCI_UART_PROTO_READY	2
+=======
+#define HCI_UART_PROTO_SET	0
+#define HCI_UART_REGISTERED	1
+#define HCI_UART_PROTO_READY	2
+#define HCI_UART_PROTO_INIT	4
+>>>>>>> BRANCH (2c8115e4757809ffd537ed9108da115026d3581f Linux 5.4.293)
 
 /* TX states  */
 #define HCI_UART_SENDING	1
