@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f830d52e_291a3e5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-02T09:44:57Z",
+      "side": 1,
+      "message": "Use an dedicated `UPSTREAM-TASK`. It should be different from `BUG\u003d` one.",
+      "revId": "0b10bfed0fccf2f541123ea80220e6baeb600150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
