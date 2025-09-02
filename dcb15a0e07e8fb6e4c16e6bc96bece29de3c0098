@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ef0069_df3920aa",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-09-02T08:07:59Z",
+      "side": 1,
+      "message": "Drop unrelated change.",
+      "revId": "dcb15a0e07e8fb6e4c16e6bc96bece29de3c0098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
