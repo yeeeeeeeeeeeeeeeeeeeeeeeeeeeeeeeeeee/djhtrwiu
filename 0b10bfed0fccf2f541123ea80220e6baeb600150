@@ -34,6 +34,24 @@
       "parentUuid": "f830d52e_291a3e5f",
       "revId": "0b10bfed0fccf2f541123ea80220e6baeb600150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75486171_c91cda5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-02T10:02:21Z",
+      "side": 1,
+      "message": "No. I mean you should find a dedicated bug for tracking the upstream process of this patch. We have b:379039599 though I\u0027m not sure if there\u0027s a better one.",
+      "parentUuid": "52d0b817_a08dcf8f",
+      "revId": "0b10bfed0fccf2f541123ea80220e6baeb600150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
