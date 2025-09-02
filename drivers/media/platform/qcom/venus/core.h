@@ -298,7 +298,11 @@ struct clock_data {
 	unsigned long freq;
 	unsigned long vpp_freq;
 	unsigned long vsp_freq;
+<<<<<<< HEAD   (e78745698a7bf5d1ed62bc77c246f1c31dc5b950 Change to branch owners)
 	unsigned long low_power_freq;
+||||||| BASE   (7222a9d1c9246944d284902fb9aed25613dd0ece Linux 5.10.236)
+=======
+>>>>>>> BRANCH (024a4a45fdf87218e3c0925475b05a27bcea103f Linux 5.10.237)
 };
 
 #define to_venus_buffer(ptr)	container_of(ptr, struct venus_buffer, vb)

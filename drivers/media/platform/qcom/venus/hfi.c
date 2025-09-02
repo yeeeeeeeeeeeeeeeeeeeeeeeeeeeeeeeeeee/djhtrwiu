@@ -190,6 +190,7 @@ int hfi_session_create(struct venus_inst *inst, const struct hfi_inst_ops *ops)
 
 	mutex_lock(&core->lock);
 
+<<<<<<< HEAD   (e78745698a7bf5d1ed62bc77c246f1c31dc5b950 Change to branch owners)
 	if (test_bit(0, &inst->core->sys_error)) {
 		ret = -EIO;
 		goto unlock;
@@ -205,6 +206,19 @@ int hfi_session_create(struct venus_inst *inst, const struct hfi_inst_ops *ops)
 	}
 
 unlock:
+||||||| BASE   (7222a9d1c9246944d284902fb9aed25613dd0ece Linux 5.10.236)
+	atomic_inc(&core->insts_count);
+=======
+	max = atomic_add_unless(&core->insts_count, 1,
+				core->max_sessions_supported);
+	if (!max) {
+		ret = -EAGAIN;
+	} else {
+		list_add_tail(&inst->list, &core->instances);
+		ret = 0;
+	}
+
+>>>>>>> BRANCH (024a4a45fdf87218e3c0925475b05a27bcea103f Linux 5.10.237)
 	mutex_unlock(&core->lock);
 
 	return ret;
