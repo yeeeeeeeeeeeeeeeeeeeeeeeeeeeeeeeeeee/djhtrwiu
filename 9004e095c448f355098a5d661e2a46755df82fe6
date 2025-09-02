@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8016e8f_15701e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-02T10:26:18Z",
+      "side": 1,
+      "message": "LGTM except the following parts that need a more specific review:\n- @ddavenport@chromium.org for drivers/gpu/drm/mediatek\n- @hiroh@chromium.org for drivers/media/platform/qcom/venus",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf5d3d3_d2b88997",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-02T10:26:18Z",
+      "side": 1,
+      "message": "@ddavenport@chromium.org Looks like there is a change in the order of clock enabling/disabling, but this `dpi_ck_cg` clock only exists in our downstream code. Could you confirm if this is the right order?",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ce0d69_90d01ae9",
+        "filename": "drivers/media/platform/qcom/venus/helpers.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-02T10:26:18Z",
+      "side": 1,
+      "message": "@hiroh@chromium.org could you or someone from the video team check if the conflict resolutions in drivers/media/platform/qcom/venus are correct? Thanks!",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
