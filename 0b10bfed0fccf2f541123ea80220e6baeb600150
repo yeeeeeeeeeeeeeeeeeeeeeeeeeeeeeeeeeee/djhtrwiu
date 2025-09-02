@@ -16,6 +16,24 @@
       "message": "Use an dedicated `UPSTREAM-TASK`. It should be different from `BUG\u003d` one.",
       "revId": "0b10bfed0fccf2f541123ea80220e6baeb600150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d0b817_a08dcf8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-09-02T09:56:56Z",
+      "side": 1,
+      "message": "Do you mean remove b:?\nUPSTREAM-TASK\u003d405283657",
+      "parentUuid": "f830d52e_291a3e5f",
+      "revId": "0b10bfed0fccf2f541123ea80220e6baeb600150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
