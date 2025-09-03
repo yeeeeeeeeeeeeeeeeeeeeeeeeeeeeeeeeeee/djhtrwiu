@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c872a839_61958aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-09-03T17:52:48Z",
+      "side": 1,
+      "message": "You can enable kernel tracing to see if the mkpb message is sent to the kernel.\n```\ncd /sys/kernel/debug/tracing\necho 1 \u003e events/cros_ec/enable\necho 1 \u003e tracing_on\ncat trace_pipe \n```",
+      "revId": "4d897db3ba3bc2bc7efccf68f17233d90cec67d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4536c094_8e1cb93c",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-09-03T17:52:48Z",
+      "side": 1,
+      "message": "As we discussed in the chat, this is the wrong file for the change. It is fine for prototyping only.",
+      "revId": "4d897db3ba3bc2bc7efccf68f17233d90cec67d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2086ae38_0ee689ef",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-09-03T17:52:48Z",
+      "side": 1,
+      "message": "consider `return NOTIFY_DONE;` unless we expect someone else will also handle panic event.",
+      "revId": "4d897db3ba3bc2bc7efccf68f17233d90cec67d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
