@@ -54,7 +54,12 @@ static int ucsi_displayport_enter(struct typec_altmode *alt, u32 *vdo)
 	u8 cur = 0;
 	int ret;
 
+<<<<<<< HEAD   (42349f897c0d5cb73148ae9b554a039011d3142d CHROMIUM: media: uvcvideo: Restore functions to their upstre)
 	if(!ucsi_con_mutex_lock(dp->con))
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+	if (!ucsi_con_mutex_lock(dp->con))
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 		return -ENOTCONN;
 
 	if (!dp->override && dp->initialized) {
@@ -113,7 +118,12 @@ static int ucsi_displayport_exit(struct typec_altmode *alt)
 	u64 command;
 	int ret = 0;
 
+<<<<<<< HEAD   (42349f897c0d5cb73148ae9b554a039011d3142d CHROMIUM: media: uvcvideo: Restore functions to their upstre)
 	if(!ucsi_con_mutex_lock(dp->con))
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+	if (!ucsi_con_mutex_lock(dp->con))
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 		return -ENOTCONN;
 
 	if (!dp->override) {
@@ -204,7 +214,12 @@ static int ucsi_displayport_vdm(struct typec_altmode *alt,
 	int cmd = PD_VDO_CMD(header);
 	int svdm_version;
 
+<<<<<<< HEAD   (42349f897c0d5cb73148ae9b554a039011d3142d CHROMIUM: media: uvcvideo: Restore functions to their upstre)
 	if(!ucsi_con_mutex_lock(dp->con))
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+	if (!ucsi_con_mutex_lock(dp->con))
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 		return -ENOTCONN;
 
 	if (!dp->override && dp->initialized) {

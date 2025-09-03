@@ -1994,7 +1994,12 @@ bool ucsi_con_mutex_lock(struct ucsi_connector *con)
 }
 
 /**
+<<<<<<< HEAD   (42349f897c0d5cb73148ae9b554a039011d3142d CHROMIUM: media: uvcvideo: Restore functions to their upstre)
  * ucsi_con_mutex_lock - Release the connector mutex
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+ * ucsi_con_mutex_unlock - Release the connector mutex
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
  * @con: The connector interface to unlock
  */
 void ucsi_con_mutex_unlock(struct ucsi_connector *con)

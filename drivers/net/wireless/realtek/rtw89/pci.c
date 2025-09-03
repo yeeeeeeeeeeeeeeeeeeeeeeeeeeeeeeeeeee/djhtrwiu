@@ -2012,7 +2012,12 @@ static int rtw89_pci_write_config_byte(struct rtw89_dev *rtwdev, u16 addr,
 	if (!ret)
 		return 0;
 
+<<<<<<< HEAD   (42349f897c0d5cb73148ae9b554a039011d3142d CHROMIUM: media: uvcvideo: Restore functions to their upstre)
 	if (chip_id == RTL8852A || rtw89_is_rtl885xb(rtwdev))
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+	if (chip_id == RTL8852A || chip_id == RTL8852B || chip_id == RTL8851B)
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 		ret = rtw89_dbi_write8(rtwdev, addr, data);
 
 	return ret;
@@ -2030,7 +2035,12 @@ static int rtw89_pci_read_config_byte(struct rtw89_dev *rtwdev, u16 addr,
 	if (!ret)
 		return 0;
 
+<<<<<<< HEAD   (42349f897c0d5cb73148ae9b554a039011d3142d CHROMIUM: media: uvcvideo: Restore functions to their upstre)
 	if (chip_id == RTL8852A || rtw89_is_rtl885xb(rtwdev))
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+	if (chip_id == RTL8852A || chip_id == RTL8852B || chip_id == RTL8851B)
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 		ret = rtw89_dbi_read8(rtwdev, addr, value);
 
 	return ret;

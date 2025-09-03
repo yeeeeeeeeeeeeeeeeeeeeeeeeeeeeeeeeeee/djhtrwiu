@@ -119,12 +119,32 @@ ieee80211_chanctx_reserved_chanreq(struct ieee80211_local *local,
 
 	lockdep_assert_held(&local->chanctx_mtx);
 
+<<<<<<< HEAD   (42349f897c0d5cb73148ae9b554a039011d3142d CHROMIUM: media: uvcvideo: Restore functions to their upstre)
 	if (WARN_ON(!req))
 		return NULL;
 
 	list_for_each_entry(link, &ctx->reserved_links, reserved_chanctx_list) {
 		req = ieee80211_chanreq_compatible(&link->reserved, req);
 		if (!req)
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+	list_for_each_entry(link, &ctx->reserved_links,
+			    reserved_chanctx_list) {
+		if (!compat)
+			compat = &link->reserved_chandef;
+
+		compat = cfg80211_chandef_compatible(&link->reserved_chandef,
+						     compat);
+		if (!compat)
+=======
+	if (WARN_ON(!compat))
+		return NULL;
+
+	list_for_each_entry(link, &ctx->reserved_links,
+			    reserved_chanctx_list) {
+		compat = cfg80211_chandef_compatible(&link->reserved_chandef,
+						     compat);
+		if (!compat)
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 			break;
 	}
 
