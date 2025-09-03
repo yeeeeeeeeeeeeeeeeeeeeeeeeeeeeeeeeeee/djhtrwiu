@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78966c7_3f3ba1d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-09-03T20:59:54Z",
+      "side": 1,
+      "message": "Added all the reviewers from abandoned CL https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6907227 .",
+      "revId": "632f2ce122b411f341f424113dd3248a1dfe8f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
