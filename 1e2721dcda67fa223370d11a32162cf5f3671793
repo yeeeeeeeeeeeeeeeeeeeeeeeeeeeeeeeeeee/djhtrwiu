@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69b058f_6f43cade",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-04T09:57:04Z",
+      "side": 1,
+      "message": "Why is it okay to hardcode this value?",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc1d35b_11095bd0",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-04T09:57:04Z",
+      "side": 1,
+      "message": "Does this driver only support rauru? If not, would this code not break other SoCs?",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
