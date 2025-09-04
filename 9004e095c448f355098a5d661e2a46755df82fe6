@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cb7b07_5c476de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2025-09-04T18:34:18Z",
+      "side": 1,
+      "message": "I began a review and it seemed like it would be quite tedious. It was then pointed out to me, no Qualcomm devices are using the 5.10 kernel. Last year trogdor/strongbad were upreved from 5.15 to 6.6. Are there any LTS branches that are still on 5.10 and would require this merge review?",
+      "parentUuid": "dd7e58eb_78ac5fd6",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bf5d3d3_d2b88997",
