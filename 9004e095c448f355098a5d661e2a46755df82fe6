@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a21dc14c_ab250e9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-09-04T02:02:13Z",
+      "side": 1,
+      "message": "Please fix the target branch name in the subject: chromeos-5.10.",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4acef7_2ec2ef70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-09-04T02:02:13Z",
+      "side": 1,
+      "message": "There is a second Change-Id floating here.",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8016e8f_15701e88",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
