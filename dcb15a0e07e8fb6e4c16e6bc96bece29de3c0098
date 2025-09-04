@@ -16,6 +16,24 @@
       "message": "Drop unrelated change.",
       "revId": "dcb15a0e07e8fb6e4c16e6bc96bece29de3c0098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480b90f4_b8dbc368",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-09-04T06:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ef0069_df3920aa",
+      "revId": "dcb15a0e07e8fb6e4c16e6bc96bece29de3c0098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
