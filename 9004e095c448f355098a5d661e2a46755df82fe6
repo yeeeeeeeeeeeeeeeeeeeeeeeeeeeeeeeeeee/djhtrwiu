@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4470ecf_464c60b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-05T01:40:01Z",
+      "side": 1,
+      "message": "Ah, yes, you\u0027re 100% right. Sorry, I forgot that I was reviewing this old branch...",
+      "parentUuid": "a2cb7b07_5c476de1",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bf5d3d3_d2b88997",
@@ -135,6 +153,24 @@
       "writtenOn": "2025-09-02T10:26:18Z",
       "side": 1,
       "message": "@hiroh@chromium.org could you or someone from the video team check if the conflict resolutions in drivers/media/platform/qcom/venus are correct? Thanks!",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59286961_bef9e315",
+        "filename": "drivers/media/platform/qcom/venus/helpers.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-05T01:40:01Z",
+      "side": 1,
+      "message": "As Fritz pointed out, we don\u0027t have any boards using this drivers on this branch anymore. Resolving.",
+      "parentUuid": "c9ce0d69_90d01ae9",
       "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
