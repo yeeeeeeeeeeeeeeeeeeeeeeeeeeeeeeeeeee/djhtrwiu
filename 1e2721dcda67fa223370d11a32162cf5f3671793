@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6084d9_0e7aeb4d",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-09-06T08:39:32Z",
+      "side": 1,
+      "message": "This was previously discussed in the ticket. Setting it to the maximum value is to ensure performance, and it does not cause any noticeable power consumption change.",
+      "parentUuid": "b69b058f_6f43cade",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc1d35b_11095bd0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-04T09:57:04Z",
       "side": 1,
       "message": "Does this driver only support rauru? If not, would this code not break other SoCs?",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6b07e9_2ba34699",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-09-06T08:39:32Z",
+      "side": 1,
+      "message": "Yes, only Rauru will go through this code.",
+      "parentUuid": "7dc1d35b_11095bd0",
       "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
