@@ -53,6 +53,8 @@ struct boe_panel {
 	struct regulator *avdd;
 	struct gpio_desc *enable_gpio;
 
+	struct gpio_desc *enable1_gpio;
+
 	bool prepared;
 };
 
@@ -1399,6 +1401,37 @@ static int starry_qfh032011_53g_init(struct boe_panel *boe)
 	return 0;
 };
 
+static int tm_tl121bvms07_00_init(struct boe_panel *boe)
+{
+	struct mipi_dsi_multi_context ctx = { .dsi = boe->dsi };
+	struct mipi_dsi_device *dsi = ctx.dsi;
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0xff, 0x5a, 0xa5, 0x06);
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0x3e, 0x62);
+	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x02);
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0x1b, 0x20);
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0x5d, 0x00);
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0x5e, 0x40);
+
+	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x07);
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0X29, 0x00);
+
+	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x00);
+
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0X11, 0x00);
+	if (ctx.accum_err)
+		return ctx.accum_err;
+
+	msleep(120);
+
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0X29, 0x00);
+	if (ctx.accum_err)
+		return ctx.accum_err;
+
+	msleep(80);
+	pr_err("YLY %s %d\n", __func__, __LINE__);
+	return 0;
+};
+
 static inline struct boe_panel *to_boe_panel(struct drm_panel *panel)
 {
 	return container_of(panel, struct boe_panel, base);
@@ -1426,7 +1459,7 @@ static int boe_panel_disable(struct drm_panel *panel)
 {
 	struct boe_panel *boe = to_boe_panel(panel);
 	int ret;
-
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 	ret = boe_panel_enter_sleep_mode(boe);
 	if (ret < 0) {
 		dev_err(panel->dev, "failed to set panel off: %d\n", ret);
@@ -1441,7 +1474,7 @@ static int boe_panel_disable(struct drm_panel *panel)
 static int boe_panel_unprepare(struct drm_panel *panel)
 {
 	struct boe_panel *boe = to_boe_panel(panel);
-
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 	if (!boe->prepared)
 		return 0;
 
@@ -1464,7 +1497,7 @@ static int boe_panel_unprepare(struct drm_panel *panel)
 	}
 
 	boe->prepared = false;
-
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -1472,10 +1505,11 @@ static int boe_panel_prepare(struct drm_panel *panel)
 {
 	struct boe_panel *boe = to_boe_panel(panel);
 	int ret;
-
+	printk(KERN_EMERG "YLY ENTER %s line=%d panel=%p boe=%p\n",
+		__func__, __LINE__, panel, boe);
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 	if (boe->prepared)
 		return 0;
-
 	gpiod_set_value(boe->enable_gpio, 0);
 	usleep_range(1000, 1500);
 
@@ -1508,20 +1542,23 @@ static int boe_panel_prepare(struct drm_panel *panel)
 	}
 	gpiod_set_value(boe->enable_gpio, 1);
 	usleep_range(1000, 2000);
-	gpiod_set_value(boe->enable_gpio, 0);
+	gpiod_set_value(boe->enable1_gpio, 1);
 	usleep_range(1000, 2000);
-	gpiod_set_value(boe->enable_gpio, 1);
-	usleep_range(6000, 10000);
+	//gpiod_set_value(boe->enable_gpio, 0);
+	//usleep_range(1000, 20000);
 
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 	ret = boe->desc->init(boe);
 	if (ret < 0)
 		goto poweroff;
 
 	boe->prepared = true;
-
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 	return 0;
 
 poweroff:
+	gpiod_set_value(boe->enable1_gpio, 0);
+	regulator_disable(boe->avee);
 	gpiod_set_value(boe->enable_gpio, 0);
 	regulator_disable(boe->avee);
 poweroffavdd:
@@ -1534,7 +1571,7 @@ poweroff1v8:
 }
 
 static int boe_panel_enable(struct drm_panel *panel)
-{
+{pr_err("YLY %s %d\n", __func__, __LINE__);
 	msleep(130);
 	return 0;
 }
@@ -1746,6 +1783,18 @@ static const struct drm_display_mode starry_qfh032011_53g_default_mode = {
 	.vtotal = 1920 + 14 + 10 + 15,
 };
 
+static const struct drm_display_mode tm_tl121bvms07_00_default_mode = {
+	.clock = 264355,
+	.hdisplay = 1600,
+	.hsync_start = 1600 + 20,
+	.hsync_end = 1600 + 20 + 4,
+	.htotal = 1600 + 20 + 4 + 20,
+	.vdisplay = 2560,
+	.vsync_start = 2560 + 82,
+	.vsync_end = 2560 + 82 + 2,
+	.vtotal = 2560 + 82 + 2 + 36,
+};
+
 static const struct panel_desc starry_qfh032011_53g_desc = {
 	.modes = &starry_qfh032011_53g_default_mode,
 	.bpc = 8,
@@ -1761,6 +1810,21 @@ static const struct panel_desc starry_qfh032011_53g_desc = {
 	.lp11_before_reset = true,
 };
 
+static const struct panel_desc tm_tl121bvms07_00_desc = {
+	.modes = &tm_tl121bvms07_00_default_mode,
+	.bpc = 8,
+	.size = {
+		.width_mm = 163,
+		.height_mm = 260,
+	},
+	.lanes = 3,
+	.format = MIPI_DSI_FMT_RGB888,
+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
+		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
+	.init = tm_tl121bvms07_00_init,
+	.lp11_before_reset = true,
+};
+
 static int boe_panel_get_modes(struct drm_panel *panel,
 			       struct drm_connector *connector)
 {
@@ -1772,6 +1836,7 @@ static int boe_panel_get_modes(struct drm_panel *panel,
 	if (!mode) {
 		dev_err(panel->dev, "failed to add mode %ux%u@%u\n",
 			m->hdisplay, m->vdisplay, drm_mode_vrefresh(m));
+			pr_err("YLY %s:%d drm_mode_duplicate returned NULL\n", __func__, __LINE__);
 		return -ENOMEM;
 	}
 
@@ -1786,8 +1851,7 @@ static int boe_panel_get_modes(struct drm_panel *panel,
 	 * TODO: Remove once all drm drivers call
 	 * drm_connector_set_orientation_from_panel()
 	 */
-	drm_connector_set_panel_orientation(connector, boe->orientation);
-
+	drm_connector_set_panel_orientation(connector, boe->orientation); 
 	return 1;
 }
 
@@ -1811,7 +1875,7 @@ static int boe_panel_add(struct boe_panel *boe)
 {
 	struct device *dev = &boe->dsi->dev;
 	int err;
-
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 	boe->avdd = devm_regulator_get(dev, "avdd");
 	if (IS_ERR(boe->avdd))
 		return PTR_ERR(boe->avdd);
@@ -1837,6 +1901,15 @@ static int boe_panel_add(struct boe_panel *boe)
 
 	gpiod_set_value(boe->enable_gpio, 0);
 
+	boe->enable1_gpio = devm_gpiod_get(dev, "enable1", GPIOD_OUT_LOW);
+	if (IS_ERR(boe->enable1_gpio)) {
+		dev_err(dev, "cannot get TPreset-gpios %ld\n",
+			PTR_ERR(boe->enable1_gpio));
+		return PTR_ERR(boe->enable1_gpio);
+	}
+
+	gpiod_set_value(boe->enable1_gpio, 0);
+
 	boe->base.prepare_prev_first = true;
 
 	drm_panel_init(&boe->base, dev, &boe_panel_funcs,
@@ -1855,7 +1928,8 @@ static int boe_panel_add(struct boe_panel *boe)
 	boe->base.dev = &boe->dsi->dev;
 
 	drm_panel_add(&boe->base);
-
+	pr_alert("YLY probe: panel->funcs->prepare=%ps\n", boe->base.funcs->prepare);
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -1869,6 +1943,8 @@ static int boe_panel_probe(struct mipi_dsi_device *dsi)
 	if (!boe)
 		return -ENOMEM;
 
+	pr_err("YLY %s %d\n", __func__, __LINE__);
+
 	desc = of_device_get_match_data(&dsi->dev);
 	dsi->lanes = desc->lanes;
 	dsi->format = desc->format;
@@ -1879,12 +1955,16 @@ static int boe_panel_probe(struct mipi_dsi_device *dsi)
 	if (ret < 0)
 		return ret;
 
+	pr_err("YLY %s %d\n", __func__, __LINE__);
+
 	mipi_dsi_set_drvdata(dsi, boe);
+
+	pr_err("YLY %s %d\n", __func__, __LINE__);
 
 	ret = mipi_dsi_attach(dsi);
 	if (ret)
 		drm_panel_remove(&boe->base);
-
+		pr_err("YLY %s %d ret=%d\n", __func__, __LINE__, ret);
 	return ret;
 }
 
@@ -1935,6 +2015,9 @@ static const struct of_device_id boe_of_match[] = {
 	},
 	{ .compatible = "starry,2081101qfh032011-53g",
 	  .data = &starry_qfh032011_53g_desc
+	},
+	{ .compatible = "tm,tl121bvms07-00",
+	  .data = &tm_tl121bvms07_00_desc
 	},
 	{ /* sentinel */ }
 };

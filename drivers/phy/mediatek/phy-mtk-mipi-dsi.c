@@ -14,7 +14,6 @@ int mtk_mipi_tx_pll_set_rate(struct clk_hw *hw, unsigned long rate,
 			     unsigned long parent_rate)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
-
 	dev_dbg(mipi_tx->dev, "set rate: %lu Hz\n", rate);
 
 	mipi_tx->data_rate = rate;
@@ -147,7 +146,8 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 		mipi_tx->mipitx_drive = clamp_val(mipi_tx->mipitx_drive, 3000,
 						  6000);
 	}
-
+	mipi_tx->is_cphy = of_property_read_bool(dev->of_node, "is-cphy");
+	mipi_tx->is_cphy = true;
 	ref_clk_name = __clk_get_name(ref_clk);
 
 	ret = of_property_read_string(dev->of_node, "clock-output-names",

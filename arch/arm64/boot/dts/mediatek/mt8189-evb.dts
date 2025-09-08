@@ -168,11 +168,11 @@
 	status = "okay";
 
 	panel1@0 {
-		compatible = "boe,tv101wum-nl6";
+		compatible = "jdi,nt36672c,cphy,vdo,90hz,rt4801";
 		reg = <0>;
-		reset-gpios = <&pio 25 GPIO_ACTIVE_HIGH>;
-		enable-gpios = <&pio 14 GPIO_ACTIVE_HIGH>;
-		gate-ic = <4831>;
+		reset-gpios = <&pio 25 0>;
+		vdd18-gpios = <&pio 73 0>;
+		vdd33-gpios = <&pio 74 0>;
 		pinctrl-names = "default";
 		status = "okay";
 

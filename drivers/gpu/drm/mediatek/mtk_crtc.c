@@ -544,6 +544,7 @@ struct mtk_ddp_comp *mtk_ddp_comp_for_plane(struct drm_crtc *crtc,
 static unsigned int mtk_crtc_hrt_frame_bw(struct drm_crtc *crtc)
 {
 	unsigned int bw = 0;
+
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *output_comp = mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1];
 
@@ -1227,11 +1228,11 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 	}
 
 update_config_err:
+
 #endif
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = false;
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
-
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 update_config_out:
 #endif
