@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52a1e51e_ba5e828f",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-08T09:48:41Z",
+      "side": 1,
+      "message": "Sure, I understand the general idea, but why this specific number? Shouldn\u0027t this be queried from DeviceTree or somewhere?",
+      "parentUuid": "fa6084d9_0e7aeb4d",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc1d35b_11095bd0",
         "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
         "patchSetId": 4
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yes, only Rauru will go through this code.",
       "parentUuid": "7dc1d35b_11095bd0",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf98786e_3346532c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-08T09:48:41Z",
+      "side": 1,
+      "message": "Actually, how do we enable this code?\n\nI don\u0027t see `CONFIG_ARM_MEDIATEK_CPUFREQ_HW_V1` being selected by any config files under `chromeos/config`.\n\nTo the contrary, I see that `chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config` enables CONFIG_ARM_MEDIATEK_CPUFREQ_HW, which is the upstream driver.",
+      "parentUuid": "4f6b07e9_2ba34699",
       "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
