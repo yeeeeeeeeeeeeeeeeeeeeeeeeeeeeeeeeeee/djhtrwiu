@@ -22,6 +22,30 @@
       },
       "revId": "4aaae35b842118d12ab2c6384b4198acff960ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a588fe5e_b8af8bcd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-08T06:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aaeebb3_61480efd",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 3
+      },
+      "revId": "4aaae35b842118d12ab2c6384b4198acff960ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
