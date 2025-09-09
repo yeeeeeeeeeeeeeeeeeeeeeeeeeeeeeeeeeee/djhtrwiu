@@ -297,7 +297,7 @@ static enum mtk_ddp_comp_id mt8189_mtk_ddp_main[] = {
 	DDP_COMPONENT_OVL0,
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_COMP0_OUT_CB4,
-	DDP_COMPONENT_DVO0,
+	DDP_COMPONENT_DSI0,
 };
 
 static enum mtk_ddp_comp_id mt8189_mtk_ddp_ext[] = {
@@ -308,7 +308,7 @@ static enum mtk_ddp_comp_id mt8189_mtk_ddp_ext[] = {
 
 static const struct mtk_drm_route mt8189_mtk_ddp_ext_routes[] = {
 	{1, DDP_COMPONENT_DVO1},
-	{1, DDP_COMPONENT_DSI0},
+	{1, DDP_COMPONENT_DVO0},
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
