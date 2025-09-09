@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "427a00ec_83a118d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-09-09T01:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21dc14c_ab250e9f",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba4acef7_2ec2ef70",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-04T02:02:13Z",
       "side": 1,
       "message": "There is a second Change-Id floating here.",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26faecd_073b86dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-09-09T01:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba4acef7_2ec2ef70",
       "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -136,6 +172,24 @@
       "writtenOn": "2025-09-02T10:26:18Z",
       "side": 1,
       "message": "@ddavenport@chromium.org Looks like there is a change in the order of clock enabling/disabling, but this `dpi_ck_cg` clock only exists in our downstream code. Could you confirm if this is the right order?",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e38e10_33bff801",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-09-09T01:52:45Z",
+      "side": 1,
+      "message": "Drew, any opinions?",
+      "parentUuid": "1bf5d3d3_d2b88997",
       "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
