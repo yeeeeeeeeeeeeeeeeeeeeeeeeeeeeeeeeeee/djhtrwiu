@@ -161,6 +161,31 @@
 	};
 };
 
+ap_i2c8_aud: &i2c8 {
+	clock-frequency = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c8_pins>;
+	status = "okay";
+
+	aw88081_34: aw88081@34 {
+		#sound-dai-cells = <0>;
+		compatible = "awinic,aw88081";
+		pinctrl-names = "default";
+		reg = <0x34>;
+		awinic,audio-channel = <0>;
+		status = "okay";
+	};
+
+	aw88081_35: aw88081@35 {
+		#sound-dai-cells = <0>;
+		compatible = "awinic,aw88081";
+		pinctrl-names = "default";
+		reg = <0x35>;
+		awinic,audio-channel = <1>;
+		status = "okay";
+	};
+};
+
 &keyboard_controller {
 	keypad,num-columns = <18>;
 
@@ -272,8 +297,8 @@
 		"AP_I2C_HDMI_SDA_1V8",
 		"AP_I2C_TCHPAD_SCL_1V8",
 		"AP_I2C_TCHPAD_SDA_1V8",
-		"TP",
-		"TP",
+		"AP_I2C8_SCL_1V8",
+		"AP_I2C8_SDA_1V8",
 		"SPI_AP_CS_EC_L",
 		"SPI_AP_CLK_EC",		/* 70 */
 		"SPI_AP_DO_EC_DI",

@@ -829,8 +829,8 @@ ap_i2c_tchpad: &i2c7 {
 		"AP_I2C_HDMI_SDA_1V8",
 		"AP_I2C_TCHPAD_SCL_1V8",
 		"AP_I2C_TCHPAD_SDA_1V8",
-		"TP",
-		"TP",
+		"AP_I2C8_SCL_1V8",
+		"AP_I2C8_SDA_1V8",
 		"SPI_AP_CS_EC_L",
 		"SPI_AP_CLK_EC",		/* 70 */
 		"SPI_AP_DO_EC_DI",
@@ -1021,6 +1021,14 @@ ap_i2c_tchpad: &i2c7 {
 			pinmux = <PINMUX_GPIO65__FUNC_SCL7>,
 				 <PINMUX_GPIO66__FUNC_SDA7>;
 			drive-strength = <4>;
+			bias-disable;
+		};
+	};
+
+	i2c8_pins: i2c8-pins {
+		pins-bus {
+			pinmux = <PINMUX_GPIO67__FUNC_SCL8>,
+				<PINMUX_GPIO68__FUNC_SDA8>;
 			bias-disable;
 		};
 	};
