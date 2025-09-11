@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cc3413_dc62ea23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-11T10:03:50Z",
+      "side": 1,
+      "message": "I have some questions around this patch:\n- What does this patch fix? Isn\u0027t b:442715543 fixed by CL:6922506?\n- What does this threshold do? It\u0027s a bit confusing that you increased it but says \"reducing threshold\" in the commit message.\n- How did you choose `64`?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "61e6537392a3be4d0606bb9c142fd1bb354d8e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
