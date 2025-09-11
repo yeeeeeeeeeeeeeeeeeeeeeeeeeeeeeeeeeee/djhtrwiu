@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62a02d06_3de6dbbb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2025-09-11T18:08:38Z",
+      "side": 1,
+      "message": "I looked at the FROMLIST change where dpi_ck_cg landed (https://crrev.com/c/3292854) and it\u0027s difficult to follow because the patch refered to in the (am from ...) is not the same patch. After clicking through to the series, it looks like it might be based on https://patchwork.freedesktop.org/patch/462702/?series\u003d96761\u0026rev\u003d1 but the diff w.r.t the list patch is quite large.\n\nI don\u0027t know enough about MTK hardware to know if the order is correct, regardless of any merge resolution. @wallace.yu@mediatek.corp-partner.google.com are you able to help here?\n\n@tzungbi@chromium.org since you reviewed the original change, can you help provide any guidance as to whether this resolution is correct?",
+      "parentUuid": "74e38e10_33bff801",
+      "revId": "9004e095c448f355098a5d661e2a46755df82fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9ce0d69_90d01ae9",
         "filename": "drivers/media/platform/qcom/venus/helpers.c",
         "patchSetId": 6

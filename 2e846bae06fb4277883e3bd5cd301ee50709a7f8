@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e63a889_80d80fed",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2025-09-11T18:08:38Z",
+      "side": 1,
+      "message": "It looks like tvd_clk was removed upstream, but the merge resolution is also changing the order in which clk_disable_unprepare is called for the downstream dkp_ck_cg and engine_clk. Perhaps dpi_ck_cg should remain at the end?",
+      "revId": "2e846bae06fb4277883e3bd5cd301ee50709a7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
