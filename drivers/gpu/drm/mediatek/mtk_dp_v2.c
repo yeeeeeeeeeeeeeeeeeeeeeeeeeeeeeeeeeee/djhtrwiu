@@ -4218,7 +4218,9 @@ static void mtk_dp_hdcp_check_work(struct work_struct *work)
 {
 	struct mtk_dp *mtk_dp = container_of(to_delayed_work(work),
 		struct mtk_dp, check_work);
+	u8 dpcd_20F = 0;
 
+	/*
 	if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_2X &&
 	    (!mtk_dp_hdcp2x_check_link(&mtk_dp->hdcp_info))) {
 		schedule_delayed_work(&mtk_dp->check_work, DRM_HDCP2_CHECK_PERIOD_MS);
@@ -4226,6 +4228,10 @@ static void mtk_dp_hdcp_check_work(struct work_struct *work)
 		(!mtk_dp_hdcp1x_check_link(&mtk_dp->hdcp_info))) {
 		schedule_delayed_work(&mtk_dp->check_work, DRM_HDCP_CHECK_PERIOD_MS);
 	}
+	*/
+	ret = drm_dp_dpcd_read(&mtk_dp->aux, 0x0020F, &dpcd_20F, 1);
+		if (ret < 0)
+			return false;
 }
 
 bool mtk_dp_hdcp_need_hdcp(struct mtk_dp *mtk_dp)
@@ -4308,8 +4314,8 @@ static void mtk_dp_hdcp_enable_handle(struct work_struct *data)
 	if (!need_type1 && ret && mtk_dp->hdcp_info.hdcp1x_info.capable)
 		ret = mtk_dp_hdcp1x_enable(&mtk_dp->hdcp_info);
 
-	if (ret)
-		goto end;
+	//if (ret)
+	//	goto end;
 
 	if (mtk_dp->mst_enable)
 		mtk_dp_mst_drv_set_hdcp_setting(mtk_dp);
