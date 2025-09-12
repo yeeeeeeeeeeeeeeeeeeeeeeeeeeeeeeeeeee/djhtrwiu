@@ -22,6 +22,30 @@
       },
       "revId": "61e6537392a3be4d0606bb9c142fd1bb354d8e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a69bab1_91ff5f94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-09-12T01:10:08Z",
+      "side": 1,
+      "message": "Yes,Change List 622506 did not fully address the issue. The 4*16 data is insufficient, causing DVO to read too little data. RDMA should first store some data in the pool before supplying it to DVO to prevent this issue.\nThe value of 64 was derived from continuous local experimentation and validation. There is no exact formula for setting this threshold; it can only be determined through empirical values and ongoing local verification.",
+      "parentUuid": "37cc3413_dc62ea23",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "61e6537392a3be4d0606bb9c142fd1bb354d8e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
