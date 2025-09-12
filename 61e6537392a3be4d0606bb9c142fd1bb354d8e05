@@ -46,6 +46,30 @@
       },
       "revId": "61e6537392a3be4d0606bb9c142fd1bb354d8e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e814750_4ea9e33d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-12T07:37:34Z",
+      "side": 1,
+      "message": "Acknowledged. Can you add these information into the commit message?",
+      "parentUuid": "2a69bab1_91ff5f94",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "61e6537392a3be4d0606bb9c142fd1bb354d8e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
