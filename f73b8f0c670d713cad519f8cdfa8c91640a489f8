@@ -86,6 +86,24 @@
       "parentUuid": "0fcbcf99_586cda20",
       "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c38c52_97fe12db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-09-16T22:16:55Z",
+      "side": 1,
+      "message": "When I talked with Juston, he nack\u0027d this commit. The original patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3649896 contains some additional changes that this CL is missing. You can click on the link to see what is missing. I do not want to land this without advice from someone who knows the code and knows how to implement the missing parts.",
+      "parentUuid": "16e54bf1_5953dd3c",
+      "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
