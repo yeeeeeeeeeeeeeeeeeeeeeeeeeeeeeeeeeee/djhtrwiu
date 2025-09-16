@@ -68,6 +68,24 @@
       "message": "I am nacking this commit. A proper backport needs to be made. This is being discussed here: crrev.com/c/6621126.",
       "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e54bf1_5953dd3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413162
+      },
+      "writtenOn": "2025-09-16T22:03:58Z",
+      "side": 1,
+      "message": "Hi Nathan, this patch (CL: 6559028)is needed and probably missing it causing the issue b/441077168.  We just needs this patch on the latest kernels used for TGL/ADL/RPL platforms.  We can ignore the other patch (CL:6621126).  Can you please merge to different kernels branches? Please work with Justin if anything is needed to change in the comment section.",
+      "parentUuid": "0fcbcf99_586cda20",
+      "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
