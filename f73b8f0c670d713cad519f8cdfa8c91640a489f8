@@ -140,6 +140,24 @@
       "parentUuid": "773ded69_40cddbaf",
       "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c4e5c2_698ea612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413162
+      },
+      "writtenOn": "2025-09-17T17:21:17Z",
+      "side": 1,
+      "message": "Hi Nathan. Yes, I have asked Intel folks to properly backport. The new CL is here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6957638 \nWe still need to test with this change.",
+      "parentUuid": "98627764_c366120f",
+      "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
