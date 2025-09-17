@@ -104,6 +104,24 @@
       "parentUuid": "16e54bf1_5953dd3c",
       "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773ded69_40cddbaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413162
+      },
+      "writtenOn": "2025-09-17T00:21:19Z",
+      "side": 1,
+      "message": "yes. This patch ( https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3649896) is the correct one.  Can we first test with this patch on v6.6 kernel.  I would expect this patch will help resolve the issue (b/441077168). I will also build and test with patch (364989) on my side.",
+      "parentUuid": "f3c38c52_97fe12db",
+      "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
