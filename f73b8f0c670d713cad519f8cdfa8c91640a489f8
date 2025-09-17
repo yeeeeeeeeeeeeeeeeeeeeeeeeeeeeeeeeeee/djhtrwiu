@@ -122,6 +122,24 @@
       "parentUuid": "f3c38c52_97fe12db",
       "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98627764_c366120f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-09-17T00:56:15Z",
+      "side": 1,
+      "message": "Hello Hasan. I think you did not understand what I meant.\n\nThe CL that I linked was cherry-picked to create this CL. However, to make the patch apply, some of the code changes were dropped. This was not the correct approach.\n\nCan someone who knows about the Intel code help figure out how to fix this CL so it includes all of the necessary changes? Is there someone at Intel who can help?",
+      "parentUuid": "773ded69_40cddbaf",
+      "revId": "f73b8f0c670d713cad519f8cdfa8c91640a489f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
