@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db29f549_e56bd846",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-18T09:42:23Z",
+      "side": 1,
+      "message": "Add an UPSTREAM-TASK",
+      "revId": "41df13d2c9e7904da7ab9fb75711eeefe3df3af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34a9fec_b66f89c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-18T09:42:23Z",
+      "side": 1,
+      "message": "We are not using kernel ToT right now, so please rebase this patch to the top of `chromeos-6.6`.",
+      "revId": "41df13d2c9e7904da7ab9fb75711eeefe3df3af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
