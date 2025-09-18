@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605c5607_879d3d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2025-09-18T08:18:34Z",
+      "side": 1,
+      "message": "This is unreleased device.",
+      "revId": "347a99000dc162174a7907cd39c4c876e156e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
