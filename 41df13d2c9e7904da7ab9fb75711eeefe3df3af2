@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1545df2_17fef787",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3487454
+      },
+      "writtenOn": "2025-09-18T11:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db29f549_e56bd846",
+      "revId": "41df13d2c9e7904da7ab9fb75711eeefe3df3af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34a9fec_b66f89c8",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-18T09:42:23Z",
       "side": 1,
       "message": "We are not using kernel ToT right now, so please rebase this patch to the top of `chromeos-6.6`.",
+      "revId": "41df13d2c9e7904da7ab9fb75711eeefe3df3af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc6a1b3_c61c6245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3487454
+      },
+      "writtenOn": "2025-09-18T11:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c34a9fec_b66f89c8",
       "revId": "41df13d2c9e7904da7ab9fb75711eeefe3df3af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
