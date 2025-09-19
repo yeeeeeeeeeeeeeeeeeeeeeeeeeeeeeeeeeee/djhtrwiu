@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d64a23_2c550b0f",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-09-19T03:13:45Z",
+      "side": 1,
+      "message": "This value is reasonable, and it is appropriate to set it here. This parameter involves MTK confidential information and cannot be upstreamed.",
+      "parentUuid": "52a1e51e_ba5e828f",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc1d35b_11095bd0",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Actually, how do we enable this code?\n\nI don\u0027t see `CONFIG_ARM_MEDIATEK_CPUFREQ_HW_V1` being selected by any config files under `chromeos/config`.\n\nTo the contrary, I see that `chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config` enables CONFIG_ARM_MEDIATEK_CPUFREQ_HW, which is the upstream driver.",
       "parentUuid": "4f6b07e9_2ba34699",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5d903d_0838a480",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-09-19T03:13:45Z",
+      "side": 1,
+      "message": "The v1 version has already been enabled, and this part of the code is indeed executed in actual tests. The device tree contains the \"mediatek,cpufreq-hw-v1\" node, which matches the driver.",
+      "parentUuid": "bf98786e_3346532c",
       "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
