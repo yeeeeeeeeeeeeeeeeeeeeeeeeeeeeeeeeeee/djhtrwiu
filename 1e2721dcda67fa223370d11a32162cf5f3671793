@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86bb765d_fbcb02c9",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-19T06:01:43Z",
+      "side": 1,
+      "message": "I don\u0027t see how that is relevant. Adding to a property (e.g. `mtk,cci-max-freq`) to the DTS file is orthogonal to any confidentiality or upstreaming aspects.",
+      "parentUuid": "03d64a23_2c550b0f",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc1d35b_11095bd0",
         "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
         "patchSetId": 4
@@ -139,6 +157,24 @@
       "side": 1,
       "message": "The v1 version has already been enabled, and this part of the code is indeed executed in actual tests. The device tree contains the \"mediatek,cpufreq-hw-v1\" node, which matches the driver.",
       "parentUuid": "bf98786e_3346532c",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23693c8_c2d762c3",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-19T06:01:43Z",
+      "side": 1,
+      "message": "I see there is `default y` for the `ARM_MEDIATEK_CPUFREQ_HW_V1` config entry in `drivers/cpufreq/Kconfig.arm`, so yeah, it would be enabled. (Not a great way to do it, though... It should be `default n` and enabled by `chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config` instead)",
+      "parentUuid": "bb5d903d_0838a480",
       "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
