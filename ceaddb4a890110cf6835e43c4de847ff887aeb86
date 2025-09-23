@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69f44b7_35ec4772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-23T06:50:26Z",
+      "side": 1,
+      "message": "I\u0027m assigning directly to Tzung-Bi for today because the rest of the kernel team is OOO.",
+      "revId": "ceaddb4a890110cf6835e43c4de847ff887aeb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
