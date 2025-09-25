@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c518a051_212315f6",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-25T01:20:21Z",
+      "side": 1,
+      "message": "@giver@chromium.org @fshao@chromium.org leaving this to you. If you\u0027re okay with this value hardcoded, please mark this comment as resolved.",
+      "parentUuid": "86bb765d_fbcb02c9",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc1d35b_11095bd0",
         "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
         "patchSetId": 4
