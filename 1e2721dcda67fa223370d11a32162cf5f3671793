@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4553b22f_530d2e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-25T01:18:56Z",
+      "side": 1,
+      "message": "**Kernel branch owner review.** I don\u0027t like the fact that the code doesn\u0027t really follow any good maintainability practices (downstream, hardcoding values, etc.), but it\u0027s not a part of this process.",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69b058f_6f43cade",
