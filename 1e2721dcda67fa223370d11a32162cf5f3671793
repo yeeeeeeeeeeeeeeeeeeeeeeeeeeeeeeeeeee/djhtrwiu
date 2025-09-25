@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d059df_b0c1b61b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-09-25T07:36:43Z",
+      "side": 1,
+      "message": "Just to make sure - the next merge window is next week right? i.e. we shouldn\u0027t land this right now?",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69b058f_6f43cade",
@@ -121,6 +138,24 @@
       "side": 1,
       "message": "@giver@chromium.org @fshao@chromium.org leaving this to you. If you\u0027re okay with this value hardcoded, please mark this comment as resolved.",
       "parentUuid": "86bb765d_fbcb02c9",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa9be65_f0331865",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-09-25T07:36:43Z",
+      "side": 1,
+      "message": "I think if we see it as a hardware-specific data it\u0027ll make a little more sense... just that it should\u0027ve been added as part of MT8196 platform data, which there isn\u0027t one (and we asked for that before IIRC).\n\nAt this point I don\u0027t feel there\u0027s strong reason to refactor the driver on 6.6 just for that, since MTK won\u0027t upstream this and MT8196 is very likely be the only user on 6.6 kernel in foreseeable future.\n\nSo, I\u0027m fine taking it as is though I agree it\u0027s not ideal.",
+      "parentUuid": "c518a051_212315f6",
       "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
