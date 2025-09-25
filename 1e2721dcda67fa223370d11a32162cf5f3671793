@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0925948_1b20b44d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-09-25T10:42:05Z",
+      "side": 1,
+      "message": "V-1 for now - we have new kernel patch landing policy on CrOS kernel, where the code can only be landed in particular timeframe.\nLet\u0027s get back to this next week (M142 branchout).",
+      "revId": "1e2721dcda67fa223370d11a32162cf5f3671793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69b058f_6f43cade",
