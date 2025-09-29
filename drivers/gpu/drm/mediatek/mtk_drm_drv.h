@@ -49,6 +49,8 @@ struct mtk_drm_route {
 struct mtk_mmsys_driver_data {
 	const unsigned int *main_path;
 	unsigned int main_len;
+	const unsigned int *main_path1;
+	unsigned int main_len1;
 	unsigned int main_order;
 	const unsigned int *ext_path;
 	unsigned int ext_len;
@@ -57,7 +59,9 @@ struct mtk_mmsys_driver_data {
 	unsigned int third_len;
 	unsigned int third_order;
 	const struct mtk_drm_route *conn_routes;
+	const struct mtk_drm_route *conn_routes1;
 	unsigned int num_conn_routes;
+	unsigned int num_conn_routes1;
 
 	bool shadow_register;
 	unsigned int mmsys_id;
@@ -92,6 +96,7 @@ struct mtk_drm_private {
 	struct drm_atomic_state *suspend_state;
 	unsigned int mbox_index;
 	unsigned int sec_mbox_index;
+	unsigned int dsi_main;
 	struct mtk_drm_private **all_drm_private;
 };
 

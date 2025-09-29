@@ -1802,8 +1802,13 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 				continue;
 
 			if (path_sel == CRTC_MAIN) {
-				subsys_path = subsys_priv->data->main_path;
-				subsys_path_len = subsys_priv->data->main_len;
+				if (priv->dsi_main) {
+					subsys_path = subsys_priv->data->main_path1;
+					subsys_path_len = subsys_priv->data->main_len1;
+				} else {
+					subsys_path = subsys_priv->data->main_path;
+					subsys_path_len = subsys_priv->data->main_len;
+				}
 				order = subsys_priv->data->main_order;
 			} else if (path_sel == CRTC_EXT) {
 				subsys_path = subsys_priv->data->ext_path;
@@ -1816,8 +1821,13 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 			}
 
 			if (subsys_priv->data->num_conn_routes) {
-				conn_routes = subsys_priv->data->conn_routes;
-				num_conn_routes = subsys_priv->data->num_conn_routes;
+				if (priv->dsi_main) {
+					conn_routes = subsys_priv->data->conn_routes1;
+					num_conn_routes = subsys_priv->data->num_conn_routes1;
+				} else {
+					conn_routes = subsys_priv->data->conn_routes;
+					num_conn_routes = subsys_priv->data->num_conn_routes;
+				}
 				conn_mmsys = subsys_priv->data->mmsys_id;
 			}
 
