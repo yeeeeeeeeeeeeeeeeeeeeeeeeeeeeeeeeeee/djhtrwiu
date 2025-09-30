@@ -16,6 +16,23 @@
       "message": "We\u0027re outside the merge window, so this should be held back until the next ChromeOS branch.",
       "revId": "8eee1a5d7ef25f4a753c0bd4a24478f6fe2f5341",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9859846a_5153cb3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-09-30T04:08:08Z",
+      "side": 1,
+      "message": "The merge window is open.  We could retry to submit the CL.",
+      "revId": "8eee1a5d7ef25f4a753c0bd4a24478f6fe2f5341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
