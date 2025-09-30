@@ -33,6 +33,24 @@
       "message": "The merge window is open.  We could retry to submit the CL.",
       "revId": "8eee1a5d7ef25f4a753c0bd4a24478f6fe2f5341",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e4780d_e57caf2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-09-30T04:15:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4aaf7fea_850a31e2",
+      "revId": "8eee1a5d7ef25f4a753c0bd4a24478f6fe2f5341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
