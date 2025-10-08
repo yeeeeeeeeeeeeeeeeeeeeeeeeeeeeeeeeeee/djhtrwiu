@@ -1,0 +1,9 @@
+menu "SPI HID support"
+	depends on SPI
+
+config SPI_HID
+	tristate "HID over SPI transport layer"
+	default y
+	depends on SPI && INPUT
+	select HID
+endmenu
