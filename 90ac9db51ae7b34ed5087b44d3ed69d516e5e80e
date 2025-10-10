@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2e029f_10de2aad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-10T09:36:42Z",
+      "side": 1,
+      "message": "Approving landing outside of the merge window, as this is for debugging stability problems related to FUSE.",
+      "revId": "90ac9db51ae7b34ed5087b44d3ed69d516e5e80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8dd527_86e01cc3",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-10T09:36:42Z",
+      "side": 1,
+      "message": "Do we need these blank lines here?",
+      "revId": "90ac9db51ae7b34ed5087b44d3ed69d516e5e80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
