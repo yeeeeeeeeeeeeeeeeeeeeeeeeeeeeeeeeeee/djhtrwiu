@@ -22,6 +22,30 @@
       },
       "revId": "19d89bab68019fbc9f48444e2ce82c23350c7abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2850e37d_a0246dbb",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-10-10T16:21:44Z",
+      "side": 1,
+      "message": "Good points.\n\nSo, I don\u0027t think we need to test `-\u003es_dev`. We mount a real file system over a real storage (not an in-memory pseudo fs like `/proc`) so we should have `-\u003es_dev`.  As for `-\u003es_type`, it seems to be always set unconditionally (e.g. `alloc_fs_context()`), we cannot have a no-fs mount, as far as I understand it.\n\nI think all of these can be reduced to `-\u003es_subtype` check only.",
+      "parentUuid": "5181d6f7_d1768a45",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 47
+      },
+      "revId": "19d89bab68019fbc9f48444e2ce82c23350c7abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
