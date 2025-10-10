@@ -77,6 +77,32 @@ static struct task_struct *fuse_watchdog_detach(struct fuse_conn *fc)
 	return watchdog;
 }
 
+/* NOTE: we use pr_cont(), results may vary */
+static void fuse_print_conn_mounts(struct fuse_conn *fc)
+{
+	struct fuse_mount *fm;
+	bool first = true;
+
+	down_read(&fc->killsb);
+	pr_cont("mounts: ");
+	list_for_each_entry(fm, &fc->mounts, fc_entry) {
+		int major = -1, minor = -1;
+
+		if (fm->sb && fm->sb->s_dev) {
+			major = MAJOR(fm->sb->s_dev);
+			minor = MINOR(fm->sb->s_dev);
+		}
+		pr_cont("%c%d:%d (%s%s%s)", first ? ' ' : ',',
+			major, minor,
+			fm->sb->s_type->name,
+			fm->sb->s_subtype ? "." : "",
+			fm->sb->s_subtype ? fm->sb->s_subtype : "");
+		first = false;
+	}
+	pr_cont("\n");
+	up_read(&fc->killsb);
+}
+
 static int fuse_watchdog_fn(void *conn)
 {
 	struct task_struct *watchdog;
@@ -142,7 +168,8 @@ abort_conn:
 	if (watchdog)
 		put_task_struct(watchdog);
 
-	pr_err("%s: connection timeout\n", current->comm);
+	pr_err("%s: connection timeout, ", current->comm);
+	fuse_print_conn_mounts(fc);
 	fuse_abort_conn(fc);
 	return 0;
 }
@@ -156,8 +183,13 @@ void init_fuse_watchdog(struct fuse_conn *fc)
 				      "fusedog%d/%d",
 				      atomic_inc_return(&num),
 				      task_pid_nr(current));
-	if (!IS_ERR_OR_NULL(fc->watchdog))
+
+
+	if (!IS_ERR_OR_NULL(fc->watchdog)) {
+		pr_info("%s: watchdog connection, ", fc->watchdog->comm);
+		fuse_print_conn_mounts(fc);
 		wake_up_process(fc->watchdog);
+	}
 }
 
 void terminate_fuse_watchdog(struct fuse_conn *fc)
@@ -165,6 +197,8 @@ void terminate_fuse_watchdog(struct fuse_conn *fc)
 	struct task_struct *watchdog = fuse_watchdog_detach(fc);
 
 	if (watchdog) {
+		pr_info("%s: connection closed, ", watchdog->comm);
+		fuse_print_conn_mounts(fc);
 		kthread_stop(watchdog);
 		put_task_struct(watchdog);
 	}
