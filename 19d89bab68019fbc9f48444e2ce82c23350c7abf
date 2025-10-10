@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5181d6f7_d1768a45",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-10T10:15:27Z",
+      "side": 1,
+      "message": "Actually, do we also need a NULL pointer check for fm-\u003esb or fm-\u003esb-\u003es_type here?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 47
+      },
+      "revId": "19d89bab68019fbc9f48444e2ce82c23350c7abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
