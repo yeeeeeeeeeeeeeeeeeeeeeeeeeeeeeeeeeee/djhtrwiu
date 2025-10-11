@@ -38,10 +38,7 @@ static struct work_struct my_work;
 static struct timer_data *tdata;
 
 static DEFINE_MUTEX(spi_hid_open_mut);
-
-#define SPI_HID_MAX_RESET_ATTEMPTS 3
 #define DTS_OF_NAME "tchip,ilitek"
-int tp_int;
 
 const u8 aReportDescriptor[] =
 {
@@ -708,6 +705,14 @@ static int spi_hid_input_sync(struct spi_hid *shid, void *buf, u16 length,
 {
 	int ret = 0;
 	u8 header_tmp[SPI_HID_READ_APPROVAL_LEN] = { 0 };
+	const char *label = is_header ? "spi_hid[header] " : "spi_hid[body] ";
+	u8 *tx_buf = NULL;
+
+	tx_buf = kzalloc(length, GFP_KERNEL);
+	if (!tx_buf) {
+		ret = -ENOMEM;
+		goto out;
+	}
 
 	shid->input_transfer[0].tx_buf = is_header ? shid->read_approval_header :
 						shid->read_approval_body;
@@ -716,11 +721,27 @@ static int spi_hid_input_sync(struct spi_hid *shid, void *buf, u16 length,
 
 	shid->input_transfer[1].rx_buf = buf;
 	shid->input_transfer[1].len = length;
+	shid->input_transfer[1].tx_buf = tx_buf;
 
 	spi_message_init_with_transfers(&shid->input_message,
 			shid->input_transfer, 2);
 
 	ret = spi_sync(shid->spi, &shid->input_message);
+	print_hex_dump(KERN_ERR, "spi_hid[approval write] buffer: ",
+						DUMP_PREFIX_NONE, 16, 1,
+						shid->input_transfer[0].tx_buf,
+						SPI_HID_READ_APPROVAL_LEN,
+						false);
+	print_hex_dump(KERN_ERR, "spi_hid[approval read] buffer: ",
+						DUMP_PREFIX_NONE, 16, 1,
+						shid->input_transfer[0].rx_buf,
+						SPI_HID_READ_APPROVAL_LEN,
+						false);
+	print_hex_dump(KERN_ERR, label,
+					DUMP_PREFIX_NONE, 16, 1,
+					buf,
+					length,
+					false);
 	if (ret || header_tmp[1] != FW_STATUS_ALIVE) {
 		if (ret) {
 			ILI_ERR("Error starting async transfer: %d, resetting\n", ret);
@@ -754,6 +775,10 @@ static int spi_hid_input_sync(struct spi_hid *shid, void *buf, u16 length,
 		/*error handle end*/
 	}
 
+	if (tx_buf) {
+		kfree(tx_buf);
+	}
+out:
 	return ret;
 }
 
@@ -762,11 +787,24 @@ static int spi_hid_output(struct spi_hid *shid, void *buf, u16 length)
 	struct spi_transfer transfer;
 	struct spi_message message;
 	int ret = 0;
+	u8 *rx_buf = NULL;
+
+	rx_buf = kzalloc(length, GFP_KERNEL);
+	if (!rx_buf) {
+		ret = -ENOMEM;
+		goto out;
+	}
 
 	memset(&transfer, 0, sizeof(transfer));
 
 	transfer.tx_buf = buf;
 	transfer.len = length;
+	transfer.rx_buf = rx_buf;
+	print_hex_dump(KERN_ERR, "spi_hid[output] buffer: ",
+					DUMP_PREFIX_NONE, 16, 1,
+					buf,
+					length,
+					false);
 
 	spi_message_init_with_transfers(&message, &transfer, 1);
 
@@ -776,7 +814,10 @@ static int spi_hid_output(struct spi_hid *shid, void *buf, u16 length)
 		shid->bus_error_count++;
 		shid->bus_last_error = ret;
 	}
-
+	if (rx_buf) {
+		kfree(rx_buf);
+	}
+out:
 	return ret;
 }
 
@@ -937,8 +978,8 @@ static void spi_hid_response_handler(struct spi_hid *shid,
 			size_t response_length = (shid->input.body[1] |
 					(shid->input.body[2] << 8)) +
 					sizeof(shid->input.body);
-			memcpy(shid->response.body, shid->input.body,
-					response_length);
+			memcpy(shid->response.body, shid->input.body, 4);
+			memcpy(shid->response.content, shid->input.content, response_length - 4);
 		}
 		complete(&shid->output_done);
 	}
@@ -1047,10 +1088,10 @@ static void spi_hid_process_input_report(struct spi_hid *shid,
 			ILI_ERR("Unexpected output report response\n");
 			break;
 		}
-		//fallthrough;
+		fallthrough;
 	case SPI_HID_INPUT_REPORT_TYPE_GET_FEATURE_RESP:
 	case SPI_HID_INPUT_REPORT_TYPE_SET_FEATURE_RESP:
-		//fallthrough;
+		fallthrough;
 	case SPI_HID_INPUT_REPORT_TYPE_REPORT_DESC:
 		spi_hid_response_handler(shid, buf);
 		break;
@@ -1101,7 +1142,6 @@ static int spi_hid_create_device(struct spi_hid *shid)
 {
 	int ret = 0;
 	struct hid_device *hid = NULL;
-	size_t cnt;
 
 	hid = hid_allocate_device();
 
@@ -1122,7 +1162,7 @@ static int spi_hid_create_device(struct spi_hid *shid)
 
 	snprintf(hid->name, sizeof(hid->name), "ili-hid-%04hX:%04hX",
 			hid->vendor, hid->product);
-	cnt = strscpy(hid->phys, dev_name(&shid->spi->dev), sizeof(hid->phys));
+	strscpy(hid->phys, dev_name(&shid->spi->dev), sizeof(hid->phys));
 
 	shid->hid = hid;
 
@@ -1320,16 +1360,13 @@ static int spi_hid_ll_open(struct hid_device *hid)
 {
 	struct spi_device *spi = hid->driver_data;
 	struct spi_hid *shid = spi_get_drvdata(spi);
-	int ret = 0;
-	mutex_lock(&spi_hid_open_mut);
-	if (!hid->open++) {
-		ILI_INFO("%s: ready\n", __func__);
-		shid->ready = true;
-		ret = 0;
-	}
 
+	ILI_INFO("%s: ready\n", __func__);
+
+	mutex_lock(&spi_hid_open_mut);
+	shid->ready = true;
 	mutex_unlock(&spi_hid_open_mut);
-	return ret;
+	return 0;
 }
 
 static void spi_hid_ll_close(struct hid_device *hid)
@@ -1338,9 +1375,9 @@ static void spi_hid_ll_close(struct hid_device *hid)
 	struct spi_hid *shid = spi_get_drvdata(spi);
 
 	mutex_lock(&spi_hid_open_mut);
-	if (!--hid->open) {
-		shid->attempts = 0;
-	}
+
+	shid->attempts = 0;
+
 	mutex_unlock(&spi_hid_open_mut);
 }
 
@@ -1667,7 +1704,7 @@ err_plat_dev_fail:
 	return ret;
 }
 
-static int spi_hid_remove(struct spi_device *spi)
+static void spi_hid_remove(struct spi_device *spi)
 {
 	struct spi_hid *shid = spi_get_drvdata(spi);
 	struct device *dev = &spi->dev;
@@ -1680,8 +1717,6 @@ static int spi_hid_remove(struct spi_device *spi)
 	}
 
 	ili_dev_remove();
-
-	return 0;
 }
 
 struct timer_data {
@@ -1694,7 +1729,7 @@ static void my_work_func(struct work_struct *work)
     kfree(tdata);
 }
 
-void my_timer_callback(unsigned long data)
+static void my_timer_callback(struct timer_list *t)
 {
     queue_work(my_workqueue, &my_work);
 }
@@ -1710,11 +1745,8 @@ static int my_driver_probe(struct spi_device *client)
 
     tdata->client = client;
 
-    init_timer(&my_timer);
-    my_timer.function = my_timer_callback;
-    my_timer.data = (unsigned long)tdata;
-    my_timer.expires = jiffies + msecs_to_jiffies(500);
-    add_timer(&my_timer);
+    timer_setup(&my_timer, my_timer_callback, 0);
+    mod_timer(&my_timer, jiffies + msecs_to_jiffies(9000));
 
     return 0;
 }

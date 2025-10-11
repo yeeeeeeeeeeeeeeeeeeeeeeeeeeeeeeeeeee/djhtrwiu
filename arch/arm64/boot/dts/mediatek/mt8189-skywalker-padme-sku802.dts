@@ -14,3 +14,40 @@
 	compatible = "google,padme-sku2147483426", "google,padme-sku802",
 		     "google,padme", "mediatek,mt8189";
 };
+
+&spi2 {
+	touchscreen: touchscreen@0 {
+		compatible = "tchip,ilitek";
+		reg = <0>;
+		// interrupts-extended = <&pio 15 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touch_pins>;
+		reset-gpios = <&pio 126 GPIO_ACTIVE_HIGH>;
+		irq-gpios = <&pio 15 GPIO_ACTIVE_HIGH>;
+		spi-max-frequency = <3000000>;
+		spi-cs-setup-delay-ns = <30>;
+
+		input-report-header-address = <0x001000>;
+		input-report-body-address   = <0x001000>;
+		output-report-address       = <0x002000>;
+		read-opcode                 = <0x83>;
+		write-opcode                = <0x82>;
+		post-power-on-delay-ms      = <0>;
+		minimal-reset-delay-ms      = <10>;
+		status = "okay";
+	};
+};
+
+&pio {
+	touch_pins: touch-pins {
+		pins-reset {
+			pinmux = <PINMUX_GPIO126__FUNC_GPIO126>;
+			output-high;
+		};
+
+		pins-irq {
+			pinmux = <PINMUX_GPIO15__FUNC_GPIO15>;
+			input-enable;
+		};
+	};
+};

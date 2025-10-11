@@ -5270,7 +5270,7 @@ int ili_tddi_init(void)
 
 	ili_node_init();
 
-	ilits->ili_upg_wakelock = wakeup_source_register("ili_upg_wakelock");
+	ilits->ili_upg_wakelock = wakeup_source_register(NULL, "ili_upg_wakelock");
 	if (!ilits->ili_upg_wakelock) {
 		ILI_ERR("wakeup source request failed\n");
 	}

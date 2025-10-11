@@ -1,0 +1,341 @@
+diff --git a/arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-sku802.dts b/arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-sku802.dts
+index d0f6a66bb3f19..f55deaca08f3c 100644
+--- a/arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-sku802.dts
++++ b/arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-sku802.dts
+@@ -14,3 +14,39 @@ / {
+ 	compatible = "google,padme-sku2147483426", "google,padme-sku802",
+ 		     "google,padme", "mediatek,mt8189";
+ };
++
++&spi2 {
++	touchscreen: touchscreen@0 {
++		compatible = "tchip,ilitek";
++		reg = <0>;
++		// interrupts-extended = <&pio 15 IRQ_TYPE_EDGE_FALLING>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&touch_pins>;
++		reset-gpios = <&pio 126 GPIO_ACTIVE_HIGH>;
++		irq-gpios = <&pio 15 GPIO_ACTIVE_HIGH>;
++		spi-max-frequency = <3000000>;
++		spi-cs-setup-delay-ns = <30>;
++
++		input-report-header-address = <0x1000>;
++		input-report-body-address   = <0x1004>;
++		output-report-address       = <0x2000>;
++		read-opcode                 = <0x10>;
++		write-opcode                = <0x11>;
++		minimal-reset-delay-ms      = <100>;
++		status = "okay";
++	};
++};
++
++&pio {
++	touch_pins: touch-pins {
++		pins-reset {
++			pinmux = <PINMUX_GPIO126__FUNC_GPIO126>;
++			output-high;
++		};
++
++		pins-irq {
++			pinmux = <PINMUX_GPIO15__FUNC_GPIO15>;
++			input-enable;
++		};
++	};
++};
+\ No newline at end of file
+diff --git a/arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi b/arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi
+index 93ba5b54cdd09..b9d07a24eb87f 100644
+--- a/arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi
++++ b/arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi
+@@ -125,7 +125,7 @@ mipi_panel: panel@0 {
+  		compatible = "tm,tl121bvms07-00";
+ 		reg = <0>;
+  		enable-gpios = <&pio 25 0>;
+-		enable1-gpios = <&pio 126 0>;
++		// enable1-gpios = <&pio 126 0>;
+  		pinctrl-names = "default";
+  		pinctrl-0 = <&panel_default_pins>;
+  		avdd-supply = <&en_pp5800_mipi_disp>;
+diff --git a/arch/arm64/boot/dts/mediatek/mt8189.dtsi b/arch/arm64/boot/dts/mediatek/mt8189.dtsi
+index 2e82b64603861..0adf08e101d1b 100644
+--- a/arch/arm64/boot/dts/mediatek/mt8189.dtsi
++++ b/arch/arm64/boot/dts/mediatek/mt8189.dtsi
+@@ -35,6 +35,10 @@ aliases {
+ 		i2c6 = &i2c6;
+ 		i2c7 = &i2c7;
+ 		i2c8 = &i2c8;
++		spi0 = &spi0;
++		spi1 = &spi1;
++		spi2 = &spi2;
++		spi3 = &spi3;
+ 		mmc0 = &mmc0;
+ 		mmc1 = &mmc1;
+ 		mutex0 = &disp_mutex0;
+diff --git a/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c b/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
+index c46949d0d4472..a30492b5cef71 100644
+--- a/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
++++ b/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
+@@ -53,7 +53,7 @@ struct boe_panel {
+ 	struct regulator *avdd;
+ 	struct gpio_desc *enable_gpio;
+ 
+-	struct gpio_desc *enable1_gpio;
++	// struct gpio_desc *enable1_gpio;
+ 
+ 	bool prepared;
+ };
+@@ -1542,8 +1542,8 @@ static int boe_panel_prepare(struct drm_panel *panel)
+ 	}
+ 	gpiod_set_value(boe->enable_gpio, 1);
+ 	usleep_range(1000, 2000);
+-	gpiod_set_value(boe->enable1_gpio, 1);
+-	usleep_range(1000, 2000);
++	// gpiod_set_value(boe->enable1_gpio, 1);
++	// usleep_range(1000, 2000);
+ 	//gpiod_set_value(boe->enable_gpio, 0);
+ 	//usleep_range(1000, 20000);
+ 
+@@ -1557,7 +1557,7 @@ static int boe_panel_prepare(struct drm_panel *panel)
+ 	return 0;
+ 
+ poweroff:
+-	gpiod_set_value(boe->enable1_gpio, 0);
++	// gpiod_set_value(boe->enable1_gpio, 0);
+ 	regulator_disable(boe->avee);
+ 	gpiod_set_value(boe->enable_gpio, 0);
+ 	regulator_disable(boe->avee);
+@@ -1901,14 +1901,14 @@ static int boe_panel_add(struct boe_panel *boe)
+ 
+ 	gpiod_set_value(boe->enable_gpio, 0);
+ 
+-	boe->enable1_gpio = devm_gpiod_get(dev, "enable1", GPIOD_OUT_LOW);
+-	if (IS_ERR(boe->enable1_gpio)) {
+-		dev_err(dev, "cannot get TPreset-gpios %ld\n",
+-			PTR_ERR(boe->enable1_gpio));
+-		return PTR_ERR(boe->enable1_gpio);
+-	}
++	// boe->enable1_gpio = devm_gpiod_get(dev, "enable1", GPIOD_OUT_LOW);
++	// if (IS_ERR(boe->enable1_gpio)) {
++	// 	dev_err(dev, "cannot get TPreset-gpios %ld\n",
++	// 		PTR_ERR(boe->enable1_gpio));
++	// 	return PTR_ERR(boe->enable1_gpio);
++	// }
+ 
+-	gpiod_set_value(boe->enable1_gpio, 0);
++	// gpiod_set_value(boe->enable1_gpio, 0);
+ 
+ 	boe->base.prepare_prev_first = true;
+ 
+diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+index 73d892dac989f..882a3e7dc93a5 100644
+--- a/drivers/hid/Kconfig
++++ b/drivers/hid/Kconfig
+@@ -1401,6 +1401,8 @@ source "drivers/hid/usbhid/Kconfig"
+ 
+ source "drivers/hid/i2c-hid/Kconfig"
+ 
++source "drivers/hid/spi-hid/Kconfig"
++
+ source "drivers/hid/intel-ish-hid/Kconfig"
+ 
+ source "drivers/hid/amd-sfh-hid/Kconfig"
+diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
+index aea2dc4d45210..f9f2d87157c2d 100644
+--- a/drivers/hid/Makefile
++++ b/drivers/hid/Makefile
+@@ -168,6 +168,8 @@ obj-$(CONFIG_USB_KBD)		+= usbhid/
+ 
+ obj-$(CONFIG_I2C_HID_CORE)	+= i2c-hid/
+ 
++obj-$(CONFIG_SPI_HID)	+= spi-hid/
++
+ obj-$(CONFIG_INTEL_ISH_HID)	+= intel-ish-hid/
+ 
+ obj-$(CONFIG_AMD_SFH_HID)       += amd-sfh-hid/
+diff --git a/drivers/hid/spi-hid/Makefile b/drivers/hid/spi-hid/Makefile
+index 31dbe3b536c71..078a2d72cf2e0 100644
+--- a/drivers/hid/spi-hid/Makefile
++++ b/drivers/hid/spi-hid/Makefile
+@@ -7,6 +7,7 @@
+ #
+ # Makefile for the HID over SPI transport driver
+ #
++ccflags-y += -Wno-implicit-fallthrough
+ 
+ ccflags-y += -I$(srctree)/$(src)/include
+ CFLAGS_trace.o = -I$(src)
+diff --git a/drivers/hid/spi-hid/hid-ilitek.c b/drivers/hid/spi-hid/hid-ilitek.c
+index 9945cd1c0a0c5..6395ef218537c 100644
+--- a/drivers/hid/spi-hid/hid-ilitek.c
++++ b/drivers/hid/spi-hid/hid-ilitek.c
+@@ -2708,6 +2708,8 @@ int ili_fw_upgrade(int op)
+ 			goto out;
+ 		}
+ 
++		printk("xzq-%s-%d\n", __func__, __LINE__);
++
+ 		if (ilits->chip->core_ver >= CORE_VER_1470 && ilits->rib.nIsHostDownload == 0) {
+ 			ILI_ERR("hex file interface no match error\n");
+ 			return -EFW_INTERFACE;
+@@ -2720,6 +2722,8 @@ int ili_fw_upgrade(int op)
+ 		return -EFW_CONVERT_FILE;
+ 	}
+ 
++	printk("xzq-%s-%d\n", __func__, __LINE__);
++
+ #if (ENGINEER_FLOW)
+ 	if (!ilits->eng_flow) {
+ 		do {
+@@ -2730,6 +2734,8 @@ int ili_fw_upgrade(int op)
+ 			ILI_ERR("Upgrade failed, do retry!\n");
+ 		} while (--retry > 0);
+ 
++		printk("xzq-%s-%d\n", __func__, __LINE__);
++
+ 		if (ret != UPDATE_PASS) {
+ 			ILI_ERR("Failed to upgrade fw %d times, erasing iram\n", retry);
+ 			if (ilits->cascade_info_block.nNum != 0) {
+@@ -5270,7 +5276,7 @@ int ili_tddi_init(void)
+ 
+ 	ili_node_init();
+ 
+-	ilits->ili_upg_wakelock = wakeup_source_register("ili_upg_wakelock");
++	ilits->ili_upg_wakelock = wakeup_source_register(ilits->dev, "ili_upg_wakelock");
+ 	if (!ilits->ili_upg_wakelock) {
+ 		ILI_ERR("wakeup source request failed\n");
+ 	}
+diff --git a/drivers/hid/spi-hid/spi_hid_core.c b/drivers/hid/spi-hid/spi_hid_core.c
+index 10ce337aba36e..3eb7b23676d7f 100644
+--- a/drivers/hid/spi-hid/spi_hid_core.c
++++ b/drivers/hid/spi-hid/spi_hid_core.c
+@@ -32,7 +32,7 @@
+ #include "spi_hid_core.h"
+ #include "hid-ilitek.h"
+ 
+-static struct timer_list my_timer;
++struct timer_list my_timer;
+ static struct workqueue_struct *my_workqueue;
+ static struct work_struct my_work;
+ static struct timer_data *tdata;
+@@ -1320,16 +1320,28 @@ static int spi_hid_ll_open(struct hid_device *hid)
+ {
+ 	struct spi_device *spi = hid->driver_data;
+ 	struct spi_hid *shid = spi_get_drvdata(spi);
+-	int ret = 0;
+-	mutex_lock(&spi_hid_open_mut);
+-	if (!hid->open++) {
+-		ILI_INFO("%s: ready\n", __func__);
+-		shid->ready = true;
+-		ret = 0;
+-	}
++	// int ret = 0;
++	// mutex_lock(&spi_hid_open_mut);
++	// if (!hid->ll_open_count++) {
++	// 	ILI_INFO("%s: ready\n", __func__);
++	// 	shid->ready = true;
++	// 	ret = 0;
++	// }
+ 
+-	mutex_unlock(&spi_hid_open_mut);
+-	return ret;
++	// mutex_unlock(&spi_hid_open_mut);
++	// return ret;
++
++	ILI_INFO("%s: ready\n", __func__);
++
++ 
++
++        mutex_lock(&spi_hid_open_mut);
++
++        shid->ready = true;
++
++        mutex_unlock(&spi_hid_open_mut);
++
++        return 0;
+ }
+ 
+ static void spi_hid_ll_close(struct hid_device *hid)
+@@ -1337,11 +1349,21 @@ static void spi_hid_ll_close(struct hid_device *hid)
+ 	struct spi_device *spi = hid->driver_data;
+ 	struct spi_hid *shid = spi_get_drvdata(spi);
+ 
++	// mutex_lock(&spi_hid_open_mut);
++	// if (!--hid->ll_open_count) {
++	// 	shid->attempts = 0;
++	// }
++	// mutex_unlock(&spi_hid_open_mut);
++
+ 	mutex_lock(&spi_hid_open_mut);
+-	if (!--hid->open) {
+-		shid->attempts = 0;
+-	}
+-	mutex_unlock(&spi_hid_open_mut);
++
++ 
++
++        shid->attempts = 0;
++
++ 
++
++        mutex_unlock(&spi_hid_open_mut);
+ }
+ 
+ static int spi_hid_ll_parse(struct hid_device *hid)
+@@ -1596,6 +1618,8 @@ static int spi_hid_probe(struct spi_device *spi)
+ 	unsigned long irqflags;
+ 	int ret = 0;
+ 
++	printk("xzq-%s-%d\n", __func__, __LINE__);
++
+ 	ret = ilitek_plat_dev_init(spi);
+ 	if (ret < 0) {
+ 		ILI_ERR("Hid spi plat probe error, remove registered resources\n");
+@@ -1667,7 +1691,7 @@ static int spi_hid_probe(struct spi_device *spi)
+ 	return ret;
+ }
+ 
+-static int spi_hid_remove(struct spi_device *spi)
++static void spi_hid_remove(struct spi_device *spi)
+ {
+ 	struct spi_hid *shid = spi_get_drvdata(spi);
+ 	struct device *dev = &spi->dev;
+@@ -1680,8 +1704,6 @@ static int spi_hid_remove(struct spi_device *spi)
+ 	}
+ 
+ 	ili_dev_remove();
+-
+-	return 0;
+ }
+ 
+ struct timer_data {
+@@ -1694,7 +1716,7 @@ static void my_work_func(struct work_struct *work)
+     kfree(tdata);
+ }
+ 
+-void my_timer_callback(unsigned long data)
++static void my_timer_callback(struct timer_list *t)
+ {
+     queue_work(my_workqueue, &my_work);
+ }
+@@ -1704,17 +1726,16 @@ static int my_driver_probe(struct spi_device *client)
+     my_workqueue = create_singlethread_workqueue("my_workqueue");
+     INIT_WORK(&my_work, my_work_func);
+ 
++    printk("xzq-%s-%d\n", __func__, __LINE__);
++
+     tdata = kmalloc(sizeof(struct timer_data), GFP_KERNEL);
+     if (!tdata)
+         return -ENOMEM;
+ 
+     tdata->client = client;
+ 
+-    init_timer(&my_timer);
+-    my_timer.function = my_timer_callback;
+-    my_timer.data = (unsigned long)tdata;
+-    my_timer.expires = jiffies + msecs_to_jiffies(500);
+-    add_timer(&my_timer);
++	timer_setup(&my_timer, my_timer_callback, 0);
++	mod_timer(&my_timer, jiffies + msecs_to_jiffies(9000));
+ 
+     return 0;
+ }

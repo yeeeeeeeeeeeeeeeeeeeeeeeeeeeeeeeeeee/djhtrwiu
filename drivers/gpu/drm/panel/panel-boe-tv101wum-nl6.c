@@ -53,7 +53,7 @@ struct boe_panel {
 	struct regulator *avdd;
 	struct gpio_desc *enable_gpio;
 
-	struct gpio_desc *enable1_gpio;
+	// struct gpio_desc *enable1_gpio;
 
 	bool prepared;
 };
@@ -1415,8 +1415,11 @@ static int tm_tl121bvms07_00_init(struct boe_panel *boe)
 	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x07);
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0X29, 0x00);
 
-	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x00);
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0xff, 0x5a, 0xa5, 0x06);
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0xd6, 0x55);
+	mipi_dsi_dcs_write_seq_multi(&ctx, 0xdc, 0x68);
 
+	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x00);
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0X11, 0x00);
 	if (ctx.accum_err)
 		return ctx.accum_err;
@@ -1542,8 +1545,8 @@ static int boe_panel_prepare(struct drm_panel *panel)
 	}
 	gpiod_set_value(boe->enable_gpio, 1);
 	usleep_range(1000, 2000);
-	gpiod_set_value(boe->enable1_gpio, 1);
-	usleep_range(1000, 2000);
+	// gpiod_set_value(boe->enable1_gpio, 1);
+	// usleep_range(1000, 2000);
 	//gpiod_set_value(boe->enable_gpio, 0);
 	//usleep_range(1000, 20000);
 
@@ -1557,7 +1560,7 @@ static int boe_panel_prepare(struct drm_panel *panel)
 	return 0;
 
 poweroff:
-	gpiod_set_value(boe->enable1_gpio, 0);
+	// gpiod_set_value(boe->enable1_gpio, 0);
 	regulator_disable(boe->avee);
 	gpiod_set_value(boe->enable_gpio, 0);
 	regulator_disable(boe->avee);
@@ -1901,14 +1904,14 @@ static int boe_panel_add(struct boe_panel *boe)
 
 	gpiod_set_value(boe->enable_gpio, 0);
 
-	boe->enable1_gpio = devm_gpiod_get(dev, "enable1", GPIOD_OUT_LOW);
-	if (IS_ERR(boe->enable1_gpio)) {
-		dev_err(dev, "cannot get TPreset-gpios %ld\n",
-			PTR_ERR(boe->enable1_gpio));
-		return PTR_ERR(boe->enable1_gpio);
-	}
+	// boe->enable1_gpio = devm_gpiod_get(dev, "enable1", GPIOD_OUT_LOW);
+	// if (IS_ERR(boe->enable1_gpio)) {
+	// 	dev_err(dev, "cannot get TPreset-gpios %ld\n",
+	// 		PTR_ERR(boe->enable1_gpio));
+	// 	return PTR_ERR(boe->enable1_gpio);
+	// }
 
-	gpiod_set_value(boe->enable1_gpio, 0);
+	// gpiod_set_value(boe->enable1_gpio, 0);
 
 	boe->base.prepare_prev_first = true;
 

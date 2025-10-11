@@ -7,6 +7,7 @@
 #
 # Makefile for the HID over SPI transport driver
 #
+ccflags-y += -Wno-implicit-fallthrough
 
 ccflags-y += -I$(srctree)/$(src)/include
 CFLAGS_trace.o = -I$(src)
