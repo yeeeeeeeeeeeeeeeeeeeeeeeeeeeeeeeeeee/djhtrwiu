@@ -842,6 +842,9 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	struct device *dev = dsi->host.dev;
 	int ret;
 	u32 bit_per_pixel;
+	u32 frame_rate = 0;
+	u32 htotal = 0;
+	u32 vtotal = 0;
 
 	if (++dsi->refcount != 1)
 		return 0;
@@ -855,18 +858,31 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
 					  dsi->lanes);
-	if (dsi->dsc_enable) {
-		dsi->vm.hactive = DIV_ROUND_UP_ULL(dsi->vm.hactive, 3);
-		dsi->vm.pixelclock = (dsi->vm.hactive + dsi->vm.hfront_porch
-			+ dsi->vm.hback_porch
-			+ dsi->vm.hsync_len) *
-			dsi->vm.pixelclock /
-			(dsi->vm.hactive * 3
-			+ dsi->vm.hfront_porch
-			+ dsi->vm.hback_porch
-			+ dsi->vm.hsync_len);
+	if (dsi->is_cphy)
+		dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel * 7,
+					  dsi->lanes * 16);
+	else
 		dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
 					  dsi->lanes);
+	if (dsi->dsc_enable) {
+		htotal = dsi->vm.hactive + dsi->vm.hfront_porch + dsi->vm.hback_porch + dsi->vm.hsync_len;
+		vtotal = dsi->vm.vactive + dsi->vm.vfront_porch + dsi->vm.vback_porch + dsi->vm.vsync_len;
+		frame_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock, htotal * vtotal);
+		if (dsi->is_cphy)
+			frame_rate = frame_rate * 104 / 100;
+		pr_info("bincai frame_rate = %d\n", frame_rate);
+		dsi->vm.hactive = DIV_ROUND_UP_ULL(dsi->vm.hactive, 3);
+		htotal = dsi->vm.hactive + dsi->vm.hfront_porch + dsi->vm.hback_porch + dsi->vm.hsync_len;
+		pr_info("pixelclcok=%lu\n", dsi->vm.pixelclock);
+		dsi->vm.pixelclock = htotal * vtotal * frame_rate;
+		pr_info("pixelclcok=%lu\n", dsi->vm.pixelclock);
+		if (dsi->is_cphy)
+			dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel * 7,
+						dsi->lanes * 16);
+		else
+			dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
+						dsi->lanes);
+		pr_info("bincai %s %d datarate %d\n", __func__, __LINE__, dsi->data_rate);
 	}
 	pm_runtime_get_sync(dsi->host.dev);
 	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate);
@@ -896,7 +912,10 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		       dsi->regs + DSI_SHADOW_DEBUG(dsi->driver_data));
 
 	mtk_dsi_reset_engine(dsi);
-	mtk_dsi_phy_timconfig(dsi);
+	if (dsi->is_cphy)
+		mtk_dsi_cphy_timconfig(dsi);
+	else
+		mtk_dsi_phy_timconfig(dsi);
 	if (dsi->driver_data->support_dsi_buffer)
 		mtk_dsi_tx_buf_rw(dsi);
 
@@ -1466,6 +1485,9 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 	pm_runtime_enable(dev);
 
+	mtk_dsi_stop(dsi);
+
+	mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
 	return 0;
 }
 
