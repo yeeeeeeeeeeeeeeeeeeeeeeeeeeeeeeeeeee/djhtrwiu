@@ -18,3 +18,7 @@
 		     "google,grogu", "mediatek,mt8189";
 	chassis-type = "laptop";
 };
+
+&touchscreen_elan {
+	status = "okay";
+};
