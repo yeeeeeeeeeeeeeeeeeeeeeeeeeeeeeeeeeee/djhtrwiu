@@ -487,3 +487,7 @@
 &xhci0 {
 	status = "okay";
 };
+
+&mt6359_vcn33_1_bt_ldo_reg {
+	off-on-delay-us = <20000>;
+};

@@ -945,6 +945,48 @@ static struct mt6359_regulator_info mt6359p_regulators[] = {
 			  MT6359_RG_LDO_VSRAM_OTHERS_SSHUB_VOSEL_SHIFT),
 };
 
+static int parse_dts_for_desc(struct device *dev,
+	struct mt6359_regulator_info * mt6359_info)
+{
+	struct device_node *child;
+	u32 off_on_delay;
+	int ret = -1,i = 0;
+	struct device_node * pmic_np = NULL;
+	struct device_node * regulators_np = NULL;
+	struct mt6359_regulator_info * info = NULL;
+	const char *name = NULL;
+	if(dev == NULL || mt6359_info == NULL) {
+		dev_err(dev,"%s invalid param.",__func__);
+	}
+	info = mt6359_info;
+	pmic_np = dev->parent->of_node;
+	regulators_np = of_get_child_by_name(pmic_np, "regulators");
+	if (!regulators_np) {
+		dev_err(dev, "No regulators node found\n");
+		return -ENODEV;
+	}
+    for_each_child_of_node(regulators_np, child) {
+		of_property_read_string(child, "regulator-name", &name);
+		ret = of_property_read_u32(child, "off-on-delay-us", &off_on_delay);
+		if(ret == 0 && off_on_delay > 0) {
+			for (i = 0,info = mt6359_info; i < MT6359_MAX_REGULATOR; i++, info++) {
+				if(info == NULL || child->name == NULL) {
+					dev_err(dev,"%s invalid param.",__func__);
+					return -EINVAL;
+				}
+				if(strcmp(info->desc.of_match, child->name) == 0) {
+					info->desc.off_on_delay = off_on_delay;
+					dev_info(dev,"%s found Regulator node '%s': set off-on-delay = %u us\n",
+						__func__,child->name, off_on_delay);
+					break;
+				}
+			}
+		}
+	}
+
+	return 0;
+}
+
 static int mt6359_regulator_probe(struct platform_device *pdev)
 {
 	struct mt6397_chip *mt6397 = dev_get_drvdata(pdev->dev.parent);
@@ -952,7 +994,6 @@ static int mt6359_regulator_probe(struct platform_device *pdev)
 	struct regulator_dev *rdev;
 	struct mt6359_regulator_info *mt6359_info;
 	int i, hw_ver, ret;
-
 	ret = regmap_read(mt6397->regmap, MT6359P_HWCID, &hw_ver);
 	if (ret)
 		return ret;
@@ -962,6 +1003,7 @@ static int mt6359_regulator_probe(struct platform_device *pdev)
 	else
 		mt6359_info = mt6359_regulators;
 
+	parse_dts_for_desc(&pdev->dev, mt6359_info);
 	config.dev = mt6397->dev;
 	config.regmap = mt6397->regmap;
 	for (i = 0; i < MT6359_MAX_REGULATOR; i++, mt6359_info++) {
@@ -970,6 +1012,8 @@ static int mt6359_regulator_probe(struct platform_device *pdev)
 		if (IS_ERR(rdev)) {
 			dev_err(&pdev->dev, "failed to register %s\n", mt6359_info->desc.name);
 			return PTR_ERR(rdev);
+		} else {
+			pr_err("%s %s : off-on-delay :%d ",__func__,mt6359_info->desc.of_match,mt6359_info->desc.off_on_delay);
 		}
 	}
 
