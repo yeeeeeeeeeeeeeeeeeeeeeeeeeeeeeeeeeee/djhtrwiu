@@ -5434,11 +5434,13 @@ static int spi_hid_of_power_down(struct spihid_ops *ops)
 	if (!conf->supply_enabled)
 		return 0;
 
-	ret = regulator_disable(conf->supply);
-	if (ret == 0)
-		conf->supply_enabled = false;
-
-	return ret;
+	if(conf->supply) {
+		ret = regulator_disable(conf->supply);
+		if (ret == 0)
+			conf->supply_enabled = false;
+		return ret;
+	}
+	return 0;
 }
 
 static int spi_hid_of_power_up(struct spihid_ops *ops)
@@ -5576,25 +5578,25 @@ err:
 	return ret;
 }
 
-const struct of_device_id spi_hid_of_match[] = {
-	{ .compatible = "hid-over-spi" },
+const struct of_device_id ilitek_spi_hid_match[] = {
+	{ .compatible = "tchip,ilitek" },
 	{},
 };
 MODULE_DEVICE_TABLE(of, spi_hid_of_match);
 
 static const struct spi_device_id spi_hid_of_id_table[] = {
 	{ "hid", 0 },
-	{ "hid-over-spi", 0 },
+	{ "tchip,ilitek", 0 },
 	{ },
 };
 MODULE_DEVICE_TABLE(spi, spi_hid_of_id_table);
 
 static struct spi_driver spi_hid_of_driver = {
 	.driver = {
-		.name	= "spi_hid_of",
+		.name	= "tchip,ilitek",
 		.owner	= THIS_MODULE,
 		.pm	= &spi_hid_core_pm,
-		.of_match_table = of_match_ptr(spi_hid_of_match),
+		.of_match_table = of_match_ptr(ilitek_spi_hid_match),
 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 	.probe		= spi_hid_of_probe,

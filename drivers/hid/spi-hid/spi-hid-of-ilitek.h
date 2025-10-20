@@ -98,7 +98,7 @@
 
 /* define names and paths for the variety of tp modules */
 #define DEF_FW_FILP_PATH		"/sdcard/ILITEK_FW"
-#define DEF_FW_REQUEST_PATH "ILITEK_FW.hex"
+#define DEF_FW_REQUEST_PATH "ilitek_fff1.bin"
 extern unsigned char CTPM_FW_DEF[];
 
 #define ILITEK_IOCTL_MAGIC 				100
