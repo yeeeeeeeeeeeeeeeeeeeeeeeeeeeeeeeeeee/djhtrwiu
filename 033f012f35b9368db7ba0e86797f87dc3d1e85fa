@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5414a6e_95dd2d56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:12:40Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: arm64: dts: mt8189-skywalker-obiwan: Add off-on-delay-us for pp3300_tchscr_x\n```",
+      "revId": "033f012f35b9368db7ba0e86797f87dc3d1e85fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8365368e_f3a66bfc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:12:40Z",
+      "side": 1,
+      "message": "We tagged this as `pp3300_tchscr_x` in `mt8189-skywalker.dtsi`, and it\u0027s better to reference that name here.",
+      "range": {
+        "startLine": 491,
+        "startChar": 1,
+        "endLine": 491,
+        "endChar": 26
+      },
+      "revId": "033f012f35b9368db7ba0e86797f87dc3d1e85fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
