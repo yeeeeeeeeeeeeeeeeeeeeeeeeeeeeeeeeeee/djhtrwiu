@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac4bf85_3738fdfe",
+        "filename": "Documentation/devicetree/bindings/regulator/regulator.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-22T07:16:14Z",
+      "side": 1,
+      "message": "This should be updated in a separate patch. Also, currently we only support this in mt6359 driver, so shouldn\u0027t put it here.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "b5480c745886f72b2a63d89acba883a9704d0c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
