@@ -22,6 +22,30 @@
       },
       "revId": "b5480c745886f72b2a63d89acba883a9704d0c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c561066_c6ef7bc5",
+        "filename": "Documentation/devicetree/bindings/regulator/regulator.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bac4bf85_3738fdfe",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "b5480c745886f72b2a63d89acba883a9704d0c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
