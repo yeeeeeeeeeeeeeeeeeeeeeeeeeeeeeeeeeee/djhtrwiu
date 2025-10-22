@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5441eb1_047db3f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-10-22T21:25:19Z",
+      "side": 1,
+      "message": "nits.",
+      "revId": "94d698b4d6ca1ac919a1beb8e8cdc72cd4107253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9d19a8_e95ef283",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-10-22T21:25:19Z",
+      "side": 1,
+      "message": "To be compliant with CL that remove lock in probe.\n```suggestion\n\t/* Proceed only if reset is not in progress */\n```",
+      "revId": "94d698b4d6ca1ac919a1beb8e8cdc72cd4107253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f2bf66_4289bc74",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-10-22T21:25:19Z",
+      "side": 1,
+      "message": "```suggestion\n\t/* Proceed only if reset is not in progress */\n```",
+      "revId": "94d698b4d6ca1ac919a1beb8e8cdc72cd4107253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
