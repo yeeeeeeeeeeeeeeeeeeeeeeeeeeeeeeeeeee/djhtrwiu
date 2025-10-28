@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0380a0_35f71f20",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2025-10-28T06:15:18Z",
+      "side": 1,
+      "message": "Did we test this? \n\nAFAICT, the current implemented solution, toggles the touchpad surface on/off at open only.",
+      "revId": "4e0f45eef3c4de4e0dcd87bdc2a51688ec28ab9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
