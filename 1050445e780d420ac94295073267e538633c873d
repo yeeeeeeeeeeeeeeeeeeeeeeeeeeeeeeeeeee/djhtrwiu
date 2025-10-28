@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04472ef5_5681f455",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-10-28T06:53:39Z",
+      "side": 1,
+      "message": "AUI sdp is send to let sink know how audio info.\nIf Audio channels and audio sample rate is 0, means no audio output, so no need aui sdp.",
+      "parentUuid": "017e234e_e64656f7",
+      "range": {
+        "startLine": 11,
+        "startChar": 46,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "1050445e780d420ac94295073267e538633c873d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b54f470_deb57b61",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd186cf2_26c529f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-10-28T06:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b54f470_deb57b61",
+      "revId": "1050445e780d420ac94295073267e538633c873d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb8722bf_cab3241c",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-10-28T06:38:20Z",
       "side": 1,
       "message": "The literal meaning here looks weird to me. It looks like even when `audio_enable` is true, it still can be muted.",
+      "range": {
+        "startLine": 4603,
+        "startChar": 0,
+        "endLine": 4609,
+        "endChar": 3
+      },
+      "revId": "1050445e780d420ac94295073267e538633c873d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b84bf6_dc270cb8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4609,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-10-28T06:53:39Z",
+      "side": 1,
+      "message": "mtk_dp-\u003eaudio_enable means audio function enable.\nIt mute when channels and sample_rate are 0.\nUntil audio module to config non-zero and correct ch and sample_rate, it will un-mute audio.",
+      "parentUuid": "fb8722bf_cab3241c",
       "range": {
         "startLine": 4603,
         "startChar": 0,
