@@ -34,6 +34,24 @@
       "parentUuid": "2c0380a0_35f71f20",
       "revId": "4e0f45eef3c4de4e0dcd87bdc2a51688ec28ab9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f173b420_8bd04bc3",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2025-10-28T13:54:05Z",
+      "side": 1,
+      "message": "I tested it, but mostly just to ensure the proper code paths were reached, as I don\u0027t believe there\u0027s a way to validate if a reset happened and the original issue doesn\u0027t reproduce reliably on the redrix device that I have.\n\nThis turns the touchpad surface off on close and on when the lid reopens. When I tried just doing the on/off cycle even with the sleep, the kernel would crash.\n\nI thought since it was still going through an on/off cycle we\u0027d still be triggering the reset as expected.",
+      "parentUuid": "d2e73ac3_bea406fd",
+      "revId": "4e0f45eef3c4de4e0dcd87bdc2a51688ec28ab9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
