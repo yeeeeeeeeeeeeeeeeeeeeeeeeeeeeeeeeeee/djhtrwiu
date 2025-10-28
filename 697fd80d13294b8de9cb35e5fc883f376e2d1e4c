@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665b8b51_72d3aee6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4613,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-28T07:59:04Z",
+      "side": 1,
+      "message": "Does this mean mtk_dp_audio_hw_params_v2 and mtk_dp_audio_trigger_work actually handle audio related stuff properly and nothing needed in atomic disable?",
+      "range": {
+        "startLine": 4598,
+        "startChar": 0,
+        "endLine": 4613,
+        "endChar": 2
+      },
+      "revId": "697fd80d13294b8de9cb35e5fc883f376e2d1e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
