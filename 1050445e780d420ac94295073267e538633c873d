@@ -128,6 +128,30 @@
       },
       "revId": "1050445e780d420ac94295073267e538633c873d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594b458a_3c5ed611",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4609,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-28T07:57:29Z",
+      "side": 1,
+      "message": "Just to confirm: When the last argument of `mtk_dp_audio_mute_v2` is `false`, it means \"unmute\" the audio channel, right?",
+      "parentUuid": "f1b84bf6_dc270cb8",
+      "range": {
+        "startLine": 4603,
+        "startChar": 0,
+        "endLine": 4609,
+        "endChar": 3
+      },
+      "revId": "1050445e780d420ac94295073267e538633c873d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
