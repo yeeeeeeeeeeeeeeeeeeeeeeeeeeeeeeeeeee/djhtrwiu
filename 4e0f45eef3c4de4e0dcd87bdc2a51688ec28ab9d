@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b3eb7c_46a48c78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2025-10-28T22:24:26Z",
+      "side": 1,
+      "message": "formatting nits for upstream version (though I guess you just haven\u0027t run the linter yet):\n - use tabs instead of spaces for indentation\n - character width limit is 80, accounting for 8 character tabs\n - https://docs.kernel.org/process/coding-style.html",
+      "revId": "4e0f45eef3c4de4e0dcd87bdc2a51688ec28ab9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c0380a0_35f71f20",
