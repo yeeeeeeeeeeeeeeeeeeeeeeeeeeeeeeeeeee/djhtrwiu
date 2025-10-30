@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0e6aa5_369f7b45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-10-30T03:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902e1203_8dd7f935",
+      "revId": "fd5f3b417c4998d3d2ad0540059534e47f0694b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "291ec10a_f3aad59b",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-30T03:24:57Z",
       "side": 1,
       "message": "Not familiar with the spec. Does checking ch greater than 0 make more sense?\n```suggestion\n\tif (ch \u003e 0)\n\t\tSDP_DB[0x0] \u003d 0x10 | (ch - 1);\n\telse\n\t\tSDP_DB[0x0] \u003d 0x10;\n```",
+      "range": {
+        "startLine": 2322,
+        "startChar": 1,
+        "endLine": 2325,
+        "endChar": 21
+      },
+      "revId": "fd5f3b417c4998d3d2ad0540059534e47f0694b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd23148_0b5f0bb7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-10-30T03:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291ec10a_f3aad59b",
       "range": {
         "startLine": 2322,
         "startChar": 1,
