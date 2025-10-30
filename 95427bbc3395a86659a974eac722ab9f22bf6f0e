@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5546f4e_27749467",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-10-30T03:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b6cdc1_3e2c0052",
+      "range": {
+        "startLine": 2322,
+        "startChar": 1,
+        "endLine": 2322,
+        "endChar": 33
+      },
+      "revId": "95427bbc3395a86659a974eac722ab9f22bf6f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f0181c_78636a67",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-29T08:51:44Z",
       "side": 1,
       "message": "This is just `0`. I know it\u0027s for style purpose, but it still looks weird to me.",
+      "range": {
+        "startLine": 2354,
+        "startChar": 16,
+        "endLine": 2354,
+        "endChar": 25
+      },
+      "revId": "95427bbc3395a86659a974eac722ab9f22bf6f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363618ae_03da3620",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-10-30T03:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f0181c_78636a67",
       "range": {
         "startLine": 2354,
         "startChar": 16,
