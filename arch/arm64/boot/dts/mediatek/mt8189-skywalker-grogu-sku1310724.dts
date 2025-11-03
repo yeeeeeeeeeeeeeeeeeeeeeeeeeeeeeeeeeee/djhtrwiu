@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2025 Google Inc.
+ */
+/dts-v1/;
+#include "mt8189-skywalker-grogu.dtsi"
+
+/ {
+	model = "Google Grogu sku1310724 board";
+	compatible = "google,grogu-sku1310724", "google,grogu-sku1310725",
+		     "google,grogu-sku1310726", "google,grogu-sku1310727",
+		     "google,grogu-sku1310736", "google,grogu-sku1310737",
+		     "google,grogu-sku1310738", "google,grogu-sku1310739",
+		     "google,grogu-sku1310748", "google,grogu-sku1310749",
+		     "google,grogu-sku1310750", "google,grogu-sku1310751",
+		     "google,grogu-sku1310760", "google,grogu-sku1310761",
+		     "google,grogu-sku1310762", "google,grogu-sku1310763",
+		     "google,grogu-sku1310772", "google,grogu-sku1310773",
+		     "google,grogu-sku1310774", "google,grogu-sku1310775",
+		     "google,grogu-sku1310784", "google,grogu-sku1310785",
+		     "google,grogu-sku1310786", "google,grogu-sku1310787",
+		     "google,grogu-sku1310796", "google,grogu-sku1310797",
+		     "google,grogu-sku1310798", "google,grogu-sku1310799",
+		     "google,grogu-sku1310808", "google,grogu-sku1310809",
+		     "google,grogu-sku1310810", "google,grogu-sku13108111",
+		     "google,grogu", "mediatek,mt8189";
+	chassis-type = "laptop";
+};
+
+&touchscreen_elan {
+	status = "okay";
+};
