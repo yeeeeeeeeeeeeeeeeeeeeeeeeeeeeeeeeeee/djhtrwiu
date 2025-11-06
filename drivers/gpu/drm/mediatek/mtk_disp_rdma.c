@@ -45,6 +45,7 @@
 #define MEM_MODE_INPUT_SWAP				BIT(8)
 #define DISP_RDMA_MEM_SRC_PITCH			0x002c
 #define DISP_RDMA_MEM_GMC_SETTING_0		0x0030
+#define DISP_RDMA_MEM_GMC_SETTING_1		0x0034
 #define DISP_REG_RDMA_FIFO_CON			0x0040
 #define RDMA_FIFO_UNDERFLOW_EN				BIT(31)
 #define RDMA_FIFO_PSEUDO_SIZE(bytes)			(((bytes) / 16) << 16)
@@ -74,6 +75,10 @@ struct mtk_disp_rdma_data {
 	const u32 *formats;
 	size_t num_formats;
 	unsigned int threshold;
+	unsigned int pre_ultra_low_us;
+	unsigned int pre_ultra_high_us;
+	unsigned int ultra_low_us;
+	unsigned int ultra_high_us;
 };
 
 /*
@@ -191,7 +196,49 @@ void mtk_rdma_config(struct device *dev, unsigned int width,
 	unsigned int reg;
 	struct mtk_disp_rdma *rdma = dev_get_drvdata(dev);
 	u32 rdma_fifo_size;
+	unsigned int FP = 1000;
+	unsigned long long consume_rate = 0; /* 100 times */
+	unsigned int Bpp = 0;
+	unsigned int pre_ultra_high;
+	unsigned int pre_ultra_low;
+	unsigned int ultra_high;
+	unsigned int ultra_low;
+	unsigned int val;
 
+	switch (bpc) {
+	case 8:
+		/* 888 */
+		Bpp = 3;
+		break;
+	case 5:
+		/* 565 */
+		Bpp = 2;
+		break;
+	case 6:
+		/* 666 */
+		Bpp = 3;
+		break;
+	default:
+		/* 888 */
+		Bpp = 3;
+		break;
+	}
+
+	consume_rate = width * height * vrefresh * Bpp;
+	do_div(consume_rate, 1000);
+	consume_rate *= 125;
+	do_div(consume_rate, 16 * 1000);
+
+	/* RDMA golden setting calculation */
+	/* DISP_RDMA_MEM_GMC_SETTING_0 */
+	pre_ultra_low =
+		DIV_ROUND_UP(consume_rate * (rdma->data->pre_ultra_low_us), FP);
+	pre_ultra_high =
+		DIV_ROUND_UP(consume_rate * (rdma->data->pre_ultra_high_us), FP);
+	/* DISP_RDMA_MEM_GMC_SETTING_1 */
+	ultra_low =
+		DIV_ROUND_UP(consume_rate * (rdma->data->ultra_low_us), FP);
+	ultra_high = pre_ultra_low;
 	mtk_ddp_write_mask(cmdq_pkt, width, &rdma->cmdq_reg, rdma->regs,
 			   DISP_REG_RDMA_SIZE_CON_0, 0xfff);
 	mtk_ddp_write_mask(cmdq_pkt, height, &rdma->cmdq_reg, rdma->regs,
@@ -216,6 +263,11 @@ void mtk_rdma_config(struct device *dev, unsigned int width,
 	      RDMA_FIFO_PSEUDO_SIZE(rdma_fifo_size) |
 	      RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
 	mtk_ddp_write(cmdq_pkt, reg, &rdma->cmdq_reg, rdma->regs, DISP_REG_RDMA_FIFO_CON);
+
+	val = pre_ultra_low + (pre_ultra_high << 16);
+	mtk_ddp_write(cmdq_pkt, val, &rdma->cmdq_reg, rdma->regs, DISP_RDMA_MEM_GMC_SETTING_0);
+	val = ultra_low + (ultra_high << 16);
+	mtk_ddp_write(cmdq_pkt, val, &rdma->cmdq_reg, rdma->regs, DISP_RDMA_MEM_GMC_SETTING_1);
 }
 
 static unsigned int rdma_fmt_convert(struct mtk_disp_rdma *rdma,
@@ -419,6 +471,10 @@ static const struct mtk_disp_rdma_data mt8189_rdma_driver_data = {
 	.fifo_size = 2200,
 	.formats = mt8173_formats,
 	.num_formats = ARRAY_SIZE(mt8173_formats),
+	.pre_ultra_low_us = 250,
+	.pre_ultra_high_us = 260,
+	.ultra_low_us = 230,
+	.ultra_high_us = 250,
 };
 
 static const struct of_device_id mtk_disp_rdma_driver_dt_match[] = {
