@@ -2641,6 +2641,7 @@ void mtk_dp_dsc_set_pps_v2(struct mtk_dp *mtk_dp,
 		const enum dp_encoder_id encoder_id, union dp_pps *pps, bool enable)
 {
 	u8 hb[4] = {0x0, 0x10, 0x7F, 0x0};
+	u8 db[32] = {0};
 	int i;
 
 	for (i = 0; i < 128; i += 8)
@@ -2655,6 +2656,13 @@ void mtk_dp_dsc_set_pps_v2(struct mtk_dp *mtk_dp,
 	mtk_dp_spkg_sdp_v2(mtk_dp, encoder_id, enable, DP_SDP_PKG_PPS1, hb, pps->pps_raw + 32);
 	mtk_dp_spkg_sdp_v2(mtk_dp, encoder_id, enable, DP_SDP_PKG_PPS2, hb, pps->pps_raw + 64);
 	mtk_dp_spkg_sdp_v2(mtk_dp, encoder_id, enable, DP_SDP_PKG_PPS3, hb, pps->pps_raw + 96);
+
+	hb[0] = 0x0;
+	hb[1] = 0x07;
+	hb[2] = 0x01;
+	hb[3] = 0x01;
+
+	mtk_dp_spkg_sdp_v2(mtk_dp, encoder_id, enable, DP_SDP_PKG_VSC, hb, db);
 }
 
 void mtk_dp_dsc_pps_send_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
@@ -3707,6 +3715,7 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	struct videomode vm = {0};
 	int con_id;
 	u8 data;
+	bool mst_dsc = false;
 
 	if (!mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "[DPTX] %s, DP is not ready\n", __func__);
@@ -3784,6 +3793,18 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	}
 
 	if (mtk_dp->mst_enable) {
+		for (enc_id = 0; enc_id < DP_ENCODER_ID_MAX; enc_id++) {
+			con_id = encoder_id_to_con_id(mtk_dp, enc_id, DRM_DP_MST);
+			if ((con_id >= 0) &&
+			    (mtk_dp->mtk_con[con_id]->connector.status == connector_status_connected))
+				mst_dsc |= mtk_dp->dsc_enable[enc_id];
+		}
+        
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+						      DP_DECOMPRESSION_EN,
+						      mst_dsc);
+
 		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
 		if (con_id < 0)
 			return;
