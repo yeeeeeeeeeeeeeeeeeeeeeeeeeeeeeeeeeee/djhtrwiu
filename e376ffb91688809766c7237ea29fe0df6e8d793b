@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand why you abandoned CL:7117758 and created an identical CL here.",
       "revId": "e376ffb91688809766c7237ea29fe0df6e8d793b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cccf335_a0d4dcdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-11-10T06:20:44Z",
+      "side": 1,
+      "message": "The older CL was submitted wrong for the initalization. Therefore, I abandoned it and re-upload new one. Thanks.",
+      "parentUuid": "f4f63b7d_440b2e3e",
+      "revId": "e376ffb91688809766c7237ea29fe0df6e8d793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
