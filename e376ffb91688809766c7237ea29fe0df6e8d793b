@@ -52,6 +52,23 @@
       "parentUuid": "3cccf335_a0d4dcdc",
       "revId": "e376ffb91688809766c7237ea29fe0df6e8d793b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b719ba6_0ed47693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-10T07:13:56Z",
+      "side": 1,
+      "message": "- Again, this should be upstreamed first.\n- Please don\u0027t add Tzung-Bi to the reviewers directly. Our team (i.e., me, Hsin-Te, and other Google folks you\u0027re familiar with) should review the patch first before reaching out to the kernel team. Then, we should add chromeos-kernel-owners-reivews@google.com instead, so the review will be automatically load-balanced to their team.",
+      "revId": "e376ffb91688809766c7237ea29fe0df6e8d793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
