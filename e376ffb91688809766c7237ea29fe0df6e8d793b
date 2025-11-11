@@ -69,6 +69,24 @@
       "message": "- Again, this should be upstreamed first.\n- Please don\u0027t add Tzung-Bi to the reviewers directly. Our team (i.e., me, Hsin-Te, and other Google folks you\u0027re familiar with) should review the patch first before reaching out to the kernel team. Then, we should add chromeos-kernel-owners-reivews@google.com instead, so the review will be automatically load-balanced to their team.",
       "revId": "e376ffb91688809766c7237ea29fe0df6e8d793b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30381c6_a5efd58d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-11-11T01:47:51Z",
+      "side": 1,
+      "message": "Hi Pin-yen, Thanks for your suggestion.\n- Once I had been upstreamed the patches by command \"patman\" successfully, what should I do for the next steps? \n- Might I know this CL could be still use or would be abandon later?",
+      "parentUuid": "3b719ba6_0ed47693",
+      "revId": "e376ffb91688809766c7237ea29fe0df6e8d793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
