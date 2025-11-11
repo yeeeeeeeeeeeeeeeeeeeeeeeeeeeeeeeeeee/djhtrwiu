@@ -87,6 +87,24 @@
       "parentUuid": "3b719ba6_0ed47693",
       "revId": "e376ffb91688809766c7237ea29fe0df6e8d793b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8960fe_d128e2bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T03:51:52Z",
+      "side": 1,
+      "message": "Hi Daniel,\nThanks for working on upstreaming this patch. I\u0027ll leave some comments on the mailing list, and please pull them down as FROMLIST patches after those comments are resolved. See https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#how-do-i-backport-an-upstream-patch for more details about this.\n\nRegarding this CL, you can keep this entry for the future FROMLIST version. Gerrit uses the Change-Id as the CL identifier. So, if you copy the Change-Id to the new version and upload it to Gerrit, it will be a new patchset of this CL.",
+      "parentUuid": "c30381c6_a5efd58d",
+      "revId": "e376ffb91688809766c7237ea29fe0df6e8d793b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
