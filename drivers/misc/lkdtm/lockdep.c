@@ -8,6 +8,7 @@
 #include <linux/cleanup.h>
 #include <linux/irqflags.h>
 #include <linux/mutex.h>
+#include <linux/sched.h>
 #include <linux/spinlock.h>
 #include <linux/srcu.h>
 
