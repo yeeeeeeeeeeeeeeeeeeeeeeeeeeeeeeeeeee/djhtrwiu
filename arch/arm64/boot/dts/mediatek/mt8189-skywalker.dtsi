@@ -1603,7 +1603,6 @@ ap_i2c_tchpad: &i2c7 {
 	mmc-hs200-1_8v;
 	mmc-hs400-1_8v;
 	mmc-hs400-enhanced-strobe;
-	supports-cqe;
 	cap-mmc-hw-reset;
 	no-sdio;
 	no-sd;
