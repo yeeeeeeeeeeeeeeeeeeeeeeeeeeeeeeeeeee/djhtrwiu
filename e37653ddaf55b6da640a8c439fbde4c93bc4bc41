@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262720ea_4c561d04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-11-20T11:46:30Z",
+      "side": 1,
+      "message": "jedi",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "e37653ddaf55b6da640a8c439fbde4c93bc4bc41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9d5bad_df5455b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-11-20T11:46:30Z",
+      "side": 1,
+      "message": "upstream",
+      "revId": "e37653ddaf55b6da640a8c439fbde4c93bc4bc41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
