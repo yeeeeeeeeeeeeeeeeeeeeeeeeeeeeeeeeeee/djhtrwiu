@@ -8,9 +8,9 @@
 #include <drm/drm_print.h>
 #include <linux/clk.h>
 #include <linux/component.h>
-#include <linux/of_platform.h>
-#include <linux/of_device.h>
 #include <linux/of_address.h>
+#include <linux/of_device.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/reset.h>
@@ -18,11 +18,10 @@
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk-mutex.h>
 
-#include "mtk_disp_outproc.h"
-#include "mtk_disp_blender.h"
-#include "mtk_disp_drv.h"
 #include "mtk_crtc.h"
 #include "mtk_ddp_comp.h"
+#include "mtk_disp_blender.h"
+#include "mtk_disp_drv.h"
 #include "mtk_drm_drv.h"
 
 enum mtk_ovlsys_adaptor_comp_type {
@@ -278,7 +277,6 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 	struct device *exdma;
 	struct device *blender;
 	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
-	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "idx:%d enable:%d fmt:0x%x addr:0x%pad fb_w:%d {%d,%d,%d,%d}\n",
 			     idx, pending->enable, pending->format,
@@ -296,20 +294,8 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 		return;
 	}
 
-	if (!pending->enable || pending->height == 0 || pending->width == 0 ||
-	    pending->x > priv->max_size || pending->y > priv->max_size) {
-		pending->enable = false;
-		mtk_disp_exdma_stop(exdma, cmdq_pkt);
-		mtk_disp_blender_layer_config(blender, state, cmdq_pkt);
-		return;
-	}
-
-	mtk_disp_exdma_config(exdma, state, cmdq_pkt);
-
+	mtk_disp_exdma_layer_config(exdma, state, cmdq_pkt);
 	mtk_disp_blender_layer_config(blender, state, cmdq_pkt);
-
-	mtk_disp_exdma_start(exdma, cmdq_pkt);
-	mtk_disp_blender_start(blender, cmdq_pkt);
 }
 
 size_t mtk_ovlsys_adaptor_crc_cnt(struct device *dev)
@@ -353,29 +339,14 @@ void mtk_ovlsys_adaptor_config(struct device *dev, unsigned int w,
 {
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 	int i;
-	int blender_idx = 0;
 
-	for (i = 0; i < priv->path_size; i++) {
-		enum mtk_disp_blender_layer blender;
+	for (i = 0; i < priv->layer_nr; i++)
+		mtk_disp_blender_config(priv->ovl_adaptor_comp[priv->path[i * 2 + 1]], w, h,
+					i == (priv->layer_nr - 1),
+					i == 0, cmdq_pkt);
 
-		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER) {
-			blender_idx++;
-			if (priv->layer_nr == 1)
-				blender = SINGLE_BLENDER;
-			else if (blender_idx == 1)
-				blender = FIRST_BLENDER;
-			else if (blender_idx == priv->layer_nr)
-				blender = LAST_BLENDER;
-			else
-				blender = OTHERS;
-
-			mtk_disp_blender_config(priv->ovl_adaptor_comp[priv->path[i]], w, h,
-						vrefresh, bpc, blender, cmdq_pkt);
-		} else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_OUTPROC) {
-			mtk_disp_outproc_config(priv->ovl_adaptor_comp[priv->path[i]], w, h,
-						vrefresh, bpc, cmdq_pkt);
-		}
-	}
+	mtk_disp_outproc_config(priv->ovl_adaptor_comp[priv->path[i * 2]], w, h,
+				vrefresh, bpc);
 }
 
 int mtk_ovlsys_adaptor_layer_check(struct device *dev,
@@ -398,9 +369,9 @@ void mtk_ovlsys_adaptor_start(struct device *dev)
 
 	for (i = 0; i < priv->path_size; i++) {
 		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_EXDMA)
-			mtk_disp_exdma_start(priv->ovl_adaptor_comp[priv->path[i]], NULL);
+			mtk_disp_exdma_start(priv->ovl_adaptor_comp[priv->path[i]]);
 		else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER)
-			mtk_disp_blender_start(priv->ovl_adaptor_comp[priv->path[i]], NULL);
+			mtk_disp_blender_start(priv->ovl_adaptor_comp[priv->path[i]]);
 		else
 			mtk_disp_outproc_start(priv->ovl_adaptor_comp[priv->path[i]]);
 	}
@@ -413,9 +384,9 @@ void mtk_ovlsys_adaptor_stop(struct device *dev)
 
 	for (i = 0; i < priv->path_size; i++) {
 		if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_EXDMA)
-			mtk_disp_exdma_stop(priv->ovl_adaptor_comp[priv->path[i]], NULL);
+			mtk_disp_exdma_stop(priv->ovl_adaptor_comp[priv->path[i]]);
 		else if (get_type(priv->path[i]) == OVLSYS_ADAPTOR_TYPE_BLENDER)
-			mtk_disp_blender_stop(priv->ovl_adaptor_comp[priv->path[i]], NULL);
+			mtk_disp_blender_stop(priv->ovl_adaptor_comp[priv->path[i]]);
 		else
 			mtk_disp_outproc_stop(priv->ovl_adaptor_comp[priv->path[i]]);
 	}
