@@ -40,6 +40,7 @@ struct mtk_crtc_crc {
 	struct cmdq_client_reg *cmdq_reg;
 	struct cmdq_client cmdq_client;
 	struct cmdq_pkt cmdq_handle;
+	bool crc_opened;
 #endif
 };
 
@@ -135,6 +136,7 @@ void mtk_crtc_create_crc_cmdq(struct mtk_crtc_crc *crc, struct mtk_crtc *data);
 void mtk_crtc_stop_crc_cmdq(struct mtk_crtc_crc *crc);
 void mtk_crtc_start_crc_cmdq(struct mtk_crtc_crc *crc);
 void mtk_crtc_read_crc(struct mtk_crtc_crc *crc);
+bool mtk_crtc_crc_opended(struct mtk_crtc_crc *crc);
 #endif
 
 #endif /* MTK_CRTC_H */

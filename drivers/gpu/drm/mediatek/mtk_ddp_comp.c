@@ -158,7 +158,7 @@ static void mtk_od_config(struct device *dev, unsigned int w,
 
 	mtk_ddp_write(cmdq_pkt, w << 16 | h, &priv->cmdq_reg, priv->regs, DISP_REG_OD_SIZE);
 	mtk_ddp_write(cmdq_pkt, OD_RELAYMODE, &priv->cmdq_reg, priv->regs, DISP_REG_OD_CFG);
-	mtk_dither_set_common(priv->regs, &priv->cmdq_reg, MTK_DEFAULT_MAX_BPC, bpc,
+	mtk_dither_set_default(priv->regs, &priv->cmdq_reg, MTK_DEFAULT_MAX_BPC, bpc,
 			      DISP_REG_OD_CFG, OD_DITHERING, cmdq_pkt);
 }
 
@@ -303,6 +303,7 @@ static const struct mtk_ddp_comp_funcs ddp_dither = {
 	.crc_reset = mtk_dither_crc_reset,
 	.crc_attach = mtk_dither_crc_attach,
 	.crc_detach = mtk_dither_crc_detach,
+	.crc_opened = mtk_dither_is_crc_opened,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dpi = {
@@ -387,6 +388,13 @@ static const struct mtk_ddp_comp_funcs ddp_ovl = {
 	.get_blend_modes = mtk_ovl_get_blend_modes,
 	.get_formats = mtk_ovl_get_formats,
 	.get_num_formats = mtk_ovl_get_num_formats,
+	.crc_cnt = mtk_ovl_crc_cnt,
+	.crc_entry = mtk_ovl_crc_entry,
+	.crc_read = mtk_ovl_crc_read,
+	.crc_reset = mtk_ovl_crc_reset,
+	.crc_attach = mtk_ovl_crc_attach,
+	.crc_detach = mtk_ovl_crc_detach,
+	.crc_opened = mtk_ovl_is_crc_opened,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_ovlsys_adaptor = {

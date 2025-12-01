@@ -113,6 +113,7 @@ struct mtk_ddp_comp_funcs {
 	void (*crc_reset)(struct device *dev, struct cmdq_pkt *cmdq_pkt);
 	void (*crc_attach)(struct device *dev, struct mtk_crtc *data);
 	void (*crc_detach)(struct device *dev);
+	void (*crc_opened)(struct device *dev, bool data);
 	void (*get_dsc_info)(struct device *dev, struct dsc_info *dsc_info);
 	void (*set_dsc_info)(struct device *dev, const struct dsc_info *dsc_info);
 	void (*fifo_sel)(struct device *dev, struct device *mmsys_dev, unsigned int id);
