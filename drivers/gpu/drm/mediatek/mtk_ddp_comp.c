@@ -388,6 +388,12 @@ static const struct mtk_ddp_comp_funcs ddp_ovl = {
 	.get_blend_modes = mtk_ovl_get_blend_modes,
 	.get_formats = mtk_ovl_get_formats,
 	.get_num_formats = mtk_ovl_get_num_formats,
+	.crc_cnt = mtk_ovl_crc_cnt,
+	.crc_entry = mtk_ovl_crc_entry,
+	.crc_read = mtk_ovl_crc_read,
+	.crc_reset = mtk_ovl_crc_reset,
+	.crc_attach = mtk_ovl_crc_attach,
+	.crc_detach = mtk_ovl_crc_detach,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_ovlsys_adaptor = {

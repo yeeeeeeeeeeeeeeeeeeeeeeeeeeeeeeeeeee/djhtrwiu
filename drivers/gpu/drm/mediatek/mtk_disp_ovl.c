@@ -59,6 +59,13 @@
 #define OVL_CON_RGB_SWAP	BIT(25)
 #define OVL_EN			BIT(0)
 #define OVL_OP_8BIT_MODE	BIT(4)
+#define OVL_HG_FOVL_CK_ON				BIT(8)
+#define OVL_HF_FOVL_CK_ON				BIT(10)
+#define DISP_REG_OVL_TRIG			0x0010
+#define OVL_CRC_EN					BIT(8)
+#define OVL_CRC_CLR					BIT(9)
+#define DISP_REG_OVL_CRC			0x0270
+#define OVL_CRC_OUT_MASK				GENMASK(30, 0)
 
 #define OVL_CON_CLRFMT_RGB	(1 << 12)
 #define OVL_CON_CLRFMT_ARGB8888	(2 << 12)
@@ -86,6 +93,10 @@
 #define	OVL_CON_HORZ_FLIP	BIT(10)
 
 #define OVL_COLOR_ALPHA		GENMASK(31, 24)
+
+static const u32 mt8189_ovl_crc_ofs[] = {
+	DISP_REG_OVL_CRC,
+};
 
 static inline bool is_10bit_rgb(u32 fmt)
 {
@@ -152,6 +163,8 @@ struct mtk_disp_ovl_data {
 	const u32 *formats;
 	size_t num_formats;
 	bool supports_clrfmt_ext;
+	const u32 *crc_ofs;
+	size_t crc_cnt;
 };
 
 /*
@@ -167,7 +180,65 @@ struct mtk_disp_ovl {
 	const struct mtk_disp_ovl_data	*data;
 	void				(*vblank_cb)(void *data);
 	void				*vblank_cb_data;
+	struct mtk_crtc_crc		crc;
 };
+
+size_t mtk_ovl_crc_cnt(struct device *dev)
+{
+	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	return ovl->crc.cnt;
+}
+
+u32 *mtk_ovl_crc_entry(struct device *dev)
+{
+	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	return ovl->crc.va;
+}
+
+void mtk_ovl_crc_read(struct device *dev)
+{
+	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	mtk_crtc_read_crc(&ovl->crc);
+}
+
+void mtk_ovl_crc_reset(struct device *dev, struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_disp_ovl *priv = dev_get_drvdata(dev);
+	struct mtk_crtc_crc *crc = &priv->crc;
+	u32 crc_mask = OVL_CRC_CLR | OVL_CRC_EN;
+
+	/* reset crc and clear crc start bit*/
+	mtk_ddp_write_mask(cmdq_pkt, OVL_CRC_CLR, &priv->cmdq_reg, priv->regs,
+			   crc->rst_ofs, crc_mask);
+
+	/* clear reset bit and start crc */
+	mtk_ddp_write_mask(cmdq_pkt, OVL_CRC_EN, &priv->cmdq_reg, priv->regs,
+			   crc->rst_ofs, crc_mask);
+}
+
+void mtk_ovl_crc_attach(struct device *dev, struct mtk_crtc *data)
+{
+	struct mtk_disp_ovl *priv = dev_get_drvdata(dev);
+
+	mtk_crtc_create_crc_cmdq(&priv->crc, data);
+}
+
+void mtk_ovl_crc_detach(struct device *dev)
+{
+	struct mtk_disp_ovl *priv = dev_get_drvdata(dev);
+
+	mtk_crtc_destroy_crc_cmdq(&priv->crc);
+}
+
+void mtk_ovl_is_crc_opened(struct device *dev, bool opened)
+{
+	struct mtk_disp_ovl *priv = dev_get_drvdata(dev);
+
+	priv->crc.crc_opened = opened;
+}
 
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
@@ -263,6 +334,13 @@ void mtk_ovl_start(struct device *dev)
 		writel_relaxed(reg, ovl->regs + DISP_REG_OVL_DATAPATH_CON);
 	}
 
+	if (ovl->data->crc_cnt) {
+		/* enable crc  and its related clocks */
+		writel_relaxed(OVL_CRC_EN, ovl->regs + DISP_REG_OVL_TRIG);
+		reg |= OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON;
+		mtk_crtc_start_crc_cmdq(&ovl->crc);
+	}
+
 	reg = readl(ovl->regs + DISP_REG_OVL_EN);
 	reg |= OVL_EN | OVL_OP_8BIT_MODE;
 	writel_relaxed(reg, ovl->regs + DISP_REG_OVL_EN);
@@ -271,6 +349,10 @@ void mtk_ovl_start(struct device *dev)
 void mtk_ovl_stop(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	if (ovl->crc.cnt) {
+		mtk_crtc_stop_crc_cmdq(&ovl->crc);
+	}
 
 	writel_relaxed(0x0, ovl->regs + DISP_REG_OVL_EN);
 	if (ovl->data->smi_id_en) {
@@ -660,6 +742,30 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 
 	pm_runtime_enable(dev);
 
+	/* set crc source if gce-events is set */
+	ret = of_property_read_u32_index(dev->of_node, "mediatek,gce-events", 0,
+					 &priv->crc.cmdq_event);
+	if (ret)
+		dev_dbg(dev, "failed to get gce-events for crc\n");
+	else {
+		priv->data = device_get_match_data(dev);
+		if (priv->data)
+			priv->crc.cnt = priv->data->crc_cnt;
+
+		if (priv->crc.cnt) {
+			priv->crc.ofs = priv->data->crc_ofs;
+			priv->crc.rst_ofs = DISP_REG_OVL_TRIG;
+			priv->crc.va = devm_kcalloc(dev, priv->crc.cnt, sizeof(*priv->crc.va),
+						    GFP_KERNEL);
+			if (!priv->crc.va) {
+				dev_err(dev, "failed to allocate memory for crc\n");
+				priv->crc.cnt = 0;
+			}
+
+			priv->crc.cmdq_reg = &priv->cmdq_reg;
+		}
+	}
+
 	ret = component_add(dev, &mtk_disp_ovl_component_ops);
 	if (ret) {
 		pm_runtime_disable(dev);
@@ -724,6 +830,9 @@ static const struct mtk_disp_ovl_data mt8189_ovl_driver_data = {
 	.formats = mt8195_formats,
 	.num_formats = ARRAY_SIZE(mt8195_formats),
 	.supports_clrfmt_ext = true,
+	.crc_ofs = mt8189_ovl_crc_ofs,
+	.crc_cnt = ARRAY_SIZE(mt8189_ovl_crc_ofs),
+
 };
 
 static const struct mtk_disp_ovl_data mt8192_ovl_driver_data = {
