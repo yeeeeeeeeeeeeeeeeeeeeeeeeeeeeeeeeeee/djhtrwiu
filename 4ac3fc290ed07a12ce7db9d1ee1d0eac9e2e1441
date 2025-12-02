@@ -16,6 +16,24 @@
       "message": "BTW how did you test this patch? Did you pass the test with ToT kernel + this patch + CL:7206279 ?",
       "revId": "4ac3fc290ed07a12ce7db9d1ee1d0eac9e2e1441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84d5d15_034bbbf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-12-02T09:04:27Z",
+      "side": 1,
+      "message": "yes, test pass.\ngraphics.DisplayQualityValidation.kms_plane_alpha_blend [ PASS ]",
+      "parentUuid": "ad85b996_65c1c0bc",
+      "revId": "4ac3fc290ed07a12ce7db9d1ee1d0eac9e2e1441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
