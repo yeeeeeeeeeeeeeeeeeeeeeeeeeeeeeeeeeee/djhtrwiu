@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84176a90_5588c377",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-02T07:42:38Z",
+      "side": 1,
+      "message": "Remove some redundant spaces and blank lines.\n\n```suggestion\nCHROMIUM: drm/mediatek: Update color format and blending logic\n\nRefactored the color format and blending logic in the Mediatek display\noverlay driver.\n- Corrected the color format definitions for ARGB8888 and RGBA8888.\n- Updated the blending logic to handle different pixel formats and\nblend modes.\n- Modified the enabling of the overlay to include additional\nconfiguration bits.\n\nBUG\u003db:418697181\nUPSTREAM-TASK\u003db:396344738\nTEST\u003dgraphics.DisplayQualityValidation.kms_plane_alpha_blend pass\n\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "c2d13d57f8e9bc34b0ccffc57d3c3c44074e2a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e3ad23_ca74a19f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-02T07:42:38Z",
+      "side": 1,
+      "message": "Why do we need this patch? What issue does this patch solve?",
+      "revId": "c2d13d57f8e9bc34b0ccffc57d3c3c44074e2a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18883429_e616bde1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-02T07:42:38Z",
+      "side": 1,
+      "message": "This part is a partial revert of https://patchwork.kernel.org/project/dri-devel/patch/20240620-igt-v3-9-a9d62d2e2c7e@mediatek.com/ . Are you sure this is correct?",
+      "revId": "c2d13d57f8e9bc34b0ccffc57d3c3c44074e2a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
