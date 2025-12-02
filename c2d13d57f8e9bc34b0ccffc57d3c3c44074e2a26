@@ -134,6 +134,24 @@
       "parentUuid": "18883429_e616bde1",
       "revId": "c2d13d57f8e9bc34b0ccffc57d3c3c44074e2a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8383e7aa_caf8f915",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-02T07:55:08Z",
+      "side": 1,
+      "message": "You didn\u0027t modify all the usages of them, so you changed the behavior, right?",
+      "parentUuid": "0c674cc7_2b99eebd",
+      "revId": "c2d13d57f8e9bc34b0ccffc57d3c3c44074e2a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
