@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e369e5f5_a3956529",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-03T09:38:09Z",
+      "side": 1,
+      "message": "Are you sure the value written to `DISP_REG_OVL_EN` is related to `DISP_REG_OVL_DATAPATH_CON`? They shared `reg` variable and the value of `reg` here will be affected by the previous condition.",
+      "revId": "4b2115d3795faed5fefe834230e4b1b6eb5c316a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
