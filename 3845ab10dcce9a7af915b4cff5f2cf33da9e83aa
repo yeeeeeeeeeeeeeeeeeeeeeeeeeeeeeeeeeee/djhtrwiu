@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f91d091_68d7fd63",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-03T09:55:31Z",
+      "side": 1,
+      "message": "The last question: this will affect other platforms, can you confirm that this is compatible with the other SoCs?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 50
+      },
+      "revId": "3845ab10dcce9a7af915b4cff5f2cf33da9e83aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
