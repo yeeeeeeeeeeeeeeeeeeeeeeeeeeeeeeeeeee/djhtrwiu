@@ -34,6 +34,24 @@
       "parentUuid": "e369e5f5_a3956529",
       "revId": "4b2115d3795faed5fefe834230e4b1b6eb5c316a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3af180d_cbe13c99",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-12-03T09:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b49e5d_b738a427",
+      "revId": "4b2115d3795faed5fefe834230e4b1b6eb5c316a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
