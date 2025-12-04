@@ -11259,8 +11259,14 @@ static inline bool update_newidle_cost(struct sched_domain *sd, u64 cost)
 		/*
 		 * Track max cost of a domain to make sure to not delay the
 		 * next wakeup on the CPU.
+		 *
+		 * sched_balance_newidle() bumps the cost whenever newidle
+		 * balance fails, and we don't want things to grow out of
+		 * control.  Use the sysctl_sched_migration_cost as the upper
+		 * limit, plus a litle extra to avoid off by ones.
 		 */
-		sd->max_newidle_lb_cost = cost;
+		sd->max_newidle_lb_cost =
+			min(cost, sysctl_sched_migration_cost + 200);
 		sd->last_decay_max_lb_cost = jiffies;
 	} else if (time_after(jiffies, sd->last_decay_max_lb_cost + HZ)) {
 		/*
@@ -11937,14 +11943,29 @@ static int newidle_balance(struct rq *this_rq, struct rq_flags *rf)
 
 			t1 = sched_clock_cpu(this_cpu);
 			domain_cost = t1 - t0;
+<<<<<<< HEAD   (a589ab3cfdd0e7d616ac6763b65f31579cb5fece CHROMIUM: Merge tag 'v6.1.148' into chromeos-6.1)
 			update_newidle_cost(sd, domain_cost);
 			if (!static_branch_likely(&sched_aggressive_next_balance)) {
 				sd->last_balance = jiffies;
 				update_next_balance(sd, &next_balance);
 			}
 
+||||||| BASE   (0bc96de781b4da716c8dbd248af4b26d8d8341f5 Linux 6.1.148)
+			update_newidle_cost(sd, domain_cost);
+
+=======
+>>>>>>> BRANCH (f89b6e15694c1e24f78d889b29a54d46e5267413 Linux 6.1.149)
 			curr_cost += domain_cost;
 			t0 = t1;
+
+			/*
+			 * Failing newidle means it is not effective;
+			 * bump the cost so we end up doing less of it.
+			 */
+			if (!pulled_task)
+				domain_cost = (3 * sd->max_newidle_lb_cost) / 2;
+
+			update_newidle_cost(sd, domain_cost);
 		}
 
 		/*

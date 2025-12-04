@@ -5578,8 +5578,12 @@ int hci_abort_conn_sync(struct hci_dev *hdev, struct hci_conn *conn, u8 reason)
 {
 	int err = 0;
 	u16 handle = conn->handle;
+<<<<<<< HEAD   (a589ab3cfdd0e7d616ac6763b65f31579cb5fece CHROMIUM: Merge tag 'v6.1.148' into chromeos-6.1)
 	bool disconnect = false;
 	struct hci_conn *c;
+||||||| BASE   (0bc96de781b4da716c8dbd248af4b26d8d8341f5 Linux 6.1.148)
+=======
+>>>>>>> BRANCH (f89b6e15694c1e24f78d889b29a54d46e5267413 Linux 6.1.149)
 
 	switch (conn->state) {
 	case BT_CONNECTED:
@@ -5592,14 +5596,27 @@ int hci_abort_conn_sync(struct hci_dev *hdev, struct hci_conn *conn, u8 reason)
 	case BT_CONNECT2:
 		err = hci_reject_conn_sync(hdev, conn, reason);
 		break;
+<<<<<<< HEAD   (a589ab3cfdd0e7d616ac6763b65f31579cb5fece CHROMIUM: Merge tag 'v6.1.148' into chromeos-6.1)
 	case BT_OPEN:
 	case BT_BOUND:
 		break;
+||||||| BASE   (0bc96de781b4da716c8dbd248af4b26d8d8341f5 Linux 6.1.148)
+=======
+>>>>>>> BRANCH (f89b6e15694c1e24f78d889b29a54d46e5267413 Linux 6.1.149)
 	default:
+<<<<<<< HEAD   (a589ab3cfdd0e7d616ac6763b65f31579cb5fece CHROMIUM: Merge tag 'v6.1.148' into chromeos-6.1)
 		disconnect = true;
 		break;
+||||||| BASE   (0bc96de781b4da716c8dbd248af4b26d8d8341f5 Linux 6.1.148)
+		conn->state = BT_CLOSED;
+		break;
+=======
+		conn->state = BT_CLOSED;
+		return 0;
+>>>>>>> BRANCH (f89b6e15694c1e24f78d889b29a54d46e5267413 Linux 6.1.149)
 	}
 
+<<<<<<< HEAD   (a589ab3cfdd0e7d616ac6763b65f31579cb5fece CHROMIUM: Merge tag 'v6.1.148' into chromeos-6.1)
 	hci_dev_lock(hdev);
 
 	/* Check if the connection has been cleaned up concurrently */
@@ -5624,6 +5641,29 @@ int hci_abort_conn_sync(struct hci_dev *hdev, struct hci_conn *conn, u8 reason)
 
 unlock:
 	hci_dev_unlock(hdev);
+||||||| BASE   (0bc96de781b4da716c8dbd248af4b26d8d8341f5 Linux 6.1.148)
+=======
+	/* Cleanup hci_conn object if it cannot be cancelled as it
+	 * likelly means the controller and host stack are out of sync
+	 * or in case of LE it was still scanning so it can be cleanup
+	 * safely.
+	 */
+	if (err) {
+		struct hci_conn *c;
+
+		/* Check if the connection hasn't been cleanup while waiting
+		 * commands to complete.
+		 */
+		c = hci_conn_hash_lookup_handle(hdev, handle);
+		if (!c || c != conn)
+			return 0;
+
+		hci_dev_lock(hdev);
+		hci_conn_failed(conn, err);
+		hci_dev_unlock(hdev);
+	}
+
+>>>>>>> BRANCH (f89b6e15694c1e24f78d889b29a54d46e5267413 Linux 6.1.149)
 	return err;
 }
 
