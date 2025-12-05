@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4d7b5f_6a91c5dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-05T05:26:31Z",
+      "side": 1,
+      "message": "Actually, we don\u0027t need to replace the FROMLIST patch on the factory branch.",
+      "revId": "a063f21d0bf08291361cdb0be86c9d66138caf4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
