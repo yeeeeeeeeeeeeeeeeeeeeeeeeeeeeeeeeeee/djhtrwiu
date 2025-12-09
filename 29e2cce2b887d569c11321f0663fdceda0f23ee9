@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bac4527_d70b4b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2025-12-09T19:39:21Z",
+      "side": 1,
+      "message": "A similar patch was landed for MT7921 6GHz enablement. However, it also updated *VHT* to be read from hardware capabilities rather than a hardcoded value, is that not necessary here? https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3175077",
+      "revId": "29e2cce2b887d569c11321f0663fdceda0f23ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
