@@ -4485,7 +4485,7 @@ void ili_tp_reset(void)
 
 	ILI_INFO("Reset edge delay = %d ms\n", ilits->rst_edge_delay);
 
-	/* Reset sequence: HIGH → LOW → HIGH */
+	/* Reset sequence: HIGH LOW HIGH */
 	gpiod_direction_output(ilits->reset_gpiod, 1);
 	mdelay(1);
 	gpiod_set_value(ilits->reset_gpiod, 0);
@@ -5614,7 +5614,7 @@ static int spi_hid_of_ilitek_probe(struct spi_device *spi)
 	spi_set_drvdata(spi, dp);
 
 	INIT_DELAYED_WORK(&dp->dwork, ilitek_delayed_work);
-	schedule_delayed_work(&dp->dwork, msecs_to_jiffies(9000));
+	schedule_delayed_work(&dp->dwork, msecs_to_jiffies(4000));
 
 	dev_info(&spi->dev, "Ilitek deferred probe scheduled\n");
 	return 0;

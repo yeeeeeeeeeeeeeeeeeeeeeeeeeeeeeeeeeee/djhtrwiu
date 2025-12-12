@@ -240,7 +240,7 @@ extern unsigned char CTPM_FW_DEF[];
 #endif
 
 #define TDDI_INTERFACE BUS_SPI
-#define SPI_CLK 0 /* follow by clk list */
+#define SPI_CLK 9 /* follow by clk list */
 #define SPI_WRITE 0x82
 #define SPI_WRITE_CLIENT0 0x87
 #define SPI_READ 0x83
