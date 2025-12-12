@@ -14,6 +14,54 @@
 #include <linux/spinlock.h>
 #include <linux/types.h>
 
+
+#define RID_PEN		8
+#define FINGER_FORMAT       0x09, 0x22,\
+                            0xa1, 0x02,\
+                            0x05, 0x01,\
+                            0x09, 0x30,\
+                            0x15, 0x00,\
+                            0x26, ( 1608 & 0xFF ), ( ( 1608 >> 8 ) & 0xFF ),\
+                            0x35, 0x00,\
+                            0x46, ( ( 16347 / 10 ) & 0xFF ), ( ( ( 16347 / 10) >> 8 ) & 0xFF ),\
+                            0x65, 0x11,\
+                            0x55, 0x0e,\
+                            0x75, 0x10,\
+                            0x95, 0x01,\
+                            0x81, 0x02,\
+                            0x09, 0x31,\
+                            0x26, ( 2560 & 0xFF ), ( ( 2560 >> 8 ) & 0xFF ),\
+                            0x46, ( ( 26026 / 10 ) & 0xFF ), ( ( ( 26026 / 10) >> 8 ) & 0xFF ),\
+                            0x81, 0x02,\
+                            0x05, 0x0d,\
+                            0x09, 0x30,\
+                            0x26, 0xFF, 0x00,\
+                            0x75, 0x08,\
+                            0x81, 0x02,\
+                            0x09, 0x42,\
+                            0x75, 0x01,\
+                            0x15, 0x00,\
+                            0x25, 0x01,\
+                            0x81, 0x02,\
+                            0x09, 0x51,\
+                            0x25, 0x0f,\
+                            0x75, 0x04,\
+                            0x81, 0x02,\
+                            0x09, 0x47,\
+                            0x25, 0x03,\
+                            0x75, 0x02,\
+                            0x81, 0x02,\
+                            0x75, 0x01,\
+                            0x81, 0x03,\
+                            0x09, 0x48,\
+                            0x26, 0xFF, 0x00,\
+                            0x75, 0x08,\
+                            0x95, 0x01,\
+                            0x81, 0x02,\
+                            0x09, 0x49,\
+                            0x81, 0x02,\
+                            0xc0
+
 /* Protocol message size constants */
 #define SPI_HID_READ_APPROVAL_LEN		5
 #define SPI_HID_OUTPUT_HEADER_LEN		8

@@ -58,6 +58,586 @@
 #define SPI_HID_MAX_RESET_ATTEMPTS	3
 #define SPI_HID_RESPONSE_TIMEOUT	1000
 
+
+const u8 aReportDescriptor[] =
+{
+
+    // =========================================================================
+    // =========================================================================
+    // Digitizers: Touch Screen
+    // =========================================================================
+    // =========================================================================
+    0x05, 0x0d,                    // USAGE_PAGE (Digitizers)
+    0x09, 0x04,                    // USAGE (Touch Screen)
+    0xa1, 0x01,                    // COLLECTION (Application )
+    // =========================================================================
+    // Input Report: Touch
+    // =========================================================================
+    0x85, 0x01,               //   REPORT_ID (RID_TOUCH)
+    0x75, 0x08,                    //   REPORT_SIZE (8)
+    0x95, 0x04,                    //   REPORT_COUNT (4)
+    0x81, 0x03,                    //   INPUT (Cnst,Var,Abs)  // Header & Length & Types
+
+    // Finger 1 - 10
+    FINGER_FORMAT, FINGER_FORMAT, FINGER_FORMAT, FINGER_FORMAT, FINGER_FORMAT,
+    FINGER_FORMAT, FINGER_FORMAT, FINGER_FORMAT, FINGER_FORMAT, FINGER_FORMAT,
+
+// 2byte Timstamp
+    0x55, 0x0c,                    //     UNIT_EXPONENT (-4)
+    0x66, 0x01, 0x10,              //     UNIT (SI Lin:Time)
+    0x47, 0xff, 0xff, 0x00, 0x00,  //     PHYSICAL_MAXIMUM (65535)
+    0x27, 0xff, 0xff, 0x00, 0x00,  //     LOGICAL_MAXIMUM (65535)
+    0x09, 0x56,                    //     USAGE (Scan Time)
+    0x75, 0x10,                    //     REPORT_SIZE (16)
+    0x81, 0x02,
+
+    0x75, 0x08,                    //   REPORT_SIZE (8)
+    0x09, 0x54,                    //   USAGE (Contact count)
+    0x25, 0x7f,                    //   LOGICAL_MAXIMUM (127)
+    0x95, 0x01,                    //   REPORT_COUNT (1)
+    0x81, 0x02,                    //   INPUT (Data,Var,Abs)
+
+    0x75, 0x08,                    //   REPORT_SIZE (8)
+    0x95, 0x03,                    //   REPORT_COUNT (3)
+    0x81, 0x03,                    //   INPUT (Cnst,Var,Abs) // Report Switch & Psensor Key & Checksum
+    // =========================================================================
+    // Feature Report: Max Contact Num
+    // =========================================================================
+    0x85, 0x02,         //   REPORT_ID (RID_MAX_CONTACT)
+    0x05, 0x0d,                    //   USAGE_PAGE (Digitizers)
+    0x09, 0x55,                    //   USAGE (Contact Count Maximum)
+    0x25, 0x0a,                    //   LOGICAL_MAXIMUM (10 )
+    0x75, 0x08,                    //   REPORT_SIZE (8)
+    0x95, 0x01,                    //   REPORT_COUNT (1 )
+    0xb1, 0x02,                    //   FEATURE (Data,Var,Abs)
+    // =========================================================================
+    // Feature Report: WHQL
+    // =========================================================================
+    0x85, 0x04,                //   REPORT_ID (RID_WHQL)
+    0x06, 0x00, 0xff,              //   USAGE_PAGE (Vendor Defined)
+    0x09, 0xc5,                    //   USAGE (Vendor Usage 0xC5)
+    0x26, 0xff, 0x00,              //   LOGICAL_MAXIMUM (255)
+    0x75, 0x08,                    //   REPORT_SIZE (8)
+    0x96, 0x00, 0x01,              //   REPORT_COUNT (256)
+    0xb1, 0x02,                    //   FEATURE (Data,Var,Abs)
+    0xc0,                          // END_COLLECTION of COLLECTION (Application )
+
+    // =========================================================================
+    // =========================================================================
+    // Vendor Defined: Vendor Usage
+    // =========================================================================
+    // =========================================================================
+    0x06, 0x00, 0xff,              // USAGE_PAGE (Vendor Defined)
+    0x09, 0x01,                    // USAGE (Vendor Usage 0x01 )
+    0xa1, 0x01,                    // COLLECTION (Application )
+    // =========================================================================
+    // Input Report: Vendor Usage
+    // =========================================================================
+    0x85, 0x03,              //   REPORT_ID (RID_VENDOR)
+    0x09, 0x01,                    //   USAGE (Vendor Usage 0x01 )
+    0x26, 0xff, 0x00,              //   LOGICAL_MAXIMUM (255)
+    0x75, 0x08,                    //   REPORT_SIZE (8)
+
+    0x96, ( (4000 - 3) & 0xFF ), ( (4000 - 3) >> 8 & 0xFF ), // REPORT_COUNT (3997)
+
+    0x81, 0x02,                    //   INPUT (Data,Var,Abs)
+    // =========================================================================
+    // Output Report: Vendor Usage
+    // =========================================================================
+    0x85, 0x03,              //   REPORT_ID (RID_VENDOR)
+    0x09, 0x01,                    //   USAGE (Vendor Usage 0x01 )
+    0x95, ( 66 - 3 ),  //   REPORT_COUNT (MAX_OUTPUT_LEN - 3)
+    0x91, 0x02,                    //   OUTPUT (Data,Var,Abs)
+    // =========================================================================
+    // Feature Report: Vendor Usage
+    // =========================================================================
+    0x85, 0x03,              //   REPORT_ID (RID_VENDOR_LONG_3)
+    0x09, 0x01,                    //   USAGE (Vendor Usage 0x01 )
+    0x95, ( 66 - 3 ),  //   REPORT_COUNT (MAX_OUTPUT_LEN - 3)
+    0xb1, 0x02,                    //   FEATURE (Data,Var,Abs)
+    // =========================================================================
+    // Feature Report: Vendor Long Cmd 1
+   // =========================================================================
+    0x85, 0x05,       //   REPORT_ID (RID_VENDOR_LONG_3)
+    0x09, 0x01,                    //   USAGE (Vendor Usage 0x01 )
+    0x96, ( ( 300 - 3 ) & 0xFF ), ( ( ( 300 - 3 ) ) >> 8 & 0xFF ), //   REPORT_COUNT (HID_LONG_CMD_LEN_3 - 3)
+    0xb1, 0x02,                    //   FEATURE (Data,Var,Abs)
+    // =========================================================================
+    // Feature Report: Vendor Long Cmd 2
+    // =========================================================================
+    0x85, 0x06,       //   REPORT_ID (RID_VENDOR_LONG_3)
+    0x09, 0x01,                    //   USAGE (Vendor Usage 0x01 )
+    0x96, ( ( 1500 - 3 ) & 0xFF ), ( ( ( 1500 - 3 ) ) >> 8 & 0xFF ), //   REPORT_COUNT (HID_LONG_CMD_LEN_3 - 3)
+    0xb1, 0x02,                    //   FEATURE (Data,Var,Abs)
+    // =========================================================================
+    // Feature Report: Vendor Long Cmd 3
+    // =========================================================================
+    0x85, 0x07,       //   REPORT_ID (RID_VENDOR_LONG_3)
+    0x09, 0x01,                    //   USAGE (Vendor Usage 0x01 )
+    0x96, ( ( 2177 - 3 ) & 0xFF ), ( ( ( 2177 - 3 ) ) >> 8 & 0xFF ), //   REPORT_COUNT (HID_LONG_CMD_LEN_3 - 3)
+    0xb1, 0x02,
+
+    // =========================================================================
+    // Feature Report: Vendor Long Cmd 4
+    // =========================================================================
+    0x85, 0x09,       //   REPORT_ID (RID_VENDOR_LONG_3)
+    0x09, 0x01,                    //   USAGE (Vendor Usage 0x01 )
+    0x96, ( ( 8196 - 3 ) & 0xFF ), ( ( ( 8196 - 3 ) ) >> 8 & 0xFF ), //   REPORT_COUNT (HID_LONG_CMD_LEN_3 - 3)
+    0xb1, 0x02,
+
+    0xc0,                          // END_COLLECTION of COLLECTION (Application )
+
+    // =========================================================================
+    // =========================================================================
+    // Digitizers: Pen
+    // =========================================================================
+    // =========================================================================
+    0x05, 0x0d,                    // USAGE_PAGE (Digitizers)
+    0x09, 0x02,                    // USAGE (Pen)
+    0xa1, 0x01,                    // COLLECTION (Application )
+    // =========================================================================
+    // Input Report: Pen
+    // =========================================================================
+    0x85, RID_PEN,                 //   REPORT_ID (RID_PEN)
+    0x09, 0x20,                    //   USAGE (Stylus)
+    0xa1, 0x00,                    //   COLLECTION (Physical)
+
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x04,                    //     REPORT_COUNT (4)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Header & Length & Types
+
+// 1byte PenSwitch01
+    0x09, 0x42,                    //     USAGE (Tip Switch)
+    0x09, 0x44,                    //     USAGE (Barrel Switch)
+    0x09, 0x45,                    //     USAGE (Eraser Switch)
+    0x09, 0x3c,                    //     USAGE ( invert)
+    0x09, 0x32,                    //     USAGE ( in Range)
+    0x15, 0x00,                    //     LOGICAL_MINIMUM (0 )
+    0x25, 0x01,                    //     LOGICAL_MAXIMUM (1 )
+    0x75, 0x01,                    //     REPORT_SIZE (1 )
+    0x95, 0x05,                    //     REPORT_COUNT (5)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+    0x95, 0x03,                    //     REPORT_COUNT (3)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // PenSwitch01
+// 1byte PenSwitch02
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x01,                    //     REPORT_COUNT (1 )
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // PenSwitch02
+// 2byte X Tip
+    0x05, 0x01,                    //     USAGE_PAGE (Generic Desktop)
+    0x09, 0x30,                    //     USAGE (X)
+    0x75, 0x10,                    //     REPORT_SIZE (16)
+    0xa4,                          //     PUSH
+    0x55, 0x0E,                    //     UNIT_EXPONENT (-2)
+    0x65, 0x11,                    //     Unit (SI Lin: Length (cm) )
+    0x35, 0x00,                    //     PHYSICAL_MINIMUM (0 )
+    0x46, ( ( 16347 / 10 ) & 0xFF ), ( ( ( 16347 / 10 ) >> 8 ) & 0xFF ),    //     PHYSICAL_MAXIMUM
+
+    0x26, ( 1608 & 0xFF ), ( ( 1608 >> 8 ) & 0xFF ), //     LOGICAL_MAXIMUM
+
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Y Tip
+    0x09, 0x31,                    //     USAGE (Y)
+    0x35, 0x00,                    //     PHYSICAL_MINIMUM (0 )
+    0x46, ( ( 26026 / 10 ) & 0xFF ), ( ( ( 26026 / 10 ) >> 8 ) & 0xFF ),  //     PHYSICAL_MAXIMUM
+
+
+    0x26, ( 2560 & 0xFF ), ( ( 2560 >> 8 ) & 0xFF ), //     LOGICAL_MAXIMUM
+
+
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+    0xb4,                          //     POP
+// 4byte X & Y Ring
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x04,                    //     REPORT_COUNT (4)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Pen Ring XY
+
+    0x05, 0x0d,                    //     USAGE_PAGE (Digitizers)
+
+// 2byte X Tilt
+    0x09, 0x3d,                    //     USAGE (X Tilt)
+    0x55, 0x0e,                    //     UNIT_EXPONENT (-2)
+    0x65, 0x14,                    //     UNIT (Eng Rot:Angular Pos)
+    0x36, 0xd8, 0xdc,              //     PHYSICAL_MINIMUM (-9000)
+    0x46, 0x28, 0x23,              //     PHYSICAL_MAXIMUM (9000)
+    0x16, 0xd8, 0xdc,              //     LOGICAL_MINIMUM (-9000)
+    0x26, 0x28, 0x23,              //     LOGICAL_MAXIMUM (9000)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x75, 0x10,                    //     REPORT_SIZE (16)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Y Tilt
+    0x09, 0x3e,                    //     USAGE (Y Tilt)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Pressure
+    0x09, 0x30,                    //     USAGE (Tip Pressure)
+    0x15, 0x00,                    //     LOGICAL_MINIMUM (0)
+    0x26, 0x00, 0x10,              //     LOGICAL_MAXIMUM (4096)
+    0x75, 0x10,                    //     REPORT_SIZE (16)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 8byte PenID 1~8
+    0x09, 0x5b,                    //     USAGE (Transducer Serial Number)
+    0x17, 0x00, 0x00, 0x00, 0x80,  //     LOGICAL_MINIMUM (-2,147,483,648)
+    0x27, 0xFF, 0xFF, 0xFF, 0x7F,  //     LOGICAL_MAXIMUM (2,147,483,647)
+    0x75, 0x40,                    //     REPORT_SIZE (64)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs) 8 Byte
+
+//  1byte Transducer Index
+    0x09, 0x38,                    //     USAGE (Transducer Index)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x15, 0x00,                    //     LOGICAL_MINIMUM (0)
+    0x25, 0x01,     //     LOGICAL_MAXIMUM (MAX_SUPPORTED_STYLI)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Barrel Pressure
+    0x09, 0x31,                    //     USAGE (Barrel Pressure)
+    0x75, 0x10,                    //     REPORT_SIZE (16)
+    0x15, 0x00,                    //     LOGICAL_MINIMUM (0)
+    0x26, 0x00, 0x10,              //     LOGICAL_MAXIMUM (4096)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Twist ( Azimuth )
+    0x09, 0x41,                    //     USAGE (Twist)
+    0x15, 0x00,                    //     LOGICAL_MINIMUM (0)
+    0x27, 0xa0, 0x8c, 0x00, 0x00,  //     LOGICAL_MAXIMUM (36000)
+    0x35, 0x00,                    //     PHYSICAL_MINIMUM (0)
+    0x47, 0xa0, 0x8c, 0x00, 0x00,  //     PHYSICAL_MAXIMUM (36000)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Acceleration Axis X
+    0x0a, 0x53, 0x04,              //     USAGE (Data Field: Acceleration Axis X)
+    0x65, 0x00,                    //     UNIT (None)
+    0x16, 0x01, 0xf8,              //     LOGICAL_MINIMUM (-2047)
+    0x26, 0xff, 0x07,              //     LOGICAL_MAXIMUM (2047)
+    0x75, 0x10,                    //     REPORT_SIZE (16)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Acceleration Axis Y
+    0x0a, 0x54, 0x04,              //     USAGE (Data Field: Acceleration Axis Y)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Acceleration Axis Z
+    0x0a, 0x55, 0x04,              //     USAGE (Data Field: Acceleration Axis Z)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Angular Velocity Axis X
+    0x0a, 0x57, 0x04,              //     USAGE (Data Field: Angular Velocity Axis X)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Angular Velocity Axis Y
+    0x0a, 0x58, 0x04,              //     USAGE (Data Field: Angular Velocity Axis Y)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Angular Velocity Axis Z
+    0x0a, 0x59, 0x04,              //     USAGE (Data Field: Angular Velocity Axis Z)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Heading Axis X
+    0x0a, 0x72, 0x04,              //     USAGE (Data Field: Heading X Axis)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Heading Axis Y
+    0x0a, 0x73, 0x04,              //     USAGE (Data Field: Heading Y Axis)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Heading Axis Z
+    0x0a, 0x74, 0x04,              //     USAGE (Data Field: Heading Z Axis)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 1byte Battery Strgngth
+    0x05, 0x0d,                    //     USAGE_PAGE (Digitizers)
+    0x09, 0x3b,                    //     USAGE (Battery Strength)
+    0x15, 0x00,                    //     LOGICAL_MINIMUM (0)
+    0x25, 0x64,                    //     LOGICAL_MAXIMUM (100)
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 4byte Transducer Serial Number vender 0~3
+    0x06, 0x00, 0xff,              //     USAGE_PAGE (Vendor Defined Page 1)
+    0x09, 0x5b,                    //     USAGE (Transducer Serial Number)
+    0x75, 0x20,                    //     REPORT_SIZE (32)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 1byte Preferred Color
+    0x05, 0x0d,                    //     USAGE_PAGE (Digitizers)
+    0x09, 0x5c,                    //     USAGE (Preferred Color)
+    0x26, 0xff, 0x00,              //     LOGICAL_MAXIMUM (255)
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 1byte Preferred Width
+    0x09, 0x5e,                    //     USAGE (Preferred Line Width)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 6byte Preferred Type
+    0xa1, 0x02,                    //     COLLECTION (Logical)
+    0x15, 0x01,                    //     LOGICAL_MINIMUM (1)
+    0x25, 0x06,                    //     LOGICAL_MAXIMUM (6)
+    0x09, 0x72,                    //     USAGE (Ink)
+    0x09, 0x73,                    //     USAGE (Pencil)
+    0x09, 0x74,                    //     USAGE (Highlighter)
+    0x09, 0x75,                    //     USAGE (Chisel Marker)
+    0x09, 0x76,                    //     USAGE (Brush)
+    0x09, 0x77,                    //     USAGE (No Preferred Line Style)
+    0x81, 0x20,                    //     INPUT (Data,Ary,Abs,NPrf)
+    0xc0,                          //     END_COLLECTION
+// 2byte Vendor Usage 1
+    0x06, 0x00, 0xff,              //     USAGE_PAGE (Vendor Defined Page 1)
+    0x09, 0x01,                    //     USAGE (Vendor Usage 1)
+    0x15, 0x00,                    //     LOGICAL_MINIMUM (0)
+    0x27, 0xff, 0xff, 0x00, 0x00,  //     LOGICAL_MAXIMUM (65535)
+    0x75, 0x10,                    //     REPORT_SIZE (16)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Scan Time
+    0x05, 0x0d,                    //     USAGE_PAGE (Digitizers)
+    0x55, 0x0c,                    //     UNIT_EXPONENT (-4)
+    0x66, 0x01, 0x10,              //     UNIT (SI Lin:Time)
+    0x47, 0xff, 0xff, 0x00, 0x00,  //     PHYSICAL_MAXIMUM (65535)
+    0x27, 0xff, 0xff, 0x00, 0x00,  //     LOGICAL_MAXIMUM (65535)
+    0x09, 0x56,                    //     USAGE (Scan Time)
+    0x75, 0x10,                    //     REPORT_SIZE (16)
+    0x81, 0x02,                    //     INPUT (Data,Var,Abs)
+// 2byte Time Stamp
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x02,                    //     REPORT_COUNT (2)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Time Stamp
+// 2byte Capability 0
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x02,                    //     REPORT_COUNT (2)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Capability 0
+// 1byte Capability 2 H
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Capability 2 H
+// 1byte Button N Sel
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Button N Sel
+// 1byte VendorExtension
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // VendorExtension
+// 1byte Preferred Color R
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Preferred Color R
+// 1byte Preferred Color G
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Preferred Color G
+// 1byte Preferred Color B
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Preferred Color B
+//10byte Pen Section Reseved
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x0A,                    //     REPORT_COUNT (10)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Pen Section Reseved
+// 1byte PSensor & Key
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // PSensor & Key
+// 1byte Checksum
+    0x75, 0x08,                    //     REPORT_SIZE (8)
+    0x95, 0x01,                    //     REPORT_COUNT (1)
+    0x81, 0x03,                    //     INPUT (Cnst,Var,Abs) // Checksum
+    0xc0,                          //   END_COLLECTION of COLLECTION (Physical)
+
+/////////////////////////////////////////////////////////////////////////////////////////
+    // Get/Set Line Color
+    0x85, 0xA0,// REPORT_ID ()
+    0x09, 0x5c, // USAGE (Preferred Color)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x15, 0x00, // LOGICAL_MINIMUM (0)
+    0x26, 0xff, 0x00, // LOGICAL_MAXIMUM (2)
+    0x75, 0x08, // REPORT_SIZE (8)
+    0x95, 0x01, // REPORT_COUNT (1)
+    0x09, 0x38, // USAGE (Transducer Index)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x5c, // USAGE (Preferred Color)
+    0x26, 0xff, 0x00, // LOGICAL_MAXIMUM (255)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x5d, // USAGE (Preferred Color is Locked)
+    0x75, 0x01, // REPORT_SIZE (1)
+    0x95, 0x01, // REPORT_COUNT (1)
+    0x25, 0x01, // LOGICAL_MAXIMUM (1)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x95, 0x07, // REPORT_COUNT (7)
+    0xb1, 0x03, // FEATURE (Cnst,Var,Abs)
+    0xc0, // END_COLLECTION
+/////////////////////////////////////////////////////////////////////////////////////////
+    // Get/Set 24 bit Line Color
+    0x85, 0xA1,// REPORT_ID ()
+    0x09, 0x5c, // USAGE (Preferred Color)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x15, 0x00, // LOGICAL_MINIMUM (0)
+    0x25, 0x01, // LOGICAL_MAXIMUM (2)
+    0x75, 0x08, // REPORT_SIZE (8)
+    0x95, 0x01, // REPORT_COUNT (1)
+    0x09, 0x38, // USAGE (Transducer Index)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x5c, // USAGE (Preferred Color)
+    0x27, 0xff, 0xff, 0xff, 0x00, // LOGICAL_MAXIMUM (0xFFFFFF)
+    0x75, 0x18, // REPORT_SIZE (24)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x6f, // USAGE (No Preferred Color)
+    0x75, 0x01, // REPORT_SIZE (1)
+    0x25, 0x01, // LOGICAL_MAXIMUM (1)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x5d, // USAGE (Preferred Color is Locked)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x95, 0x07, // REPORT_COUNT (6)
+    0xb1, 0x03, // FEATURE (Cnst,Var,Abs)
+    0xc0, // END_COLLECTION
+/////////////////////////////////////////////////////////////////////////////////////////
+    // Get/Set Line Width
+    0x85, 0xA2,// REPORT_ID ()
+    0x09, 0x5e, // USAGE (Preferred Line Width)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x09, 0x38, // USAGE (Transducer Index)
+    0x15, 0x00, // LOGICAL_MINIMUM (0)
+    0x25, 0x01, // LOGICAL_MAXIMUM (2)
+    0x75, 0x08, // REPORT_SIZE (8)
+    0x95, 0x01, // REPORT_COUNT (1)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x5e, // USAGE (Preferred Line Width)
+    0x26, 0xff, 0x00, // LOGICAL_MAXIMUM (255)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x5f, // USAGE (Preferred Line Width is Locked)
+    0x75, 0x01, // REPORT_SIZE (1)
+    0x25, 0x01, // LOGICAL_MAXIMUM (1)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x75, 0x07, // REPORT_SIZE (7)
+    0xb1, 0x03, // FEATURE (Cnst,Var,Abs)
+    0xc0, // END_COLLECTION
+///////////////////////////////////////////////////////////////////////////////////////
+    // Get/Set Line Style
+    0x85, 0xA3,// REPORT_ID ()
+    0x09, 0x70, // USAGE (Preferred Line Style)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x75, 0x08, // REPORT_SIZE (8)
+    0x95, 0x01, // REPORT_COUNT (1)
+    0x15, 0x00, // LOGICAL_MINIMUM (0)
+    0x25, 0x01, // LOGICAL_MAXIMUM (2)
+    0x09, 0x38, // USAGE (Transducer Index)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x70, // USAGE (Preferred Line Style)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x25, 0x06, // LOGICAL_MAXIMUM (5)
+    0x09, 0x72, // USAGE (Ink)
+    0x09, 0x73, // USAGE (Pencil)
+    0x09, 0x74, // USAGE (Highlighter)
+    0x09, 0x75, // USAGE (Chisel Marker)
+    0x09, 0x76, // USAGE (Brush)
+    0x09, 0x77, // USAGE (No preference)
+    0xb1, 0x20, // FEATURE (Data,Ary,Abs,NPrf)
+    0xc0, // END_COLLECTION
+    0x09, 0x71, // USAGE (Preferred Line Style is Locked)
+    0x75, 0x01, // REPORT_SIZE (1)
+    0x25, 0x01, // LOGICAL_MAXIMUM (1)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x75, 0x07, // REPORT_SIZE (7)
+    0xb1, 0x03, // FEATURE (Cnst,Var,Abs)
+    0xc0, // END_COLLECTION
+///////////////////////////////////////////////////////////////////////////////////////
+    // Get/Set Diagnostic
+    0x85, 0xA7, // REPORT_ID ()
+    0x09, 0x80, // USAGE (Digitizer Diagnostic)
+    0x15, 0x00, // LOGICAL_MINIMUM (0)
+    0x25, 0xff, // LOGICAL_MAXIMUM (-1)
+    0x75, 0x40, // REPORT_SIZE (64)
+    0x95, 0x01, // REPORT_COUNT (1)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+///////////////////////////////////////////////////////////////////////////////////////
+    // Get/Set Buttons
+    0x85, 0xA4,// REPORT_ID ()
+    0x09, 0x44, // USAGE (Barrel Switch)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x09, 0x38, // USAGE (Transducer Index)
+    0x75, 0x08, // REPORT_SIZE (8)
+    0x95, 0x01, // REPORT_COUNT (1)
+    0x25, 0x01, // LOGICAL_MAXIMUM (2)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x15, 0x01, // LOGICAL_MINIMUM (0)
+    0x25, 0x03, // LOGICAL_MAXIMUM (5)
+    0x09, 0x44, // USAGE (Barrel Switch)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x09, 0xa4, // USAGE (Switch Unimplemented)
+    0x09, 0x44, // USAGE (Barrel Switch)
+    0x09, 0x5a, // USAGE (Secondary Barrel Switch)
+    0x09, 0x45, // USAGE (Eraser)
+    0x09, 0xa3, // USAGE (Switch Disabled)
+    0xb1, 0x20, // FEATURE (Data,Ary,Abs,NPrf)
+    0xc0, // END_COLLECTION
+    0x09, 0x5a, // USAGE (Secondary Barrel Switch)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x09, 0xa4, // USAGE (Switch Unimplemented)
+    0x09, 0x44, // USAGE (Barrel Switch)
+    0x09, 0x5a, // USAGE (Secondary Barrel Switch)
+    0x09, 0x45, // USAGE (Eraser)
+    0x09, 0xa3, // USAGE (Switch Disabled)
+    0xb1, 0x20, // FEATURE (Data,Ary,Abs,NPrf)
+    0xc0, // END_COLLECTION
+    0x09, 0x45, // USAGE (Eraser)
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x09, 0xa4, // USAGE (Switch Unimplemented)
+    0x09, 0x44, // USAGE (Barrel Switch)
+    0x09, 0x5a, // USAGE (Secondary Barrel Switch)
+    0x09, 0x45, // USAGE (Eraser)
+    0x09, 0xa3, // USAGE (Switch Disabled)
+    0xb1, 0x20, // FEATURE (Data,Ary,Abs,NPrf)
+    0xc0, // END_COLLECTION
+    0xc0, // END_COLLECTION
+///////////////////////////////////////////////////////////////////////////////////////
+    // Get Firmware Version
+    0x85, 0xA5,// REPORT_ID ()
+    0x75, 0x08,          //   REPORT_SIZE (08)
+    0x95, 0x01,          //   REPORT_COUNT (1)
+    0x05, 0x0d,          //   USAGE_PAGE (Digitizers)
+    0x09, 0x90,          //   USAGE (Transducer Software Info.)
+    0xa1, 0x02,          //   COLLECTION (Logical)
+    0x09, 0x38,          //     USAGE (Transducer Index)
+    0x15, 0x00,          //     LOGICAL_MINIMUM (0)
+    0x25, 0x02,          //     LOGICAL_MAXIMUM (2)
+    0xb1, 0x02,          //     FEATURE (Data,Var,Abs)
+    0x09, 0x5b,          //     USAGE (Transducer Serial Number)
+    0x17, 0x00, 0x00, 0x00, 0x80, //     LOGICAL_MINIMUM
+    0x27, 0xff, 0xff, 0xff, 0x7f, //     LOGICAL_MAXIMUM
+    0x75, 0x40,          //     REPORT_SIZE (64)
+    0xb1, 0x02,          //     FEATURE (Data,Var,Abs)
+    0x09, 0x6e,          //     USAGE (Transducer Serial Number Part 2)
+    0x75, 0x20,          //     REPORT_SIZE (32)
+    0xb1, 0x02,          //     FEATURE (Data,Var,Abs)
+    0x09, 0x91,          //     Usage(Transducer Vendor ID)
+    0x75, 0x10,          //     REPORT_SIZE (16)
+    0x15, 0x00,          //     LOGICAL_MINIMUM (0)
+    0x26, 0xff, 0x0f,       //     LOGICAL_MAXIMUM (4095)
+    0xb1, 0x02,          //     FEATURE (Data,Var,Abs)
+    0x09, 0x92,          //     Usage(Transducer Product ID)
+    0x27, 0xff, 0xff, 0x00, 0x00, //     LOGICAL_MAXIMUM
+    0xb1, 0x02,          //     FEATURE (Data,Var,Abs)
+    0x05, 0x06,          //     USAGE_PAGE (Generic Device)
+    0x09, 0x2a,          //     USAGE (Software Version )
+    0x75, 0x08,          //     REPORT_SIZE (8)
+    0x26, 0xff, 0x00,       //     LOGICAL_MAXIMUM (255)
+    0xa1, 0x02,          //     COLLECTION (Logical)
+    0x09, 0x2d,          //       USAGE (Major)
+    0xb1, 0x02,          //       FEATURE (Data,Var,Abs)
+    0x09, 0x2e,          //       USAGE (Minor)
+    0xb1, 0x02,          //       FEATURE (Data,Var,Abs)
+    0xc0,             //     END_COLLECTION
+    0xc0,             //   END_COLLECTION
+///////////////////////////////////////////////////////////////////////////////////////
+    // Get USI Version
+    0x85, 0xA6,// REPORT_ID ()
+    0x05, 0x06, // USAGE_PAGE (Generic Device)
+    0x09, 0x2b, // USAGE (Protocol Version )
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x05, 0x0d, // USAGE_PAGE (Digitizers)
+    0x25, 0x01, // LOGICAL_MAXIMUM (2)
+    0x09, 0x38, // USAGE (TransducerIndex)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x05, 0x06, // USAGE_PAGE (Generic Device)
+    0x09, 0x2b, // USAGE (Protocol Version )
+    0xa1, 0x02, // COLLECTION (Logical)
+    0x09, 0x2d, // USAGE (Major)
+    0x26, 0xff, 0x00, // LOGICAL_MAXIMUM (255)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0x09, 0x2e, // USAGE (Minor)
+    0xb1, 0x02, // FEATURE (Data,Var,Abs)
+    0xc0, // END_COLLECTION
+    0xc0, // END_COLLECTION
+///////////////////////////////////////////////////////////////////////////////////////
+
+    0xc0,                          // END_COLLECTION of COLLECTION (Application )
+
+};
+
 static struct hid_ll_driver spi_hid_ll_driver;
 
 static void spi_hid_populate_read_approvals(const struct spi_hid_conf *conf,
@@ -176,6 +756,12 @@ static int spi_hid_output(struct spi_hid *shid, const void *buf, u16 length)
 
 	transfer.tx_buf = buf;
 	transfer.len = length;
+
+	print_hex_dump(KERN_ERR, "spi_hid[output] buffer: ",
+				DUMP_PREFIX_NONE, 16, 1,
+				buf,
+				length,
+				false);
 
 	spi_message_init_with_transfers(&message, &transfer, 1);
 
@@ -623,13 +1209,19 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 		return;
 	}
 
-	error = spi_hid_report_descriptor_request(shid);
-	if (error < 0) {
-		dev_err(dev,
-			"Refresh: failed report descriptor request, error %d",
-			error);
-		return;
+	if (0) {
+		error = spi_hid_report_descriptor_request(shid);
+		if (error < 0) {
+			dev_err(dev,
+				"Refresh: failed report descriptor request, error %d",
+				error);
+			return;
+		}
+	} else {
+		error = sizeof(aReportDescriptor) / sizeof(u8);
+		memcpy(shid->response->content, aReportDescriptor, error);
 	}
+
 	new_crc32 = crc32_le(0, (unsigned char const *)shid->response->content,
 					(size_t)error);
 
@@ -1045,11 +1637,16 @@ static int spi_hid_ll_parse(struct hid_device *hid)
 	struct device *dev = &spi->dev;
 	int ret, len;
 
-	len = spi_hid_report_descriptor_request(shid);
-	if (len < 0) {
-		dev_err(dev, "Report descriptor request failed, %d.", len);
-		ret = len;
-		goto out;
+	if (0) {
+		len = spi_hid_report_descriptor_request(shid);
+		if (len < 0) {
+			dev_err(dev, "Report descriptor request failed, %d\n", len);
+			ret = len;
+			goto out;
+		}
+	} else {
+		len = sizeof(aReportDescriptor) / sizeof(u8);
+		memcpy(shid->response->content, aReportDescriptor, len);
 	}
 
 	/*
