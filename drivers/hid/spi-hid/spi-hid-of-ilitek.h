@@ -211,7 +211,7 @@ extern unsigned char CTPM_FW_DEF[];
 
 #define PROTOCL_VER_NUM 8
 
-#define DRIVER_VERSION "3.0.11.0.250926"
+#define DRIVER_VERSION "3.0.11.0.251210"
 
 #define ENABLE 1
 #define DISABLE 0
@@ -616,6 +616,13 @@ struct ilitek_pen_info {
 	bool finger_touch;
 	report_types report_type;
 	pen_data_modes pen_data_mode;
+};
+
+struct ilitek_delayed_probe {
+	struct device *dev;
+	struct spi_device *spi;
+	struct delayed_work dwork;
+	bool core_probed;
 };
 
 #define TDDI_I2C_ADDR 0x41

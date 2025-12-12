@@ -4502,6 +4502,7 @@ int ilitek_plat_gpio_register(void)
 	struct device *dev = ilits->dev;
 	struct gpio_desc *irq_gpiod;
 	struct gpio_desc *reset_gpiod;
+	int ret;
 
 	irq_gpiod = devm_gpiod_get(dev, "irq", GPIOD_IN);
 	if (IS_ERR(irq_gpiod)) {
@@ -4522,6 +4523,12 @@ int ilitek_plat_gpio_register(void)
 	if (ilits->spi->irq < 0) {
 		ILI_ERR("Failed to convert gpiod to irq: %d\n", ilits->spi->irq);
 		return ilits->spi->irq;
+	}
+
+	ret = irq_set_irq_type(ilits->spi->irq, IRQ_TYPE_EDGE_RISING);
+	if (ret) {
+		ILI_ERR("Failed to set irq type: %d\n", ret);
+		return ret;
 	}
 	return 0;
 }
@@ -5531,7 +5538,8 @@ static void spi_hid_of_sleep_minimal_reset_delay(struct spihid_ops *ops)
 			1000 * (conf->minimal_reset_delay_ms + 1));
 }
 
-static int spi_hid_of_probe(struct spi_device *spi)
+
+static int spi_hid_of_delayed_probe(struct spi_device *spi)
 {
 	struct device *dev = &spi->dev;
 	struct spi_hid_of_config *config;
@@ -5578,33 +5586,75 @@ err:
 	return ret;
 }
 
-const struct of_device_id ilitek_spi_hid_match[] = {
-	{ .compatible = "tchip,ilitek" },
-	{},
-};
-MODULE_DEVICE_TABLE(of, spi_hid_of_match);
+static void ilitek_delayed_work(struct work_struct *work)
+{
+	struct ilitek_delayed_probe *dp =
+		container_of(to_delayed_work(work),
+			     struct ilitek_delayed_probe, dwork);
 
-static const struct spi_device_id spi_hid_of_id_table[] = {
-	{ "hid", 0 },
-	{ "tchip,ilitek", 0 },
+	if (!dp->spi)
+		return;
+
+	if (spi_hid_of_delayed_probe(dp->spi) == 0)
+		dp->core_probed = true;
+}
+
+static int spi_hid_of_ilitek_probe(struct spi_device *spi)
+{
+	struct ilitek_delayed_probe *dp;
+
+	dp = devm_kzalloc(&spi->dev, sizeof(*dp), GFP_KERNEL);
+	if (!dp)
+		return -ENOMEM;
+
+	dp->dev = &spi->dev;
+	dp->spi = spi;
+	dp->core_probed = false;
+
+	spi_set_drvdata(spi, dp);
+
+	INIT_DELAYED_WORK(&dp->dwork, ilitek_delayed_work);
+	schedule_delayed_work(&dp->dwork, msecs_to_jiffies(9000));
+
+	dev_info(&spi->dev, "Ilitek deferred probe scheduled\n");
+	return 0;
+}
+
+static void spi_hid_of_remove(struct spi_device *spi)
+{
+	struct ilitek_delayed_probe *dp = spi_get_drvdata(spi);
+
+	if (!dp)
+		return;
+
+	cancel_delayed_work_sync(&dp->dwork);
+	dp->spi = NULL;
+
+	if (dp->core_probed) {
+		spi_hid_core_remove(spi);
+		ilitek_plat_remove();
+	}
+}
+
+static const struct of_device_id ilitek_spi_hid_of_match[] = {
+	{ .compatible = "tchip,ilitek" },
 	{ },
 };
-MODULE_DEVICE_TABLE(spi, spi_hid_of_id_table);
+MODULE_DEVICE_TABLE(of, ilitek_spi_hid_of_match);
 
-static struct spi_driver spi_hid_of_driver = {
+static struct spi_driver ilitek_spi_hid_ts_driver = {
 	.driver = {
-		.name	= "tchip,ilitek",
+		.name	= "spi_hid_of_ilitek",
 		.owner	= THIS_MODULE,
 		.pm	= &spi_hid_core_pm,
-		.of_match_table = of_match_ptr(ilitek_spi_hid_match),
+		.of_match_table = of_match_ptr(ilitek_spi_hid_of_match),
 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
-	.probe		= spi_hid_of_probe,
-	.remove		= spi_hid_core_remove,
-	.id_table	= spi_hid_of_id_table,
+	.probe		= spi_hid_of_ilitek_probe,
+	.remove		= spi_hid_of_remove,
 };
 
-module_spi_driver(spi_hid_of_driver);
+module_spi_driver(ilitek_spi_hid_ts_driver);
 
 MODULE_DESCRIPTION("HID over SPI OF transport driver");
 MODULE_AUTHOR("Dmitry Antipov <dmanti@microsoft.com>");
