@@ -1,28 +1,15 @@
 // SPDX-License-Identifier: (GPL-2.0 OR MIT)
 /*
  * Copyright (C) 2025 Google Inc.
- *
- * Sku id: cached_sku_code & 0xFFFFFF00 | panel_id
- * panel_id:
- *	MIPI_TIANMA_TL121BVMS07_00 0x22
  */
 /dts-v1/;
-#include "mt8189-skywalker-padme.dtsi"
+/plugin/;
 
-/ {
-	model = "Google Padme sku1314 board";
-	compatible = "google,padme-sku1314", "google,padme", "mediatek,mt8189";
-
-	/delete-node/ connector-0;
-	/delete-node/ connector-1;
-};
-
-&ap_sar_sensor {
-	status = "disabled";
-};
+#include <dt-bindings/interrupt-controller/irq.h>
 
 &i2c2 {
-	/delete-node/ audio-codec@1a;
+	#address-cells = <1>;
+	#size-cells = <0>;
 
 	rt5682i: audio-codec@1a {
 		compatible = "realtek,rt5682i";
@@ -73,11 +60,4 @@
 			sound-dai = <&rt5682i>;
 		};
 	};
-};
-
-/*This is a workaround; further analysis is needed to determine why disabling
-is not feasible.*/
-&xhci3 {
-	/delete-node/ hub@1;
-	/delete-node/ hub@2;
 };
