@@ -16,6 +16,24 @@
       "message": "A similar patch was landed for MT7921 6GHz enablement. However, it also updated *VHT* to be read from hardware capabilities rather than a hardcoded value, is that not necessary here? https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3175077",
       "revId": "29e2cce2b887d569c11321f0663fdceda0f23ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfbb103_f21c6e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573052
+      },
+      "writtenOn": "2025-12-19T06:34:10Z",
+      "side": 1,
+      "message": "This issue is only related to the min MPDU start parameter, so we haven\u0027t checked the other parameters. Thanks for your reminder -  I also check the max MPDU len part, the value from firmware (0x2) is the same as the hard code (IEEE80211_VHT_CAP_MAX_MDPU_LENGTH_11454) in driver.\n\nThanks.",
+      "parentUuid": "0bac4527_d70b4b90",
+      "revId": "29e2cce2b887d569c11321f0663fdceda0f23ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
