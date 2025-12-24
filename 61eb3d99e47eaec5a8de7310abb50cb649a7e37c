@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09366af0_d895a98c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-24T13:45:20Z",
+      "side": 1,
+      "message": "May I ask the reason?",
+      "revId": "61eb3d99e47eaec5a8de7310abb50cb649a7e37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
