@@ -163,7 +163,7 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 		offset = (new_state->src.y1 >> 16) * pitch;
 		addr += offset;
 	} else {
-		pr_info("--> AFBC support flow %s %d modifier %d\n",__func__, __LINE__, modifier);
+		pr_info("--> AFBC support flow %s %d modifier %llu\n",__func__, __LINE__, modifier);
 		int width_in_blocks = ALIGN(fb->width, AFBC_DATA_BLOCK_WIDTH)
 				      / AFBC_DATA_BLOCK_WIDTH;
 		int height_in_blocks = ALIGN(fb->height, AFBC_DATA_BLOCK_HEIGHT)
