@@ -16,6 +16,24 @@
       "message": "May I ask the reason?",
       "revId": "61eb3d99e47eaec5a8de7310abb50cb649a7e37c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dad8db_c36fd9aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-26T00:21:24Z",
+      "side": 1,
+      "message": "Hi Yuan,\nUpdate reason in commit message.\nAs I know only elan has hid-i2c and generic-i2c to distinguish the difference driver.\nThanks",
+      "parentUuid": "09366af0_d895a98c",
+      "revId": "61eb3d99e47eaec5a8de7310abb50cb649a7e37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
