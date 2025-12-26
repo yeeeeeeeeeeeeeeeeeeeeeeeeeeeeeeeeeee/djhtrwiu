@@ -16,6 +16,24 @@
       "message": "A quick question:\n\nCan you double check below in mt8189.dtsi??\n```\n\t\tthermal_zones: thermal-zones {\n\t\t\tsoc_max: soc_max {\n\t\t\t\tpolling-delay \u003d \u003c200\u003e; /* milliseconds */\n\t\t\t\tpolling-delay-passive \u003d \u003c100\u003e; /* milliseconds */\n\t\t\t\tthermal-sensors \u003d \u003c\u0026lvts 0\u003e;\n\t\t\t\tsustainable-power \u003d \u003c1200\u003e;\n\n\t\t\t\ttrips {\n\t\t\t\t\tthreshold: trip-point@0 {\n\t\t\t\t\t\ttemperature \u003d \u003c68000\u003e;\n\t\t\t\t\t\thysteresis \u003d \u003c2000\u003e;\n\t\t\t\t\t\ttype \u003d \"passive\";\n\t\t\t\t\t};\n\n\t\t\t\t\ttarget: target@1 {\n\t\t\t\t\t\ttemperature \u003d \u003c85000\u003e;\n\t\t\t\t\t\thysteresis \u003d \u003c2000\u003e;\n\t\t\t\t\t\ttype \u003d \"passive\";\n\t\t\t\t\t};\n\n\t\t\t\t\tsoc_max_crit: soc-max-crit@0 {\n\t\t\t\t\t\ttemperature \u003d \u003c115000\u003e;\n\t\t\t\t\t\thysteresis \u003d \u003c2000\u003e;\n\t\t\t\t\t\ttype \u003d \"critical\";\n\t\t\t\t\t};\n\t\t\t\t};\n```",
       "revId": "5cd862ca018b93aa7c21c8ce099e723f4839cd20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b080de_28784f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-12-26T12:37:32Z",
+      "side": 1,
+      "message": "If attributes listed in threshold section are the two you plan to modify, I have not further concern.",
+      "parentUuid": "d2575d1a_028f82fc",
+      "revId": "5cd862ca018b93aa7c21c8ce099e723f4839cd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
