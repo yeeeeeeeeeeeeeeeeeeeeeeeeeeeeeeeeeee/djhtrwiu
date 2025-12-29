@@ -34,6 +34,24 @@
       "parentUuid": "d2575d1a_028f82fc",
       "revId": "5cd862ca018b93aa7c21c8ce099e723f4839cd20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da4fe05_f37c9b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-12-29T01:25:55Z",
+      "side": 1,
+      "message": "Yes, it could be fixed safety test via RF team if we modified the two value for threshlod section.",
+      "parentUuid": "19b080de_28784f1c",
+      "revId": "5cd862ca018b93aa7c21c8ce099e723f4839cd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
