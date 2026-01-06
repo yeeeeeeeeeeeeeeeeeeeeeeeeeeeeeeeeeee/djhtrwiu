@@ -36,6 +36,10 @@
 #define DISP_REG_OVL_SRC_SIZE(n)		(0x0038 + 0x20 * (n))
 #define DISP_REG_OVL_OFFSET(n)			(0x003c + 0x20 * (n))
 #define DISP_REG_OVL_PITCH_MSB(n)		(0x0040 + 0x20 * (n))
+#define DISP_REG_OVL_MEM_GMC_SETTING1(n)	(0x00c8 + 0x20 * (n))
+#define DISP_REG_OVL_MEM_GMC_SETTING2(n)	(0x01e0 + 0x4 * (n))
+#define DISP_REG_OVL_BUF_LOW_TH(n)	(0x0210 + 0x4 * (n))
+#define DISP_REG_OVL_BUF_HIGH_TH(n)	(0x0220 + 0x4 * (n))
 #define OVL_PITCH_MSB_2ND_SUBBUF			BIT(16)
 #define DISP_REG_OVL_PITCH(n)			(0x0044 + 0x20 * (n))
 #define OVL_CONST_BLEND					BIT(28)
@@ -152,6 +156,7 @@ struct mtk_disp_ovl_data {
 	const u32 *formats;
 	size_t num_formats;
 	bool supports_clrfmt_ext;
+	bool need_ultra;
 };
 
 /*
@@ -391,6 +396,14 @@ void mtk_ovl_layer_on(struct device *dev, unsigned int idx,
 		      &ovl->cmdq_reg, ovl->regs, DISP_REG_OVL_RDMA_GMC(idx));
 	mtk_ddp_write_mask(cmdq_pkt, BIT(idx), &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_SRC_CON, BIT(idx));
+	if (ovl->data->need_ultra) {
+		mtk_ddp_write(cmdq_pkt, 0xFFFFFF,
+		      &ovl->cmdq_reg, ovl->regs, DISP_REG_OVL_BUF_LOW_TH(idx));
+		mtk_ddp_write(cmdq_pkt, 0xFFF0FFF,
+		      &ovl->cmdq_reg, ovl->regs, DISP_REG_OVL_MEM_GMC_SETTING1(idx));
+		mtk_ddp_write(cmdq_pkt, 0xFFF000,
+		      &ovl->cmdq_reg, ovl->regs, DISP_REG_OVL_BUF_HIGH_TH(idx));
+	}
 }
 
 void mtk_ovl_layer_off(struct device *dev, unsigned int idx,
@@ -733,6 +746,7 @@ static const struct mtk_disp_ovl_data mt8189_ovl_driver_data = {
 	.formats = mt8195_formats,
 	.num_formats = ARRAY_SIZE(mt8195_formats),
 	.supports_clrfmt_ext = true,
+	.need_ultra = true,
 };
 
 static const struct mtk_disp_ovl_data mt8192_ovl_driver_data = {
