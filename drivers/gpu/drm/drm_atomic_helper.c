@@ -3650,17 +3650,22 @@ static int page_flip_common(struct drm_atomic_state *state,
 	int ret = 0;
 
 	crtc_state = drm_atomic_get_crtc_state(state, crtc);
-	if (IS_ERR(crtc_state))
+	if (IS_ERR(crtc_state)) {
+		pr_info("%s %d PTR_ERR(crtc_state) %ld",__func__,__LINE__,PTR_ERR(crtc_state));
 		return PTR_ERR(crtc_state);
+	}
 
 	crtc_state->event = event;
 	crtc_state->async_flip = flags & DRM_MODE_PAGE_FLIP_ASYNC;
 
 	plane_state = drm_atomic_get_plane_state(state, plane);
-	if (IS_ERR(plane_state))
+	if (IS_ERR(plane_state)) {
+		pr_info("%s %d PTR_ERR(plane_state) %ld",__func__,__LINE__,PTR_ERR(plane_state));
 		return PTR_ERR(plane_state);
+	}
 
 	ret = drm_atomic_set_crtc_for_plane(plane_state, crtc);
+	pr_info("%s %d ret %d",__func__,__LINE__,ret);
 	if (ret != 0)
 		return ret;
 	drm_atomic_set_fb_for_plane(plane_state, fb);
@@ -3668,9 +3673,9 @@ static int page_flip_common(struct drm_atomic_state *state,
 	/* Make sure we don't accidentally do a full modeset. */
 	state->allow_modeset = false;
 	if (!crtc_state->active) {
-		drm_dbg_atomic(crtc->dev,
-			       "[CRTC:%d:%s] disabled, rejecting legacy flip\n",
+		pr_info("[CRTC:%d:%s] disabled, rejecting legacy flip\n",
 			       crtc->base.id, crtc->name);
+		pr_info("%s %d -EINVAL %d",__func__,__LINE__,-EINVAL);
 		return -EINVAL;
 	}
 
@@ -3711,10 +3716,12 @@ int drm_atomic_helper_page_flip(struct drm_crtc *crtc,
 	state->acquire_ctx = ctx;
 
 	ret = page_flip_common(state, crtc, fb, event, flags);
+	pr_info("%s %d ret %d\n",__func__, __LINE__, ret);
 	if (ret != 0)
 		goto fail;
 
 	ret = drm_atomic_nonblocking_commit(state);
+	pr_info("%s %d ret %d\n",__func__, __LINE__, ret);
 fail:
 	drm_atomic_state_put(state);
 	return ret;

@@ -214,6 +214,25 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 	mtk_plane_state->pending.rotation = new_state->rotation;
 	mtk_plane_state->pending.color_encoding = new_state->color_encoding;
 	mtk_plane_state->pending.is_secure = mtk_plane_fb_is_secure(fb);
+pr_info("%s pending.enable = %d pending.pitch = %d pending.hdr_pitch = %d pending.format = %d pending.modifier = %llu pending.addr = 0x%llx pending.hdr_addr = 0x%llx pending.x = %d pending.y = %d \n",
+	__func__,
+	mtk_plane_state->pending.enable,
+	mtk_plane_state->pending.pitch,
+	mtk_plane_state->pending.hdr_pitch,
+	mtk_plane_state->pending.format,
+	mtk_plane_state->pending.modifier,
+	mtk_plane_state->pending.addr,
+	mtk_plane_state->pending.hdr_addr,
+	mtk_plane_state->pending.x,
+	mtk_plane_state->pending.y);
+
+pr_info("%s pending.width = %d pending.height  = %d pending.rotation = %d pending.color_encoding = %d pending.is_secure = %d \n",
+	__func__,
+	mtk_plane_state->pending.width,
+	mtk_plane_state->pending.height,
+	mtk_plane_state->pending.rotation,
+	mtk_plane_state->pending.color_encoding,
+	mtk_plane_state->pending.is_secure);
 }
 
 static void mtk_plane_atomic_async_update(struct drm_plane *plane,

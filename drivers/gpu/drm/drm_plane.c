@@ -1252,32 +1252,47 @@ int drm_mode_page_flip_ioctl(struct drm_device *dev,
 	struct drm_modeset_acquire_ctx ctx;
 	int ret = -EINVAL;
 
-	if (!drm_core_check_feature(dev, DRIVER_MODESET))
+	pr_info("%s %d page_flip->flags %x",__func__, __LINE__,page_flip->flags);
+	if (!drm_core_check_feature(dev, DRIVER_MODESET)) {
+		pr_info("%s %d page_flip->flags %x -EOPNOTSUPP",__func__, __LINE__,page_flip->flags);
 		return -EOPNOTSUPP;
+	}
 
-	if (page_flip->flags & ~DRM_MODE_PAGE_FLIP_FLAGS)
+	if (page_flip->flags & ~DRM_MODE_PAGE_FLIP_FLAGS) {
+		pr_info("%s %d page_flip->flags %x -EINVAL",__func__, __LINE__,page_flip->flags);
 		return -EINVAL;
+	}
 
-	if (page_flip->sequence != 0 && !(page_flip->flags & DRM_MODE_PAGE_FLIP_TARGET))
+	if (page_flip->sequence != 0 && !(page_flip->flags & DRM_MODE_PAGE_FLIP_TARGET)) {
+		pr_info("%s %d page_flip->flags %x -EINVAL",__func__, __LINE__,page_flip->flags);
 		return -EINVAL;
+	}
 
 	/* Only one of the DRM_MODE_PAGE_FLIP_TARGET_ABSOLUTE/RELATIVE flags
 	 * can be specified
 	 */
-	if ((page_flip->flags & DRM_MODE_PAGE_FLIP_TARGET) == DRM_MODE_PAGE_FLIP_TARGET)
+	if ((page_flip->flags & DRM_MODE_PAGE_FLIP_TARGET) == DRM_MODE_PAGE_FLIP_TARGET) {
+		pr_info("%s %d page_flip->flags %x -EINVAL",__func__, __LINE__,page_flip->flags);
 		return -EINVAL;
+	}
 
-	if ((page_flip->flags & DRM_MODE_PAGE_FLIP_ASYNC) && !dev->mode_config.async_page_flip)
+	if ((page_flip->flags & DRM_MODE_PAGE_FLIP_ASYNC) && !dev->mode_config.async_page_flip) {
+		pr_info("%s %d page_flip->flags %x -EINVAL",__func__, __LINE__,page_flip->flags);
 		return -EINVAL;
+	}
 
 	crtc = drm_crtc_find(dev, file_priv, page_flip->crtc_id);
-	if (!crtc)
+	if (!crtc) {
+		pr_info("%s %d page_flip->flags %x -ENOENT",__func__, __LINE__,page_flip->flags);
 		return -ENOENT;
+	}
 
 	plane = crtc->primary;
 
-	if (!drm_lease_held(file_priv, plane->base.id))
+	if (!drm_lease_held(file_priv, plane->base.id)) {
+		pr_info("%s %d page_flip->flags %x -EACCES",__func__, __LINE__,page_flip->flags);
 		return -EACCES;
+	}
 
 	if (crtc->funcs->page_flip_target) {
 		u32 current_vblank;
@@ -1292,7 +1307,7 @@ int drm_mode_page_flip_ioctl(struct drm_device *dev,
 		switch (page_flip->flags & DRM_MODE_PAGE_FLIP_TARGET) {
 		case DRM_MODE_PAGE_FLIP_TARGET_ABSOLUTE:
 			if ((int)(target_vblank - current_vblank) > 1) {
-				DRM_DEBUG("Invalid absolute flip target %u, "
+				pr_info("Invalid absolute flip target %u, "
 					  "must be <= %u\n", target_vblank,
 					  current_vblank + 1);
 				drm_crtc_vblank_put(crtc);
@@ -1301,7 +1316,7 @@ int drm_mode_page_flip_ioctl(struct drm_device *dev,
 			break;
 		case DRM_MODE_PAGE_FLIP_TARGET_RELATIVE:
 			if (target_vblank != 0 && target_vblank != 1) {
-				DRM_DEBUG("Invalid relative flip target %u, "
+				pr_info("Invalid relative flip target %u, "
 					  "must be 0 or 1\n", target_vblank);
 				drm_crtc_vblank_put(crtc);
 				return -EINVAL;
@@ -1315,6 +1330,7 @@ int drm_mode_page_flip_ioctl(struct drm_device *dev,
 		}
 	} else if (crtc->funcs->page_flip == NULL ||
 		   (page_flip->flags & DRM_MODE_PAGE_FLIP_TARGET)) {
+		pr_info("%s %d page_flip->flags %x  -EINVAL",__func__, __LINE__,page_flip->flags);
 		return -EINVAL;
 	}
 
@@ -1337,12 +1353,14 @@ retry:
 		 * due to a hotplug event, that userspace has not
 		 * yet discovered.
 		 */
+		pr_info("%s %d page_flip->flags %x   -EBUSY",__func__, __LINE__,page_flip->flags);
 		ret = -EBUSY;
 		goto out;
 	}
 
 	fb = drm_framebuffer_lookup(dev, file_priv, page_flip->fb_id);
 	if (!fb) {
+		pr_info("%s %d page_flip->flags %x -ENOENT",__func__, __LINE__,page_flip->flags);
 		ret = -ENOENT;
 		goto out;
 	}
@@ -1370,7 +1388,7 @@ retry:
 	 * to modifier changes.
 	 */
 	if (old_fb->format->format != fb->format->format) {
-		DRM_DEBUG_KMS("Page flip is not allowed to change frame buffer format.\n");
+		pr_info("Page flip is not allowed to change frame buffer format.\n");
 		ret = -EINVAL;
 		goto out;
 	}
@@ -1378,6 +1396,7 @@ retry:
 	if (page_flip->flags & DRM_MODE_PAGE_FLIP_EVENT) {
 		e = kzalloc(sizeof *e, GFP_KERNEL);
 		if (!e) {
+		pr_info("%s %d page_flip->flags %x -ENOENT",__func__, __LINE__,page_flip->flags);
 			ret = -ENOMEM;
 			goto out;
 		}
@@ -1396,14 +1415,18 @@ retry:
 	}
 
 	plane->old_fb = plane->fb;
-	if (crtc->funcs->page_flip_target)
+	if (crtc->funcs->page_flip_target) {
 		ret = crtc->funcs->page_flip_target(crtc, fb, e,
 						    page_flip->flags,
 						    target_vblank,
 						    &ctx);
-	else
+		pr_info("%s %d ret %d page_flip->flags %d",__func__, __LINE__, ret, page_flip->flags);
+		}
+	else {
 		ret = crtc->funcs->page_flip(crtc, fb, e, page_flip->flags,
 					     &ctx);
+		pr_info("%s %d ret %d page_flip->flags %d",__func__, __LINE__, ret,page_flip->flags);
+		}
 	if (ret) {
 		if (page_flip->flags & DRM_MODE_PAGE_FLIP_EVENT)
 			drm_event_cancel_free(dev, &e->base);
@@ -1426,13 +1449,14 @@ out:
 
 	if (ret == -EDEADLK) {
 		ret = drm_modeset_backoff(&ctx);
+		pr_info("%s %d ret %d",__func__, __LINE__, ret);
 		if (!ret)
 			goto retry;
 	}
 
 	drm_modeset_drop_locks(&ctx);
 	drm_modeset_acquire_fini(&ctx);
-
+	pr_info("%s %d  ret %d",__func__, __LINE__,ret);
 	if (ret && crtc->funcs->page_flip_target)
 		drm_crtc_vblank_put(crtc);
 

@@ -190,13 +190,17 @@ drm_atomic_set_crtc_for_plane(struct drm_plane_state *plane_state,
 	struct drm_plane *plane = plane_state->plane;
 	struct drm_crtc_state *crtc_state;
 	/* Nothing to do for same crtc*/
-	if (plane_state->crtc == crtc)
+	if (plane_state->crtc == crtc) {
+		pr_info("%s %d Nothing to do for same crtc ret 0",__func__, __LINE__);
 		return 0;
+	}
 	if (plane_state->crtc) {
 		crtc_state = drm_atomic_get_crtc_state(plane_state->state,
 						       plane_state->crtc);
-		if (WARN_ON(IS_ERR(crtc_state)))
+		if (WARN_ON(IS_ERR(crtc_state))) {
+			pr_info("%s %d PTR_ERR(crtc_state) %ld",__func__, __LINE__, PTR_ERR(crtc_state));
 			return PTR_ERR(crtc_state);
+		}
 
 		crtc_state->plane_mask &= ~drm_plane_mask(plane);
 	}
@@ -206,8 +210,10 @@ drm_atomic_set_crtc_for_plane(struct drm_plane_state *plane_state,
 	if (crtc) {
 		crtc_state = drm_atomic_get_crtc_state(plane_state->state,
 						       crtc);
-		if (IS_ERR(crtc_state))
+		if (IS_ERR(crtc_state)) {
+			pr_info("%s %d PTR_ERR(crtc_state) %ld",__func__, __LINE__, PTR_ERR(crtc_state));
 			return PTR_ERR(crtc_state);
+		}
 		crtc_state->plane_mask |= drm_plane_mask(plane);
 	}
 
