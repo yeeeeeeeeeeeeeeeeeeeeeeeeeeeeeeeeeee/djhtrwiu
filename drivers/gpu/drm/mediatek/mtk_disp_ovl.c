@@ -172,6 +172,12 @@ struct mtk_disp_ovl {
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_ovl *priv = dev_id;
+	u32 val;
+
+	/* Check frame completion interrupt */
+	val = readl(priv->regs + DISP_REG_OVL_INTSTA);
+	if (val & 0x1e00)
+		pr_info("underflow 0x%x", val);
 
 	/* Clear frame completion interrupt */
 	writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
