@@ -72,10 +72,12 @@ static void mtk_crtc_finish_page_flip(struct mtk_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	unsigned long flags;
-
+	pr_info ("%s %d \n",__func__, __LINE__);
 	if (mtk_crtc->event) {
 		spin_lock_irqsave(&crtc->dev->event_lock, flags);
+		pr_info ("%s %d event %d \n",__func__, __LINE__, mtk_crtc->event->event.base.type);
 		drm_crtc_send_vblank_event(crtc, mtk_crtc->event);
+		pr_info ("%s %d \n",__func__, __LINE__);
 		drm_crtc_vblank_put(crtc);
 		mtk_crtc->event = NULL;
 		spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
@@ -683,6 +685,7 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	unsigned long flags;
 	bool is_secure = (data->pkt && data->pkt->sec_data);
 
+	pr_info ("%s %d \n",__func__, __LINE__);
 	if (data->sta < 0) {
 		if (is_secure) {
 			mtk_drm_cmdq_pkt_destroy(data->pkt);
@@ -697,18 +700,18 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
-
+	pr_info ("%s %d \n",__func__, __LINE__);
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	if (mtk_crtc->config_updating)
 		goto ddp_cmdq_cb_out;
 
 	state->pending_config = false;
-
+	pr_info ("%s %d \n",__func__, __LINE__);
 	if (mtk_crtc->pending_planes) {
 		for (i = 0; i < mtk_crtc->layer_nr; i++) {
 			struct drm_plane *plane = &mtk_crtc->planes[i];
 			struct mtk_plane_state *plane_state;
-
+		pr_info ("%s %d \n",__func__, __LINE__);
 			plane_state = to_mtk_plane_state(plane->state);
 
 			plane_state->pending.config = false;
@@ -720,7 +723,7 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 		for (i = 0; i < mtk_crtc->layer_nr; i++) {
 			struct drm_plane *plane = &mtk_crtc->planes[i];
 			struct mtk_plane_state *plane_state;
-
+			pr_info ("%s %d \n",__func__, __LINE__);
 			plane_state = to_mtk_plane_state(plane->state);
 
 			plane_state->pending.async_config = false;
@@ -731,6 +734,7 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 ddp_cmdq_cb_out:
 
 	if (mtk_crtc->pending_needs_vblank) {
+		pr_info ("%s %d \n",__func__, __LINE__);
 		mtk_crtc_finish_page_flip(mtk_crtc);
 		mtk_crtc->pending_needs_vblank = false;
 	}
@@ -759,6 +763,7 @@ ddp_cmdq_cb_out:
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up_all(&mtk_crtc->cb_blocking_queue);
+	complete(&data->pkt->cmplt);
 }
 #endif
 
@@ -1158,9 +1163,11 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 		mtk_crtc->config_updating = false;
 		spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
-
+		
+		init_completion(&cmdq_handle->cmplt);
 		mbox_send_message(cmdq_client.chan, cmdq_handle);
 		mbox_client_txdone(cmdq_client.chan, 0);
+		wait_for_completion(&cmdq_handle->cmplt);
 		goto update_config_out;
 	}
 
