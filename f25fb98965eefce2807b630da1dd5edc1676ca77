@@ -22,6 +22,30 @@
       },
       "revId": "f25fb98965eefce2807b630da1dd5edc1676ca77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2673c3_18714c05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-01-21T01:28:15Z",
+      "side": 1,
+      "message": "Please include the bug number before landing the CL.",
+      "parentUuid": "fa8d1c42_209ff2f7",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "f25fb98965eefce2807b630da1dd5edc1676ca77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
