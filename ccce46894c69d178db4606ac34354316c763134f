@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514e24e2_f9b2b510",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-01-21T00:17:18Z",
+      "side": 1,
+      "message": "Please include the bug number.\n\n```suggestion\nsent to a non-broadcast address.\n\nBUG\u003db:476406273\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "ccce46894c69d178db4606ac34354316c763134f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
