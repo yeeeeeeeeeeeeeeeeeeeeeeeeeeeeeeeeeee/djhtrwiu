@@ -46,6 +46,23 @@
       },
       "revId": "f25fb98965eefce2807b630da1dd5edc1676ca77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86eb0db7_2cec7b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2026-01-21T22:28:10Z",
+      "side": 1,
+      "message": "When assigning reviews for Google Wi-Fi folks, please assign them to the cros-wifi-reviews@google.com alias. This will ensure that the assignees are distributed to active members of the Wi-Fi team. Thanks!",
+      "revId": "f25fb98965eefce2807b630da1dd5edc1676ca77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
