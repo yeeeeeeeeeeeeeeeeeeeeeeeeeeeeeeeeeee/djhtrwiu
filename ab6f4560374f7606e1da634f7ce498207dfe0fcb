@@ -33,6 +33,23 @@
       "message": "Adding kernel owners",
       "revId": "ab6f4560374f7606e1da634f7ce498207dfe0fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f893329_011cc97c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-01-23T09:33:17Z",
+      "side": 1,
+      "message": "Similar to https://crrev.com/c/7486479, defer to @tfiga@chromium.org.",
+      "revId": "ab6f4560374f7606e1da634f7ce498207dfe0fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
