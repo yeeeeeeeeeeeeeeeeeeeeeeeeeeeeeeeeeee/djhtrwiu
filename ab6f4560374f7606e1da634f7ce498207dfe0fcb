@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "00755af6_559526f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-23T13:35:20Z",
+      "side": 1,
+      "message": "Please add `UPSTREAM-TASK\u003d` with a bug to track upstreaming of this change.",
+      "revId": "ab6f4560374f7606e1da634f7ce498207dfe0fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "507e16b8_c7ac2341",
@@ -48,6 +65,24 @@
       "writtenOn": "2026-01-23T09:33:17Z",
       "side": 1,
       "message": "Similar to https://crrev.com/c/7486479, defer to @tfiga@chromium.org.",
+      "revId": "ab6f4560374f7606e1da634f7ce498207dfe0fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc92a76f_18520cce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-23T13:35:20Z",
+      "side": 1,
+      "message": "Similar to that one, this just adds support for a new device, so it\u0027s good to go.",
+      "parentUuid": "2f893329_011cc97c",
       "revId": "ab6f4560374f7606e1da634f7ce498207dfe0fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
