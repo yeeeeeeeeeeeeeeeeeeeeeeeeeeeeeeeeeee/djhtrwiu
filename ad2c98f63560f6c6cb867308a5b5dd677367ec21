@@ -22,6 +22,30 @@
       },
       "revId": "ad2c98f63560f6c6cb867308a5b5dd677367ec21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0dda8bc_ffe920e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2026-01-26T09:21:33Z",
+      "side": 1,
+      "message": "Sorry for the late discovery. The incorrect compatible name was identified by the third-party lab during the final testing phase, which is why the error was discovered at this late stage.\n\nUpdate bug id: b:478758818.",
+      "parentUuid": "7d913de8_bbcbb24e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "ad2c98f63560f6c6cb867308a5b5dd677367ec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
