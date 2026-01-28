@@ -7,6 +7,7 @@
 #include <linux/init.h>
 #include <linux/io.h>
 #include <linux/iopoll.h>
+#include <linux/lockdep.h>
 #include <linux/mfd/syscon.h>
 #include <linux/of_clk.h>
 #include <linux/of_device.h>
@@ -44,6 +45,7 @@ struct scpsys_domain {
 	struct regmap *infracfg;
 	struct regmap *smi;
 	struct regulator *supply;
+	struct lock_class_key lock_key;
 };
 
 struct scpsys {
@@ -452,6 +454,9 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 	else
 		pm_genpd_init(&pd->genpd, NULL, false);
 
+	lockdep_register_key(&pd->lock_key);
+	lockdep_set_class(&pd->genpd.mlock, &pd->lock_key);
+
 	scpsys->domains[id] = &pd->genpd;
 
 	return scpsys->pd_data.domains[id];
@@ -533,6 +538,7 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
 	if (scpsys_domain_is_on(pd))
 		scpsys_power_off(&pd->genpd);
 
+	lockdep_unregister_key(&pd->lock_key);
 	clk_bulk_put(pd->num_clks, pd->clks);
 	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
 }
