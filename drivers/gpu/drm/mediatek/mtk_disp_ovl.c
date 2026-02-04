@@ -19,6 +19,13 @@
 #include "mtk_ddp_comp.h"
 #include "mtk_disp_drv.h"
 #include "mtk_drm_drv.h"
+#include "mtk_drm_debug.h"
+#include <linux/debugfs.h>
+#include <linux/of_address.h>
+#include <linux/of_device.h>
+#include <linux/uaccess.h>
+#include <drm/drm_modeset_helper.h>
+#include <linux/dma-buf.h>
 
 #define DISP_REG_OVL_INTEN			0x0004
 #define OVL_FME_CPL_INT					BIT(1)
@@ -507,6 +514,8 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int blend_mode = state->base.pixel_blend_mode;
 	unsigned int ignore_pixel_alpha = 0;
 	unsigned int con;
+	struct iosys_map map = {0};
+	u32 ret = 0;
 
 	if (!pending->enable || !pending->height || !pending->width) {
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
@@ -576,6 +585,19 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 
 	mtk_ovl_set_bit_depth(dev, idx, fmt, cmdq_pkt);
 	mtk_ovl_layer_on(dev, idx, cmdq_pkt);
+
+	//dump frame for debug
+	if (state->pending.enable) {
+		if (state->dma_buf){
+			get_dma_buf(state->dma_buf);
+			ret = dma_buf_vmap(state->dma_buf, &map);
+			if (ret) {
+				dev_err(dev,"dma_buf vmap failed: %d\n", ret);
+			}
+		}
+		mtk_drm_dbg_record_buf_info(map.vaddr, addr, state->dma_buf->size);
+		mtk_drm_dbg_dump_frame(addr);
+	}
 }
 
 void mtk_ovl_bgclr_in_on(struct device *dev)

@@ -213,6 +213,7 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 	mtk_plane_state->pending.rotation = new_state->rotation;
 	mtk_plane_state->pending.color_encoding = new_state->color_encoding;
 	mtk_plane_state->pending.is_secure = mtk_plane_fb_is_secure(fb);
+	mtk_plane_state->dma_buf = gem->dma_buf;
 }
 
 static void mtk_plane_atomic_async_update(struct drm_plane *plane,

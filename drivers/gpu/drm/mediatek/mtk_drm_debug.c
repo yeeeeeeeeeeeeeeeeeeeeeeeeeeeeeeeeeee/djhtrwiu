@@ -657,6 +657,18 @@ struct mtk_drm_dbg_data mt8189_dbg_data = {
 	.size = ARRAY_SIZE(mt8189_dbg_table),
 };
 
+
+struct mtk_drm_debug_info {
+	unsigned int dump_en;
+	unsigned int dump_loop;
+	/* 0: vdo 1: osd 2: vdo+osd */
+	unsigned int dump_layer;
+	unsigned int dump_num;
+	unsigned int frame_id;
+};
+
+struct mtk_drm_debug_info mtk_db_info = {0};
+
 struct mtk_drm_dbg_data *dbg_data;
 
 static void mtk_drm_dbg_dump_info(void)
