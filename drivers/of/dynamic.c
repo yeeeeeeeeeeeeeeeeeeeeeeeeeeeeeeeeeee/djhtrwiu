@@ -934,10 +934,26 @@ static int of_changeset_add_prop_helper(struct of_changeset *ocs,
 		return -ENOMEM;
 
 	ret = of_changeset_add_property(ocs, np, new_pp);
+<<<<<<< HEAD   (759744e7c6e15f4758f21bc2c35c68162b0c3c72 Revert "CHROMIUM: hid: Emit digitizer serial number through )
 	if (ret)
 		__of_prop_free(new_pp);
+||||||| BASE   (cc1a1c5b404a5e6ad751d0831b1991a90c3de4c5 Linux 6.6.103)
+	if (ret) {
+		kfree(new_pp->name);
+		kfree(new_pp->value);
+		kfree(new_pp);
+	}
+=======
+	if (ret) {
+		__of_prop_free(new_pp);
+		return ret;
+	}
+>>>>>>> BRANCH (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
 
-	return ret;
+	new_pp->next = np->deadprops;
+	np->deadprops = new_pp;
+
+	return 0;
 }
 
 /**
