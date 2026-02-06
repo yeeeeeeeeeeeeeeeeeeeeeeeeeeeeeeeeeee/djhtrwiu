@@ -809,7 +809,7 @@ restart_poll_rh:
 	}
 	set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	usb_hcd_poll_rh_status(hcd);
-	return ret;
+	return 0;
 }
 
 static int __maybe_unused xhci_mtk_resume(struct device *dev)
