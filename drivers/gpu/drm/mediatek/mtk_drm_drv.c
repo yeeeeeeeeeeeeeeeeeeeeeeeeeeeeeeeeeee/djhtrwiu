@@ -655,11 +655,11 @@ static bool mtk_drm_get_all_drm_priv(struct device *dev)
 
 		of_id = of_match_node(mtk_drm_of_ids, node);
 		if (!of_id)
-			goto next_put_node;
+			continue;
 
 		pdev = of_find_device_by_node(node);
 		if (!pdev)
-			goto next_put_node;
+			continue;
 
 		drm_dev = device_find_child(&pdev->dev, NULL, mtk_drm_match);
 		if (!drm_dev)
@@ -680,11 +680,22 @@ next_put_device_drm_dev:
 next_put_device_pdev_dev:
 		put_device(&pdev->dev);
 
+<<<<<<< HEAD   (db76b63c0c351d04a8f30b161751d2cfb870dd8c CHROMIUM: Merge tag 'v6.6.106' into chromeos-6.6)
 next_put_node:
 		of_node_put(node);
 
 		if (cnt == temp_drm_priv->data->mmsys_dev_num)
+||||||| BASE   (60a9e718726fa7019ae00916e4b1c52498da5b60 Linux 6.6.106)
+next_put_node:
+		of_node_put(node);
+
+		if (cnt == MAX_CRTC)
+=======
+		if (cnt == MAX_CRTC) {
+			of_node_put(node);
+>>>>>>> BRANCH (af1544b5d072514b219695b0a9fba0b1e0d5e289 Linux 6.6.107)
 			break;
+		}
 	}
 
 	if (drm_priv->data->mmsys_dev_num == cnt) {
