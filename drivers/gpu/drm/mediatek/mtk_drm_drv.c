@@ -1041,12 +1041,20 @@ err_free:
 			private->all_drm_private[i]->drm = NULL;
 	}
 err_put_dev:
+<<<<<<< HEAD   (5e53d44893dccc380abdfe1a0c5a8c788c701f37 CHROMIUM: Merge tag 'v6.6.116' into chromeos-6.6)
 	for (i = 0; i < MAX_MMSYS; i++) {
 		if (private->all_drm_private[i]) {
 			/* For device_find_child in mtk_drm_get_all_priv() */
 			put_device(private->all_drm_private[i]->dev);
 		}
 	}
+||||||| BASE   (0a805b6ea8cda0caa268b396a2e5117f3772d849 Linux 6.6.116)
+	for (i = 0; i < private->data->mmsys_dev_num; i++) {
+		/* For device_find_child in mtk_drm_get_all_priv() */
+		put_device(private->all_drm_private[i]->dev);
+	}
+=======
+>>>>>>> BRANCH (1e89a1be4fe907d9c573fe98875bff132e7ac6c8 Linux 6.6.117)
 	put_device(private->mutex_dev);
 defer_node_put:
 	if (private->mutex_node)
@@ -1061,13 +1069,13 @@ defer_node_put:
 static void mtk_drm_unbind(struct device *dev)
 {
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
-	int i;
 
 	/* for multi mmsys dev, unregister drm dev in mmsys master */
 	if (private->drm_master) {
 		drm_dev_unregister(private->drm);
 		mtk_drm_kms_deinit(private->drm);
 		drm_dev_put(private->drm);
+<<<<<<< HEAD   (5e53d44893dccc380abdfe1a0c5a8c788c701f37 CHROMIUM: Merge tag 'v6.6.116' into chromeos-6.6)
 
 		for (i = 0; i < MAX_MMSYS; i++) {
 			if (private->all_drm_private[i]) {
@@ -1075,6 +1083,14 @@ static void mtk_drm_unbind(struct device *dev)
 				put_device(private->all_drm_private[i]->dev);
 			}
 		}
+||||||| BASE   (0a805b6ea8cda0caa268b396a2e5117f3772d849 Linux 6.6.116)
+
+		for (i = 0; i < private->data->mmsys_dev_num; i++) {
+			/* For device_find_child in mtk_drm_get_all_priv() */
+			put_device(private->all_drm_private[i]->dev);
+		}
+=======
+>>>>>>> BRANCH (1e89a1be4fe907d9c573fe98875bff132e7ac6c8 Linux 6.6.117)
 		put_device(private->mutex_dev);
 	}
 	private->mtk_drm_bound = false;
