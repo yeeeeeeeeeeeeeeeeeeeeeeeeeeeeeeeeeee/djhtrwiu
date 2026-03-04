@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb3b0b0_bab733f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2026-03-04T20:50:43Z",
+      "side": 1,
+      "message": "looks correct to me and it probably doesnt hurt anything else since it holds the locks for short accesses to the protected array",
+      "revId": "a3229147b173ffef8ae648b706d1b8d57abfc727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
