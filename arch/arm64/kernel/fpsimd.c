@@ -1305,12 +1305,24 @@ void fpsimd_save_and_flush_cpu_state(void)
 	if (!system_supports_fpsimd())
 		return;
 	WARN_ON(preemptible());
+<<<<<<< HEAD   (a8483279808c13a40b88a101b53e7c3bd3ce8ea2 CHROMIUM: Merge tag 'v5.15.189' into chromeos-5.15)
 	local_irq_save(flags);
 	__get_cpu_fpsimd_context();
+||||||| BASE   (c79648372d02944bf4a54d87e3901db05d0ac82e Linux 5.15.189)
+	__get_cpu_fpsimd_context();
+=======
+	get_cpu_fpsimd_context();
+>>>>>>> BRANCH (01879f56bddeda429ecc7cd67bafdb291fbd7775 Linux 5.15.190)
 	fpsimd_save();
 	fpsimd_flush_cpu_state();
+<<<<<<< HEAD   (a8483279808c13a40b88a101b53e7c3bd3ce8ea2 CHROMIUM: Merge tag 'v5.15.189' into chromeos-5.15)
 	__put_cpu_fpsimd_context();
 	local_irq_restore(flags);
+||||||| BASE   (c79648372d02944bf4a54d87e3901db05d0ac82e Linux 5.15.189)
+	__put_cpu_fpsimd_context();
+=======
+	put_cpu_fpsimd_context();
+>>>>>>> BRANCH (01879f56bddeda429ecc7cd67bafdb291fbd7775 Linux 5.15.190)
 }
 
 #ifdef CONFIG_KERNEL_MODE_NEON

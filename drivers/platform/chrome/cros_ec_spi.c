@@ -795,6 +795,12 @@ static void cros_ec_spi_remove(struct spi_device *spi)
 	struct cros_ec_device *ec_dev = spi_get_drvdata(spi);
 
 	cros_ec_unregister(ec_dev);
+<<<<<<< HEAD   (a8483279808c13a40b88a101b53e7c3bd3ce8ea2 CHROMIUM: Merge tag 'v5.15.189' into chromeos-5.15)
+||||||| BASE   (c79648372d02944bf4a54d87e3901db05d0ac82e Linux 5.15.189)
+=======
+
+	return 0;
+>>>>>>> BRANCH (01879f56bddeda429ecc7cd67bafdb291fbd7775 Linux 5.15.190)
 }
 
 #ifdef CONFIG_PM_SLEEP
