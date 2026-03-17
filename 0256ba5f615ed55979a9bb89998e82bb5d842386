@@ -16,6 +16,24 @@
       "message": "Merge Conflict",
       "revId": "0256ba5f615ed55979a9bb89998e82bb5d842386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6cbcae_f3e86589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510322
+      },
+      "writtenOn": "2026-03-17T03:01:58Z",
+      "side": 1,
+      "message": "Will rebase after the previous CL is merged.",
+      "parentUuid": "548e8856_f6600993",
+      "revId": "0256ba5f615ed55979a9bb89998e82bb5d842386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
