@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35b4b2f_b6de663a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-03-18T04:09:35Z",
+      "side": 1,
+      "message": "add UPSTREAM-TASK",
+      "revId": "dbb37c7357d789c195a3a21959198565d82bb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9e1045f5_45371fd1",
@@ -14,6 +31,29 @@
       "writtenOn": "2026-03-18T04:00:25Z",
       "side": 1,
       "message": "We can review this first and wait until April 6 (merge window open)",
+      "revId": "dbb37c7357d789c195a3a21959198565d82bb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6aacf26_42a2724f",
+        "filename": "drivers/phy/mediatek/phy-mtk-xsphy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-03-18T04:09:35Z",
+      "side": 1,
+      "message": "Merge into the previous line",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 42
+      },
       "revId": "dbb37c7357d789c195a3a21959198565d82bb207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
