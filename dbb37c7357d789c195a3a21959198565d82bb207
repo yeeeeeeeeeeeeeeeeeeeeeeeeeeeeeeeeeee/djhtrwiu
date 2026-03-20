@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "62fc585c_04db9261",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3574069
+      },
+      "writtenOn": "2026-03-20T06:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d35b4b2f_b6de663a",
+      "revId": "dbb37c7357d789c195a3a21959198565d82bb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e1045f5_45371fd1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -65,6 +83,30 @@
       "writtenOn": "2026-03-18T04:09:35Z",
       "side": 1,
       "message": "Merge into the previous line",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 42
+      },
+      "revId": "dbb37c7357d789c195a3a21959198565d82bb207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27df2c7b_514e3c98",
+        "filename": "drivers/phy/mediatek/phy-mtk-xsphy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 3574069
+      },
+      "writtenOn": "2026-03-20T06:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6aacf26_42a2724f",
       "range": {
         "startLine": 267,
         "startChar": 0,
