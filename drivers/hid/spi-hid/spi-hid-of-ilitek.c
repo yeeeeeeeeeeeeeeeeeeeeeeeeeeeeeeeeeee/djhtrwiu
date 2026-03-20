@@ -16,6 +16,8 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/slab.h>
+#include <linux/vmalloc.h>
 #include <linux/regulator/consumer.h>
 
 #include "spi-hid.h"
@@ -52,6 +54,10 @@
 #define POSITION_CUSTOMER_TYPE_OFF_3BITS	0x07
 #define POSITION_LOW_RESOLUTION				0x00
 
+#define P5_X_FW_AP_MODE				0x00
+#define P5_X_FW_GESTURE_MODE		0x0F
+#define P5_X_FW_TEST_MODE			0x01
+
 /* --------------------------------------------------------------------------
  * Buffer / size / timeout
  * --------------------------------------------------------------------------
@@ -59,6 +65,8 @@
 #define SPI_RX_BUF_SIZE			(10 * SZ_1K)
 #define SPI_TX_BUF_SIZE			(6 * SZ_1K)
 #define MAX_HEX_FILE_SIZE		(1024 * SZ_1K)
+#define SPI_UPGRADE_LEN			(2 * SZ_1K)
+#define UPDATE_BUF_SIZE			(4 * SZ_1K)
 
 /* --------------------------------------------------------------------------
  * SPI
@@ -87,6 +95,7 @@
  */
 #define CMD_MODE_EN_REG        0x6202C
 #define DLM_START_ADDRESS      0x20610
+#define DMA_CRC_ADDR           0x4101C
 #define ICE_HEADER_REG         0x44000
 #define MSPI_REG               0x62084
 #define MS_MISO_SEL_REG        0x62021
@@ -181,6 +190,21 @@ enum TP_FW_BLOCK_TAG {
 	BLOCK_TAG_SIGN = 0xEE,
 };
 
+enum TP_FW_UPGRADE_STATUS {
+	FW_STAT_INIT = 0,
+	FW_UPDATING = 90,
+	FW_UPDATE_PASS = 100,
+	FW_UPDATE_FAIL = -1
+};
+
+struct ilitek_dma_config {
+	u32 src_addr;
+	u32 src_fmt;
+	u32 dest_addr;
+	u32 dest_fmt;
+	u32 block_size;
+};
+
 struct flash_block_info {
 	char *name;
 	u32 start;
@@ -243,11 +267,13 @@ struct ilitek_ts_data {
 	struct flash_block_info fbi[FW_BLOCK_INFO_NUM];
 	struct touch_fw_data tfd;
 	struct report_info_block rib;
+	struct wakeup_source *ili_upg_wakelock;
 
 	/* transfer buffer */
 	u8 *spi_tx;
 	u8 *spi_rx;
 	u8 *ilitek_pfw;
+	u8 *update_buf;
 
 	u8 spi_ms_mode;
 	/* pen / report */
@@ -278,6 +304,7 @@ struct ilitek_ts_data {
 	int reset;
 	int rst_edge_delay;
 	int fw_open;
+	int fw_update_stat;
 
 	bool skip_sync_cmd;
 	bool change_ice_key;
@@ -993,6 +1020,185 @@ static int ili_ice_mode_ctrl_by_mode_spi(struct ilitek_ts_data *ilits,
 	return ret;
 }
 
+static int ilitek_tddi_fw_iram_program(struct ilitek_ts_data *ilits,
+	u32 start, u8 *w_buf, u32 w_len, u32 split_len)
+{
+	int i = 0, j = 0, addr = 0;
+	u32 end = start + w_len;
+	bool fix_4_alignment = false;
+
+	if (split_len % 4 > 0)
+		ILI_ERR("Since split_len must be four-aligned, it must be a multiple of four");
+
+	if (split_len != 0) {
+		for (addr = start, i = 0; addr < end; addr += split_len, i += split_len) {
+			if ((addr + split_len) > end) {
+				split_len = end - addr;
+				if (split_len % 4 != 0)
+					fix_4_alignment = true;
+			}
+
+			ilits->update_buf[0] = SPI_WRITE;
+			ilits->update_buf[1] = 0x25;
+			put_unaligned_le24(addr, &ilits->update_buf[2]);
+
+			for (j = 0; j < split_len; j++)
+				ilits->update_buf[5 + j] = w_buf[i + j];
+
+			if (fix_4_alignment) {
+				ILI_INFO("org split_len = 0x%X\n", split_len);
+				ILI_INFO("idev->update_buf[5 + 0x%X] = 0x%X\n",
+					split_len - 4, ilits->update_buf[5 + split_len - 4]);
+				ILI_INFO("idev->update_buf[5 + 0x%X] = 0x%X\n",
+					split_len - 3, ilits->update_buf[5 + split_len - 3]);
+				ILI_INFO("idev->update_buf[5 + 0x%X] = 0x%X\n",
+					split_len - 2, ilits->update_buf[5 + split_len - 2]);
+				ILI_INFO("idev->update_buf[5 + 0x%X] = 0x%X\n",
+					split_len - 1, ilits->update_buf[5 + split_len - 1]);
+				for (j = 0; j < (4 - (split_len % 4)); j++) {
+					ilits->update_buf[5 + j + split_len] = 0xFF;
+					ILI_INFO("idev->update_buf[5 + 0x%X] = 0x%X\n",
+						j + split_len,
+						ilits->update_buf[5 + j + split_len]);
+				}
+
+				ILI_INFO("split_len %% 4 = %d\n", split_len % 4);
+				split_len = split_len + (4 - (split_len % 4));
+				ILI_INFO("fix split_len = 0x%X\n", split_len);
+			}
+			if (ilits->spi_write_then_read(ilits, ilits->spi,
+										ilits->update_buf,
+										split_len + 5,
+										NULL,
+										0)) {
+				ILI_ERR("Failed to write data via SPI in host download (%x)\n",
+					split_len + 5);
+				return -EIO;
+			}
+			ilits->fw_update_stat = (i * 100) / w_len;
+		}
+	} else {
+		for (i = 0; i < UPDATE_BUF_SIZE; i++)
+			ilits->update_buf[i] = 0xFF;
+
+		ilits->update_buf[0] = SPI_WRITE;
+		ilits->update_buf[1] = 0x25;
+		put_unaligned_le24(start, &ilits->update_buf[2]);
+
+		memcpy(&ilits->update_buf[5], w_buf, w_len);
+		if (w_len % 4 != 0) {
+			ILI_INFO("org w_len = %d\n", w_len);
+			w_len = w_len + (4 - (w_len % 4));
+			ILI_INFO("w_len = %d w_len %% 4 = %d\n", w_len, w_len % 4);
+		}
+		/*
+		 * It must be supported by platforms that have the ability
+		 * to transfer all data at once.
+		 */
+		if (ilits->spi_write_then_read(ilits, ilits->spi,
+									ilits->update_buf,
+									w_len + 5,
+									NULL,
+									0) < 0) {
+			ILI_ERR("Failed to write data via SPI in host download (%x)\n",
+				w_len + 5);
+			return -EIO;
+		}
+	}
+	return 0;
+}
+
+static int ilitek_tddi_fw_iram_read(struct ilitek_ts_data *ilits, u8 *buf, u32 start, int len)
+{
+	int limit = 3 * SZ_1K;	/* SPI transfer data length must less than 4K */
+	int addr = 0, loop = 0, tmp_len = len, cnt = 0;
+	u8 cmd[4] = { 0 };
+
+	if (!buf) {
+		ILI_ERR("buf is null\n");
+		return -ENOMEM;
+	}
+
+	if (len % limit)
+		loop = (len / limit) + 1;
+	else
+		loop = len / limit;
+
+	for (cnt = 0, addr = start; cnt < loop; cnt++, addr += limit) {
+		tmp_len = len - cnt * limit;
+		ilits->fw_update_stat = ((len - tmp_len) * 100) / len;
+		ILI_DBG("Reading iram data .... %d%c", ilits->fw_update_stat, '%');
+
+		if (tmp_len > limit)
+			tmp_len = limit;
+
+		cmd[0] = 0x25;
+		put_unaligned_le24(addr, &cmd[1]);
+
+		if (ilits->wrapper(ilits, cmd, 4, NULL, 0, DISABLE, DISABLE) < 0) {
+			ILI_ERR("Failed to write iram data\n");
+			return -ENODEV;
+		}
+
+		if (ilits->wrapper(ilits,
+				NULL, 0, buf + cnt * limit, tmp_len, DISABLE, DISABLE) < 0) {
+			ILI_ERR("Failed to Read iram data\n");
+			return -ENODEV;
+		}
+
+	}
+	return 0;
+}
+
+static int ili_fw_dump_iram_data(struct ilitek_ts_data *ilits, u32 start, u32 end, bool mcu)
+{
+	int i, ret = 0;
+	int len;
+	bool ice = atomic_read(&ilits->ice_stat);
+
+	if (!ice) {
+		ret = ili_ice_mode_ctrl(ilits, ENABLE, mcu);
+		if (ret < 0) {
+			ILI_ERR("Enable ice mode failed\n");
+			return ret;
+		}
+	}
+
+	len = end - start + 1;
+
+	if (len > UPDATE_BUF_SIZE) {
+		ILI_ERR("len is larger than buffer, abort\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+	for (i = 0; i < UPDATE_BUF_SIZE; i++)
+		ilits->update_buf[i] = 0xFF;
+
+	ret = ilitek_tddi_fw_iram_read(ilits, ilits->update_buf, start, len);
+	if (ret < 0) {
+		ILI_ERR("Read IRAM data failed\n");
+		goto out;
+	}
+
+	print_hex_dump(KERN_INFO,
+				"IRAM: ",
+				DUMP_PREFIX_OFFSET,
+				16,
+				1,
+				ilits->update_buf,
+				len,
+				false);
+out:
+	if (!ice) {
+		if (ili_ice_mode_ctrl(ilits, DISABLE, mcu) < 0)
+			ILI_ERR("Disable ice mode failed after code reset\n");
+	}
+
+	ILI_INFO("Dump IRAM %s\n", (ret < 0) ? "FAIL" : "SUCCESS");
+	return ret;
+}
+
 static int ili_ic_whole_reset(struct ilitek_ts_data *ilits, bool mcu, bool withflash)
 {
 	int ret = 0, rst_edge_delay = 0;
@@ -1664,6 +1870,256 @@ static int ilitek_tddi_fw_update_block_info(struct ilitek_ts_data *ilits, u8 *pf
 	return 0;
 }
 
+static int calc_hw_dma_crc(struct ilitek_ts_data *ilits, u32 start_addr, u32 block_size)
+{
+	int count = 50;
+	u32 busy = 0;
+
+	/* dma1 src1 address */
+	if (ili_ice_mode_write(ilits, 0x072104, start_addr, 4) < 0)
+		ILI_ERR("Write dma1 src1 address failed\n");
+	/* dma1 src1 format */
+	if (ili_ice_mode_write(ilits, 0x072108, 0x80000001, 4) < 0)
+		ILI_ERR("Write dma1 src1 format failed\n");
+	/* dma1 dest address */
+	if (ili_ice_mode_write(ilits, 0x072114, 0x0004101C, 4) < 0)
+		ILI_ERR("Write dma1 src1 format failed\n");
+	/* dma1 dest format */
+	if (ili_ice_mode_write(ilits, 0x072118, 0x80000000, 4) < 0)
+		ILI_ERR("Write dma1 dest format failed\n");
+	/* Block size*/
+	if (ili_ice_mode_write(ilits, 0x07211C, block_size, 4) < 0)
+		ILI_ERR("Write block size (%d) failed\n", block_size);
+	/* crc off */
+	if (ili_ice_mode_write(ilits, 0x041016, 0x00, 1) < 0)
+		ILI_INFO("Write crc of failed\n");
+	/* dma crc */
+	if (ili_ice_mode_write(ilits, 0x041017, 0x03, 1) < 0)
+		ILI_ERR("Write dma 1 crc failed\n");
+	/* crc on */
+	if (ili_ice_mode_write(ilits, 0x041016, 0x01, 1) < 0)
+		ILI_ERR("Write crc on failed\n");
+	/* Dma1 stop */
+	if (ili_ice_mode_write(ilits, 0x072100, 0x02000000, 4) < 0)
+		ILI_ERR("Write dma1 stop failed\n");
+	/* clr int */
+	if (ili_ice_mode_write(ilits, 0x048006, 0x2, 1) < 0)
+		ILI_ERR("Write clr int failed\n");
+	/* Dma1 start */
+	if (ili_ice_mode_write(ilits, 0x072100, 0x01000000, 4) < 0)
+		ILI_ERR("Write dma1 start failed\n");
+
+	/* Polling BIT0 */
+	while (count > 0) {
+		mdelay(1);
+		ili_spi_ice_mode_read(ilits, 0x048006, &busy, sizeof(u8), MASTER);
+		ILI_DBG("busy = %x\n", busy);
+		if ((busy & 0x02) == 2)
+			break;
+		count--;
+	}
+
+	if (count <= 0) {
+		ILI_ERR("BIT0 is busy\n");
+		return -ETIMEDOUT;
+	}
+
+	ili_spi_ice_mode_read(ilits, 0x04101C, &busy, sizeof(u32), MASTER);
+
+	return busy;
+}
+
+static void ili_get_dma1_config(struct ilitek_ts_data *ilits, struct ilitek_dma_config *dma)
+{
+	/* dma1 src1 address */
+	if (ili_ice_mode_read(ilits, 0x072104, &dma->src_addr, 4) < 0)
+		ILI_ERR("read dma1 src1 address failed\n");
+	/* dma1 src1 format */
+	if (ili_ice_mode_read(ilits, 0x072108, &dma->src_fmt, 4) < 0)
+		ILI_ERR("read dma1 src1 format failed\n");
+	/* dma1 dest address */
+	if (ili_ice_mode_read(ilits, 0x072114, &dma->dest_addr, 4) < 0)
+		ILI_ERR("read dma1 src1 format failed\n");
+	/* dma1 dest format */
+	if (ili_ice_mode_read(ilits, 0x072118, &dma->dest_fmt, 4) < 0)
+		ILI_ERR("read dma1 dest format failed\n");
+	/* Block size */
+	if (ili_ice_mode_read(ilits, 0x07211C, &dma->block_size, 4) < 0)
+		ILI_ERR("read block size (%d) failed\n", dma->block_size);
+	ILI_DBG("src_addr=0x%x, src_fmt=0x%x, dest_addr=0x%x,dest_fmt=0x%x, block_size=0x%x\n",
+		dma->src_addr, dma->src_fmt, dma->dest_addr, dma->dest_fmt, dma->block_size);
+}
+
+static void ili_set_dma1_config(struct ilitek_ts_data *ilits, struct ilitek_dma_config *dma)
+{
+	ILI_DBG("src_addr=0x%x, src_fmt=0x%x, dest_addr=0x%x,dest_fmt=0x%x, block_size=0x%x\n",
+		dma->src_addr, dma->src_fmt, dma->dest_addr, dma->dest_fmt, dma->block_size);
+	/* dma1 src1 address */
+	if (ili_ice_mode_write(ilits, 0x072104, dma->src_addr, 4) < 0)
+		ILI_ERR("Write dma1 src1 address failed\n");
+	/* dma1 src1 format */
+	if (ili_ice_mode_write(ilits, 0x072108, dma->src_fmt, 4) < 0)
+		ILI_ERR("Write dma1 src1 format failed\n");
+	/* dma1 dest address */
+	if (ili_ice_mode_write(ilits, 0x072114, dma->dest_addr, 4) < 0)
+		ILI_ERR("Write dma1 src1 format failed\n");
+	/* dma1 dest format */
+	if (ili_ice_mode_write(ilits, 0x072118, dma->dest_fmt, 4) < 0)
+		ILI_ERR("Write dma1 dest format failed\n");
+	/* Block size*/
+	if (ili_ice_mode_write(ilits, 0x07211C, dma->block_size, 4) < 0)
+		ILI_ERR("Write block size (%d) failed\n", dma->block_size);
+	/* Disable CRC calc settings */
+	if (ili_ice_mode_write(ilits, 0x041014, 0x0, 4) < 0)
+		ILI_ERR("Write dma CRC calc settings failed\n");
+	/* Dma1 stop */
+	if (ili_ice_mode_write(ilits, 0x072100, 0x02040000, 4) < 0)
+		ILI_ERR("Write dma1 stop failed\n");
+	/* clr int */
+	if (ili_ice_mode_write(ilits, 0x048006, 0x2, 1) < 0)
+		ILI_ERR("Write clr int failed\n");
+	/* Dma1 start */
+	if (ili_ice_mode_write(ilits, 0x072100, 0x01040000, 4) < 0)
+		ILI_ERR("Write dma1 start failed\n");
+}
+
+static int ilitek_tddi_fw_iram_upgrade(struct ilitek_ts_data *ilits, u8 *pfw, bool mcu)
+{
+	int i, ret = UPDATE_PASS;
+	u32 mode, hex_crc, dma, iram_crc = 0;
+	u8 *fw_ptr = NULL, crc_temp[4], crc_len = 4;
+	bool iram_crc_err = false;
+	bool dma_crc_err = false;
+	bool dma_crc_err_slave = false;
+	struct ilitek_dma_config dma1;
+	int slave_polling_cnt = 50;
+
+	if (ilits->actual_tp_mode != P5_X_FW_GESTURE_MODE)
+		ili_cascade_reset_ctrl(ilits, ilits->reset, true);
+
+	ilits->ice_mode_ctrl(ilits, ENABLE, mcu, BOTH);
+
+	if (ret < 0)
+		return -EIO;
+
+	/*
+	 * Point to pfw with different addresses
+	 * for getting its block data.
+	 */
+	fw_ptr = pfw;
+	if (ilits->actual_tp_mode == P5_X_FW_TEST_MODE) {
+		mode = NEED_UPGRADE_MP;
+	} else if (ilits->actual_tp_mode == P5_X_FW_GESTURE_MODE) {
+		mode = NEED_UPGRADE_GESTURE;
+		crc_len = 0;
+	} else {
+		mode = NEED_UPGRADE_AP;
+	}
+
+	/* backup dma1 parameter */
+	ili_get_dma1_config(ilits, &dma1);
+
+	/* Program data to iram acorrding to each block */
+	for (i = 0; i < FW_BLOCK_INFO_NUM; i++) {
+		if ((ilits->fbi[i].mode & (0x01 << mode)) && ilits->fbi[i].len != 0) {
+			ILI_DBG("download %s code from hex 0x%x to iram 0x%x, len = 0x%x\n",
+					ilits->fbi[i].name,
+					ilits->fbi[i].start,
+					ilits->fbi[i].fix_mem_start_multi_buf[mode],
+					ilits->fbi[i].len);
+
+			if (ilitek_tddi_fw_iram_program(ilits,
+					ilits->fbi[i].fix_mem_start_multi_buf[mode],
+					(fw_ptr + ilits->fbi[i].start),
+					ilits->fbi[i].len,
+					SPI_UPGRADE_LEN) < 0)
+				ILI_ERR("iram program failed\n");
+
+			hex_crc = crc32_be(0xFFFFFFFF, fw_ptr + ilits->fbi[i].start,
+					ilits->fbi[i].len - crc_len);
+			dma = calc_hw_dma_crc(ilits,
+					ilits->fbi[i].fix_mem_start_multi_buf[mode],
+					ilits->fbi[i].len - crc_len);
+
+			if (hex_crc != dma)
+				dma_crc_err = true;
+
+			if (mode != NEED_UPGRADE_GESTURE) {
+				ilitek_tddi_fw_iram_read(ilits,
+					crc_temp,
+					(ilits->fbi[i].fix_mem_start_multi_buf[mode] +
+						ilits->fbi[i].len - crc_len),
+					sizeof(crc_temp));
+				iram_crc = get_unaligned_be32(crc_temp);
+				if (iram_crc != dma)
+					iram_crc_err = true;
+			}
+
+			ILI_INFO("%s crc is %s hex(%x):dma(%x):iram(%x), calculation len is 0x%x\n",
+				ilits->fbi[i].name,
+				(dma_crc_err || iram_crc_err) ? "invalid !" : "correct !",
+				hex_crc,
+				dma,
+				iram_crc,
+				ilits->fbi[i].len - crc_len);
+
+			/* Slave crc polling done */
+			while (slave_polling_cnt > 0) {
+				ili_spi_ice_mode_read(ilits, 0x048006, &dma, sizeof(u8), SLAVE);
+				ILI_DBG("busy = %x\n", dma);
+				if ((dma & 0x02) == 2)
+					break;
+				slave_polling_cnt--;
+				mdelay(1);
+			}
+
+			if (slave_polling_cnt <= 0) {
+				ILI_ERR("slave BIT0 is busy\n");
+				dma_crc_err_slave = true;
+				goto out;
+			}
+			/* read slave dma crc */
+			ili_spi_ice_mode_read(ilits, DMA_CRC_ADDR, &dma, sizeof(u32), SLAVE);
+
+			if (hex_crc != dma)
+				dma_crc_err_slave = true;
+
+			if (ili_ice_mode_write_by_mode(ilits, MSPI_REG, 0x00, 1, MASTER) < 0)
+				ILI_ERR("failed to write MSPI_REG in ice mode\n");
+
+			ILI_INFO("slave %s crc is %s hex(%x) : dma(%x) : iram(%x)\n",
+				ilits->fbi[i].name,
+				(dma_crc_err_slave) ? "invalid !" : "correct !",
+				hex_crc,
+				dma,
+				iram_crc);
+out:
+			if (dma_crc_err || dma_crc_err_slave || iram_crc_err) {
+				ILI_ERR("crc error! print iram data with first 16 bytes\n");
+				ili_fw_dump_iram_data(ilits, 0x0, 0xF, DISABLE);
+				return -EBADMSG;
+			}
+		}
+	}
+
+	/* recovery dma1 parameter */
+	ILI_INFO("recovery DMA 1 parameters\n");
+	ili_set_dma1_config(ilits, &dma1);
+
+	if (ilits->actual_tp_mode != P5_X_FW_GESTURE_MODE) {
+		if (ili_cascade_reset_ctrl(ilits, TP_IC_WHOLE_RST_WITHOUT_FLASH,
+									false) < 0) {
+			ILI_ERR("tp whole reset without flash failed(iram programming)\n");
+			ret = -EIO;
+			return ret;
+		}
+	}
+
+	mdelay(65);/* for fw ready */
+
+	return ret;
+}
+
 static u8 ili_chip_id_translate_to_ascii(u8 data)
 {
 	u8 ret = 0;
@@ -1761,7 +2217,7 @@ static void ili_ic_get_all_info(struct ilitek_ts_data *ilits)
 
 static int ili_fw_upgrade(struct ilitek_ts_data *ilits, int op)
 {
-	int ret = 0;
+	int ret = 0, retry = 3;
 
 	if (!ilits->boot || !ilits->ilitek_pfw) {
 		ilits->gesture_load_code = false;
@@ -1794,6 +2250,29 @@ static int ili_fw_upgrade(struct ilitek_ts_data *ilits, int op)
 		}
 	}
 
+	if (!ilits->eng_flow) {
+		do {
+			ret = ilitek_tddi_fw_iram_upgrade(ilits, ilits->ilitek_pfw, DISABLE);
+			if (ret == UPDATE_PASS)
+				break;
+
+			ILI_ERR("Upgrade failed, do retry!\n");
+		} while (--retry > 0);
+
+		if (ret != UPDATE_PASS) {
+			ILI_ERR("Failed to upgrade fw %d times, erasing iram\n", retry);
+			if (ili_cascade_reset_ctrl(ilits, ilits->reset, false) < 0)
+				ILI_ERR("TP cascade reset failed while erasing data\n");
+			ilits->xch_num = 0;
+			ilits->ych_num = 0;
+			return ret;
+		}
+	} else {
+		ILI_ERR("eng_flow do reset!\n");
+		if (ili_cascade_reset_ctrl(ilits, ilits->reset, true) < 0)
+			ILI_ERR("TP cascade reset failed while erasing data\n");
+		mdelay(50);
+	}
 out:
 	ili_ic_get_all_info(ilits);
 	return ret;
@@ -1803,12 +2282,18 @@ static int ili_fw_upgrade_handler_iram(struct ilitek_ts_data *ilits, void *data)
 {
 	int ret = 0;
 
+	ilits->fw_update_stat = FW_STAT_INIT;
+	__pm_stay_awake(ilits->ili_upg_wakelock);
 	ret = ili_fw_upgrade(ilits, ilits->fw_open);
-	if (ret != 0)
+	if (ret != 0) {
 		ILI_ERR("FW upgrade fail\n");
-	else
+		ilits->fw_update_stat = FW_UPDATE_FAIL;
+	} else {
 		ILI_INFO("FW upgrade pass\n");
+		ilits->fw_update_stat = FW_UPDATE_PASS;
+	}
 
+	__pm_relax(ilits->ili_upg_wakelock);
 	if (!ilits->boot)
 		ilits->boot = true;
 	return ret;
@@ -2020,6 +2505,11 @@ static void ili_dev_remove(void *data)
 		ilits->ilitek_pfw = NULL;
 	}
 
+	if (ilits->ili_upg_wakelock) {
+		wakeup_source_unregister(ilits->ili_upg_wakelock);
+		ilits->ili_upg_wakelock = NULL;
+	}
+
 	ILI_INFO("Remove TP device\n");
 }
 
@@ -2074,6 +2564,10 @@ static int ili_tddi_init(struct ilitek_ts_data *ilits)
 	if (ili_cascade_ic_get_info(ilits, false, false, false, false) < 0)
 		ILI_ERR("SLAVE Chip info is incorrect\n");
 
+	ilits->ili_upg_wakelock = wakeup_source_register(ilits->dev, "ili_upg_wakelock");
+	if (!ilits->ili_upg_wakelock)
+		ILI_ERR("wakeup source request failed\n");
+
 	ILI_INFO("fw path = %s\n", ilits->md_fw_rq_path);
 
 	return 0;
@@ -2097,6 +2591,10 @@ static int ilitek_plat_dev_init(struct ilitek_ts_data *ilits, struct spi_device 
 	if (!ilits->spi_rx)
 		return -ENOMEM;
 
+	ilits->update_buf = devm_kzalloc(ilits->dev, UPDATE_BUF_SIZE, GFP_KERNEL);
+	if (!ilits->update_buf)
+		return -ENOMEM;
+
 	ilits->wrapper = ili_spi_wrapper;
 	ilits->spi_write_then_read = ili_spi_write_then_read_split;
 	ilits->ice_mode_ctrl = ili_ice_mode_ctrl_by_mode_spi;
@@ -2107,6 +2605,7 @@ static int ilitek_plat_dev_init(struct ilitek_ts_data *ilits, struct spi_device 
 	ilits->reset = TP_HW_RST_ONLY;
 	ilits->rst_edge_delay = 10;
 	ilits->fw_open = REQUEST_FIRMWARE;
+	ilits->actual_tp_mode = P5_X_FW_AP_MODE;
 
 	ret = ili_core_spi_setup(ilits, SPI_CLK);
 	if (ret < 0)
@@ -2297,6 +2796,8 @@ static int spi_hid_of_ilitek_deassert_reset(struct spihid_ops *ops)
 			container_of(ops, struct spi_hid_of_ilitek_config, ops);
 	struct ilitek_ts_data *ilits = &conf->ilits;
 	int ret = 0;
+
+	ilits->actual_tp_mode = P5_X_FW_AP_MODE;
 
 	if (ilits->ili_fw_upgrade_handler(ilits, NULL) < 0)
 		ILI_ERR("Upgrade firmware fail");
