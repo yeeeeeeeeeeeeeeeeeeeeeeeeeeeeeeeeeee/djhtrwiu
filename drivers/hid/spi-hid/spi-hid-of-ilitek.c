@@ -36,6 +36,21 @@
 #define DEF_FW_REQUEST_PATH		"ilitek_fff1.bin"
 #define FW_BLOCK_INFO_NUM		17
 #define DEFINED_MODE_NUM		3
+#define UPDATE_FAIL						-1
+#define UPDATE_PASS						0
+
+#define INFO_CASCADE_ST_ADDR			0x6B
+#define INFO_HEX_ST_ADDR				0x4F
+#define INFO_MP_HEX_ADDR				0x1F
+#define INFO_PEN_ST_ADDR				0x67
+
+#define CORE_VER_1430				0x01040300
+#define CORE_VER_1470				0x01040700
+#define CORE_VER_1700				0x01070000
+
+#define POSITION_CUSTOMER_TYPE_OFF			0x1F
+#define POSITION_CUSTOMER_TYPE_OFF_3BITS	0x07
+#define POSITION_LOW_RESOLUTION				0x00
 
 /* --------------------------------------------------------------------------
  * Buffer / size / timeout
@@ -198,8 +213,26 @@ struct ilitek_ic_info {
 	u32 second_pid;
 	u32 otp_id;
 	u32 ana_id;
+	u32 fw_ver;
+	u32 core_ver;
+	u32 fw_mp_ver;
 	u32 reset_key;
 	u8 product_id[8];
+};
+
+struct report_info_block {
+	u8 report_by_pixel	:1;
+	u8 is_host_download	:1;
+	u8 is_spi_ice		:1;
+	u8 is_spi_slave	:1;
+	u8 is_i2c		:1;
+	u8 reserved0		:3;
+	u8 report_resolution_mode :3;
+	u8 customer_type	:5;
+	u8 demo_packet_id	:8;
+	u8 demo_finger_type	:3;
+	u8 demo_customer_type	:3;
+	u8 demo_pen_type	:2;
 };
 
 struct ilitek_ts_data {
@@ -209,6 +242,7 @@ struct ilitek_ts_data {
 	struct firmware tp_fw;
 	struct flash_block_info fbi[FW_BLOCK_INFO_NUM];
 	struct touch_fw_data tfd;
+	struct report_info_block rib;
 
 	/* transfer buffer */
 	u8 *spi_tx;
@@ -221,6 +255,20 @@ struct ilitek_ts_data {
 	u8 report_type;
 	u8 pen_data_mode;
 	u8 touch_num;
+	/* geometry */
+	u16 max_x;
+	u16 max_y;
+	u16 min_x;
+	u16 min_y;
+	u16 panel_wid;
+	u16 panel_hei;
+	u8 xch_num;
+	u8 ych_num;
+	u8 stx;
+	u8 srx;
+	u8 customertype_off;
+	u8 fw_info[75];
+	u8 fw_mp_ver[4];
 
 	/* mode */
 	int actual_tp_mode;
@@ -237,6 +285,7 @@ struct ilitek_ts_data {
 	bool fast_enter_ice_mode;
 	bool boot;
 	bool gesture_load_code;
+	bool trans_xy;
 
 	char *md_fw_rq_path;
 
@@ -1376,7 +1425,7 @@ static int ilitek_tddi_fw_update_block_info(struct ilitek_ts_data *ilits, u8 *pf
 	u32 ges_area_section = 0, ges_info_addr = 0;
 	u32 ges_fw_start = 0, ges_fw_end = 0, ges_mem_start_recalculate = 0;
 	u32 ap_end = 0, ap_len = 0;
-	u32 blk_iram_addr_default = 0;
+	u32 fw_info_addr = 0, fw_mp_ver_addr = 0, blk_iram_addr_default = 0;
 	int i = 0, j = 0;
 
 	if (ilits->tfd.hex_tag != BLOCK_TAG_AF) {
@@ -1517,6 +1566,96 @@ static int ilitek_tddi_fw_update_block_info(struct ilitek_ts_data *ilits, u8 *pf
 	ilits->fbi[DDI].name = "DDI";
 	ilits->fbi[PEN].name = "PEN";
 
+	/* copy fw info */
+	fw_info_addr = ilits->fbi[AP].end - INFO_HEX_ST_ADDR;
+	ILI_INFO("parsing hex info start addr = 0x%x\n", fw_info_addr);
+	memcpy(ilits->fw_info, pfw + fw_info_addr, sizeof(ilits->fw_info));
+
+	/* copy fw mp ver */
+	fw_mp_ver_addr = ilits->fbi[MP].end - INFO_MP_HEX_ADDR;
+	ILI_INFO("parsing hex mp ver addr = 0x%x\n", fw_mp_ver_addr);
+	memcpy(ilits->fw_mp_ver, pfw + fw_mp_ver_addr, sizeof(ilits->fw_mp_ver));
+
+	/* copy fw core ver */
+	ilits->chip.core_ver = get_unaligned_be32(&ilits->fw_info[68]);
+	ILI_INFO("new fw core version = %x\n", ilits->chip.core_ver);
+
+	/* get hex fw version */
+	ilits->tfd.new_fw_cb = get_unaligned_be32(&ilits->fw_info[48]);
+
+	/* get hex report info block */
+	memcpy(&ilits->rib, ilits->fw_info, sizeof(ilits->rib));
+
+	/*
+	 * 1 byte:
+	 * bits[2:0] report resolution mode
+	 * bits[5:3] customer type
+	 * bits[7:6] pen type
+	 */
+	ilits->rib.report_resolution_mode =
+		(ilits->chip.core_ver >= CORE_VER_1470) ?
+		(ilits->rib.report_resolution_mode & 0x07) :
+		POSITION_LOW_RESOLUTION;
+
+	ilits->PenType =
+		(ilits->chip.core_ver >= CORE_VER_1700) ?
+		(ilits->rib.customer_type >> 3) :
+		POSITION_PEN_TYPE_OFF;
+
+	if (ilits->chip.core_ver >= CORE_VER_1700) {
+		/* customer type: 3 bits */
+		ilits->rib.customer_type &= 0x07;
+		ilits->customertype_off = POSITION_CUSTOMER_TYPE_OFF_3BITS;
+	} else {
+		/* customer type: 5 bits */
+		ilits->rib.customer_type =
+			(ilits->chip.core_ver >= CORE_VER_1470) ?
+			ilits->rib.customer_type :
+			POSITION_CUSTOMER_TYPE_OFF;
+		ilits->customertype_off = POSITION_CUSTOMER_TYPE_OFF;
+	}
+
+	ILI_INFO("report info block: report_by_pixel=%d host_dl=%d ice=%d slave=%d i2c=%d\n",
+		ilits->rib.report_by_pixel,
+		ilits->rib.is_host_download,
+		ilits->rib.is_spi_ice,
+		ilits->rib.is_spi_slave,
+		ilits->rib.is_i2c);
+
+	ILI_INFO("report info block: reserved00=%d report_resolution_mode=%d customer_type=%d\n",
+		ilits->rib.reserved0,
+		ilits->rib.report_resolution_mode,
+		ilits->rib.customer_type);
+
+	ILI_INFO("pen type = 0x%x, customer type disable = 0x%x\n",
+		ilits->PenType, ilits->customertype_off);
+
+	/* get hex pen info block */
+	fw_info_addr = ilits->fbi[AP].end - INFO_PEN_ST_ADDR;
+	ILI_INFO("parsing pen info block start addr = 0x%x\n", fw_info_addr);
+
+	ILI_INFO("penblk:px_raw=%d py_raw=%d px_va=%d py_va=%d x_mp=%d chip=%d samp=%d rsv=%d\n",
+		pfw[fw_info_addr + 0],
+		pfw[fw_info_addr + 1],
+		pfw[fw_info_addr + 2],
+		pfw[fw_info_addr + 3],
+		pfw[fw_info_addr + 4],
+		pfw[fw_info_addr + 5],
+		pfw[fw_info_addr + 6],
+		pfw[fw_info_addr + 7]);
+
+	/* get hex cascade info block */
+	fw_info_addr = ilits->fbi[AP].end - INFO_CASCADE_ST_ADDR;
+	ILI_INFO("parsing cascade info block start addr = 0x%x\n", fw_info_addr);
+
+	ILI_INFO("cascade info block: disable=%u num=%u rsv0=%u rsv1=%u rsv2=%u rsv3=%u\n",
+		pfw[fw_info_addr] & 0x1,
+		(pfw[fw_info_addr] >> 1) & 0x7,
+		(pfw[fw_info_addr] >> 4) & 0xF,
+		pfw[fw_info_addr + 1],
+		pfw[fw_info_addr + 2],
+		pfw[fw_info_addr + 3]);
+
 	/* calculate update address */
 	ILI_INFO("new firmware ap version = 0x%x\n", ilits->tfd.new_fw_cb);
 	ILI_INFO("start_addr = 0x%06x, end_addr = 0x%06x, block num = %d\n",
@@ -1535,6 +1674,89 @@ static u8 ili_chip_id_translate_to_ascii(u8 data)
 		ret = data - 0x0A + 65;
 
 	return ret;
+}
+
+static void ili_ic_get_all_info(struct ilitek_ts_data *ilits)
+{
+	u8 *fw = ilits->fw_info;
+
+	/* protocol version */
+	ILI_INFO("protocol ver: %u.%u.%u\n",
+	 fw[72], fw[73], fw[74]);
+
+	/* core version */
+	ilits->chip.core_ver = get_unaligned_be32(&fw[68]);
+
+	ILI_INFO("core ver: %d.%d.%d.%d\n",
+		 fw[68], fw[69], fw[70], fw[71]);
+
+	/* firmware version */
+	ilits->chip.fw_ver = get_unaligned_be32(&fw[48]);
+	ilits->chip.fw_mp_ver = get_unaligned_be32(ilits->fw_mp_ver);
+
+	ILI_INFO("fw ver: %u.%u.%u.%u\n",
+		 fw[48], fw[49], fw[50], fw[51]);
+
+	ILI_INFO("fw mp ver: %u.%u.%u.%u\n",
+		 ilits->fw_mp_ver[0], ilits->fw_mp_ver[1],
+		 ilits->fw_mp_ver[2], ilits->fw_mp_ver[3]);
+
+	/* tp info */
+	ilits->min_x = fw[5];
+	ilits->min_y = fw[7];
+	ilits->max_x = get_unaligned_le16(&fw[8]);
+	ilits->max_y = get_unaligned_le16(&fw[10]);
+	ilits->xch_num = fw[12];
+	ilits->ych_num = fw[14];
+
+	if (ilits->chip.core_ver >= CORE_VER_1700) {
+		ilits->stx = fw[13];
+		ilits->srx = fw[15];
+	} else {
+		ilits->stx = ilits->xch_num;
+		ilits->srx = ilits->ych_num;
+	}
+
+	ILI_DBG("tp: min_x=%d min_y=%d max_x=%d max_y=%d\n",
+		ilits->min_x, ilits->min_y,
+		ilits->max_x, ilits->max_y);
+
+	ILI_INFO("tp: xch=%d ych=%d stx=%d srx=%d\n",
+		 ilits->xch_num, ilits->ych_num,
+		 ilits->stx, ilits->srx);
+
+	/* panel info */
+	ilits->panel_wid = get_unaligned_le16(&fw[16]);
+	ilits->panel_hei = get_unaligned_le16(&fw[18]);
+
+	ilits->trans_xy =
+		(ilits->chip.core_ver >= CORE_VER_1430 &&
+		 ilits->rib.report_by_pixel > 0) ? ENABLE : DISABLE;
+
+	ILI_INFO("panel: w=%d h=%d\n",
+		 ilits->panel_wid, ilits->panel_hei);
+
+	ILI_INFO("transfer xy: %s\n",
+		 ilits->trans_xy ? "on" : "off");
+
+	ILI_INFO("customer type=%x\n", ilits->rib.customer_type);
+	ILI_INFO("report res mode=%x\n",
+		 ilits->rib.report_resolution_mode);
+
+	if (ilits->chip.core_ver >= CORE_VER_1700)
+		ILI_INFO("pen type=%x\n", ilits->PenType);
+
+	/* report info */
+	ilits->rib.demo_packet_id = fw[2];
+	ilits->rib.demo_finger_type = fw[3] & 0x07;
+	ilits->rib.demo_customer_type = (fw[3] >> 3) & 0x07;
+	ilits->rib.demo_pen_type = (fw[3] >> 6) & 0x03;
+
+	ILI_INFO("report: id=%x finger=%x cust=%x pen=%x\n",
+		 ilits->rib.demo_packet_id,
+		 ilits->rib.demo_finger_type,
+		 ilits->rib.demo_customer_type,
+		 ilits->rib.demo_pen_type);
 }
 
 static int ili_fw_upgrade(struct ilitek_ts_data *ilits, int op)
@@ -1565,9 +1787,15 @@ static int ili_fw_upgrade(struct ilitek_ts_data *ilits, int op)
 			ret = -EINVAL;
 			goto out;
 		}
+
+		if (ilits->chip.core_ver >= CORE_VER_1470 && ilits->rib.is_host_download == 0) {
+			ILI_ERR("hex file interface no match error\n");
+			return -EINVAL;
+		}
 	}
 
 out:
+	ili_ic_get_all_info(ilits);
 	return ret;
 }
 
