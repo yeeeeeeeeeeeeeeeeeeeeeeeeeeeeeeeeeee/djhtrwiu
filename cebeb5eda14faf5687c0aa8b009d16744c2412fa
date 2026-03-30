@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85eb9d2a_77afb06e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330491
+      },
+      "writtenOn": "2026-03-30T11:12:38Z",
+      "side": 1,
+      "message": "Remove `Teliks` in title",
+      "revId": "cebeb5eda14faf5687c0aa8b009d16744c2412fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
