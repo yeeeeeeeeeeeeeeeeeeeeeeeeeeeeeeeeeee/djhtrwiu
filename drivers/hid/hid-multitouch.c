@@ -42,7 +42,8 @@
 #include <linux/sched.h>
 #include <linux/string.h>
 #include <linux/timer.h>
-
+#include <linux/acpi.h>
+#include <acpi/button.h>
 
 MODULE_AUTHOR("Stephane Chatty <chatty@enac.fr>");
 MODULE_AUTHOR("Benjamin Tissoires <benjamin.tissoires@gmail.com>");
@@ -184,6 +185,8 @@ struct mt_device {
 	struct work_struct lid_work;
 	struct mutex mode_mutex;
 	bool lid_switch;
+
+	int lid_closed;
 };
 
 static struct workqueue_struct *mt_mode_wq;
@@ -426,6 +429,10 @@ static void mt_input_lid_event(struct input_handle *handle, unsigned int type,
 	if (type == EV_SW && code == SW_LID && !value) {
 		list_for_each_entry_safe(td, n, &mt_devices_with_lid_handler, list)
 			queue_work(mt_mode_wq, &td->lid_work);
+	}
+	if (type == EV_SW && code == SW_LID) {
+		list_for_each_entry_safe(td, n, &mt_devices_with_lid_handler, list)
+			td->lid_closed = value;
 	}
 }
 
@@ -697,6 +704,12 @@ static const struct dmi_system_id mt_lid_handler_dmi_table[] = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Vell"),
 		},
 	},
+	{
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "Google"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Teliks"),
+		},
+	},
 	{}
 };
 
@@ -754,8 +767,11 @@ static struct mt_application *mt_allocate_application(struct mt_device *td,
 	mt_application->application = application;
 	INIT_LIST_HEAD(&mt_application->mt_usages);
 
-	if (application == HID_DG_TOUCHSCREEN)
+	if (application == HID_DG_TOUCHSCREEN) {
 		mt_application->mt_flags |= INPUT_MT_DIRECT;
+		if (mt_mode_wq)
+			mt_configure_lid_handler(td);
+	}
 
 	/*
 	 * Model touchscreens providing buttons as touchpads.
@@ -1692,6 +1708,13 @@ static void mt_report(struct hid_device *hid, struct hid_report *report)
 	struct hid_field *field = report->field[0];
 	struct mt_report_data *rdata;
 
+	/*
+	 * If it is in lidclose state, the touchscreen will
+	 * no longer report any actions.
+	 */
+	if (td->lid_closed)
+		return;
+
 	if (!(hid->claimed & HID_CLAIMED_INPUT))
 		return;
 
@@ -2074,6 +2097,8 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 		kfree(td->haptic);
 	}
 
+	/* Initialize lid_close state */
+	td->lid_closed = !acpi_lid_open();
 	return 0;
 }
 
