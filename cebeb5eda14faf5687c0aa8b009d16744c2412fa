@@ -39,6 +39,30 @@
       },
       "revId": "cebeb5eda14faf5687c0aa8b009d16744c2412fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdcc032_ef7d5bb2",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 3106376
+      },
+      "writtenOn": "2026-03-31T08:02:41Z",
+      "side": 1,
+      "message": "We can use the DMI_PRODUCT_FAMILY field (Google_Nissa) to perform a DMI check.",
+      "parentUuid": "2e3a215c_b00bf34e",
+      "range": {
+        "startLine": 710,
+        "startChar": 32,
+        "endLine": 710,
+        "endChar": 38
+      },
+      "revId": "cebeb5eda14faf5687c0aa8b009d16744c2412fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
