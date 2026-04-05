@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadfda27_8c997dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-04-05T00:29:41Z",
+      "side": 1,
+      "message": "This CL is very high risk. I need to understand the use case more before proceeding.",
+      "revId": "7c32e6426568509f523dfeea4ef492b11f5a0f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4921e874_90bb9676",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-04-05T00:29:41Z",
+      "side": 1,
+      "message": "FYI: We are looking at removing this even for Vell and Redrix and so there is additional maintenance cost to adding more functionality to this.",
+      "revId": "7c32e6426568509f523dfeea4ef492b11f5a0f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc27eb1_6c19b6e1",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-04-05T00:29:41Z",
+      "side": 1,
+      "message": "Centralize the configuration of the lid switch handler.",
+      "revId": "7c32e6426568509f523dfeea4ef492b11f5a0f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05dbe7a4_9bfc773d",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-04-05T00:29:41Z",
+      "side": 1,
+      "message": "This looks dangerous. If lid_closed gets incorrectly set, we are disabling inputs without even logging to aid with debugging or a way to override.",
+      "revId": "7c32e6426568509f523dfeea4ef492b11f5a0f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674b55a1_5d6fd602",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-04-05T00:29:41Z",
+      "side": 1,
+      "message": "What about arm devices? This code is used by both x86 and arm devices.",
+      "revId": "7c32e6426568509f523dfeea4ef492b11f5a0f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
