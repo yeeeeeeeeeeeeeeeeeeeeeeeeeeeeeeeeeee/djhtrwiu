@@ -84,6 +84,24 @@
       "message": "What about arm devices? This code is used by both x86 and arm devices.",
       "revId": "7c32e6426568509f523dfeea4ef492b11f5a0f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59619a06_8ee0415e",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 3106376
+      },
+      "writtenOn": "2026-04-07T02:04:43Z",
+      "side": 1,
+      "message": "We\u0027ve carefully considered this issue and found that non-Google Nissa devices do indeed pose a significant risk, as an incorrect `lid_close` state can cause touchscreen malfunction. However, we believe the driver should implement the following functionality: disable the touchscreen in the `lid_close` state, since the touchscreen is unusable when the cover is closed and only becomes usable when the cover is opened. This functionality should not rely on `suspend/resume`, as these processes don\u0027t execute in certain situations. Do you have any better suggestions?",
+      "parentUuid": "674b55a1_5d6fd602",
+      "revId": "7c32e6426568509f523dfeea4ef492b11f5a0f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
